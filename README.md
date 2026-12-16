@@ -7,9 +7,10 @@ and **Grok Bot**. Its goal is better UI/UX, better engineering, less wasted usag
 and honest, evidence-backed results, by changing *how* the agent works rather
 than by piling more instructions into its context.
 
-> **Status: pre-alpha (Milestone 01, foundation).** Only the core skill entry point
-> and a skill validator exist. **No benchmark has been run yet, so this project
-> makes no performance claims.** See [ROADMAP.md](ROADMAP.md).
+> **Status: pre-alpha (Milestone 02, Titan Core).** The core skill and its
+> deterministic tools exist. Specialist packs (design, engineering, and others) are
+> planned. **No benchmark has been run and nothing has been runtime-verified on
+> Grok, so this project makes no performance claims.** See [ROADMAP.md](ROADMAP.md).
 >
 > GrokTitan is a community project. It is not affiliated with, endorsed by or
 > supported by xAI / SpaceXSI.
@@ -18,18 +19,21 @@ than by piling more instructions into its context.
 
 | Component | What it is | Status |
 |---|---|---|
-| `skills/groktitan/` | Core skill (Agent Skills format): frames the task, chooses an **ECO / BALANCED / APEX** workflow profile, keeps context lean, verifies with real checks, and ends with an honest completion report | Draft, unbenchmarked |
-| `tools/validate_skills.py` | Standard-library validator: Agent Skills spec rules, Grok compatibility warnings, size budgets, broken links and safety lint | Implemented, tested |
-| `docs/research/` | Research on Grok's extension surfaces, competitors, licensing and the evidence base | Done for M01 |
+| `skills/groktitan/` | **Titan Core** (Agent Skills format). It classifies the task into one of 16 categories, selects the minimum capability set, and picks an **ECO / BALANCED / APEX** workflow profile. It verifies with checks that can fail, degrades gracefully when tools are missing, and ends with an explicit completion status | Implemented (M02), unbenchmarked |
+| `skills/groktitan/registry.json` | Capability registry: 9 capability families (2 implemented, 7 planned contracts), categories, conditions, checks, platforms | Implemented, validated |
+| `tools/route.py` | Deterministic router from structured task metadata, with rationale | Implemented, tested (38 simulated fixtures) |
+| `tools/titan_registry.py`, `tools/context_audit.py`, `tools/validate_record.py`, `tools/validate_skills.py` | Validators: registry (including dependency cycles), context cost (estimates), execution records and acceptance criteria, skill spec and safety | Implemented, tested |
+| `docs/research/` | Research on Grok's extension surfaces, competitors, licensing and the evidence base | Done (M01) |
 
 The profiles are **workflow policies for the agent**. They do not change Grok's
 model, reasoning settings or usage limits.
 
 ## Planned (not yet available)
 
-Design and engineering reference packs, an objective UI check script (contrast,
-overflow, labels, focus), a transparent installer, Grok Bot adaptation, and a
-paired benchmark against stock Grok. Priorities and sequence are in
+Titan Design, Engineering, Flux, Research, Memory, Product and Workflow packs (only
+their registry contracts exist), an objective UI check script (contrast, overflow,
+labels, focus), a transparent installer, Grok Bot adaptation, and a paired benchmark
+against stock Grok. Priorities and sequence are in
 [ROADMAP.md](ROADMAP.md).
 
 ## Try the draft skill (manual install)
@@ -64,6 +68,18 @@ python3 tools/validate_skills.py          # validate skills/*
 ```
 
 ```bash
+python3 tools/titan_registry.py           # validate the capability registry
+```
+
+```bash
+python3 tools/context_audit.py            # context cost per level (estimates)
+```
+
+```bash
+echo '{"category":"bugfix","risk":"high"}' | python3 tools/route.py -
+```
+
+```bash
 python3 -m unittest discover -s tests -v  # run the test suite
 ```
 
@@ -72,6 +88,9 @@ Requires Python 3.10+. No third-party dependencies.
 ## Documentation
 
 - [Architecture](docs/architecture.md) · [Decisions](docs/architecture-decisions.md)
+- Titan Core: [overview](docs/titan-core.md) · [profiles](docs/execution-profiles.md) ·
+  [registry and routing](docs/capability-registry.md) · [context policy](docs/context-policy.md) ·
+  [quality governor](docs/quality-governor.md) · [platform capabilities](docs/platform-capabilities.md)
 - [Benchmark methodology](docs/benchmark-methodology.md)
 - [Security architecture](docs/security-architecture.md) · [SECURITY.md](SECURITY.md)
 - Research: [Grok ecosystem](docs/research/grok-ecosystem.md) ·

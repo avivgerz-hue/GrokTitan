@@ -29,7 +29,7 @@ The core skill states this hierarchy in its first section ("Boundaries").
 | Unsafe dependency installation | The skill prefers existing project tools. Tools use the standard library only. | Implemented |
 | Hidden network requests / silent telemetry | None in the codebase. Adding any network call requires an ADR and a README disclosure. | Policy |
 | Unapproved external actions | The skill requires approval for deploying, sending, purchasing and publishing, which complements Grok Bot's "Ask first" rules | Implemented (instruction) |
-| Excessive or uncontrolled execution | Profile fix-round caps, stop conditions, no ritual subagents. Grok workflows have `--agent-budget`. | Implemented (instruction) |
+| Excessive or uncontrolled execution | Recovery limit (2 attempts, then one new approach, then report), refinement budgets 0/1/2, stop conditions, no ritual subagents. Grok workflows have `--agent-budget`. | Implemented (instruction) |
 
 ## 3. Platform limitations (what GrokTitan cannot enforce)
 

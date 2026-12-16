@@ -60,7 +60,7 @@ B1, …) refer to [`research/evidence-and-methodology.md`](research/evidence-and
   scaffolding.
 - **Status:** Accepted.
 
-## ADR-006: Evidence-gated refinement with round caps
+## ADR-006: Evidence-gated refinement with round caps (superseded by ADR-010)
 
 - **Context:** C1/C2: intrinsic self-correction is unreliable; external feedback works.
 - **Decision:** A refinement round requires a new failing signal (a test, tool, render or
@@ -87,6 +87,53 @@ B1, …) refer to [`research/evidence-and-methodology.md`](research/evidence-and
   (`docs/benchmark-methodology.md`) has produced results. Negative results are
   published.
 - **Status:** Accepted.
+
+## ADR-010: Separate failure recovery from budgeted refinement passes
+
+- **Context:** M01 capped "fix rounds" at 1/2/3, which mixed two things: repairing a
+  failing required check, and optional quality improvement. A cap on repairs can
+  end work while a blocking failure remains; an uncapped improvement loop wastes
+  usage (C1–C3).
+- **Decision:** Failures of required checks follow the recovery policy in every
+  profile: at most 2 attempts on the same failure, then one materially different
+  approach, then report. Optional quality passes are budgeted per profile: ECO 0,
+  BALANCED 1, APEX 2 (+1 only for a concrete blocking issue). Every pass needs a
+  target found by a check. A pass that finds nothing ends refinement.
+- **Status:** Accepted (M02). The budgets are design choices, to be tested in the M04 benchmark.
+
+## ADR-011: The capability registry is the source of truth
+
+- **Context:** Routing rules written only in prose drift, and can't be checked.
+- **Decision:** `skills/groktitan/registry.json` defines capabilities, categories,
+  conditions, checks and platforms. `tools/titan_registry.py` validates it
+  (including dependency cycles). Tests require the routing tables in `SKILL.md`
+  and `references/routing.md` to match it exactly. Planned capabilities are
+  contracts only and are never loaded.
+- **Trade-off:** The registry ships in the skill folder (about 5k estimated
+  tokens) but is data for tools, not agent reading. The prose tables carry the
+  same rules more compactly.
+- **Status:** Accepted (M02).
+
+## ADR-012: Semantic classification, deterministic routing from structured metadata
+
+- **Context:** Keyword routers fail on paraphrase and are steerable by text in the
+  task (prompt injection). Pure model judgment is not reproducible or testable.
+- **Decision:** The agent judges task dimensions (category, complexity, risk,
+  uncertainty, UI, sources, session, quality bar, budget). `tools/route.py`
+  maps them deterministically to the profile, capabilities, checks and ceiling, and
+  ignores free text. Using the tool is optional; the same rules exist in prose.
+- **Status:** Accepted (M02). Whether agents classify consistently is unverified
+  (it needs live evals).
+
+## ADR-013: Explicit completion statuses and local execution records
+
+- **Decision:** There are five statuses (`completed_verified`,
+  `completed_limited_verification`, `partial`, `blocked`, `failed`). A missing
+  tool makes a check `unsupported`, never passed. Optional execution records are
+  local JSON without prompts, transcripts or secrets, and measurements are tool
+  values with a source, or `"unavailable"`. `tools/validate_record.py` enforces
+  this. No telemetry.
+- **Status:** Accepted (M02).
 
 ## Rejected concepts
 

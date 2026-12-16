@@ -29,6 +29,7 @@ runtime yet.**
 | Headless/programmatic | ✅ `grok -p`, ACP | ✅ SDK | ✅ API/SDK | ❓ webhooks for routines |
 | Per-run token usage | ❓ (`json` schema not inspected) | ✅ SDK `TokenUsage` | ✅ SDK | ❌ aggregate only |
 | Delegation | n/a | n/a | receives from Bot | ✅ to Cloud Agents (influence via skill ❓) |
+| Browser / screenshots (added M02) | ❓ (`webfetch` permission tool only) | ✅ browser tool with screenshots (`/build/agents-window/agent/tools/browser.md`) | ✅ computer use, browser, screenshots (`/build/agents-window/cloud-agent/capabilities.md`) | ✅ browser on the Bot computer; screenshots ❓ |
 
 ## Implications for GrokTitan (decisions recorded in ADR-002 and ADR-003)
 

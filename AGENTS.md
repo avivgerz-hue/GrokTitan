@@ -11,6 +11,8 @@ The source of truth for design decisions is `docs/architecture.md` and
 ## Commands
 
 - Validate skills: `python3 tools/validate_skills.py` (`--strict-spec`, `--json`)
+- Validate the registry: `python3 tools/titan_registry.py`. Context audit: `python3 tools/context_audit.py`
+- Route a task: `python3 tools/route.py task.json`. Validate a record: `python3 tools/validate_record.py rec.json`
 - Tests: `python3 -m unittest discover -s tests -v`. Must pass before you finish.
 
 ## Rules
@@ -19,7 +21,9 @@ The source of truth for design decisions is `docs/architecture.md` and
    "supported on Y" unless a benchmark result in `benchmarks/results/` or a cited,
    dated official source backs it. Mark unverified platform behaviour as unverified.
 2. **Planned is not implemented.** README, COMPATIBILITY and ROADMAP must reflect actual
-   status.
+   status. `skills/groktitan/registry.json` is the source of truth for capability
+   status. Keep the routing tables in `SKILL.md` and `references/routing.md` in sync
+   with it (tests enforce this).
 3. **Skills stay lean.** Shipped `SKILL.md` files use spec-only frontmatter and have a body of at most
    2,000 words. Move detail to `references/` (one level deep). Don't invent Grok config
    formats or paths. Cite `docs/research/grok-ecosystem.md`.

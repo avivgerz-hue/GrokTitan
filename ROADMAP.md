@@ -4,12 +4,21 @@ Time-boxed to the two-day initial release. Each milestone ends with validation a
 an honest status update. Nothing moves to "available" in the README until it is
 implemented and tested.
 
-## M01: Research and foundation ✅ (this milestone)
+## M01: Research and foundation ✅
 
 Research documents, architecture and ADRs, benchmark and security design, the core
 `groktitan` skill draft, `tools/validate_skills.py` with tests, and eval cases.
 
-## M02: P0 capability packs (day 1)
+## M02: Titan Core ✅
+
+Root skill rewritten around the execution loop; capability registry (9 families, 2
+implemented, 7 planned contracts); 16-category routing with conditions and overrides;
+profiles with refinement budgets; quality governor and completion statuses; failure
+recovery; platform model with graceful degradation; tools `titan_registry.py`,
+`route.py`, `context_audit.py`, `validate_record.py`; 38 simulated routing fixtures.
+Not runtime-verified on Grok and not benchmarked.
+
+## M03: P0 capability packs (Titan Design first)
 
 1. `references/design/` pack: art-direction procedure from the brief, type and colour
    system decisions, layout and responsive rules, accessibility minimums, subjective
@@ -20,11 +29,12 @@ Research documents, architecture and ADRs, benchmark and security design, the co
    otherwise a clear "unavailable"): WCAG contrast, horizontal overflow at
    375/768/1280px, unlabeled controls, missing focus styles, console errors. Unit tests
    on fixture HTML.
-4. Router updates that point to each pack, with a validator budget check.
+4. Promote each pack in `registry.json` (planned → implemented); routing-table tests
+   and `context_audit.py` must pass.
 5. Runtime smoke test in the **Grok Build TUI** without model spend if possible
    (`grok inspect`), then **one** explicit `/groktitan` session (needs approval).
 
-## M03: Benchmark Phase 1 (day 2, needs approval of the request budget)
+## M04: Benchmark Phase 1 (needs approval of the request budget)
 
 1. Build fixtures T1–T6 and the SDK harness (`benchmarks/`).
 2. A 2-run harness dry run, then 36 runs (6 tasks × 2 arms × 3 seeds).
@@ -32,7 +42,7 @@ Research documents, architecture and ADRs, benchmark and security design, the co
    failures only.
 4. Decide ADR-004 (one router vs standalone skills) on the evidence.
 
-## M04: P1 (after the release)
+## M05: P1 (after the release)
 
 - Transparent installer (dry run, path listing, uninstall) for the TUI, Agents Window and Cloud
   Agents (`.cursor/skills`).

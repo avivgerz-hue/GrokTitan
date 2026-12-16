@@ -1,0 +1,56 @@
+# Context policy
+
+Additional instructions are not free. Curated, focused skills help, but
+self-generated or bloated ones don't, and required-reading files raise cost
+(SkillsBench arXiv:2602.12670; the AGENTS.md evaluation arXiv:2602.11988;
+instruction-following decay in IFScale arXiv:2507.11538; see
+`research/evidence-and-methodology.md`). Titan Core therefore loads in levels.
+
+| Level | Content | Loaded | Budget |
+|---|---|---|---|
+| L0 | `description` frontmatter | Always, by the host's skill list | ≤1024 chars (spec) |
+| L1 | `SKILL.md` body | On activation | soft 1,500 words (audit warning), hard 2,000 (validator) |
+| L2 | References a capability loads for the current profile (`load_from_profile`) | At routing time | ≤ about 1,200 words each (audit warning) |
+| L3 | Situational references (routing, profiles, recovery, platforms) | Only when the step needs them | same |
+| L4 | Scripts and tools | Executed, not read; only bounded output enters context | Output keeps errors in full |
+
+## Rules
+
+- No reference chains: references are one level deep from `SKILL.md`.
+- No duplicate prose: the audit flags lines of 8+ words repeated across files.
+  Tables are exempt, because the routing tables are intentionally mirrored and
+  covered by tests.
+- No links to planned modules: the audit fails on a link into a
+  `planned_references` path.
+- No orphans: every file is either routed in the registry or linked from
+  another file.
+- Efficiency never removes errors, warnings, failures or security-relevant
+  information.
+
+## Context audit
+
+```bash
+python3 tools/context_audit.py          # human-readable
+```
+
+```bash
+python3 tools/context_audit.py --json
+```
+
+The audit reports per-file bytes, words and **estimated** tokens (characters ÷ 4).
+This is a heuristic and not a provider token count. Actual usage must come from
+the host (for example the Grok Build SDK `TokenUsage`) and is recorded only in
+benchmark results.
+
+Result at the end of M02 (estimates):
+
+| Level | Files | Words | Est. tokens |
+|---|---|---|---|
+| L0 | 1 | 102 | ~168 |
+| L1 | 1 | 1,284 | ~2,094 |
+| L2 | 2 | 1,284 | ~2,037 |
+| L3 | 4 | 2,688 | ~4,095 |
+
+Upfront load on activation: ECO ~2.3k, BALANCED and APEX ~4.3k estimated tokens.
+L3 files load only when needed. `registry.json` (~5.2k) is data for tools and is
+not meant to be read by the agent during a task.

@@ -15,9 +15,11 @@ the behaviour; GrokTitan has not yet observed it.
 
 | Feature | Status |
 |---|---|
-| Core skill (profiles, lean work, verification, report) | Implemented (draft) |
-| Design / engineering packs | Planned (M02) |
-| UI objective checks script | Planned (M02) |
-| Installer | Planned (M04) |
+| Titan Core skill (loop, routing, profiles, quality governor, recovery, platform degradation, completion statuses) | Implemented (M02), unbenchmarked, not runtime-verified on Grok |
+| Deterministic tools (registry validator, router, context audit, record validator) | Implemented and unit-tested; run locally with Python 3.10+ |
+| Design / engineering / flux / research / memory / product / workflow packs | Registry contracts only (planned) |
+| UI objective checks script | Planned (M03) |
+| Installer | Planned (M05) |
 | Hooks | Not planned before P2. Formats differ between surfaces and Cloud Agents skip `sessionStart` |
 | Per-run token measurement | Available through the Grok Build SDK (documented); unavailable on Grok Bot |
+| Browser and screenshots (for visual checks) | Documented for Agents Window and Cloud Agents; unknown for the TUI; Bot browser documented, screenshots unknown. Without them, visual checks are reported unsupported, with a fallback. See [docs/platform-capabilities.md](docs/platform-capabilities.md) |

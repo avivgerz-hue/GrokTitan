@@ -6,7 +6,10 @@ reasoning settings.
 
 ## Choosing a profile
 
-Score the task on four questions. Each "yes" pushes it up one level.
+The quick rule is in `references/routing.md`, section 4: complexity sets the
+starting level, then risk, uncertainty, quality bar and budget adjust it. When
+that is unclear, score the task on four questions. Each "yes" pushes it up one
+level.
 
 1. Does the change span several files or components, or does it need a new
    structure?
@@ -38,7 +41,8 @@ high-risk step → **APEX**.
   affected.
 - Run the single most relevant check (for example the affected test file, a type
   check, or one render).
-- At most one evidence-driven fix round.
+- No quality refinement pass. A failing check is still fixed, under the
+  recovery policy.
 - Report in three to five lines.
 
 ### BALANCED
@@ -48,7 +52,7 @@ high-risk step → **APEX**.
 - Search first. Read the affected modules and their tests.
 - Run the project's relevant tests, build or lint. For UI, render at about 375px
   and 1280px if a browser tool is available.
-- At most two evidence-driven fix rounds.
+- One focused refinement pass, on the weakest dimension that has evidence.
 - A full completion report.
 
 ### APEX
@@ -59,7 +63,8 @@ high-risk step → **APEX**.
 - For UI: objective checks (contrast, overflow, keyboard focus, labels,
   responsive breakpoints) plus one subjective review against the stated
   direction.
-- At most three evidence-driven fix rounds.
+- Up to two planned refinement passes. A third only for a concrete blocking
+  issue found by a check.
 - Subagents only for independent parallel work (for example researching two
   unrelated APIs). Never for debating with yourself.
 - A full completion report with residual risks.
@@ -69,7 +74,8 @@ high-risk step → **APEX**.
 Stop and report when any of these is true:
 
 1. Every "done means" check passes.
-2. The fix-round limit is reached. Report the remaining failures exactly.
+2. The refinement budget is spent, or the recovery limit is reached on a
+   failure (`references/recovery.md`). Report the remaining failures exactly.
 3. You are blocked by permissions, missing credentials, an unavailable tool or
    a decision only the user can make.
 4. Two consecutive attempts made no measurable progress on the same failure.

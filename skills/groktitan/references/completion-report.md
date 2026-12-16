@@ -30,3 +30,38 @@ that has nothing to say, except **Not verified**.
 **Not verified:** Export of more than 10k rows (no fixture); Safari download behaviour.
 **Assumptions:** Commas inside values are quoted (RFC 4180); dates in ISO 8601.
 ```
+
+## Status line
+
+Start the report with one status from `references/quality-governor.md`:
+`completed_verified`, `completed_limited_verification`, `partial`, `blocked` or
+`failed`. Choose it from the check results, not from how the work feels.
+
+## Optional execution record
+
+For BALANCED and APEX work, or when the user asks for one, you can add a compact
+JSON record. Keep it local: it goes in the report, or in a file only if the user
+wants one. It contains no prompts, transcripts, reasoning, secrets or personal
+data.
+
+```json
+{
+  "status": "completed_limited_verification",
+  "category": "ui-creation",
+  "profile": "balanced",
+  "capabilities": ["core", "verify"],
+  "checks": [
+    {"id": "accessibility_basics", "level": "required", "result": "passed", "evidence": "labels on 6/6 inputs; contrast 7.1:1 computed"},
+    {"id": "visual_render", "level": "required", "result": "unsupported", "evidence": "", "reason": "no browser tool on this host"}
+  ],
+  "acceptance": [
+    {"id": "AC1", "description": "Form submits and shows confirmation", "met": true, "verified_by": ["accessibility_basics"]}
+  ],
+  "measurements": {"duration_s": "unavailable", "tokens": "unavailable"},
+  "limitations": ["Visual layout not inspected: no browser tool"]
+}
+```
+
+Measurements are numbers that a tool reported, with their source, or the string
+`"unavailable"`. Never estimate them. `tools/validate_record.py` in the
+repository checks a record against these rules.
