@@ -83,7 +83,7 @@ echo '{"category":"bugfix","risk":"high"}' | python3 tools/route.py -
 python3 -m unittest discover -s tests -v  # run the test suite
 ```
 
-Requires Python 3.10+. No third-party dependencies.
+Python standard library only, with no third-party dependencies. The tests pass on Python 3.11, 3.12 and 3.13; older versions are untested.
 
 ## Documentation
 

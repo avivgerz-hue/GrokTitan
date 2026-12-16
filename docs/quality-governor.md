@@ -52,9 +52,11 @@ asked for. The fields are: `status`, `category`, `profile`, `platform`,
 - Acceptance criteria state an observable outcome and reference existing check
   ids.
 - Measurements are `"unavailable"` or `{value: number, unit, source}`.
-- No prompt, transcript, reasoning, credential or e-mail fields or values.
-  Common secret patterns (`sk-`, `xai-`, `AKIA`, `ghp_`, private keys) are
-  rejected.
+- No field names that suggest prompts, transcripts, reasoning, credentials,
+  tokens, cookies or e-mail. Values that match common secret patterns are rejected:
+  `sk-`, `xai-`, AWS `AKIA`, GitHub `ghp_`, Slack `xox*-`, Google `AIza`, JWTs,
+  `Bearer`/`Basic` header values, private keys, and e-mail addresses on common
+  top-level domains. Pattern matching is a safety net, not a guarantee.
 - Planned capabilities cannot be claimed as used.
 
 ## Refinement engine

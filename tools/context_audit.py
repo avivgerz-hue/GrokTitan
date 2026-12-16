@@ -71,10 +71,32 @@ def norm(line: str) -> str:
     return re.sub(r"[^a-z0-9 ]", "", re.sub(r"\s+", " ", line.lower())).strip()
 
 
-def find_refs(text: str) -> set[str]:
-    refs = {m.group(1) for m in LINK_RE.finditer(text) if "://" not in m.group(1)}
-    refs |= {m.group(1) for m in PATH_RE.finditer(text)}
-    return {r.rstrip("/.") if r.endswith(".") else r for r in refs}
+def find_refs(text: str) -> tuple[set[str], set[str]]:
+    """Return (markdown links, resolved relative to the file;
+    backtick paths such as `references/x.md`, resolved from the skill root)."""
+    links = {m.group(1) for m in LINK_RE.finditer(text) if "://" not in m.group(1)}
+    paths = {m.group(1).rstrip(".") for m in PATH_RE.finditer(text)}
+    return links, paths
+
+
+def prose_sentences(text: str) -> list[str]:
+    """Sentences from prose paragraphs (code blocks, tables and headings skipped),
+    so reflowed duplicates are still detected."""
+    paras, cur, in_code = [], [], False
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("```"):
+            in_code = not in_code
+            continue
+        if in_code or stripped.startswith(("|", "#")) or not stripped:
+            if cur:
+                paras.append(" ".join(cur))
+                cur = []
+            continue
+        cur.append(stripped.lstrip("-*0123456789. "))
+    if cur:
+        paras.append(" ".join(cur))
+    return [s.strip() for p in paras for s in re.split(r"(?<=[.!?])\s+", p) if s.strip()]
 
 
 def skill_files(skill_dir: Path) -> list[Path]:
@@ -159,19 +181,16 @@ def audit(skill_dir: Path) -> Audit:
             planned |= set(cap.get("planned_references", []))
     for rel, content in texts.items():
         base = (skill_dir / rel).parent
-        in_code = False
-        for line in content.splitlines():
-            if line.strip().startswith("```"):
-                in_code = not in_code
+        for sentence in prose_sentences(content):
+            n = norm(sentence)
+            if len(n.split()) < DUP_MIN_WORDS:
                 continue
-            n = norm(line)
-            if not in_code and len(n.split()) >= DUP_MIN_WORDS and not line.lstrip().startswith("|"):
-                if n in seen_lines and seen_lines[n] != rel:
-                    a.warnings.append(f"duplicate text in {seen_lines[n]} and {rel}: '{line.strip()[:70]}'")
-                else:
-                    seen_lines.setdefault(n, rel)
-        for ref in find_refs(content):
-            target = (skill_dir / ref) if PATH_RE.search(f"`{ref}`") else (base / ref)
+            if n in seen_lines and seen_lines[n] != rel:
+                a.warnings.append(f"duplicate text in {seen_lines[n]} and {rel}: '{sentence[:70]}'")
+            else:
+                seen_lines.setdefault(n, rel)
+        links, paths = find_refs(content)
+        for ref, target in [(r, base / r) for r in links] + [(r, skill_dir / r) for r in paths]:
             try:
                 target_rel = target.resolve().relative_to(skill_dir.resolve()).as_posix()
             except ValueError:

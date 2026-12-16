@@ -32,15 +32,20 @@ REQUIRED_TOP = {"status", "checks"}
 CHECK_FIELDS = {"id", "level", "result", "evidence", "reason"}
 AC_FIELDS = {"id", "description", "met", "verified_by", "evidence"}
 MEASURE_FIELDS = {"value", "unit", "source"}
-FORBIDDEN_KEYS = {"prompt", "transcript", "messages", "reasoning", "chain_of_thought", "conversation",
-                  "api_key", "token_value", "password", "secret", "credentials", "email"}
+FORBIDDEN_KEY_RE = re.compile(
+    r"prompt|transcript|messages|reasoning|chain_of_thought|conversation|password|passwd|secret|"
+    r"credential|api_?key|(^|_)token$|bearer|cookie|session_?id|e_?mail", re.I)
 SECRET_PATTERNS = [
-    re.compile(r"\bsk-[A-Za-z0-9_-]{16,}"),
-    re.compile(r"\bxai-[A-Za-z0-9_-]{16,}"),
-    re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
-    re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}"),
+    re.compile(r"\bsk-[A-Za-z0-9_-]{16,}"),                      # OpenAI/Anthropic-style keys
+    re.compile(r"\bxai-[A-Za-z0-9_-]{16,}"),                     # xAI keys
+    re.compile(r"\bAKIA[0-9A-Z]{16}\b"),                         # AWS access key id
+    re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}"),                  # GitHub tokens
+    re.compile(r"\bxox[abposr]-[A-Za-z0-9-]{10,}"),               # Slack tokens
+    re.compile(r"\bAIza[0-9A-Za-z_-]{35}\b"),                     # Google API keys
+    re.compile(r"\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}"),  # JWTs
+    re.compile(r"\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]{16,}", re.I),  # Authorization header values
     re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
-    re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b"),
+    re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.(com|org|net|io|ai|dev|co|edu|gov|me|app)\b", re.I),
 ]
 SUMMARY_MAX_CHARS = 600
 
@@ -58,7 +63,7 @@ def _walk(obj, path="$"):
 def privacy_errors(rec) -> list[str]:
     errs = []
     for path, key, val in _walk(rec):
-        if isinstance(key, str) and key.lower() in FORBIDDEN_KEYS:
+        if isinstance(key, str) and FORBIDDEN_KEY_RE.search(key):
             errs.append(f"{path}: field '{key}' is not allowed in a record (no prompts, transcripts or secrets)")
         if isinstance(val, str):
             for pat in SECRET_PATTERNS:
@@ -66,6 +71,11 @@ def privacy_errors(rec) -> list[str]:
                     errs.append(f"{path}: value looks like a secret or personal data; remove it")
                     break
     return errs
+
+
+def _text(value) -> str:
+    """Return stripped text for a string value; anything else counts as empty."""
+    return value.strip() if isinstance(value, str) else ""
 
 
 def validate(rec, reg: dict | None = None) -> list[str]:
@@ -88,7 +98,11 @@ def validate(rec, reg: dict | None = None) -> list[str]:
         if "category" in rec and rec["category"] not in reg["categories"]:
             errs.append(f"unknown category '{rec['category']}'")
         caps = tr.capability_map(reg)
-        for c in rec.get("capabilities", []):
+        rec_caps = rec.get("capabilities", [])
+        if not (isinstance(rec_caps, list) and all(isinstance(c, str) for c in rec_caps)):
+            errs.append("capabilities must be a list of capability ids")
+            rec_caps = []
+        for c in rec_caps:
             if c not in caps:
                 errs.append(f"unknown capability '{c}'")
             elif caps[c]["status"] not in tr.LOADABLE:
@@ -120,11 +134,21 @@ def validate(rec, reg: dict | None = None) -> list[str]:
             errs.append(f"{where}: level must be one of {LEVELS}")
         if c.get("result") not in RESULTS:
             errs.append(f"{where}: result must be one of {RESULTS}")
-        if c.get("result") == "passed" and not str(c.get("evidence", "")).strip():
+        if c.get("result") == "passed" and not _text(c.get("evidence")):
             errs.append(f"{where}: a passed check needs evidence (command and actual result)")
-        if c.get("result") in ("not_run", "unsupported", "failed") and not str(c.get("reason", c.get("evidence", ""))).strip():
+        if c.get("result") in ("not_run", "unsupported", "failed") and not (_text(c.get("reason")) or _text(c.get("evidence"))):
             errs.append(f"{where}: a {c.get('result')} check needs a reason")
+        if (reg and c.get("result") == "unsupported" and cid in reg.get("checks", {})
+                and not reg["checks"][cid]["requires"]):
+            errs.append(f"{where}: '{cid}' needs no host tool, so it cannot be unsupported; run it or mark it not_run")
 
+    if reg and rec.get("category") in reg.get("categories", {}):
+        by_id_level = {c.get("id"): c.get("level") for c in checks if isinstance(c, dict)}
+        for need in reg["categories"][rec["category"]]["required"]:
+            if need not in by_id_level:
+                errs.append(f"category '{rec['category']}' requires check '{need}', which is missing from the record")
+            elif by_id_level[need] != "required":
+                errs.append(f"check '{need}' is required for category '{rec['category']}' and cannot be recorded as {by_id_level[need]}")
     required = [c for c in checks if isinstance(c, dict) and c.get("level") == "required"]
     failed_req = [c.get("id") for c in required if c.get("result") == "failed"]
     unrun_req = [c.get("id") for c in required if c.get("result") in ("not_run", "unsupported")]
@@ -135,7 +159,7 @@ def validate(rec, reg: dict | None = None) -> list[str]:
                     "use completed_limited_verification")
     if status == "completed_verified" and not required:
         errs.append("status completed_verified needs at least one required check that passed")
-    if status == "completed_limited_verification" and unrun_req and not rec.get("limitations"):
+    if status == "completed_limited_verification" and not rec.get("limitations"):
         errs.append("completed_limited_verification needs limitations naming what was not verified")
     if status in ("partial", "blocked", "failed") and not (rec.get("limitations") or rec.get("follow_ups")):
         errs.append(f"status {status} needs limitations or follow_ups saying what remains")

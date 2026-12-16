@@ -147,7 +147,7 @@ class RoutingFixtureTests(unittest.TestCase):
                 for c in e.get("not_required", []):
                     self.assertNotIn(c, req)
                 for c in e.get("recommended", []):
-                    self.assertIn(c, checks_by_level(r, "recommended") | req)
+                    self.assertIn(c, checks_by_level(r, "recommended"))
                 for c in e.get("optional", []):
                     self.assertIn(c, checks_by_level(r, "optional"))
                 if "refinement_passes" in e:
@@ -195,9 +195,16 @@ class RoutingFixtureTests(unittest.TestCase):
                 self.assertEqual(checks_by_level(route.route({**base, **override}, REG), "required"), full)
 
     def test_dependencies_resolved(self):
-        r = route.route({"category": "visual-redesign", "complexity": "moderate", "exclude": ["engineering"]}, REG)
-        self.assertIn("verify", selected(r))
-        self.assertNotIn("engineering", selected(r))
+        # question selects no capabilities; including design must pull in its dependency verify
+        r = route.route({"category": "question", "include": ["design"]}, REG)
+        self.assertIn("verify", r["capabilities"]["supporting"])
+        self.assertTrue(any("verify added as dependency of design" in w for w in r["rationale"]))
+
+    def test_excluded_dependency_not_readded_and_reported(self):
+        r = route.route({"category": "question", "include": ["design"], "exclude": ["verify"]}, REG)
+        self.assertNotIn("verify", selected(r))
+        self.assertEqual(r["capabilities"]["excluded"], ["verify"])
+        self.assertTrue(any("verify is excluded although design depends on it" in n for n in r["notes"]))
 
 
 class RouterInputTests(unittest.TestCase):
@@ -216,6 +223,13 @@ class RouterInputTests(unittest.TestCase):
     def test_missing_or_unknown_category_rejected(self):
         self.assertRejects({})
         self.assertRejects({"category": "everything"})
+
+    def test_malformed_types_rejected_not_crashing(self):
+        for task in ({"category": ["feature"]}, {"category": "feature", "platform": 3},
+                     {"category": "feature", "description": {"x": 1}}, {"category": "feature", "include": "design"},
+                     {"category": "feature", "host_capabilities": ["shell"]}, ["feature"]):
+            with self.subTest(task=task):
+                self.assertRejects(task)
 
     def test_cannot_exclude_core(self):
         self.assertRejects({"category": "feature", "exclude": ["core"]})
@@ -302,9 +316,24 @@ class PlatformTests(unittest.TestCase):
         for name, chk in REG["checks"].items():
             self.assertNotIn("hooks", chk["requires"], name)
 
-    def test_platforms_reference_matches_registry(self):
+    def test_platform_doc_table_matches_registry(self):
+        text = (ROOT / "docs" / "platform-capabilities.md").read_text(encoding="utf-8")
+        order = ["grok-build-tui", "grok-build-agents-window", "grok-build-cloud-agent", "grok-bot"]
+        checked = 0
+        for cap in REG["host_capabilities"]:
+            m = re.search(rf"^\| {cap} \| ([^|]*) \| ([^|]*) \| ([^|]*) \| ([^|]*) \|", text, re.M)
+            if not m:
+                continue  # covered by a combined row
+            checked += 1
+            for col, pid in enumerate(order, start=1):
+                self.assertTrue(m.group(col).strip().startswith(REG["platforms"][pid]["capabilities"][cap]),
+                                f"{cap} on {pid}: doc says '{m.group(col).strip()}'")
+        self.assertGreaterEqual(checked, 10)
+
+    def test_skill_platform_reference_matches_registry(self):
         text = (SKILL_DIR / "references" / "platforms.md").read_text(encoding="utf-8")
         self.assertIn("Hooks | documented | documented | documented (not sessionStart) | unavailable", text)
+        self.assertIn("Browser and screenshots | unknown | documented | documented | browser documented; screenshots unknown", text)
 
 
 # --------------------------------------------------------------------------- consistency of instructions
@@ -320,6 +349,20 @@ class InstructionConsistencyTests(unittest.TestCase):
                 self.assertEqual(split(m.group(2)), cat["supporting"])
                 self.assertEqual(split(m.group(3)), cat["required"])
                 self.assertEqual(m.group(4), cat["base_profile"])
+
+    def test_quality_governor_fallbacks_match_registry(self):
+        text = (SKILL_DIR / "references" / "quality-governor.md").read_text(encoding="utf-8")
+        for name, chk in REG["checks"].items():
+            with self.subTest(check=name):
+                m = re.search(rf"^\| {name} \| [^|]* \| [^|]* \| ([^|]*) \|$", text, re.M)
+                self.assertIsNotNone(m, f"row for {name} missing")
+                self.assertEqual(m.group(1).strip(), chk.get("fallback") or "none needed")
+
+    def test_report_templates_agree(self):
+        skill = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
+        ref = (SKILL_DIR / "references" / "completion-report.md").read_text(encoding="utf-8")
+        fields = lambda t: re.findall(r"^\*\*([A-Za-z ]+):\*\*", re.search(r"```markdown\n(.*?)```", t, re.S).group(1), re.M)
+        self.assertEqual(fields(skill), fields(ref))
 
     def test_skill_index_matches_registry(self):
         text = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
@@ -408,6 +451,20 @@ class ContextAuditTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             a = context_audit.audit(self._skill(Path(d), f"{dup}\nSee [r](references/r.md).", {"references/r.md": dup}))
             self.assertTrue(any("duplicate" in w for w in a.warnings))
+
+    def test_flags_reflowed_duplicate(self):
+        a1 = "Keep errors, failures, warnings and security relevant lines\nin full, always, everywhere."
+        a2 = "Keep errors, failures, warnings and\nsecurity relevant lines in full, always, everywhere."
+        with tempfile.TemporaryDirectory() as d:
+            a = context_audit.audit(self._skill(Path(d), f"{a1}\n\nSee [r](references/r.md).", {"references/r.md": a2}))
+            self.assertTrue(any("duplicate" in w for w in a.warnings))
+
+    def test_links_resolve_relative_to_their_file(self):
+        with tempfile.TemporaryDirectory() as d:
+            s = self._skill(Path(d), "See [a](references/a.md) and [b](references/b.md).",
+                            {"references/a.md": "Bad: [b](references/b.md).", "references/b.md": "Good: [a](a.md)."})
+            a = context_audit.audit(s)
+            self.assertEqual(a.errors, ["references/a.md: broken reference references/b.md"])
 
     def test_flags_unreferenced_file(self):
         with tempfile.TemporaryDirectory() as d:
@@ -505,6 +562,50 @@ class RecordTests(unittest.TestCase):
         rec["transcript"] = "..."
         self.assertTrue(self.errs(rec))
 
+    def test_null_evidence_or_reason_is_not_evidence(self):
+        rec = good_record()
+        rec["checks"][0]["evidence"] = None
+        self.assertTrue(any("evidence" in e for e in self.errs(rec)))
+        rec = good_record(status="completed_limited_verification", limitations=["x"])
+        rec["checks"][1] = {"id": "targeted_tests", "level": "required", "result": "not_run", "reason": None}
+        self.assertTrue(any("needs a reason" in e for e in self.errs(rec)))
+
+    def test_category_required_checks_enforced(self):
+        rec = good_record(checks=[{"id": "diff_review", "level": "required", "result": "passed", "evidence": "x"}], acceptance=[])
+        errs = self.errs(rec)
+        self.assertTrue(any("requires check 'reproduce_failure'" in e for e in errs), errs)
+        rec = good_record()
+        rec["checks"][1]["level"] = "optional"
+        rec["checks"][1]["result"] = "failed"
+        rec["checks"][1]["reason"] = "1 failed"
+        self.assertTrue(any("cannot be recorded as optional" in e for e in self.errs(rec)))
+
+    def test_no_tool_check_cannot_be_unsupported(self):
+        rec = good_record(status="completed_limited_verification", limitations=["x"])
+        rec["checks"][2] = {"id": "acceptance_review", "level": "required", "result": "unsupported", "reason": "lazy"}
+        rec["acceptance"] = []
+        self.assertTrue(any("cannot be unsupported" in e for e in self.errs(rec)))
+
+    def test_limited_verification_needs_limitations(self):
+        self.assertTrue(any("limitations" in e for e in self.errs(good_record(status="completed_limited_verification"))))
+
+    def test_capabilities_must_be_a_list(self):
+        self.assertEqual(sum("capabilities must be a list" in e for e in self.errs(good_record(capabilities="verify"))), 1)
+
+    def test_secret_patterns(self):
+        leaks = ["eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U",
+                 "Authorization: Bearer abcdefghijklmnopqrstuvwx", "xoxb-1234567890-abcdefghij",
+                 "AIza" + "B" * 35, "ghp_" + "a" * 36, "mail me at dev@example.com"]
+        for leak in leaks:
+            with self.subTest(leak=leak[:20]):
+                self.assertTrue(self.errs(good_record(summary=leak)))
+        for ok in ["npm i react@18.2.0 passed", "logo@2x.png rendered", "tokens counted by SDK"]:
+            with self.subTest(ok=ok):
+                self.assertEqual(self.errs(good_record(summary=ok)), [])
+        rec = good_record()
+        rec["checks"][0]["api_token"] = "x"
+        self.assertTrue(any("not allowed" in e for e in self.errs(rec)))
+
     def test_planned_capability_cannot_be_claimed(self):
         self.assertTrue(any("planned" in e for e in self.errs(good_record(capabilities=["core", "design"]))))
 
@@ -580,7 +681,7 @@ class SecurityTests(unittest.TestCase):
             with self.subTest(file=p.name):
                 for m in bad.finditer(p.read_text(encoding="utf-8")):
                     ctx = p.read_text(encoding="utf-8")[max(0, m.start() - 40): m.start()].lower()
-                    self.assertRegex(ctx, r"never|not|don't|nothing", f"unnegated: {m.group(0)}")
+                    self.assertRegex(ctx, r"\b(never|not|don't|nothing|no)\b", f"unnegated: {m.group(0)}")
 
     def test_registry_and_skill_contain_no_urls_to_fetch(self):
         for p in [SKILL_DIR / "registry.json", SKILL_DIR / "SKILL.md", *(SKILL_DIR / "references").glob("*.md")]:

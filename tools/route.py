@@ -57,6 +57,9 @@ def validate_task(task: dict, reg: dict) -> None:
     unknown = set(task) - TASK_FIELDS
     if unknown:
         raise TaskError(f"unknown task fields: {sorted(unknown)}")
+    for k in ("id", "description", "category", "platform", "profile"):
+        if k in task and not isinstance(task[k], str):
+            raise TaskError(f"{k} must be a string")
     if task.get("category") not in reg["categories"]:
         raise TaskError(f"category must be one of {sorted(reg['categories'])}")
     for k, allowed in tr.TASK_ENUMS.items():
@@ -180,10 +183,8 @@ def route(task: dict, reg: dict) -> dict:
         if c not in primary and c not in supporting and c != "core":
             supporting.append(c)
             why.append(f"user include: {c}")
-    excluded = []
-    for c in task.get("exclude", []):
-        if c in primary or c in supporting:
-            excluded.append(c)
+    excluded = list(dict.fromkeys(task.get("exclude", [])))
+    for c in excluded:
         primary = [x for x in primary if x != c]
         supporting = [x for x in supporting if x != c]
     if excluded:
@@ -197,7 +198,12 @@ def route(task: dict, reg: dict) -> dict:
         changed = False
         for c in list(primary + supporting):
             for dep in caps[c]["depends_on"]:
-                if dep not in primary and dep not in supporting and dep not in excluded:
+                if dep in excluded:
+                    note = f"{dep} is excluded although {c} depends on it; {c} works with reduced support."
+                    if note not in notes:
+                        notes.append(note)
+                    continue
+                if dep not in primary and dep not in supporting:
                     supporting.append(dep)
                     why.append(f"{dep} added as dependency of {c}")
                     changed = True

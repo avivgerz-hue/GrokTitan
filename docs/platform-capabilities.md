@@ -9,7 +9,7 @@ sources are official docs read on 2026-12-16 (cached excerpts are listed in
 | Capability | Build TUI | Agents Window | Cloud Agent | Grok Bot | Basis / note |
 |---|---|---|---|---|---|
 | filesystem, shell, code_edit | documented | documented | documented | fs and shell documented; code_edit unknown | Bot: "a persistent cloud computer with a browser, a command line and a filesystem" |
-| test_exec | documented | documented | documented | unknown | via shell |
+| test_exec | documented | documented | documented | unknown | Build: via shell. Bot: a command line is documented, but running project test suites is not; kept unknown |
 | browser | unknown | documented | documented | documented | AW: `/build/agents-window/agent/tools/browser.md`; Cloud: `/build/agents-window/cloud-agent/capabilities.md` ("Computer use", "Demos and artifacts") (computer use, browser, screenshots) |
 | screenshot | unknown | documented | documented | unknown | same |
 | web_research | documented | documented | unknown | unknown | TUI `webfetch` permission tool |

@@ -2,7 +2,7 @@
 name: groktitan
 description: Proportionate, evidence-verified execution for software, UI/UX, research, document and data work. Use this skill whenever you are about to build or change a website, app, UI, feature or script; fix a bug; refactor; improve performance; design an interface; research a technical question; or produce a document or dataset where quality and correctness matter, even if the user does not mention GrokTitan. It classifies the task, picks a lightweight or deeper workflow (ECO, BALANCED, APEX), loads only the guidance that applies, verifies with real checks instead of self-review, and ends with an honest completion status. Skip it for chit-chat or one-line factual answers.
 license: MIT
-compatibility: Written for Grok Build (Terminal UI, Agents Window, Cloud Agents); portable to any Agent Skills client. Uses only the host agent's normal tools.
+compatibility: Written for Grok Build (Terminal UI, Agents Window, Cloud Agents); spec-only format, other Agent Skills clients untested. Uses only the host agent's normal tools.
 metadata:
   project: groktitan
   version: "0.2.0-draft"
@@ -108,7 +108,7 @@ above, the craft notes below and the required checks.
 
 | | ECO | BALANCED (default) | APEX |
 |---|---|---|---|
-| Use for | small, clear, low-risk | multi-file work, normal UI, non-obvious bugs | substantial, high-risk, premium or unfamiliar |
+| Use for | small, clear, low-risk | multi-file work, normal UI, non-obvious bugs, small but risky changes | substantial, premium, or risky and non-trivial |
 | Planning | none | short ordered plan if several steps | written plan and acceptance criteria first |
 | Context | only what the change touches | search, then the relevant files | map the affected area; official docs for uncertain APIs |
 | Checks | required checks only | required plus recommended | required plus recommended, edge cases |
@@ -183,7 +183,8 @@ only when a tool measured them.
 **Done:** <what changed, with paths>
 **Verified:** <check: actual result>
 **Not verified:** <what, and why>
-**Assumptions / Follow-ups:** <only if any>
+**Assumptions:** <only if any>
+**Follow-ups:** <only if any>
 ```
 
 Template, rules and the optional execution record:

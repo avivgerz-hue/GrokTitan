@@ -16,7 +16,9 @@ instruction-following decay in IFScale arXiv:2507.11538; see
 
 ## Rules
 
-- No reference chains: references are one level deep from `SKILL.md`.
+- One level deep: every reference sits directly under `references/`, and `SKILL.md`
+  links each one. References may *name* a sibling (for example, the completion report
+  names the quality governor), but no task requires following a chain of files.
 - No duplicate prose: the audit flags lines of 8+ words repeated across files.
   Tables are exempt, because the routing tables are intentionally mirrored and
   covered by tests.
@@ -47,10 +49,10 @@ Result at the end of M02 (estimates):
 | Level | Files | Words | Est. tokens |
 |---|---|---|---|
 | L0 | 1 | 102 | ~168 |
-| L1 | 1 | 1,284 | ~2,094 |
-| L2 | 2 | 1,284 | ~2,037 |
-| L3 | 4 | 2,688 | ~4,095 |
+| L1 | 1 | 1,291 | ~2,104 |
+| L2 | 2 | 1,354 | ~2,145 |
+| L3 | 4 | 2,689 | ~4,099 |
 
-Upfront load on activation: ECO ~2.3k, BALANCED and APEX ~4.3k estimated tokens.
+Upfront load on activation: ECO ~2.3k, BALANCED and APEX ~4.4k estimated tokens.
 L3 files load only when needed. `registry.json` (~5.2k) is data for tools and is
 not meant to be read by the agent during a task.

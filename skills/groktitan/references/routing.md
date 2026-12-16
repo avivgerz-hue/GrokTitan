@@ -14,7 +14,7 @@ these dimensions from the request and the project, quickly:
 |---|---|---|
 | Category | one of the 16 below | What will the user receive? |
 | Complexity | small / moderate / substantial | How many files, components or stages? |
-| Uncertainty | low / high | Is the cause, approach or requirement unknown? |
+| Uncertainty | low / medium / high | Is the cause, approach or requirement unknown? |
 | Risk | low / medium / high | Production, data, security, money, brand-facing or hard to undo? |
 | UI affected | yes / no | Will anything a user sees change? |
 | External sources | yes / no | Does correctness depend on facts outside the repository? |

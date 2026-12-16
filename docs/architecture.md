@@ -66,10 +66,10 @@ Skill activated (model-chosen from the description, or /groktitan)
 
 ## 4. Progressive disclosure strategy
 
-| Level | Content | Loaded when | Budget (enforced by `tools/validate_skills.py`) |
+| Level | Content | Loaded when | Budget (hard limits: `tools/validate_skills.py`; soft limits: `tools/context_audit.py`) |
 |---|---|---|---|
 | L0 | `name` + `description` | Always (by the host) | description ≤1024 chars (currently 671) |
-| L1 | `SKILL.md` body | On activation | soft 1,500 / hard 2,000 words (currently 1,284 words, about 2.1k tokens estimated at chars/4) |
+| L1 | `SKILL.md` body | On activation | soft 1,500 / hard 2,000 words (currently 1,291 words, about 2.1k tokens estimated at chars/4) |
 | L2 | references a capability loads for the profile | At routing time | about 1,200 words each, one level deep |
 | L3 | situational references | When a step needs them | same |
 | L4 | scripts/tools | Run, not read; only their output enters context | Output must be bounded and keep errors |

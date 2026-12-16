@@ -5,6 +5,7 @@ BALANCED and APEX up to about fifteen. Use plain language and leave out any line
 that has nothing to say, except **Not verified**.
 
 ```markdown
+**Status:** <completed_verified | completed_limited_verification | partial | blocked | failed>
 **Done:** <what changed, in one to three bullets, with file paths where useful>
 **Verified:** <each check you ran and its actual result, e.g. "npm test: 48 passed">
 **Not verified:** <what you could not or did not check, and why; write "nothing" only if true>
@@ -25,6 +26,7 @@ that has nothing to say, except **Not verified**.
 ## Example (BALANCED)
 
 ```markdown
+**Status:** completed_verified
 **Done:** Added CSV export to the reports page (`src/reports/export.ts`, button in `ReportToolbar.tsx`).
 **Verified:** `npm test -- reports`: 14 passed, including 2 new export tests. `npm run typecheck`: clean.
 **Not verified:** Export of more than 10k rows (no fixture); Safari download behaviour.
@@ -33,9 +35,8 @@ that has nothing to say, except **Not verified**.
 
 ## Status line
 
-Start the report with one status from `references/quality-governor.md`:
-`completed_verified`, `completed_limited_verification`, `partial`, `blocked` or
-`failed`. Choose it from the check results, not from how the work feels.
+The status comes from the check results, not from how the work feels. The rules
+for each status are in the quality governor reference, section 6.
 
 ## Optional execution record
 
@@ -52,10 +53,11 @@ data.
   "capabilities": ["core", "verify"],
   "checks": [
     {"id": "accessibility_basics", "level": "required", "result": "passed", "evidence": "labels on 6/6 inputs; contrast 7.1:1 computed"},
-    {"id": "visual_render", "level": "required", "result": "unsupported", "evidence": "", "reason": "no browser tool on this host"}
+    {"id": "visual_render", "level": "required", "result": "unsupported", "reason": "no browser tool on this host"},
+    {"id": "acceptance_review", "level": "required", "result": "passed", "evidence": "AC1 mapped to accessibility_basics"}
   ],
   "acceptance": [
-    {"id": "AC1", "description": "Form submits and shows confirmation", "met": true, "verified_by": ["accessibility_basics"]}
+    {"id": "AC1", "description": "Every form input has a visible label", "met": true, "verified_by": ["accessibility_basics"]}
   ],
   "measurements": {"duration_s": "unavailable", "tokens": "unavailable"},
   "limitations": ["Visual layout not inspected: no browser tool"]

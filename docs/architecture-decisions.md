@@ -75,7 +75,7 @@ B1, …) refer to [`research/evidence-and-methodology.md`](research/evidence-and
 
 ## ADR-008: Standard-library tooling
 
-- **Decision:** Tools are Python 3.10+ standard library only (unittest, no PyYAML). No
+- **Decision:** Tools are Python standard library only (unittest, no PyYAML; tested on 3.11–3.13). No
   database, server, network access or paid API.
 - **Trade-off:** The frontmatter parser supports a YAML subset (documented in the tool's
   docstring) and fails loudly on anything else.

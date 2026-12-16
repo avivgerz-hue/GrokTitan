@@ -24,7 +24,7 @@ a step further. Rewording code with no change in results is not progress.
 | Test fails after your change | Read the assertion; decide whether the code or the test expectation is wrong, using an independent source of truth. Never edit a test just to make it pass |
 | Test failed before your change | Confirm it on the unchanged code. Report it as pre-existing; don't fix unrelated tests silently |
 | Build or type error | Fix the first error first; later ones are often consequences |
-| Tool or command unavailable | Use the check's fallback (`references/quality-governor.md`), and report the check as not run |
+| Tool or command unavailable | Use the check's fallback (`references/quality-governor.md`), and report the check as unsupported |
 | Permission denied or approval refused | Don't retry the same action or route around it. Report it, and continue the parts that don't need it |
 | Missing credential or secret | Ask the user. Never search for credentials, and never hard-code a placeholder that looks real |
 | Network blocked | Work offline where possible. Report which facts could not be verified |

@@ -6,7 +6,8 @@ you call work complete.
 ## 1. Quality dimensions
 
 Correctness, functional behaviour, reliability, maintainability, visual quality,
-accessibility, performance, security, documentation and resource use. A task
+accessibility, performance, security, evidence, completeness and requirements
+(the `dimension` values in `registry.json`). A task
 touches only some of them. Check those, not all of them.
 
 ## 2. Check levels
@@ -24,15 +25,15 @@ touches only some of them. Check those, not all of them.
 | Check | Needs | What it proves | Fallback when unsupported |
 |---|---|---|---|
 | answer_grounded | none | The answer cites the code, docs or data it rests on | none needed |
-| diff_review | filesystem | The diff contains only the intended change | read the edited region back |
-| reproduce_failure | shell | The bug exists and you know how to trigger it | reason from the code; mark the cause unconfirmed |
-| targeted_tests | shell, test runner | The changed behaviour works | write the test, don't claim it passed |
-| regression_tests | shell, test runner | Nothing nearby broke | list the untested areas |
-| build_or_typecheck | shell | The project still compiles and type-checks | review imports and types by reading |
-| visual_render | browser, screenshot | Layout at about 375px and 1280px has no overflow, clipping or broken hierarchy | source-level checks (viewport meta, responsive CSS, semantics); report that visual inspection was not done |
+| diff_review | filesystem | The diff contains only the intended change | Read the edited region back and show the intended diff to the user. |
+| reproduce_failure | shell | The bug exists and you know how to trigger it | Reason from code and logs; mark the cause unconfirmed. |
+| targeted_tests | shell, test runner | The changed behaviour works | Write the test and give the exact command; report it as not run, never as passed. |
+| regression_tests | shell, test runner | Nothing nearby broke | Give the suite command and list the untested areas; report it as not run. |
+| build_or_typecheck | shell | The project still compiles and type-checks | Review imports and types by reading; give the command; report it as not run. |
+| visual_render | browser, screenshot | Layout at about 375px and 1280px has no overflow, clipping or broken hierarchy | Source-level checks (viewport meta, responsive CSS, semantic structure); report that visual inspection was not done. |
 | accessibility_basics | none | Labels, focus states, contrast ratio (computed), semantic structure | none needed |
-| performance_measurement | shell | A before and after number from the same method | report as unmeasured; no estimates presented as measurements |
-| source_citations | web research | Each external claim has a source you actually read, with a date | cite only sources available locally; flag the rest as unverified |
+| performance_measurement | shell | A before and after number from the same method | Report as unmeasured; explain the expected effect; never present an estimate as a measurement. |
+| source_citations | web research | Each external claim has a source you actually read, with a date | Cite only material available locally; mark external claims as unverified. |
 | data_reconciliation | none | Totals, counts and keys match the source | none needed |
 | document_structure | none | Required sections, headings and formats are present | none needed |
 | dry_run | none | The automation does what it says on sample input, without side effects | none needed |
@@ -87,9 +88,9 @@ between.
 | `blocked` | Cannot proceed without the user, a permission, a credential or a tool |
 | `failed` | Attempted; the result does not work, and recovery is exhausted |
 
-Pick the most honest status, not the most flattering. If any required check
-failed, no `completed_*` status applies. Report percentages and scores only
-when a tool measured them.
+Pick the most honest status, not the most flattering. A failed required check
+is blocking (section 4). Report percentages and scores only when a tool
+measured them.
 
 ## 7. Stop when any of these holds
 
