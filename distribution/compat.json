@@ -1,0 +1,481 @@
+{
+  "schema": "groktitan-compat/1",
+  "inspected": "2026-12-16",
+  "statuses": {
+    "LIVE_VERIFIED": "SUPPORTED AND LIVE-VERIFIED",
+    "DOCUMENTED": "DOCUMENTED BUT NOT LIVE-VERIFIED",
+    "STATIC": "STATICALLY VALIDATED",
+    "PARTIAL": "PARTIALLY SUPPORTED",
+    "UNSUPPORTED": "UNSUPPORTED",
+    "UNKNOWN": "UNKNOWN"
+  },
+  "sources": {
+    "tui-skills": "https://docs.grok.com/build/features/skills-plugins-marketplaces",
+    "tui-settings": "https://docs.grok.com/build/settings/reference",
+    "tui-hooks": "https://docs.grok.com/build/features/hooks",
+    "aw-skills": "https://docs.grok.com/build/agents-window/skills",
+    "aw-plugins": "https://docs.grok.com/build/agents-window/plugins",
+    "aw-plugin-ref": "https://docs.grok.com/build/agents-window/reference/plugins",
+    "cloud-faq": "https://docs.grok.com/build/agents-window/help/ai-features/cloud-agents",
+    "cloud-caps": "https://docs.grok.com/build/agents-window/cloud-agent/capabilities",
+    "bot-skills": "https://docs.grok.com/grok-bot/skills-routines-and-automations",
+    "bot-bots": "https://docs.grok.com/grok-bot/bots",
+    "bot-apps": "https://docs.grok.com/grok-bot/apps",
+    "sdk-ts": "https://docs.grok.com/build/agents-window/sdk/typescript",
+    "agent-plugins": "https://agent-plugins.org/plugin-authors/manifest",
+    "repo-tests": "tests/test_titan_connect.py (synthetic, no Grok host)"
+  },
+  "rows": [
+    {
+      "id": "root-skill-discovery",
+      "label": "Root skill discovery",
+      "titan": "yes",
+      "terminal": {
+        "status": "DOCUMENTED",
+        "note": "Reads ./.grok/skills (walked up to the repo root), ~/.grok/skills, ~/.agents/skills, plugin skills/, [skills] paths",
+        "source": "tui-skills"
+      },
+      "agents_window": {
+        "status": "DOCUMENTED",
+        "note": "Reads .agents/skills and .cursor/skills (project), ~/.agents/skills and ~/.cursor/skills (user)",
+        "source": "aw-skills"
+      },
+      "cloud": {
+        "status": "DOCUMENTED",
+        "note": "Project skills committed to the repository are always available; ~/.agents/skills is not copied",
+        "source": "aw-skills"
+      },
+      "bot": {
+        "status": "UNKNOWN",
+        "note": "No skill-folder discovery is documented; skills are created in conversation",
+        "source": "bot-skills"
+      }
+    },
+    {
+      "id": "automatic-invocation",
+      "label": "Automatic invocation",
+      "titan": "yes",
+      "terminal": {
+        "status": "DOCUMENTED",
+        "note": "Skills are offered to the model; disable-model-invocation defaults to false. Whether GrokTitan is chosen for a given task is unmeasured",
+        "source": "tui-skills"
+      },
+      "agents_window": {
+        "status": "DOCUMENTED",
+        "note": "The agent decides from the description. Same caveat",
+        "source": "aw-skills"
+      },
+      "cloud": {
+        "status": "DOCUMENTED",
+        "note": "Same agent; not tested",
+        "source": "cloud-faq"
+      },
+      "bot": {
+        "status": "UNKNOWN",
+        "note": "Documented usage is asking for a skill by name",
+        "source": "bot-skills"
+      }
+    },
+    {
+      "id": "manual-invocation",
+      "label": "Manual invocation (/groktitan)",
+      "titan": "yes",
+      "terminal": {
+        "status": "DOCUMENTED",
+        "note": "User-invocable skills appear as /<skill-name>",
+        "source": "tui-skills"
+      },
+      "agents_window": {
+        "status": "DOCUMENTED",
+        "note": "Type / in Agent chat and pick the skill; attaches to one message",
+        "source": "aw-skills"
+      },
+      "cloud": {
+        "status": "UNKNOWN",
+        "note": "Not documented for Cloud Agent runs",
+        "source": "cloud-faq"
+      },
+      "bot": {
+        "status": "DOCUMENTED",
+        "note": "Ask the Bot for a saved skill by name",
+        "source": "bot-skills"
+      }
+    },
+    {
+      "id": "specialist-discovery",
+      "label": "Specialist skill discovery (sibling folders)",
+      "titan": "yes",
+      "terminal": {
+        "status": "DOCUMENTED",
+        "note": "Each folder with SKILL.md is its own skill. Whether the model follows Core's pointer to a sibling is unverified",
+        "source": "tui-skills"
+      },
+      "agents_window": {
+        "status": "DOCUMENTED",
+        "note": "Recursive walk finds each SKILL.md. Same caveat",
+        "source": "aw-skills"
+      },
+      "cloud": {
+        "status": "DOCUMENTED",
+        "note": "As for project skills. Same caveat",
+        "source": "aw-skills"
+      },
+      "bot": {
+        "status": "UNSUPPORTED",
+        "note": "Not provided: the Bot kit is separate text modules",
+        "source": "bot-skills"
+      }
+    },
+    {
+      "id": "cross-skill-references",
+      "label": "Cross-skill references (../sibling/...)",
+      "titan": "yes",
+      "terminal": {
+        "status": "STATIC",
+        "note": "Sibling layout validated in packages and installs; no host has been observed resolving them",
+        "source": "repo-tests"
+      },
+      "agents_window": {
+        "status": "STATIC",
+        "note": "Same",
+        "source": "repo-tests"
+      },
+      "cloud": {
+        "status": "STATIC",
+        "note": "Same, if the whole set is committed",
+        "source": "repo-tests"
+      },
+      "bot": {
+        "status": "UNSUPPORTED",
+        "note": "Not applicable: modules carry no file references",
+        "source": "bot-skills"
+      }
+    },
+    {
+      "id": "python-helpers",
+      "label": "Deterministic Python helpers",
+      "titan": "yes",
+      "terminal": {
+        "status": "DOCUMENTED",
+        "note": "Skills may include scripts the agent runs through its tools; needs python3 on the machine",
+        "source": "tui-skills"
+      },
+      "agents_window": {
+        "status": "DOCUMENTED",
+        "note": "Scripts in scripts/ are documented; needs python3",
+        "source": "aw-skills"
+      },
+      "cloud": {
+        "status": "UNKNOWN",
+        "note": "Python in the cloud environment depends on its setup",
+        "source": "cloud-faq"
+      },
+      "bot": {
+        "status": "UNSUPPORTED",
+        "note": "Not provided: no scripts in the Bot kit",
+        "source": "bot-skills"
+      }
+    },
+    {
+      "id": "browser-tools",
+      "label": "Optional layout probe (Node + Playwright)",
+      "titan": "yes",
+      "terminal": {
+        "status": "UNKNOWN",
+        "note": "Not checked",
+        "source": "tui-skills"
+      },
+      "agents_window": {
+        "status": "UNKNOWN",
+        "note": "Not checked",
+        "source": "aw-skills"
+      },
+      "cloud": {
+        "status": "PARTIAL",
+        "note": "Cloud Agents have a desktop and browser; Node/Playwright presence depends on the environment",
+        "source": "cloud-caps"
+      },
+      "bot": {
+        "status": "UNSUPPORTED",
+        "note": "Not provided",
+        "source": "bot-skills"
+      }
+    },
+    {
+      "id": "native-commands",
+      "label": "Native commands (/titan-eco, -balanced, -apex, -handoff)",
+      "titan": "yes (native plugin only)",
+      "terminal": {
+        "status": "UNKNOWN",
+        "note": "Plugin commands are not described on the Terminal UI page",
+        "source": "tui-skills"
+      },
+      "agents_window": {
+        "status": "DOCUMENTED",
+        "note": "Plugins may include commands/*.md with name and description frontmatter; manifest validated statically",
+        "source": "aw-plugin-ref"
+      },
+      "cloud": {
+        "status": "UNKNOWN",
+        "note": "Not documented",
+        "source": "cloud-faq"
+      },
+      "bot": {
+        "status": "UNSUPPORTED",
+        "note": "Not provided",
+        "source": "bot-skills"
+      }
+    },
+    {
+      "id": "hooks",
+      "label": "Hooks",
+      "titan": "no (evaluated, not shipped)",
+      "terminal": {
+        "status": "DOCUMENTED",
+        "note": "Host supports hooks; GrokTitan ships none",
+        "source": "tui-hooks"
+      },
+      "agents_window": {
+        "status": "DOCUMENTED",
+        "note": "Host supports hooks; GrokTitan ships none",
+        "source": "aw-plugin-ref"
+      },
+      "cloud": {
+        "status": "DOCUMENTED",
+        "note": "Host runs command hooks from the repository; GrokTitan ships none",
+        "source": "cloud-faq"
+      },
+      "bot": {
+        "status": "UNKNOWN",
+        "note": "Not documented",
+        "source": "bot-skills"
+      }
+    },
+    {
+      "id": "mcp",
+      "label": "Optional MCP integration",
+      "titan": "no (evaluated, not shipped)",
+      "terminal": {
+        "status": "DOCUMENTED",
+        "note": "Host supports MCP servers; GrokTitan ships none",
+        "source": "tui-settings"
+      },
+      "agents_window": {
+        "status": "DOCUMENTED",
+        "note": "Host supports MCP; GrokTitan ships none",
+        "source": "aw-plugins"
+      },
+      "cloud": {
+        "status": "DOCUMENTED",
+        "note": "Host supports HTTP and stdio MCP; GrokTitan ships none",
+        "source": "cloud-caps"
+      },
+      "bot": {
+        "status": "UNKNOWN",
+        "note": "Bot uses apps, not this mechanism",
+        "source": "bot-bots"
+      }
+    },
+    {
+      "id": "persistent-memory",
+      "label": "Persistent project memory (opt-in file)",
+      "titan": "yes",
+      "terminal": {
+        "status": "STATIC",
+        "note": "memory.py validated on fixtures; writing needs the user's agreement; not observed on a host",
+        "source": "repo-tests"
+      },
+      "agents_window": {
+        "status": "STATIC",
+        "note": "Same",
+        "source": "repo-tests"
+      },
+      "cloud": {
+        "status": "DOCUMENTED",
+        "note": "Same script; cloud environments are ephemeral, so commit the file if it should persist",
+        "source": "cloud-faq"
+      },
+      "bot": {
+        "status": "PARTIAL",
+        "note": "Handoff in the reply only; the Bot keeps its own memory, which GrokTitan does not touch",
+        "source": "bot-bots"
+      }
+    },
+    {
+      "id": "workflow-templates",
+      "label": "Workflow templates",
+      "titan": "yes",
+      "terminal": {
+        "status": "STATIC",
+        "note": "Example contracts validated by workflow.py",
+        "source": "repo-tests"
+      },
+      "agents_window": {
+        "status": "STATIC",
+        "note": "Same",
+        "source": "repo-tests"
+      },
+      "cloud": {
+        "status": "STATIC",
+        "note": "Same",
+        "source": "repo-tests"
+      },
+      "bot": {
+        "status": "PARTIAL",
+        "note": "The workflow module is pasted text; contracts are not importable",
+        "source": "bot-skills"
+      }
+    },
+    {
+      "id": "cloud-skills",
+      "label": "Skills inside Cloud Agents",
+      "titan": "yes (repository bundle)",
+      "terminal": {
+        "status": "UNSUPPORTED",
+        "note": "Not applicable",
+        "source": "cloud-faq"
+      },
+      "agents_window": {
+        "status": "UNSUPPORTED",
+        "note": "Not applicable",
+        "source": "cloud-faq"
+      },
+      "cloud": {
+        "status": "DOCUMENTED",
+        "note": "Repository skills are available; synced ~/.cursor/skills reach your own agents; marketplace plugins from GitHub marketplaces install at agent start. Nothing here has been run",
+        "source": "aw-skills"
+      },
+      "bot": {
+        "status": "UNSUPPORTED",
+        "note": "Not applicable",
+        "source": "cloud-faq"
+      }
+    },
+    {
+      "id": "bot-reusable-skills",
+      "label": "Bot reusable skills",
+      "titan": "yes (text kit)",
+      "terminal": {
+        "status": "UNSUPPORTED",
+        "note": "Not applicable",
+        "source": "bot-skills"
+      },
+      "agents_window": {
+        "status": "UNSUPPORTED",
+        "note": "Not applicable",
+        "source": "bot-skills"
+      },
+      "cloud": {
+        "status": "UNSUPPORTED",
+        "note": "Not applicable",
+        "source": "bot-skills"
+      },
+      "bot": {
+        "status": "DOCUMENTED",
+        "note": "A Bot saves a skill from written instructions or a completed task; the kit is validated statically, not tried",
+        "source": "bot-skills"
+      }
+    },
+    {
+      "id": "bot-sharing",
+      "label": "Bot sharing (templates)",
+      "titan": "no (nothing published)",
+      "terminal": {
+        "status": "UNSUPPORTED",
+        "note": "Not applicable",
+        "source": "bot-bots"
+      },
+      "agents_window": {
+        "status": "UNSUPPORTED",
+        "note": "Not applicable",
+        "source": "bot-bots"
+      },
+      "cloud": {
+        "status": "UNSUPPORTED",
+        "note": "Not applicable",
+        "source": "bot-bots"
+      },
+      "bot": {
+        "status": "DOCUMENTED",
+        "note": "A template shares identity, description, skills and routines through a public link; GrokTitan has published none",
+        "source": "bot-bots"
+      }
+    },
+    {
+      "id": "bot-build-delegation",
+      "label": "Bot to Build delegation",
+      "titan": "partly (handoff template)",
+      "terminal": {
+        "status": "UNSUPPORTED",
+        "note": "Not applicable",
+        "source": "bot-apps"
+      },
+      "agents_window": {
+        "status": "UNSUPPORTED",
+        "note": "Not applicable",
+        "source": "bot-apps"
+      },
+      "cloud": {
+        "status": "UNSUPPORTED",
+        "note": "Not applicable",
+        "source": "bot-apps"
+      },
+      "bot": {
+        "status": "DOCUMENTED",
+        "note": "The Bot hands app builds to Cloud Agents. Whether Bot skills or instructions transfer is not documented: treat as unverified",
+        "source": "bot-apps"
+      }
+    },
+    {
+      "id": "usage-measurement",
+      "label": "Runtime usage measurements",
+      "titan": "no (not implemented)",
+      "terminal": {
+        "status": "UNKNOWN",
+        "note": "No documented per-run usage output",
+        "source": "tui-settings"
+      },
+      "agents_window": {
+        "status": "DOCUMENTED",
+        "note": "TypeScript SDK reports token usage per run and billed usage; needs an API key; not used here",
+        "source": "sdk-ts"
+      },
+      "cloud": {
+        "status": "DOCUMENTED",
+        "note": "SDK cloud runtime reports usage; not used here",
+        "source": "sdk-ts"
+      },
+      "bot": {
+        "status": "UNKNOWN",
+        "note": "No documented per-run usage output",
+        "source": "bot-bots"
+      }
+    }
+  ],
+  "scopes": {
+    "terminal-project": {
+      "surfaces": "Grok Build Terminal UI",
+      "source": "https://docs.grok.com/build/features/skills-plugins-marketplaces"
+    },
+    "terminal-user": {
+      "surfaces": "Grok Build Terminal UI",
+      "source": "https://docs.grok.com/build/features/skills-plugins-marketplaces"
+    },
+    "agents-user": {
+      "surfaces": "Grok Build Terminal UI and Agents Window",
+      "source": "https://docs.grok.com/build/agents-window/skills"
+    },
+    "agents-project": {
+      "surfaces": "Grok Build Agents Window (and Cloud Agents when committed)",
+      "source": "https://docs.grok.com/build/agents-window/skills"
+    },
+    "cursor-project": {
+      "surfaces": "Grok Build Agents Window (and Cloud Agents when committed)",
+      "source": "https://docs.grok.com/build/agents-window/skills"
+    },
+    "cursor-user": {
+      "surfaces": "Grok Build Agents Window",
+      "source": "https://docs.grok.com/build/agents-window/skills"
+    }
+  }
+}

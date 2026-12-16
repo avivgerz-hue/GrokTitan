@@ -25,6 +25,10 @@ The source of truth for design decisions is `docs/architecture.md` and
   `benchmarks/results/efficiency-m05-fixtures.json` and say why if context grew.
 - Benchmarks: `python3 benchmarks/run_acceptance.py TASK WORKDIR`, `python3 benchmarks/efficiency/run.py`.
   After an intended acceptance change, regenerate `benchmarks/tasks/acceptance-manifest.json` and say why.
+- Connect: `python3 tools/package.py list|build DIST --out DIR|validate DIR`, `python3 tools/install.py plan|install|update|uninstall|list|verify`
+  (preview by default), `python3 tools/doctor.py check`. Edit `distribution/compat.json`, then run
+  `python3 tools/compat_matrix.py --write` (tests fail if `docs/compatibility-matrix.md` drifts). Never hand-edit
+  generated packages; never mark a cell `LIVE_VERIFIED` without evidence.
 - Tests: `python3 -m unittest discover -s tests -v`. Must pass before you finish.
 
 ## Rules

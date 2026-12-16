@@ -28,7 +28,8 @@ the behaviour; GrokTitan has not yet observed it.
 | Titan Flux, Memory and Workflow skills (`skills/titan-flux/`, `titan-memory/`, `titan-workflow/`) | Implemented (M05), unbenchmarked, not runtime-verified on Grok. Memory writes only with the user's agreement; on Grok Bot it does not use the Bot's own memory. Workflow on Grok Bot is unverified (no documented `SKILL.md` import) |
 | `compact_output.py`, `memory.py`, `workflow.py`, `tools/context_plan.py` | Implemented and unit-tested on Python 3.11–3.13; standard library, no network, no execution of what they read; only `memory.py` reads `.git` files, directly |
 | Context figures | Static estimates (characters / 4) of planned loading; no Grok tokenizer or provider usage data |
-| Installer | Planned (M07) |
-| Hooks | Not planned before P2. Formats differ between surfaces and Cloud Agents skip `sessionStart` |
+| Titan Connect: `tools/package.py`, `install.py`, `doctor.py`; native plugin, portable plugin, marketplace layout, Bot kit | Implemented (M06) and tested on synthetic folders (Python 3.11-3.13, Linux). **Not installed into or run on any Grok surface.** Per-surface status: [docs/compatibility-matrix.md](docs/compatibility-matrix.md). Marketplace submission is not done |
+| Installer | Implemented (M06); static validation only; plan-first, manifest-tracked, no network |
+| Hooks | Evaluated in M06, not shipped; not planned before P2. Formats differ between surfaces and Cloud Agents skip `sessionStart` |
 | Per-run token measurement | Available through the Grok Build SDK (documented); unavailable on Grok Bot |
 | Browser and screenshots (for visual checks) | Documented for Agents Window and Cloud Agents; unknown for the TUI; Bot browser documented, screenshots unknown. Without them, visual checks are reported unsupported, with a fallback. See [docs/platform-capabilities.md](docs/platform-capabilities.md) |

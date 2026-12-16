@@ -1,0 +1,45 @@
+{
+  "approvals": [
+    "Ask my approval before delegating the build, before publishing anything the build produces, and before connecting any account."
+  ],
+  "derived_from": [
+    "titan-product",
+    "titan-design",
+    "titan-engineering",
+    "titan-verify"
+  ],
+  "failure_handling": [
+    "If the target repository is unknown, say the delegated agent will not have project guidance and keep the handoff self-contained."
+  ],
+  "id": "titan-build-handoff",
+  "inputs": "My idea, the audience, the look and feel, any existing repository, and what must work on day one.",
+  "limitations": [
+    "Whether a delegated agent receives Bot skills or instructions is not documented; this handoff carries everything in its text."
+  ],
+  "outputs": "One handoff document with the sections above, ready to review.",
+  "procedure": [
+    "Write the product brief: audience, problem, main outcome, out of scope.",
+    "Write the design direction: tone, key screens, and the accessibility basics that must hold (readable contrast, keyboard use, labelled controls).",
+    "Write the functional requirements as essential, important and optional.",
+    "List architecture constraints: existing repository, languages, hosting limits, data that must not be stored.",
+    "Write the acceptance statements: for each essential requirement, how it will be checked.",
+    "List verification expectations: which checks must be run and reported, and that unverified items must be named.",
+    "Show me the whole handoff before sending it, and tell me whether the target repository already contains GrokTitan guidance."
+  ],
+  "source_sha256": {
+    "titan-design": "50208d452a43931ad55a38f0fbabe8b78e065b9af2f13e714cd689a240417f9b",
+    "titan-engineering": "a9b3a825ddd9bae8a11ca7e71af34d3ecb39909d09f176da140eb0dcf2955b4b",
+    "titan-product": "71aa0f0d0a4d335c2fea7a5b9b4dd7a9fc539f65eb605948d147628941c8ee97",
+    "titan-verify": "389a51ce7dbf12a7b4cc7538b3a140b4e2924e404cae0e7742715e732a3d57f6"
+  },
+  "stop_conditions": [
+    "I approve the handoff.",
+    "A missing decision needs my answer."
+  ],
+  "title": "GrokTitan: hand a build to a Cloud Agent",
+  "validation": [
+    "Each essential requirement has an acceptance statement.",
+    "No secrets, personal data or private files are included."
+  ],
+  "when_to_use": "I want an app or site built and the Bot will delegate the build. Use it to write the requirements before delegating."
+}

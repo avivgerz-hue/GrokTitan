@@ -73,7 +73,13 @@ benchmark run.
 
 Carried forward: the Grok runtime smoke test (needs approval) and the agent benchmark.
 
-## M06: Grok smoke test and Benchmark Phase 1 (needs approval of the request budget)
+## M06: Titan Connect (done, local)
+
+Packaging, installer, doctor, Bot kit, compatibility matrix and smoke-test plan
+(`docs/titan-connect.md`, `docs/runtime-validation.md`). Statically validated only; nothing
+installed into or run on a live Grok surface.
+
+## M07: Grok smoke test and Benchmark Phase 1 (needs approval of the request budget)
 
 1. Smallest smoke test: install the nine folders in a scratch repository, confirm
    discovery without model spend if the host offers it, then **one** explicit
@@ -83,11 +89,10 @@ Carried forward: the Grok runtime smoke test (needs approval) and the agent benc
    3 seeds. Publish results, including negative ones.
 3. Decide ADR-004 (one router vs standalone skills) on the evidence.
 
-## M07: P1 (after the release)
+## M08: P1 (after the release)
 
-- Transparent installer (dry run, path listing, uninstall) for the TUI, Agents Window and Cloud
-  Agents (`.cursor/skills`).
-- Grok Bot adaptation: verify how a Bot saves a provided skill; write Bot-safe
+- Installer: done in M06 (static validation only); remaining work is live verification.
+- Grok Bot adaptation: verify how a Bot saves a provided skill (briefs exist since M06); extend Bot-safe
   workflow guidance (approvals, no-data and stale-data policy, idempotent retries).
 - Documentation site / public demo using benchmark artifacts.
 

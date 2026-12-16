@@ -31,6 +31,17 @@ treated as security-relevant.
 
 Details: [docs/security-architecture.md](docs/security-architecture.md).
 
+## Installer and packages (M06)
+
+- The installer writes only documented skill folders, makes no network calls, runs no
+  downloaded code, and never edits shell startup files, PATH or Grok configuration.
+- It removes or overwrites only files recorded in its manifest with a matching checksum;
+  anything else is reported as a conflict. Overwrites keep a `.groktitan-bak` copy.
+- It refuses symlinks, path traversal, `/` and the home folder as destinations.
+- Package checksums detect accidental change. They do **not** protect against a
+  malicious package: read what you install, and prefer building from a checkout you trust.
+- Nothing ships hooks, MCP servers, subagents or scripts that run on their own.
+
 ## Supported versions
 
 Pre-alpha: only the latest commit on the default branch is supported.

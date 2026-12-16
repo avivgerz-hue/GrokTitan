@@ -1,0 +1,39 @@
+{
+  "approvals": [
+    "Ask my approval before treating the brief as final, and before sharing it outside this chat."
+  ],
+  "derived_from": [
+    "titan-product"
+  ],
+  "failure_handling": [
+    "If the idea is too vague to prioritise, ask up to three focused questions first.",
+    "Do not invent facts about users or markets; label guesses as assumptions."
+  ],
+  "id": "titan-product",
+  "inputs": "The idea, who it is for, what problem it solves, and any constraints such as deadline, budget, platform or content.",
+  "limitations": [
+    "Requirements are only as good as the information I give."
+  ],
+  "outputs": "The brief, the prioritised feature list, the journeys, the open questions, and the checkable statements.",
+  "procedure": [
+    "Write a short brief: audience, problem, the one main outcome, and what is out of scope.",
+    "List features and sort each as essential, important, optional or out of scope. Keep essential short.",
+    "Write the main user journeys step by step, including the first visit, the main task, an error, and returning later.",
+    "List open questions and assumptions separately. Ask me only the ones that change the plan.",
+    "Turn each essential feature into a checkable statement: given a situation, when the user acts, then this is observable."
+  ],
+  "source_sha256": {
+    "titan-product": "71aa0f0d0a4d335c2fea7a5b9b4dd7a9fc539f65eb605948d147628941c8ee97"
+  },
+  "stop_conditions": [
+    "I approve the brief.",
+    "Remaining questions need my decision."
+  ],
+  "title": "GrokTitan: clear product requirements",
+  "validation": [
+    "Every essential feature appears in at least one journey.",
+    "Every essential feature has a checkable statement.",
+    "Nothing in the brief contradicts what I said."
+  ],
+  "when_to_use": "Planning an app, feature or site before anything is built: turning an idea into requirements someone can build and check."
+}

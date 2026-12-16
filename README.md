@@ -37,6 +37,7 @@ than by piling more instructions into its context.
 | `skills/groktitan/registry.json` | Capability registry: 9 capability families, all implemented as skills, categories, conditions, checks, platforms | Implemented, validated |
 | `tools/route.py` | Deterministic router from structured task metadata, with rationale | Implemented, tested (38 simulated fixtures) |
 | `tools/titan_registry.py`, `tools/context_audit.py`, `tools/validate_record.py`, `tools/validate_skills.py` | Validators: registry (including dependency cycles), context cost (estimates), execution records and acceptance criteria, skill spec and safety | Implemented, tested |
+| `tools/package.py`, `tools/install.py`, `tools/doctor.py`, `adapters/` | **Titan Connect**: generates the portable plugin, native Grok Build plugin (4 commands), marketplace layout, plain skills package and a Grok Bot kit; a plan-first installer with a manifest, conflict handling and uninstall; a read-only doctor with four evidence levels. See [docs/titan-connect.md](docs/titan-connect.md) | Implemented (M06), tested on synthetic folders; **not installed into or run on any Grok surface** |
 | `docs/research/` | Research on Grok's extension surfaces, competitors, licensing and the evidence base | Done (M01) |
 
 The profiles are **workflow policies for the agent**. They do not change Grok's
@@ -44,8 +45,8 @@ model, reasoning settings or usage limits.
 
 ## Planned (not yet available)
 
-A transparent installer, Grok Bot adaptation, a live Grok Build smoke test, and a
-paired benchmark against stock Grok. Priorities and sequence are in
+A live Grok smoke test (plan in [docs/runtime-validation.md](docs/runtime-validation.md), needs your
+approval of a request budget) and a paired benchmark against stock Grok. Priorities and sequence are in
 [ROADMAP.md](ROADMAP.md).
 
 ## Try the draft skill (manual install)
@@ -78,6 +79,18 @@ delete the copied folders. Each skill activates when the agent judges it relevan
 or explicitly by name (for example `/groktitan` or `/titan-engineering`). Each
 specialist skill also works alone, without Core's routing. Its layout probe is
 optional and needs Node and Playwright already installed. Nothing is installed for you.
+
+## Install
+
+Preview, then apply (nothing is written without `--apply`; see [docs/installation/](docs/installation/manual.md)):
+
+```bash
+python3 tools/install.py plan --scope agents-project --project .
+python3 tools/install.py install --scope agents-project --project . --apply
+python3 tools/doctor.py check --scope agents-project --project .
+```
+
+Static validation only so far; discovery by a real Grok host is unverified.
 
 ## Develop
 
@@ -159,6 +172,7 @@ Python standard library only, with no third-party dependencies. The tests pass o
   [coordination](docs/capability-coordination.md) · [evidence contract](docs/verification-evidence.md)
 - [Benchmark methodology](docs/benchmark-methodology.md) · [engineering benchmarks](docs/engineering-benchmarks.md) ·
   [context efficiency report](docs/context-efficiency-report.md)
+- Titan Connect: [overview](docs/titan-connect.md) · [plugin architecture](docs/plugin-architecture.md) · [compatibility matrix](docs/compatibility-matrix.md) · [runtime validation](docs/runtime-validation.md) · [installation](docs/installation/manual.md) · [platform research](docs/research/platform-integration.md)
 - [Security architecture](docs/security-architecture.md) · [SECURITY.md](SECURITY.md)
 - Research: [Grok ecosystem](docs/research/grok-ecosystem.md) ·
   [Compatibility matrix](docs/research/compatibility-matrix.md) ·

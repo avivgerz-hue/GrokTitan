@@ -1,0 +1,42 @@
+{
+  "approvals": [
+    "Ask my approval before overwriting or deleting a file, sending a message, publishing, scheduling a routine, or buying anything. Never schedule a routine without my explicit request."
+  ],
+  "derived_from": [
+    "titan-workflow",
+    "titan-memory"
+  ],
+  "failure_handling": [
+    "If the data is missing or stale, report that instead of filling gaps.",
+    "If a step fails twice, stop and report what you saw."
+  ],
+  "id": "titan-workflow",
+  "inputs": "The source material or data, who will read the result and for what decision, the format wanted, and what must not change.",
+  "limitations": [
+    "Spreadsheet formulas and file formats depend on what the Bot's computer can open."
+  ],
+  "outputs": "The finished document or table, a change note, and, if asked, the saved procedure.",
+  "procedure": [
+    "Confirm who the result is for and what decision it supports.",
+    "Inspect the input first: columns, types, missing values, duplicates and cells that begin with an equals sign, plus, minus or at sign.",
+    "Plan the steps and say which will change data. Work on a copy; never edit the original.",
+    "Do the work in order, checking row counts and totals before and after each change.",
+    "Validate against the source: totals reconcile, nothing was dropped silently, wording matches the data.",
+    "Deliver the result and a short note of what changed and what you assumed.",
+    "If I want it reusable, save the procedure with its inputs, steps, checks and approval points, and no stored credentials."
+  ],
+  "source_sha256": {
+    "titan-memory": "51458f2f6459a2cf73ef917b56883b063773f49167a3c0159de58da291567059",
+    "titan-workflow": "c7af1e5b9978684c87de6ed26a1cd82953a4b01534e30ce70a1eb41dcd8381e0"
+  },
+  "stop_conditions": [
+    "The result is validated and delivered.",
+    "A step needs data or access I have not given."
+  ],
+  "title": "GrokTitan: documents, data and repeatable procedures",
+  "validation": [
+    "Row counts and key totals reconcile with the source, or the difference is explained.",
+    "Every figure in prose matches the data."
+  ],
+  "when_to_use": "Producing a report or document, cleaning or summarising a table, or turning a task that worked into a repeatable procedure."
+}

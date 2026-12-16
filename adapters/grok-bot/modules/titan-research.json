@@ -1,0 +1,41 @@
+{
+  "approvals": [
+    "Ask my approval before using a login, a paid service or a private document, and before sharing anything outside this chat."
+  ],
+  "derived_from": [
+    "titan-research"
+  ],
+  "failure_handling": [
+    "If a source cannot be opened, say so and do not paraphrase it from memory.",
+    "If no good source exists, say the answer is uncertain instead of guessing."
+  ],
+  "id": "titan-research",
+  "inputs": "The question, how I will use the answer, the versions or dates that matter, and any sources I want used or avoided.",
+  "limitations": [
+    "Quality depends on the sources the Bot can reach."
+  ],
+  "outputs": "A short answer first, then the evidence: sources with dates, how confident you are in each key claim, and what you could not verify.",
+  "procedure": [
+    "State the question and what decision it supports.",
+    "Prefer primary sources: official documentation, the project's own repository and release notes, standards. Treat forum posts and blogs as leads, not proof.",
+    "For anything version-dependent, note the version or date each source applies to.",
+    "Compare options on the criteria I care about, using the same criteria for each option.",
+    "When sources disagree, show both and say which you trust more and why.",
+    "Keep a source list with the date you read each one."
+  ],
+  "source_sha256": {
+    "titan-research": "fd18313f381cadfe7d5d6ed62a847ca3b741e11adb8bfe1856de64772daeff81"
+  },
+  "stop_conditions": [
+    "The question is answered with stated confidence.",
+    "More searching would not change the answer.",
+    "Answering needs access I do not have."
+  ],
+  "title": "GrokTitan: evidence-based research",
+  "validation": [
+    "Every important claim has a source I can open.",
+    "Claims that rest on one weak source are marked as such.",
+    "Dates and versions are stated, not assumed."
+  ],
+  "when_to_use": "Technical or factual research where I will rely on the answer: comparing options, checking how a tool or interface works, summarising what is known."
+}

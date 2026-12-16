@@ -1,0 +1,16 @@
+{
+  "schema": "groktitan-connect/1",
+  "name": "groktitan",
+  "version": "0.6.0-draft",
+  "description": "Independent community enhancement skills for Grok Build and Grok Bot: adaptive task routing, design, engineering, verification, research, product, context efficiency, memory and workflows.",
+  "license": "MIT",
+  "repository": "https://github.com/avivgerz-hue/GrokTitan",
+  "author": {"name": "GrokTitan contributors"},
+  "keywords": ["skills", "agent-skills", "verification", "design", "engineering", "context"],
+  "marketplace": {"name": "groktitan-community", "owner": {"name": "GrokTitan contributors"}},
+  "exclude_dirs": ["evals", "__pycache__", ".git", "node_modules", ".research", ".venv"],
+  "exclude_names": [".DS_Store", ".env", "Thumbs.db"],
+  "exclude_suffixes": [".pyc", ".pyo", ".log", ".tmp", ".swp"],
+  "max_file_bytes": 1048576,
+  "max_package_bytes": 4194304
+}

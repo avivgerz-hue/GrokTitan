@@ -42,6 +42,13 @@ cited as factual sources:
 - Playwright (Apache-2.0) is **not bundled**. The optional layout probe and the
   benchmark F acceptance script load it only if the user already has it installed.
 
+### Agent Plugins specification (facts only)
+- Source: https://agent-plugins.org/ (fetched 2026-12-16)
+- Used: the field list and name rules of `plugin.json`, to write an independent validator
+  (`tools/connect_lib.py`). The JSON Schema file was downloaded once for a local cross-check and is
+  **not** included in this repository because its license was not established.
+- Docs from docs.grok.com and agentskills.io were read for facts only; no text was copied.
+
 ## Template for future entries
 
 ```

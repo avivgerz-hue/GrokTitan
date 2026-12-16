@@ -1,0 +1,39 @@
+{
+  "approvals": [
+    "Ask my approval before changing, deleting or publishing anything as part of a fix."
+  ],
+  "derived_from": [
+    "titan-verify"
+  ],
+  "failure_handling": [
+    "If a check cannot run, mark it not checked. Never mark it passed.",
+    "If a check fails, report the failure plainly, then fix and re-check only what changed."
+  ],
+  "id": "titan-verify",
+  "inputs": "The requirements or acceptance statements, and the result to check.",
+  "limitations": [
+    "Checks are limited to what the Bot can actually run or inspect."
+  ],
+  "outputs": "A table of requirements with status and evidence, the overall status, and a list of anything unverified.",
+  "procedure": [
+    "List each requirement as a statement that can pass or fail.",
+    "For each, say how you will check it and what evidence would show it passed.",
+    "Run the checks you can. For each, record what you did and what you saw.",
+    "Mark each requirement: passed, failed, or not checked (with the reason).",
+    "Do not change a requirement to make a result pass. If a requirement seems wrong, tell me and ask.",
+    "Report an overall status: complete and verified, complete but partly unverified, incomplete, or blocked."
+  ],
+  "source_sha256": {
+    "titan-verify": "389a51ce7dbf12a7b4cc7538b3a140b4e2924e404cae0e7742715e732a3d57f6"
+  },
+  "stop_conditions": [
+    "All requirements have a status.",
+    "A fix needs a decision from me."
+  ],
+  "title": "GrokTitan: honest completion checks",
+  "validation": [
+    "Every requirement has a status and evidence or a reason.",
+    "The overall status matches the individual statuses."
+  ],
+  "when_to_use": "Before you tell me something is finished, and whenever I ask whether work really meets its requirements."
+}

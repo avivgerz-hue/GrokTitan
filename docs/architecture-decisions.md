@@ -290,3 +290,35 @@ B1, …) refer to [`research/evidence-and-methodology.md`](research/evidence-and
 | Automatic transcript capture as memory | Privacy; stores prompts and noise; not reviewable (M05) |
 | Universal token ceiling per task | No runtime evidence for a limit; would reject valid complex work (M05) |
 | Learned or model-based prompt compression | Information loss raises hallucination (cited in context-engineering research); dependency (M05) |
+
+## ADR-023: One canonical source; distributions are generated
+
+- **Decision:** `skills/` is the only edited source. `tools/package.py` generates the portable plugin, native plugin, marketplace layout, plain skills package and Bot kit into a folder you name. Nothing generated is committed. Output is deterministic and each package carries a SHA-256 inventory.
+- **Why:** Hand-edited copies drift. Reproducible output lets a test prove the packaged context equals the source context.
+- **Alternatives rejected:** committing generated copies; a build step that edits skills per surface.
+- **Status:** Accepted (M06). Checksums detect accidents and corruption, not a malicious package.
+
+## ADR-024: Installer ownership by manifest, roll-forward journal
+
+- **Decision:** The installer writes only documented skill folders. A manifest (`groktitan-install/1`) lists every managed file with a checksum; update and uninstall act only on files that match it. Modified or unrelated files are never removed or overwritten without an explicit flag, and overwrites leave a `.groktitan-bak` copy. A journal lets an interrupted run finish on the next run. It refuses `/` and the home folder, symlinks and traversal. No network, no shell or config edits.
+- **Why:** Ownership inferred from names would delete user files. Backups and manifest files are never named `SKILL.md` because the Agents Window discovers those recursively.
+- **Status:** Accepted (M06). Not transactional; concurrent runs are unsupported; Linux only tested.
+
+## ADR-025: No config file; hooks, MCP and subagents not shipped; no SDK harness yet
+
+- **Decision:** Profiles stay a prompt-level policy (with optional native commands). GrokTitan adds no config file, hooks, MCP server, subagents or rules. A benchmark harness on the SDK is deferred.
+- **Why:** No documented host mechanism reads a GrokTitan config; hooks differ by surface, need trust steps and add risk; the SDK is billed and needs a key, so it needs an approved budget.
+- **Revisit:** if a measured need appears. Any future hook would be off by default with a no-hooks mode.
+- **Status:** Accepted (M06).
+
+## ADR-026: Grok Bot gets text briefs, not files
+
+- **Decision:** The Bot kit is authored briefs (JSON rendered to Markdown) to paste and save as skills, each under about 420 words and free of local-file references, plus a handoff template.
+- **Why:** No `SKILL.md` import is documented and a Bot cannot read local folders.
+- **Status:** Accepted (M06). Unverified on a live Bot.
+
+## ADR-027: Doctor evidence levels never infer live evidence
+
+- **Decision:** Doctor computes only `STATICALLY_VALID` and `DOCUMENTATION_SUPPORTED`. `HOST_DISCOVERED` and `LIVE_VERIFIED` are shown only from an evidence file and labelled as claimed.
+- **Why:** A tool that cannot see a Grok host must not report it saw one.
+- **Status:** Accepted (M06).
