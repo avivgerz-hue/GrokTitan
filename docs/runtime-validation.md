@@ -37,3 +37,7 @@ All tests use a throwaway project with a trivial task. Install first with `insta
 **Proposed budget:** 10 requests nominal (sum of estimates), hard cap 14, stop at the first unexpected billing or permission prompt. S1–S2 cost no model requests. S10 is the only billed API use and is optional.
 
 Do not run any of it in an environment with sensitive projects. The harness for the benchmark milestone is not built; it would need `@cursor/sdk`, an API key, and a dry-run mode printing the requests it would make.
+
+## Milestone 07 status
+
+Milestone 07 ran zero live requests. Every smoke test S1 to S10 above is **NOT RUN**. Level 3 (`HOST_DISCOVERED`) and level 4 (`LIVE_VERIFIED`) evidence does not exist for any surface. Results from a future run enter the repository only through `docs/manual-result-import.md`, labelled as supplied by the evaluator. The `live-activation` claim stays UNVERIFIED until then.

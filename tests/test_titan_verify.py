@@ -121,13 +121,13 @@ class EvidenceContract(unittest.TestCase):
         doc = evidence_doc([crit(gate="regression")], [ev(etype="judgment")])
         self.assertTrue(any("cannot pass a regression" in e for e in av.validate_evidence(doc)))
         doc = evidence_doc([crit(gate="performance")], [ev(etype="judgment")])
-        self.assertTrue(av.validate_evidence(doc))
+        self.assertTrue(any("cannot pass a performance" in e for e in av.validate_evidence(doc)))
 
     def test_mock_does_not_satisfy_live_requirement(self):
         c = crit(gate="integration", live_required=True)
         doc = evidence_doc([c], [ev(etype="mock")])
         self.assertEqual(av.summarize(doc)["AC1"], "inconclusive")
-        self.assertTrue(av.validate_evidence(doc))
+        self.assertTrue(any("not verified" in e for e in av.validate_evidence(doc)))
         live = evidence_doc([c], [ev(etype="mock"), ev(etype="live")])
         self.assertEqual(av.validate_evidence(live), [])
 
@@ -170,14 +170,14 @@ class AcceptanceContract(unittest.TestCase):
         self.assertEqual(av.validate_acceptance(self.doc([crit()])), [])
 
     def test_vague_outcome_rejected(self):
-        self.assertTrue(av.validate_acceptance(self.doc([crit(then="the export looks great")])))
+        self.assertTrue(any("observable outcome" in e for e in av.validate_acceptance(self.doc([crit(then="the export looks great")]))))
 
     def test_needs_a_required_criterion(self):
-        self.assertTrue(av.validate_acceptance(self.doc([crit(level="recommended")])))
+        self.assertTrue(any("must be required" in e for e in av.validate_acceptance(self.doc([crit(level="recommended")]))))
 
     def test_duplicate_ids_and_bad_gate(self):
-        self.assertTrue(av.validate_acceptance(self.doc([crit(), crit()])))
-        self.assertTrue(av.validate_acceptance(self.doc([crit(gate="vibes")])))
+        self.assertTrue(any("duplicate id" in e for e in av.validate_acceptance(self.doc([crit(), crit()]))))
+        self.assertTrue(any("gate must be one of" in e for e in av.validate_acceptance(self.doc([crit(gate="vibes")]))))
 
     def test_silent_removal_and_weakening_detected(self):
         old = self.doc([crit(), crit("AC2", gate="integration", live_required=True)])
@@ -194,7 +194,7 @@ class AcceptanceContract(unittest.TestCase):
                                    "approved_by": "user"}])
         self.assertEqual(av.validate("acceptance", new, old), [])
         unapproved = self.doc([crit()], [{"criterion": "AC2", "change": "removed", "reason": "feature cut from this release"}])
-        self.assertTrue(av.validate("acceptance", unapproved, old))
+        self.assertTrue(any("approved_by" in e for e in av.validate("acceptance", unapproved, old)))
 
 
 class OtherArtifacts(unittest.TestCase):
@@ -225,18 +225,18 @@ class OtherArtifacts(unittest.TestCase):
     def test_adr_needs_real_alternatives(self):
         d = self.template("adr")
         d["alternatives"] = d["alternatives"][:1]
-        self.assertTrue(av.validate_adr(d))
+        self.assertTrue(any("at least two options" in e for e in av.validate_adr(d)))
 
     def test_research_high_confidence_needs_primary_source(self):
         d = self.template("research")
         d["claims"][0].update(source_type="community", confidence="high")
-        self.assertTrue(av.validate_research(d))
+        self.assertTrue(any("community sources cannot alone" in e for e in av.validate_research(d)))
 
     def test_product_brief_needs_essential_scope(self):
         d = self.template("product-brief")
         for cap in d["capabilities"]:
             cap["priority"] = "optional"
-        self.assertTrue(av.validate_product_brief(d))
+        self.assertTrue(any("must be essential" in e for e in av.validate_product_brief(d)))
 
 
 class Cli(unittest.TestCase):

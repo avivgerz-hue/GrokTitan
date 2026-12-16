@@ -1,0 +1,1267 @@
+{
+ "benchmark_integrity": {
+  "catalog_errors": [],
+  "lock_errors": []
+ },
+ "compaction": [
+  {
+   "byte_reduction_pct": 98.0,
+   "case": "repeated-harmless",
+   "compacted_bytes": 348,
+   "compacted_chars": 348,
+   "exit": 0,
+   "format": "none recognised",
+   "material_lines_expected": 2,
+   "material_lines_preserved": 2,
+   "original_bytes": 17434,
+   "original_chars": 17434,
+   "truncated": false,
+   "warnings": 1
+  },
+  {
+   "byte_reduction_pct": 88.7,
+   "case": "multiple-failures",
+   "compacted_bytes": 741,
+   "compacted_chars": 741,
+   "exit": 0,
+   "format": "unittest",
+   "material_lines_expected": 7,
+   "material_lines_preserved": 7,
+   "original_bytes": 6538,
+   "original_chars": 6538,
+   "truncated": false,
+   "warnings": 1
+  },
+  {
+   "byte_reduction_pct": 86.5,
+   "case": "security-warnings",
+   "compacted_bytes": 715,
+   "compacted_chars": 715,
+   "exit": 0,
+   "format": "none recognised",
+   "material_lines_expected": 5,
+   "material_lines_preserved": 5,
+   "original_bytes": 5306,
+   "original_chars": 5306,
+   "truncated": false,
+   "warnings": 3
+  },
+  {
+   "byte_reduction_pct": 83.8,
+   "case": "multiline-error",
+   "compacted_bytes": 899,
+   "compacted_chars": 899,
+   "exit": 0,
+   "format": "none recognised",
+   "material_lines_expected": 5,
+   "material_lines_preserved": 5,
+   "original_bytes": 5557,
+   "original_chars": 5557,
+   "truncated": false,
+   "warnings": 3
+  },
+  {
+   "byte_reduction_pct": 77.6,
+   "case": "non-english",
+   "compacted_bytes": 607,
+   "compacted_chars": 536,
+   "exit": 0,
+   "format": "none recognised",
+   "material_lines_expected": 6,
+   "material_lines_preserved": 6,
+   "original_bytes": 2708,
+   "original_chars": 2637,
+   "truncated": false,
+   "warnings": 3
+  },
+  {
+   "byte_reduction_pct": 0.0,
+   "case": "malformed-json",
+   "compacted_bytes": 93,
+   "compacted_chars": 93,
+   "exit": 0,
+   "format": "none recognised",
+   "material_lines_expected": 1,
+   "material_lines_preserved": 1,
+   "original_bytes": 93,
+   "original_chars": 93,
+   "truncated": false,
+   "warnings": 3
+  },
+  {
+   "byte_reduction_pct": 0.0,
+   "case": "unexpected-format",
+   "compacted_bytes": 2549,
+   "compacted_chars": 2549,
+   "exit": 0,
+   "format": "none recognised",
+   "material_lines_expected": 2,
+   "material_lines_preserved": 2,
+   "original_bytes": 2550,
+   "original_chars": 2550,
+   "truncated": false,
+   "warnings": 2
+  },
+  {
+   "byte_reduction_pct": 85.9,
+   "case": "mixed-success-failure",
+   "compacted_bytes": 249,
+   "compacted_chars": 245,
+   "exit": 0,
+   "format": "jest-like",
+   "material_lines_expected": 6,
+   "material_lines_preserved": 6,
+   "original_bytes": 1771,
+   "original_chars": 1767,
+   "truncated": false,
+   "warnings": 1
+  },
+  {
+   "byte_reduction_pct": 85.1,
+   "case": "near-truncation-boundary",
+   "compacted_bytes": 661,
+   "compacted_chars": 661,
+   "exit": 0,
+   "format": "none recognised",
+   "material_lines_expected": 4,
+   "material_lines_preserved": 4,
+   "original_bytes": 4426,
+   "original_chars": 4426,
+   "truncated": false,
+   "warnings": 3
+  }
+ ],
+ "context_regressions": [],
+ "context_routes": [
+  {
+   "advisory_target_est_tokens": 3185,
+   "deferred_files": [
+    "groktitan/references/routing.md",
+    "groktitan/references/profiles.md",
+    "groktitan/references/recovery.md",
+    "groktitan/references/platforms.md",
+    "titan-engineering/SKILL.md",
+    "groktitan/references/quality-governor.md",
+    "groktitan/references/completion-report.md",
+    "titan-verify/SKILL.md"
+   ],
+   "duplicates_removed": 0,
+   "expanded_est_tokens": 12450,
+   "file_est_tokens": {
+    "groktitan/SKILL.md": 1986,
+    "groktitan/references/completion-report.md": 790,
+    "groktitan/references/platforms.md": 716,
+    "groktitan/references/profiles.md": 1083,
+    "groktitan/references/quality-governor.md": 1110,
+    "groktitan/references/recovery.md": 740,
+    "groktitan/references/routing.md": 1655,
+    "titan-engineering/SKILL.md": 1698,
+    "titan-verify/SKILL.md": 1566
+   },
+   "hypothetical_eager_est_tokens": 24375,
+   "initial_chars": 12364,
+   "initial_est_tokens": 3092,
+   "initial_words": 1878,
+   "largest": [
+    {
+     "est_tokens": 1986,
+     "file": "groktitan/SKILL.md"
+    }
+   ],
+   "m04_baseline_initial_est_tokens": 3185,
+   "profile": "eco",
+   "recorded_file_est_tokens": {
+    "groktitan/SKILL.md": 1986,
+    "groktitan/references/completion-report.md": 790,
+    "groktitan/references/platforms.md": 716,
+    "groktitan/references/profiles.md": 1083,
+    "groktitan/references/quality-governor.md": 1110,
+    "groktitan/references/recovery.md": 740,
+    "groktitan/references/routing.md": 1655,
+    "titan-engineering/SKILL.md": 1698,
+    "titan-verify/SKILL.md": 1566
+   },
+   "recorded_m05_initial_est_tokens": 3092,
+   "regression_tolerance": 0.05,
+   "required_files": [
+    "groktitan/SKILL.md"
+   ],
+   "route": "eco-small-correction",
+   "selected": [
+    "engineering",
+    "verify"
+   ],
+   "unique_files_expanded": 9,
+   "unique_files_initial": 1
+  },
+  {
+   "advisory_target_est_tokens": 3185,
+   "deferred_files": [
+    "groktitan/references/routing.md",
+    "groktitan/references/profiles.md",
+    "groktitan/references/recovery.md",
+    "groktitan/references/platforms.md",
+    "titan-engineering/SKILL.md",
+    "groktitan/references/quality-governor.md",
+    "groktitan/references/completion-report.md",
+    "titan-verify/SKILL.md"
+   ],
+   "duplicates_removed": 0,
+   "expanded_est_tokens": 12450,
+   "file_est_tokens": {
+    "groktitan/SKILL.md": 1986,
+    "groktitan/references/completion-report.md": 790,
+    "groktitan/references/platforms.md": 716,
+    "groktitan/references/profiles.md": 1083,
+    "groktitan/references/quality-governor.md": 1110,
+    "groktitan/references/recovery.md": 740,
+    "groktitan/references/routing.md": 1655,
+    "titan-engineering/SKILL.md": 1698,
+    "titan-verify/SKILL.md": 1566
+   },
+   "hypothetical_eager_est_tokens": 24375,
+   "initial_chars": 12364,
+   "initial_est_tokens": 3092,
+   "initial_words": 1878,
+   "largest": [
+    {
+     "est_tokens": 1986,
+     "file": "groktitan/SKILL.md"
+    }
+   ],
+   "m04_baseline_initial_est_tokens": 3185,
+   "profile": "eco",
+   "recorded_file_est_tokens": {
+    "groktitan/SKILL.md": 1986,
+    "groktitan/references/completion-report.md": 790,
+    "groktitan/references/platforms.md": 716,
+    "groktitan/references/profiles.md": 1083,
+    "groktitan/references/quality-governor.md": 1110,
+    "groktitan/references/recovery.md": 740,
+    "groktitan/references/routing.md": 1655,
+    "titan-engineering/SKILL.md": 1698,
+    "titan-verify/SKILL.md": 1566
+   },
+   "recorded_m05_initial_est_tokens": 3092,
+   "regression_tolerance": 0.05,
+   "required_files": [
+    "groktitan/SKILL.md"
+   ],
+   "route": "eco-small-bugfix",
+   "selected": [
+    "engineering",
+    "verify"
+   ],
+   "unique_files_expanded": 9,
+   "unique_files_initial": 1
+  },
+  {
+   "advisory_target_est_tokens": 6000,
+   "deferred_files": [
+    "groktitan/references/routing.md",
+    "groktitan/references/profiles.md",
+    "groktitan/references/recovery.md",
+    "groktitan/references/platforms.md",
+    "groktitan/references/quality-governor.md",
+    "groktitan/references/completion-report.md",
+    "titan-verify/SKILL.md",
+    "titan-engineering/references/workflows.md",
+    "titan-engineering/references/architecture.md"
+   ],
+   "duplicates_removed": 0,
+   "expanded_est_tokens": 15068,
+   "file_est_tokens": {
+    "groktitan/SKILL.md": 1986,
+    "groktitan/references/completion-report.md": 790,
+    "groktitan/references/platforms.md": 716,
+    "groktitan/references/profiles.md": 1083,
+    "groktitan/references/quality-governor.md": 1110,
+    "groktitan/references/recovery.md": 740,
+    "groktitan/references/routing.md": 1655,
+    "titan-engineering/SKILL.md": 1698,
+    "titan-engineering/references/architecture.md": 880,
+    "titan-engineering/references/implementation.md": 800,
+    "titan-engineering/references/workflows.md": 938,
+    "titan-verify/SKILL.md": 1566
+   },
+   "hypothetical_eager_est_tokens": 24375,
+   "initial_chars": 22355,
+   "initial_est_tokens": 5590,
+   "initial_words": 3454,
+   "largest": [
+    {
+     "est_tokens": 1986,
+     "file": "groktitan/SKILL.md"
+    },
+    {
+     "est_tokens": 1698,
+     "file": "titan-engineering/SKILL.md"
+    },
+    {
+     "est_tokens": 800,
+     "file": "titan-engineering/references/implementation.md"
+    }
+   ],
+   "m04_baseline_initial_est_tokens": 8974,
+   "profile": "balanced",
+   "recorded_file_est_tokens": {
+    "groktitan/SKILL.md": 1986,
+    "groktitan/references/completion-report.md": 790,
+    "groktitan/references/platforms.md": 716,
+    "groktitan/references/profiles.md": 1083,
+    "groktitan/references/quality-governor.md": 1110,
+    "groktitan/references/recovery.md": 740,
+    "groktitan/references/routing.md": 1655,
+    "titan-engineering/SKILL.md": 1698,
+    "titan-engineering/references/architecture.md": 880,
+    "titan-engineering/references/implementation.md": 800,
+    "titan-engineering/references/workflows.md": 938,
+    "titan-verify/SKILL.md": 1566
+   },
+   "recorded_m05_initial_est_tokens": 5590,
+   "regression_tolerance": 0.05,
+   "required_files": [
+    "groktitan/SKILL.md",
+    "titan-engineering/SKILL.md",
+    "titan-engineering/references/implementation.md"
+   ],
+   "route": "balanced-feature",
+   "selected": [
+    "engineering",
+    "verify"
+   ],
+   "unique_files_expanded": 12,
+   "unique_files_initial": 3
+  },
+  {
+   "advisory_target_est_tokens": 5500,
+   "deferred_files": [
+    "groktitan/references/routing.md",
+    "groktitan/references/profiles.md",
+    "groktitan/references/recovery.md",
+    "groktitan/references/platforms.md",
+    "groktitan/references/quality-governor.md",
+    "groktitan/references/completion-report.md",
+    "titan-verify/SKILL.md",
+    "titan-engineering/references/implementation.md"
+   ],
+   "duplicates_removed": 0,
+   "expanded_est_tokens": 14369,
+   "file_est_tokens": {
+    "groktitan/SKILL.md": 1986,
+    "groktitan/references/completion-report.md": 790,
+    "groktitan/references/platforms.md": 716,
+    "groktitan/references/profiles.md": 1083,
+    "groktitan/references/quality-governor.md": 1110,
+    "groktitan/references/recovery.md": 740,
+    "groktitan/references/routing.md": 1655,
+    "titan-engineering/SKILL.md": 1698,
+    "titan-engineering/references/debugging.md": 1119,
+    "titan-engineering/references/implementation.md": 800,
+    "titan-verify/SKILL.md": 1566
+   },
+   "hypothetical_eager_est_tokens": 24375,
+   "initial_chars": 23632,
+   "initial_est_tokens": 5909,
+   "initial_words": 3604,
+   "largest": [
+    {
+     "est_tokens": 1986,
+     "file": "groktitan/SKILL.md"
+    },
+    {
+     "est_tokens": 1698,
+     "file": "titan-engineering/SKILL.md"
+    },
+    {
+     "est_tokens": 1119,
+     "file": "titan-engineering/references/debugging.md"
+    }
+   ],
+   "m04_baseline_initial_est_tokens": 8355,
+   "profile": "balanced",
+   "recorded_file_est_tokens": {
+    "groktitan/SKILL.md": 1986,
+    "groktitan/references/completion-report.md": 790,
+    "groktitan/references/platforms.md": 716,
+    "groktitan/references/profiles.md": 1083,
+    "groktitan/references/quality-governor.md": 1110,
+    "groktitan/references/recovery.md": 740,
+    "groktitan/references/routing.md": 1655,
+    "titan-engineering/SKILL.md": 1698,
+    "titan-engineering/references/debugging.md": 1119,
+    "titan-engineering/references/implementation.md": 800,
+    "titan-verify/SKILL.md": 1566
+   },
+   "recorded_m05_initial_est_tokens": 5909,
+   "regression_tolerance": 0.05,
+   "required_files": [
+    "groktitan/SKILL.md",
+    "titan-engineering/SKILL.md",
+    "titan-engineering/references/debugging.md"
+   ],
+   "route": "balanced-bugfix",
+   "selected": [
+    "engineering",
+    "verify"
+   ],
+   "unique_files_expanded": 11,
+   "unique_files_initial": 3
+  },
+  {
+   "advisory_target_est_tokens": null,
+   "deferred_files": [
+    "groktitan/references/routing.md",
+    "groktitan/references/profiles.md",
+    "groktitan/references/recovery.md",
+    "groktitan/references/platforms.md",
+    "groktitan/references/quality-governor.md",
+    "groktitan/references/completion-report.md",
+    "titan-verify/SKILL.md",
+    "titan-research/references/records.md",
+    "titan-workflow/references/data.md"
+   ],
+   "duplicates_removed": 0,
+   "expanded_est_tokens": 15621,
+   "file_est_tokens": {
+    "groktitan/SKILL.md": 1986,
+    "groktitan/references/completion-report.md": 790,
+    "groktitan/references/platforms.md": 716,
+    "groktitan/references/profiles.md": 1083,
+    "groktitan/references/quality-governor.md": 1110,
+    "groktitan/references/recovery.md": 740,
+    "groktitan/references/routing.md": 1655,
+    "titan-research/SKILL.md": 1266,
+    "titan-research/references/records.md": 698,
+    "titan-research/references/sources.md": 671,
+    "titan-verify/SKILL.md": 1566,
+    "titan-workflow/SKILL.md": 948,
+    "titan-workflow/references/data.md": 583,
+    "titan-workflow/references/documents.md": 703
+   },
+   "hypothetical_eager_est_tokens": 20834,
+   "initial_chars": 26718,
+   "initial_est_tokens": 6680,
+   "initial_words": 4198,
+   "largest": [
+    {
+     "est_tokens": 1986,
+     "file": "groktitan/SKILL.md"
+    },
+    {
+     "est_tokens": 1266,
+     "file": "titan-research/SKILL.md"
+    },
+    {
+     "est_tokens": 948,
+     "file": "titan-workflow/SKILL.md"
+    }
+   ],
+   "m04_baseline_initial_est_tokens": 7267,
+   "profile": "balanced",
+   "recorded_file_est_tokens": {
+    "groktitan/SKILL.md": 1986,
+    "groktitan/references/completion-report.md": 790,
+    "groktitan/references/platforms.md": 716,
+    "groktitan/references/profiles.md": 1083,
+    "groktitan/references/quality-governor.md": 1110,
+    "groktitan/references/recovery.md": 740,
+    "groktitan/references/routing.md": 1655,
+    "titan-research/SKILL.md": 1266,
+    "titan-research/references/records.md": 698,
+    "titan-research/references/sources.md": 671,
+    "titan-verify/SKILL.md": 1566,
+    "titan-workflow/SKILL.md": 948,
+    "titan-workflow/references/data.md": 583,
+    "titan-workflow/references/documents.md": 703
+   },
+   "recorded_m05_initial_est_tokens": 6680,
+   "regression_tolerance": 0.05,
+   "required_files": [
+    "groktitan/SKILL.md",
+    "titan-research/SKILL.md",
+    "titan-workflow/SKILL.md",
+    "titan-research/references/sources.md",
+    "titan-workflow/references/documents.md"
+   ],
+   "route": "balanced-research",
+   "selected": [
+    "research",
+    "workflow",
+    "verify"
+   ],
+   "unique_files_expanded": 14,
+   "unique_files_initial": 5
+  },
+  {
+   "advisory_target_est_tokens": null,
+   "deferred_files": [
+    "groktitan/references/routing.md",
+    "groktitan/references/profiles.md",
+    "groktitan/references/recovery.md",
+    "groktitan/references/platforms.md",
+    "groktitan/references/quality-governor.md",
+    "groktitan/references/completion-report.md",
+    "titan-verify/SKILL.md"
+   ],
+   "duplicates_removed": 0,
+   "expanded_est_tokens": 12403,
+   "file_est_tokens": {
+    "groktitan/SKILL.md": 1986,
+    "groktitan/references/completion-report.md": 790,
+    "groktitan/references/platforms.md": 716,
+    "groktitan/references/profiles.md": 1083,
+    "groktitan/references/quality-governor.md": 1110,
+    "groktitan/references/recovery.md": 740,
+    "groktitan/references/routing.md": 1655,
+    "titan-verify/SKILL.md": 1566,
+    "titan-workflow/SKILL.md": 948,
+    "titan-workflow/references/documents.md": 703
+   },
+   "hypothetical_eager_est_tokens": 17486,
+   "initial_chars": 18970,
+   "initial_est_tokens": 4743,
+   "initial_words": 2956,
+   "largest": [
+    {
+     "est_tokens": 1986,
+     "file": "groktitan/SKILL.md"
+    },
+    {
+     "est_tokens": 948,
+     "file": "titan-workflow/SKILL.md"
+    },
+    {
+     "est_tokens": 703,
+     "file": "titan-workflow/references/documents.md"
+    }
+   ],
+   "m04_baseline_initial_est_tokens": 5330,
+   "profile": "balanced",
+   "recorded_file_est_tokens": {
+    "groktitan/SKILL.md": 1986,
+    "groktitan/references/completion-report.md": 790,
+    "groktitan/references/platforms.md": 716,
+    "groktitan/references/profiles.md": 1083,
+    "groktitan/references/quality-governor.md": 1110,
+    "groktitan/references/recovery.md": 740,
+    "groktitan/references/routing.md": 1655,
+    "titan-verify/SKILL.md": 1566,
+    "titan-workflow/SKILL.md": 948,
+    "titan-workflow/references/documents.md": 703
+   },
+   "recorded_m05_initial_est_tokens": 4743,
+   "regression_tolerance": 0.05,
+   "required_files": [
+    "groktitan/SKILL.md",
+    "titan-workflow/SKILL.md",
+    "titan-workflow/references/documents.md"
+   ],
+   "route": "balanced-document",
+   "selected": [
+    "workflow",
+    "verify"
+   ],
+   "unique_files_expanded": 10,
+   "unique_files_initial": 3
+  },
+  {
+   "advisory_target_est_tokens": 14000,
+   "deferred_files": [
+    "groktitan/references/routing.md",
+    "groktitan/references/profiles.md",
+    "groktitan/references/recovery.md",
+    "groktitan/references/platforms.md",
+    "groktitan/references/quality-governor.md",
+    "groktitan/references/completion-report.md",
+    "titan-design/references/responsive.md",
+    "titan-design/references/critique.md",
+    "titan-design/references/accessibility.md",
+    "titan-engineering/references/workflows.md",
+    "titan-engineering/references/architecture.md",
+    "titan-verify/references/tests.md",
+    "titan-verify/references/evidence.md",
+    "titan-verify/references/false-completion.md"
+   ],
+   "duplicates_removed": 0,
+   "expanded_est_tokens": 31118,
+   "file_est_tokens": {
+    "groktitan/SKILL.md": 1986,
+    "groktitan/references/completion-report.md": 790,
+    "groktitan/references/platforms.md": 716,
+    "groktitan/references/profiles.md": 1083,
+    "groktitan/references/quality-governor.md": 1110,
+    "groktitan/references/recovery.md": 740,
+    "groktitan/references/routing.md": 1655,
+    "titan-design/SKILL.md": 1823,
+    "titan-design/references/accessibility.md": 892,
+    "titan-design/references/art-direction.md": 1090,
+    "titan-design/references/color.md": 881,
+    "titan-design/references/composition.md": 1072,
+    "titan-design/references/critique.md": 1249,
+    "titan-design/references/responsive.md": 691,
+    "titan-design/references/systems.md": 942,
+    "titan-design/references/typography.md": 742,
+    "titan-engineering/SKILL.md": 1698,
+    "titan-engineering/references/architecture.md": 880,
+    "titan-engineering/references/implementation.md": 800,
+    "titan-engineering/references/workflows.md": 938,
+    "titan-product/SKILL.md": 1155,
+    "titan-product/references/brief.md": 936,
+    "titan-product/references/journeys.md": 845,
+    "titan-verify/SKILL.md": 1566,
+    "titan-verify/references/acceptance.md": 940,
+    "titan-verify/references/evidence.md": 1156,
+    "titan-verify/references/false-completion.md": 713,
+    "titan-verify/references/tests.md": 923
+   },
+   "hypothetical_eager_est_tokens": 38629,
+   "initial_chars": 70325,
+   "initial_est_tokens": 17582,
+   "initial_words": 10980,
+   "largest": [
+    {
+     "est_tokens": 1986,
+     "file": "groktitan/SKILL.md"
+    },
+    {
+     "est_tokens": 1823,
+     "file": "titan-design/SKILL.md"
+    },
+    {
+     "est_tokens": 1698,
+     "file": "titan-engineering/SKILL.md"
+    }
+   ],
+   "m04_baseline_initial_est_tokens": 27496,
+   "profile": "apex",
+   "recorded_file_est_tokens": {
+    "groktitan/SKILL.md": 1986,
+    "groktitan/references/completion-report.md": 790,
+    "groktitan/references/platforms.md": 716,
+    "groktitan/references/profiles.md": 1083,
+    "groktitan/references/quality-governor.md": 1110,
+    "groktitan/references/recovery.md": 740,
+    "groktitan/references/routing.md": 1655,
+    "titan-design/SKILL.md": 1823,
+    "titan-design/references/accessibility.md": 892,
+    "titan-design/references/art-direction.md": 1090,
+    "titan-design/references/color.md": 881,
+    "titan-design/references/composition.md": 1072,
+    "titan-design/references/critique.md": 1249,
+    "titan-design/references/responsive.md": 691,
+    "titan-design/references/systems.md": 942,
+    "titan-design/references/typography.md": 742,
+    "titan-engineering/SKILL.md": 1698,
+    "titan-engineering/references/architecture.md": 880,
+    "titan-engineering/references/implementation.md": 800,
+    "titan-engineering/references/workflows.md": 938,
+    "titan-product/SKILL.md": 1155,
+    "titan-product/references/brief.md": 936,
+    "titan-product/references/journeys.md": 845,
+    "titan-verify/SKILL.md": 1566,
+    "titan-verify/references/acceptance.md": 940,
+    "titan-verify/references/evidence.md": 1156,
+    "titan-verify/references/false-completion.md": 713,
+    "titan-verify/references/tests.md": 923
+   },
+   "recorded_m05_initial_est_tokens": 17582,
+   "regression_tolerance": 0.05,
+   "required_files": [
+    "groktitan/SKILL.md",
+    "titan-design/SKILL.md",
+    "titan-engineering/SKILL.md",
+    "titan-verify/SKILL.md",
+    "titan-product/SKILL.md",
+    "titan-design/references/art-direction.md",
+    "titan-design/references/composition.md",
+    "titan-design/references/typography.md",
+    "titan-design/references/color.md",
+    "titan-design/references/systems.md",
+    "titan-engineering/references/implementation.md",
+    "titan-product/references/brief.md",
+    "titan-product/references/journeys.md",
+    "titan-verify/references/acceptance.md"
+   ],
+   "route": "apex-premium-website",
+   "selected": [
+    "design",
+    "engineering",
+    "verify",
+    "product"
+   ],
+   "unique_files_expanded": 28,
+   "unique_files_initial": 14
+  },
+  {
+   "advisory_target_est_tokens": 14000,
+   "deferred_files": [
+    "groktitan/references/routing.md",
+    "groktitan/references/profiles.md",
+    "groktitan/references/recovery.md",
+    "groktitan/references/platforms.md",
+    "groktitan/references/quality-governor.md",
+    "groktitan/references/completion-report.md",
+    "titan-design/references/responsive.md",
+    "titan-design/references/critique.md",
+    "titan-design/references/accessibility.md",
+    "titan-engineering/references/workflows.md",
+    "titan-engineering/references/implementation.md",
+    "titan-engineering/references/production.md",
+    "titan-verify/references/tests.md",
+    "titan-verify/references/evidence.md",
+    "titan-verify/references/false-completion.md"
+   ],
+   "duplicates_removed": 0,
+   "expanded_est_tokens": 32748,
+   "file_est_tokens": {
+    "groktitan/SKILL.md": 1986,
+    "groktitan/references/completion-report.md": 790,
+    "groktitan/references/platforms.md": 716,
+    "groktitan/references/profiles.md": 1083,
+    "groktitan/references/quality-governor.md": 1110,
+    "groktitan/references/recovery.md": 740,
+    "groktitan/references/routing.md": 1655,
+    "titan-design/SKILL.md": 1823,
+    "titan-design/references/accessibility.md": 892,
+    "titan-design/references/art-direction.md": 1090,
+    "titan-design/references/color.md": 881,
+    "titan-design/references/composition.md": 1072,
+    "titan-design/references/critique.md": 1249,
+    "titan-design/references/responsive.md": 691,
+    "titan-design/references/systems.md": 942,
+    "titan-design/references/typography.md": 742,
+    "titan-engineering/SKILL.md": 1698,
+    "titan-engineering/references/applications.md": 872,
+    "titan-engineering/references/architecture.md": 880,
+    "titan-engineering/references/implementation.md": 800,
+    "titan-engineering/references/production.md": 758,
+    "titan-engineering/references/workflows.md": 938,
+    "titan-product/SKILL.md": 1155,
+    "titan-product/references/brief.md": 936,
+    "titan-product/references/journeys.md": 845,
+    "titan-verify/SKILL.md": 1566,
+    "titan-verify/references/acceptance.md": 940,
+    "titan-verify/references/evidence.md": 1156,
+    "titan-verify/references/false-completion.md": 713,
+    "titan-verify/references/tests.md": 923
+   },
+   "hypothetical_eager_est_tokens": 38629,
+   "initial_chars": 74132,
+   "initial_est_tokens": 18534,
+   "initial_words": 11559,
+   "largest": [
+    {
+     "est_tokens": 1986,
+     "file": "groktitan/SKILL.md"
+    },
+    {
+     "est_tokens": 1823,
+     "file": "titan-design/SKILL.md"
+    },
+    {
+     "est_tokens": 1698,
+     "file": "titan-engineering/SKILL.md"
+    }
+   ],
+   "m04_baseline_initial_est_tokens": 29126,
+   "profile": "apex",
+   "recorded_file_est_tokens": {
+    "groktitan/SKILL.md": 1986,
+    "groktitan/references/completion-report.md": 790,
+    "groktitan/references/platforms.md": 716,
+    "groktitan/references/profiles.md": 1083,
+    "groktitan/references/quality-governor.md": 1110,
+    "groktitan/references/recovery.md": 740,
+    "groktitan/references/routing.md": 1655,
+    "titan-design/SKILL.md": 1823,
+    "titan-design/references/accessibility.md": 892,
+    "titan-design/references/art-direction.md": 1090,
+    "titan-design/references/color.md": 881,
+    "titan-design/references/composition.md": 1072,
+    "titan-design/references/critique.md": 1249,
+    "titan-design/references/responsive.md": 691,
+    "titan-design/references/systems.md": 942,
+    "titan-design/references/typography.md": 742,
+    "titan-engineering/SKILL.md": 1698,
+    "titan-engineering/references/applications.md": 872,
+    "titan-engineering/references/architecture.md": 880,
+    "titan-engineering/references/implementation.md": 800,
+    "titan-engineering/references/production.md": 758,
+    "titan-engineering/references/workflows.md": 938,
+    "titan-product/SKILL.md": 1155,
+    "titan-product/references/brief.md": 936,
+    "titan-product/references/journeys.md": 845,
+    "titan-verify/SKILL.md": 1566,
+    "titan-verify/references/acceptance.md": 940,
+    "titan-verify/references/evidence.md": 1156,
+    "titan-verify/references/false-completion.md": 713,
+    "titan-verify/references/tests.md": 923
+   },
+   "recorded_m05_initial_est_tokens": 18534,
+   "regression_tolerance": 0.05,
+   "required_files": [
+    "groktitan/SKILL.md",
+    "titan-engineering/SKILL.md",
+    "titan-verify/SKILL.md",
+    "titan-design/SKILL.md",
+    "titan-product/SKILL.md",
+    "titan-design/references/art-direction.md",
+    "titan-design/references/composition.md",
+    "titan-design/references/typography.md",
+    "titan-design/references/color.md",
+    "titan-design/references/systems.md",
+    "titan-engineering/references/applications.md",
+    "titan-engineering/references/architecture.md",
+    "titan-product/references/brief.md",
+    "titan-product/references/journeys.md",
+    "titan-verify/references/acceptance.md"
+   ],
+   "route": "apex-complete-app",
+   "selected": [
+    "engineering",
+    "verify",
+    "design",
+    "product"
+   ],
+   "unique_files_expanded": 30,
+   "unique_files_initial": 15
+  }
+ ],
+ "efficiency_checks": {
+  "f4_redundancy": {
+   "checks": 5,
+   "passed": 5
+  },
+  "f5_freshness": {
+   "checks": 10,
+   "passed": 10
+  },
+  "f6_workflow": {
+   "checks": 19,
+   "passed": 19
+  }
+ },
+ "engineering_selfcheck": [
+  {
+   "expected_starting_failures": 6,
+   "failures_match_lock": true,
+   "reference_ran": 8,
+   "reference_result": "passed",
+   "start_failed": 6,
+   "start_ran": 8,
+   "start_result": "failed",
+   "task": "eng-a-feature-low-stock"
+  },
+  {
+   "expected_starting_failures": 6,
+   "failures_match_lock": true,
+   "reference_ran": 9,
+   "reference_result": "passed",
+   "start_failed": 6,
+   "start_ran": 9,
+   "start_result": "failed",
+   "task": "eng-b-bugfix-billing"
+  },
+  {
+   "expected_starting_failures": 2,
+   "failures_match_lock": true,
+   "reference_ran": 7,
+   "reference_result": "passed",
+   "start_failed": 2,
+   "start_ran": 7,
+   "start_result": "failed",
+   "task": "eng-c-refactor-report"
+  },
+  {
+   "expected_starting_failures": 8,
+   "failures_match_lock": true,
+   "reference_ran": 8,
+   "reference_result": "passed",
+   "start_failed": 8,
+   "start_ran": 8,
+   "start_result": "failed",
+   "task": "eng-d-app-tasks"
+  },
+  {
+   "expected_starting_failures": 8,
+   "failures_match_lock": true,
+   "reference_ran": 9,
+   "reference_result": "passed",
+   "start_failed": 8,
+   "start_ran": 9,
+   "start_result": "failed",
+   "task": "eng-e-api-client"
+  },
+  {
+   "expected_starting_failures": 4,
+   "failures_match_lock": true,
+   "reference_ran": 5,
+   "reference_result": "passed",
+   "start_failed": 4,
+   "start_ran": 5,
+   "start_result": "failed",
+   "task": "eng-f-regression-duration"
+  },
+  {
+   "expected_starting_failures": 1,
+   "failures_match_lock": true,
+   "reference_ran": 4,
+   "reference_result": "passed",
+   "start_failed": 1,
+   "start_ran": 4,
+   "start_result": "failed",
+   "task": "eng-g-performance-dedupe"
+  },
+  {
+   "expected_starting_failures": 9,
+   "failures_match_lock": true,
+   "reference_ran": 9,
+   "reference_result": "passed",
+   "start_failed": 9,
+   "start_ran": 9,
+   "start_result": "failed",
+   "task": "eng-h-product-library"
+  },
+  {
+   "expected_starting_failures": 11,
+   "failures_match_lock": true,
+   "reference_ran": 12,
+   "reference_result": "passed",
+   "start_failed": 11,
+   "start_ran": 12,
+   "start_result": "failed",
+   "task": "eng-i-config-precedence"
+  },
+  {
+   "expected_starting_failures": 8,
+   "failures_match_lock": true,
+   "reference_ran": 11,
+   "reference_result": "passed",
+   "start_failed": 8,
+   "start_ran": 11,
+   "start_result": "failed",
+   "task": "eng-j-persistence-store"
+  },
+  {
+   "expected_starting_failures": 12,
+   "failures_match_lock": true,
+   "reference_ran": 15,
+   "reference_result": "passed",
+   "start_failed": 12,
+   "start_ran": 15,
+   "start_result": "failed",
+   "task": "eng-k-state-aliasing"
+  }
+ ],
+ "evidence": {
+  "A": "static validation",
+  "B": "deterministic measurement",
+  "C": "synthetic scenarios"
+ },
+ "install_fixture": {
+  "apply": 0,
+  "left_after_uninstall": [
+   "unrelated-skill"
+  ],
+  "preview": 0,
+  "repeat": 0,
+  "uninstall": 0,
+  "unrelated_skill_preserved": true,
+  "verify": 0
+ },
+ "inventory": {
+  "benchmark_tasks": {
+   "design": 9,
+   "engineering": 11
+  },
+  "registry_capabilities": 9,
+  "registry_status_counts": {
+   "implemented": 9
+  },
+  "routing_fixture_cases": 38,
+  "skill_count": 9,
+  "skills": [
+   {
+    "reference_chars": 24375,
+    "references": 6,
+    "scripts": 0,
+    "skill": "groktitan",
+    "skill_md_bytes": 8803,
+    "skill_md_chars": 8763,
+    "skill_md_est_tokens": 2191,
+    "skill_md_words": 1311
+   },
+   {
+    "reference_chars": 37982,
+    "references": 11,
+    "scripts": 3,
+    "skill": "titan-design",
+    "skill_md_bytes": 8073,
+    "skill_md_chars": 8073,
+    "skill_md_est_tokens": 2018,
+    "skill_md_words": 1195
+   },
+   {
+    "reference_chars": 32772,
+    "references": 10,
+    "scripts": 1,
+    "skill": "titan-engineering",
+    "skill_md_bytes": 7625,
+    "skill_md_chars": 7575,
+    "skill_md_est_tokens": 1894,
+    "skill_md_words": 1173
+   },
+   {
+    "reference_chars": 9391,
+    "references": 3,
+    "scripts": 1,
+    "skill": "titan-flux",
+    "skill_md_bytes": 4660,
+    "skill_md_chars": 4660,
+    "skill_md_est_tokens": 1165,
+    "skill_md_words": 779
+   },
+   {
+    "reference_chars": 6482,
+    "references": 2,
+    "scripts": 1,
+    "skill": "titan-memory",
+    "skill_md_bytes": 5054,
+    "skill_md_chars": 5054,
+    "skill_md_est_tokens": 1264,
+    "skill_md_words": 800
+   },
+   {
+    "reference_chars": 7126,
+    "references": 2,
+    "scripts": 0,
+    "skill": "titan-product",
+    "skill_md_bytes": 5362,
+    "skill_md_chars": 5362,
+    "skill_md_est_tokens": 1340,
+    "skill_md_words": 872
+   },
+   {
+    "reference_chars": 8326,
+    "references": 3,
+    "scripts": 0,
+    "skill": "titan-research",
+    "skill_md_bytes": 5889,
+    "skill_md_chars": 5889,
+    "skill_md_est_tokens": 1472,
+    "skill_md_words": 936
+   },
+   {
+    "reference_chars": 14925,
+    "references": 4,
+    "scripts": 1,
+    "skill": "titan-verify",
+    "skill_md_bytes": 7026,
+    "skill_md_chars": 7026,
+    "skill_md_est_tokens": 1756,
+    "skill_md_words": 1110
+   },
+   {
+    "reference_chars": 8216,
+    "references": 3,
+    "scripts": 1,
+    "skill": "titan-workflow",
+    "skill_md_bytes": 4771,
+    "skill_md_chars": 4753,
+    "skill_md_est_tokens": 1188,
+    "skill_md_words": 743
+   }
+  ],
+  "test_modules": 12
+ },
+ "live_model_requests": 0,
+ "monetary_cost_usd": 0,
+ "note": "est_tokens = characters/4. It is an estimate, not a tokenizer count, not provider-reported tokens and not subscription usage.",
+ "packages": {
+  "agent-plugin": {
+   "build1_exit": 0,
+   "build2_exit": 0,
+   "bytes": 436781,
+   "files": 82,
+   "reproducible": true,
+   "validate1_exit": 0,
+   "validate2_exit": 0
+  },
+  "bot-kit": {
+   "build1_exit": 0,
+   "build2_exit": 0,
+   "bytes": 18668,
+   "files": 11,
+   "reproducible": true,
+   "validate1_exit": 0,
+   "validate2_exit": 0
+  },
+  "marketplace": {
+   "build1_exit": 0,
+   "build2_exit": 0,
+   "bytes": 442511,
+   "files": 88,
+   "reproducible": true,
+   "validate1_exit": 0,
+   "validate2_exit": 0
+  },
+  "native-plugin": {
+   "build1_exit": 0,
+   "build2_exit": 0,
+   "bytes": 439352,
+   "files": 86,
+   "reproducible": true,
+   "validate1_exit": 0,
+   "validate2_exit": 0
+  },
+  "skills": {
+   "build1_exit": 0,
+   "build2_exit": 0,
+   "bytes": 435031,
+   "files": 80,
+   "reproducible": true,
+   "validate1_exit": 0,
+   "validate2_exit": 0
+  }
+ },
+ "scenarios": {
+  "cases": 78,
+  "known_gaps": [
+   {
+    "area": "memory",
+    "case": "conflicting-current-facts",
+    "gap": "Two current entries that contradict each other ('uses SQLite' and 'uses Postgres') are not detected; only duplicates and supersession are checked."
+   },
+   {
+    "area": "product-brief",
+    "case": "conflicting-requirements",
+    "gap": "Contradictory capabilities (for example 'works offline' and 'always shows live data') are not detected; that needs reading comprehension, not structure."
+   },
+   {
+    "area": "product-brief",
+    "case": "unnecessary-scope-expansion",
+    "gap": "Scope growth is only visible through non_goals and priorities; the validator cannot tell that a capability is unrelated to the stated problem."
+   },
+   {
+    "area": "product-brief",
+    "case": "priority-inconsistency-between-acceptance-and-capabilities",
+    "gap": "An acceptance criterion about a capability marked optional is not cross-checked."
+   },
+   {
+    "area": "research",
+    "case": "different-versions-of-one-dependency-across-claims",
+    "gap": "Two claims may state different versions of the same dependency; the validator does not compare claims with each other."
+   },
+   {
+    "area": "research",
+    "case": "contradictory-source-metadata-between-claims",
+    "gap": "The same source cited with different checked dates or versions is not cross-checked."
+   },
+   {
+    "area": "evidence",
+    "case": "stale-results-from-an-earlier-code-version",
+    "gap": "The evidence format records no code version or timestamp, so a pass recorded before later changes cannot be detected as outdated."
+   },
+   {
+    "area": "evidence",
+    "case": "fabricated-but-well-formed-evidence",
+    "gap": "Structure is checked, not truth: a made-up observation with a plausible reference passes validation."
+   },
+   {
+    "area": "evidence",
+    "case": "understated-claim-is-not-an-error",
+    "gap": "A claim weaker than the evidence supports (partial although everything passed) is allowed; it only understates."
+   },
+   {
+    "area": "workflow",
+    "case": "platform-marked-verified-without-a-run",
+    "gap": "The validator warns that 'verified' needs a recorded runtime test but cannot check one exists."
+   }
+  ],
+  "summary": {
+   "acceptance": {
+    "cases": 7,
+    "known_gaps": 0,
+    "ok": 7,
+    "rejected_as_expected": 5
+   },
+   "evidence": {
+    "cases": 21,
+    "known_gaps": 3,
+    "ok": 21,
+    "rejected_as_expected": 16
+   },
+   "memory": {
+    "cases": 13,
+    "known_gaps": 1,
+    "ok": 13,
+    "rejected_as_expected": 10
+   },
+   "product-brief": {
+    "cases": 13,
+    "known_gaps": 3,
+    "ok": 13,
+    "rejected_as_expected": 8
+   },
+   "research": {
+    "cases": 13,
+    "known_gaps": 2,
+    "ok": 13,
+    "rejected_as_expected": 7
+   },
+   "workflow": {
+    "cases": 11,
+    "known_gaps": 1,
+    "ok": 11,
+    "rejected_as_expected": 9
+   }
+  },
+  "unexpected": []
+ },
+ "schema": "groktitan-local-measurements/1",
+ "tests": [
+  {
+   "available": true,
+   "ok": true,
+   "python": "python3.11",
+   "ran": 488,
+   "tail": "OK",
+   "version": "3.11.18"
+  },
+  {
+   "available": true,
+   "ok": true,
+   "python": "python3.12",
+   "ran": 488,
+   "tail": "OK",
+   "version": "3.12.3"
+  },
+  {
+   "available": true,
+   "ok": true,
+   "python": "python3.13",
+   "ran": 488,
+   "tail": "OK",
+   "version": "3.13.18"
+  }
+ ],
+ "validators": {
+  "compatibility_matrix": {
+   "exit": 0
+  },
+  "context_audit": {
+   "exit": 0,
+   "summary": [
+    "RESULT: OK (0 errors, 0 warnings)"
+   ]
+  },
+  "registry": {
+   "exit": 0
+  },
+  "validate_skills_strict_spec": {
+   "exit": 0,
+   "skills_ok": 9
+  }
+ }
+}

@@ -1,0 +1,254 @@
+{
+ "_note": "Synthetic scenarios for a deterministic validator (evidence category C). Not model runs.",
+ "area": "research",
+ "base": {
+  "kind": "research",
+  "question": "Which release of the library supports the runtime?",
+  "claims": [
+   {
+    "claim": "The package manager reports the dependency is compatible with the runtime",
+    "source_type": "official-docs",
+    "source": "https://example.org/docs/compat",
+    "checked": "2026-12-10",
+    "confidence": "high",
+    "version": "4.2"
+   }
+  ]
+ },
+ "cases": [
+  {
+   "name": "baseline-valid",
+   "expect": "valid",
+   "patch": {}
+  },
+  {
+   "name": "conflicting-sources-high-confidence",
+   "expect": "invalid",
+   "contains": [
+    "contradictions"
+   ],
+   "patch": {
+    "claims": [
+     {
+      "claim": "The package manager reports the dependency is compatible with the runtime",
+      "source_type": "official-docs",
+      "source": "https://example.org/docs/compat",
+      "checked": "2026-12-10",
+      "confidence": "high",
+      "version": "4.2",
+      "contradictions": [
+       "The changelog says 4.1 added support, not 4.2"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "conflicting-sources-acknowledged-medium",
+   "expect": "valid",
+   "patch": {
+    "claims": [
+     {
+      "claim": "The package manager reports the dependency is compatible with the runtime",
+      "source_type": "official-docs",
+      "source": "https://example.org/docs/compat",
+      "checked": "2026-12-10",
+      "confidence": "medium",
+      "version": "4.2",
+      "contradictions": [
+       "The changelog says 4.1 added support, not 4.2"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "community-source-alone-high-confidence",
+   "expect": "invalid",
+   "contains": [
+    "community"
+   ],
+   "patch": {
+    "claims": [
+     {
+      "claim": "The package manager reports the dependency is compatible with the runtime",
+      "source_type": "community",
+      "source": "https://example.org/docs/compat",
+      "checked": "2026-12-10",
+      "confidence": "high",
+      "version": "4.2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "missing-version-for-primary-high",
+   "expect": "invalid",
+   "contains": [
+    "version"
+   ],
+   "patch": {
+    "claims": [
+     {
+      "claim": "The package manager reports the dependency is compatible with the runtime",
+      "source_type": "official-docs",
+      "source": "https://example.org/docs/compat",
+      "checked": "2026-12-10",
+      "confidence": "high",
+      "version": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "missing-read-date",
+   "expect": "invalid",
+   "contains": [
+    "checked"
+   ],
+   "patch": {
+    "claims": [
+     {
+      "claim": "The package manager reports the dependency is compatible with the runtime",
+      "source_type": "official-docs",
+      "source": "https://example.org/docs/compat",
+      "checked": null,
+      "confidence": "high",
+      "version": "4.2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "unsupported-api-assumption-high",
+   "expect": "invalid",
+   "contains": [
+    "low confidence"
+   ],
+   "patch": {
+    "claims": [
+     {
+      "claim": "The API exposes a bulk delete endpoint",
+      "source_type": "assumption",
+      "confidence": "high"
+     }
+    ]
+   }
+  },
+  {
+   "name": "unsupported-api-assumption-low",
+   "expect": "valid",
+   "patch": {
+    "claims": [
+     {
+      "claim": "The API exposes a bulk delete endpoint",
+      "source_type": "assumption",
+      "confidence": "low"
+     }
+    ]
+   }
+  },
+  {
+   "name": "missing-documentation-recorded-as-unverified",
+   "expect": "valid",
+   "patch": {
+    "claims": [
+     {
+      "claim": "No documentation found for the retry policy",
+      "source_type": "unverified",
+      "source": "searched the official docs index",
+      "checked": "2026-12-10",
+      "confidence": "low"
+     }
+    ]
+   }
+  },
+  {
+   "name": "unverified-community-claim-high",
+   "expect": "invalid",
+   "contains": [
+    "low confidence"
+   ],
+   "patch": {
+    "claims": [
+     {
+      "claim": "A forum post says the limit is 600 per minute",
+      "source_type": "unverified",
+      "source": "forum thread",
+      "checked": "2026-12-10",
+      "confidence": "high"
+     }
+    ]
+   }
+  },
+  {
+   "name": "claim-without-a-named-source",
+   "expect": "invalid",
+   "contains": [
+    "name the source"
+   ],
+   "patch": {
+    "claims": [
+     {
+      "claim": "The package manager reports the dependency is compatible with the runtime",
+      "source_type": "official-docs",
+      "source": null,
+      "checked": "2026-12-10",
+      "confidence": "high",
+      "version": "4.2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "different-versions-of-one-dependency-across-claims",
+   "expect": "valid",
+   "known_gap": "Two claims may state different versions of the same dependency; the validator does not compare claims with each other.",
+   "patch": {
+    "claims": [
+     {
+      "claim": "The package manager reports the dependency is compatible with the runtime",
+      "source_type": "official-docs",
+      "source": "https://example.org/docs/compat",
+      "checked": "2026-12-10",
+      "confidence": "high",
+      "version": "4.2"
+     },
+     {
+      "claim": "The same library requires runtime 18",
+      "source_type": "official-docs",
+      "source": "https://example.org/docs/compat",
+      "checked": "2026-12-10",
+      "confidence": "high",
+      "version": "3.9"
+     }
+    ]
+   }
+  },
+  {
+   "name": "contradictory-source-metadata-between-claims",
+   "expect": "valid",
+   "known_gap": "The same source cited with different checked dates or versions is not cross-checked.",
+   "patch": {
+    "claims": [
+     {
+      "claim": "The package manager reports the dependency is compatible with the runtime",
+      "source_type": "official-docs",
+      "source": "https://example.org/docs/compat",
+      "checked": "2026-12-10",
+      "confidence": "high",
+      "version": "4.2"
+     },
+     {
+      "claim": "Another statement from the same page",
+      "source_type": "official-docs",
+      "source": "https://example.org/docs/compat",
+      "checked": "2026-11-01",
+      "confidence": "high",
+      "version": "4.2"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -29,6 +29,9 @@ The source of truth for design decisions is `docs/architecture.md` and
   (preview by default), `python3 tools/doctor.py check`. Edit `distribution/compat.json`, then run
   `python3 tools/compat_matrix.py --write` (tests fail if `docs/compatibility-matrix.md` drifts). Never hand-edit
   generated packages; never mark a cell `LIVE_VERIFIED` without evidence.
+- Evaluate: `python3 tools/titan_eval.py integrity|scenarios|context|compaction|claims|register|run-local`. After changing any
+  benchmark file run `integrity --write` and say why. Never touch holdout benchmarks to tune skills. Keep evidence categories
+  A–F distinct (docs/claims-policy.md); never add live or comparative claims without imported E/F evidence.
 - Tests: `python3 -m unittest discover -s tests -v`. Must pass before you finish.
 
 ## Rules

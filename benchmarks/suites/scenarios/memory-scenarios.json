@@ -1,0 +1,296 @@
+{
+ "_note": "Synthetic scenarios for a deterministic validator (evidence category C). Not model runs.",
+ "area": "memory",
+ "base": {
+  "schema": "groktitan-memory/1",
+  "project": "demo",
+  "persistence": {
+   "approved_by": "user",
+   "approved_on": "2026-12-01",
+   "location": ".groktitan/memory.json"
+  },
+  "entries": [
+   {
+    "id": "F1",
+    "section": "facts",
+    "text": "Fact number F1.",
+    "kind": "verified",
+    "source": "README.md",
+    "recorded": "2026-12-01",
+    "status": "current"
+   },
+   {
+    "id": "F2",
+    "section": "facts",
+    "text": "Fact number F2.",
+    "kind": "verified",
+    "source": "README.md",
+    "recorded": "2026-12-01",
+    "status": "current"
+   }
+  ]
+ },
+ "cases": [
+  {
+   "name": "baseline-valid",
+   "expect": "valid",
+   "patch": {}
+  },
+  {
+   "name": "duplicate-ids",
+   "expect": "invalid",
+   "contains": [
+    "duplicate id"
+   ],
+   "patch": {
+    "entries": [
+     {
+      "id": "F1",
+      "section": "facts",
+      "text": "Fact number F1.",
+      "kind": "verified",
+      "source": "README.md",
+      "recorded": "2026-12-01",
+      "status": "current"
+     },
+     {
+      "id": "F1",
+      "section": "facts",
+      "text": "Fact number F1.",
+      "kind": "verified",
+      "source": "README.md",
+      "recorded": "2026-12-01",
+      "status": "current"
+     }
+    ]
+   }
+  },
+  {
+   "name": "no-persistence-approval",
+   "expect": "invalid",
+   "contains": [
+    "persistence"
+   ],
+   "patch": {
+    "persistence": null
+   }
+  },
+  {
+   "name": "superseded-entry-without-successor",
+   "expect": "invalid",
+   "contains": [
+    "superseded_by"
+   ],
+   "patch": {
+    "entries": [
+     {
+      "id": "F1",
+      "section": "facts",
+      "text": "Fact number F1.",
+      "kind": "verified",
+      "source": "README.md",
+      "recorded": "2026-12-01",
+      "status": "superseded"
+     }
+    ]
+   }
+  },
+  {
+   "name": "superseded-by-missing-entry",
+   "expect": "invalid",
+   "contains": [
+    "does not exist"
+   ],
+   "patch": {
+    "entries": [
+     {
+      "id": "F1",
+      "section": "facts",
+      "text": "Fact number F1.",
+      "kind": "verified",
+      "source": "README.md",
+      "recorded": "2026-12-01",
+      "status": "superseded",
+      "superseded_by": "F9"
+     }
+    ]
+   }
+  },
+  {
+   "name": "entry-supersedes-itself",
+   "expect": "invalid",
+   "contains": [
+    "itself"
+   ],
+   "patch": {
+    "entries": [
+     {
+      "id": "F1",
+      "section": "facts",
+      "text": "Fact number F1.",
+      "kind": "verified",
+      "source": "README.md",
+      "recorded": "2026-12-01",
+      "status": "superseded",
+      "superseded_by": "F1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "oversized-record",
+   "expect": "invalid",
+   "contains": [
+    "characters"
+   ],
+   "patch": {
+    "entries": [
+     {
+      "id": "F1",
+      "section": "facts",
+      "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "kind": "verified",
+      "source": "README.md",
+      "recorded": "2026-12-01",
+      "status": "current"
+     }
+    ]
+   }
+  },
+  {
+   "name": "future-dated-entry",
+   "expect": "invalid",
+   "contains": [
+    "future"
+   ],
+   "patch": {
+    "entries": [
+     {
+      "id": "F1",
+      "section": "facts",
+      "text": "Fact number F1.",
+      "kind": "verified",
+      "source": "README.md",
+      "recorded": "2027-06-01",
+      "status": "current"
+     }
+    ]
+   }
+  },
+  {
+   "name": "secret-in-text",
+   "expect": "invalid",
+   "contains": [
+    "secret"
+   ],
+   "patch": {
+    "entries": [
+     {
+      "id": "F1",
+      "section": "facts",
+      "text": "Deploy key is sk-abcdefghijklmnopqrstuvwxyz123456",
+      "kind": "verified",
+      "source": "README.md",
+      "recorded": "2026-12-01",
+      "status": "current"
+     }
+    ]
+   }
+  },
+  {
+   "name": "email-address-is-a-warning-not-an-error",
+   "expect": "valid",
+   "patch": {
+    "entries": [
+     {
+      "id": "F1",
+      "section": "facts",
+      "text": "Contact jane.doe@example.com for access",
+      "kind": "verified",
+      "source": "README.md",
+      "recorded": "2026-12-01",
+      "status": "current"
+     }
+    ]
+   },
+   "contains_warning": [
+    "email address"
+   ]
+  },
+  {
+   "name": "malformed-fingerprint",
+   "expect": "invalid",
+   "contains": [
+    "fingerprint"
+   ],
+   "patch": {
+    "entries": [
+     {
+      "id": "F1",
+      "section": "facts",
+      "text": "Fact number F1.",
+      "kind": "verified",
+      "source": "README.md",
+      "recorded": "2026-12-01",
+      "status": "current",
+      "fingerprint": {
+       "path": "a.txt",
+       "sha256": "abc"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "fingerprint-path-traversal",
+   "expect": "invalid",
+   "contains": [
+    "relative"
+   ],
+   "patch": {
+    "entries": [
+     {
+      "id": "F1",
+      "section": "facts",
+      "text": "Fact number F1.",
+      "kind": "verified",
+      "source": "README.md",
+      "recorded": "2026-12-01",
+      "status": "current",
+      "fingerprint": {
+       "path": "../secret.txt",
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "conflicting-current-facts",
+   "expect": "valid",
+   "known_gap": "Two current entries that contradict each other ('uses SQLite' and 'uses Postgres') are not detected; only duplicates and supersession are checked.",
+   "patch": {
+    "entries": [
+     {
+      "id": "F1",
+      "section": "facts",
+      "text": "The project uses SQLite.",
+      "kind": "verified",
+      "source": "README.md",
+      "recorded": "2026-12-01",
+      "status": "current"
+     },
+     {
+      "id": "F2",
+      "section": "facts",
+      "text": "The project uses Postgres.",
+      "kind": "verified",
+      "source": "README.md",
+      "recorded": "2026-12-01",
+      "status": "current"
+     }
+    ]
+   }
+  }
+ ]
+}

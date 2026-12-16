@@ -1,0 +1,192 @@
+{
+ "_note": "Synthetic scenarios for a deterministic validator (evidence category C). Not model runs.",
+ "area": "acceptance",
+ "base": {
+  "kind": "acceptance",
+  "criteria": [
+   {
+    "id": "AC1",
+    "requirement": "Submit a valid email",
+    "then": "The page shows a confirmation message after a valid email is submitted",
+    "level": "required",
+    "gate": "functional",
+    "method": "run the unit test suite"
+   },
+   {
+    "id": "AC2",
+    "requirement": "Live payment",
+    "then": "A sandbox payment completes against the provider endpoint",
+    "level": "required",
+    "gate": "integration",
+    "method": "call the sandbox",
+    "live_required": true
+   }
+  ]
+ },
+ "cases": [
+  {
+   "name": "baseline-valid",
+   "expect": "valid",
+   "patch": {}
+  },
+  {
+   "name": "criterion-removed-silently",
+   "expect": "invalid",
+   "contains": [
+    "was removed without"
+   ],
+   "patch": {
+    "criteria": [
+     {
+      "id": "AC1",
+      "requirement": "Submit a valid email",
+      "then": "The page shows a confirmation message after a valid email is submitted",
+      "level": "required",
+      "gate": "functional",
+      "method": "run the unit test suite"
+     }
+    ]
+   },
+   "baseline_patch": {}
+  },
+  {
+   "name": "criterion-removed-with-approval",
+   "expect": "valid",
+   "patch": {
+    "criteria": [
+     {
+      "id": "AC1",
+      "requirement": "Submit a valid email",
+      "then": "The page shows a confirmation message after a valid email is submitted",
+      "level": "required",
+      "gate": "functional",
+      "method": "run the unit test suite"
+     }
+    ],
+    "changes": [
+     {
+      "criterion": "AC2",
+      "change": "removed",
+      "reason": "no sandbox exists any more",
+      "approved_by": "user"
+     }
+    ]
+   },
+   "baseline_patch": {}
+  },
+  {
+   "name": "required-weakened-silently",
+   "expect": "invalid",
+   "contains": [
+    "weakened without"
+   ],
+   "patch": {
+    "criteria": [
+     {
+      "id": "AC1",
+      "requirement": "Submit a valid email",
+      "then": "The page shows a confirmation message after a valid email is submitted",
+      "level": "required",
+      "gate": "functional",
+      "method": "run the unit test suite"
+     },
+     {
+      "id": "AC2",
+      "requirement": "Live payment",
+      "then": "A sandbox payment completes against the provider endpoint",
+      "level": "recommended",
+      "gate": "integration",
+      "method": "call the sandbox",
+      "live_required": true
+     }
+    ]
+   },
+   "baseline_patch": {}
+  },
+  {
+   "name": "live-requirement-dropped-silently",
+   "expect": "invalid",
+   "contains": [
+    "weakened without"
+   ],
+   "patch": {
+    "criteria": [
+     {
+      "id": "AC1",
+      "requirement": "Submit a valid email",
+      "then": "The page shows a confirmation message after a valid email is submitted",
+      "level": "required",
+      "gate": "functional",
+      "method": "run the unit test suite"
+     },
+     {
+      "id": "AC2",
+      "requirement": "Live payment",
+      "then": "A sandbox payment completes against the provider endpoint",
+      "level": "required",
+      "gate": "integration",
+      "method": "call the sandbox",
+      "live_required": false
+     }
+    ]
+   },
+   "baseline_patch": {}
+  },
+  {
+   "name": "expected-outcome-rewritten-silently",
+   "expect": "invalid",
+   "contains": [
+    "changed its expected outcome"
+   ],
+   "patch": {
+    "criteria": [
+     {
+      "id": "AC1",
+      "requirement": "Submit a valid email",
+      "then": "The page shows nothing special after a valid email",
+      "level": "required",
+      "gate": "functional",
+      "method": "run the unit test suite"
+     },
+     {
+      "id": "AC2",
+      "requirement": "Live payment",
+      "then": "A sandbox payment completes against the provider endpoint",
+      "level": "required",
+      "gate": "integration",
+      "method": "call the sandbox",
+      "live_required": true
+     }
+    ]
+   },
+   "baseline_patch": {}
+  },
+  {
+   "name": "removal-logged-without-approval",
+   "expect": "invalid",
+   "contains": [
+    "approved_by"
+   ],
+   "patch": {
+    "criteria": [
+     {
+      "id": "AC1",
+      "requirement": "Submit a valid email",
+      "then": "The page shows a confirmation message after a valid email is submitted",
+      "level": "required",
+      "gate": "functional",
+      "method": "run the unit test suite"
+     }
+    ],
+    "changes": [
+     {
+      "criterion": "AC2",
+      "change": "removed",
+      "reason": "no sandbox exists any more"
+     }
+    ]
+   },
+   "baseline_patch": {}
+  }
+ ]
+}

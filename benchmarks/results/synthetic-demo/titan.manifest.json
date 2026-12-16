@@ -1,0 +1,25 @@
+{
+ "schema": "groktitan-experiment/1",
+ "experiment_id": "demo-titan",
+ "benchmark_id": "eng-b-bugfix-billing",
+ "benchmark_version": "1",
+ "arm": "titan",
+ "evidence_category": "C",
+ "synthetic": true,
+ "provenance": "synthetic",
+ "fixture_sha256": "ab94ec319d9f7574e41c10b15b3fdfeb39cf322877ec00d5b269c15c853c7b7a",
+ "prompt_sha256": "721967fb7fd9f346d20833536b34a1c1a903dbdb2f6842f4a4614f9b3a802491",
+ "model": "synthetic-model-a",
+ "host_surface": "synthetic",
+ "runtime_version": "synthetic-1",
+ "groktitan_version": "0.6.0-draft",
+ "profile": "balanced",
+ "measurement_availability": {
+  "tests_passed": "available",
+  "output_chars": "available",
+  "provider_tokens": "unavailable"
+ },
+ "limitations": [
+  "INVENTED numbers to exercise the analysis tool. Not Grok results."
+ ]
+}

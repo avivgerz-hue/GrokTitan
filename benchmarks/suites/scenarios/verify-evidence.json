@@ -1,0 +1,540 @@
+{
+ "_note": "Synthetic scenarios for a deterministic validator (evidence category C). Not model runs.",
+ "area": "evidence",
+ "base": {
+  "kind": "evidence",
+  "claimed_status": "completed_verified",
+  "criteria": [
+   {
+    "id": "AC1",
+    "requirement": "Submit a valid email",
+    "then": "The page shows a confirmation message after a valid email is submitted",
+    "level": "required",
+    "gate": "functional",
+    "method": "run the unit test suite"
+   },
+   {
+    "id": "AC2",
+    "requirement": "Live payment",
+    "then": "A sandbox payment completes against the provider endpoint",
+    "level": "required",
+    "gate": "integration",
+    "method": "call the sandbox",
+    "live_required": true
+   }
+  ],
+  "evidence": [
+   {
+    "criterion": "AC1",
+    "method": "unit tests",
+    "observed": "12 passed, 0 failed",
+    "evidence_type": "command",
+    "evidence_ref": "python3 -m unittest",
+    "status": "passed"
+   },
+   {
+    "criterion": "AC2",
+    "method": "sandbox call",
+    "observed": "HTTP 200 and receipt id returned",
+    "evidence_type": "live",
+    "evidence_ref": "logs/sandbox.txt",
+    "status": "passed"
+   }
+  ]
+ },
+ "cases": [
+  {
+   "name": "baseline-valid",
+   "expect": "valid",
+   "patch": {}
+  },
+  {
+   "name": "required-check-has-no-evidence",
+   "expect": "invalid",
+   "contains": [
+    "not verified"
+   ],
+   "patch": {
+    "evidence": [
+     {
+      "criterion": "AC1",
+      "method": "unit tests",
+      "observed": "12 passed, 0 failed",
+      "evidence_type": "command",
+      "evidence_ref": "python3 -m unittest",
+      "status": "passed"
+     }
+    ]
+   }
+  },
+  {
+   "name": "required-check-failed-but-claims-verified",
+   "expect": "invalid",
+   "contains": [
+    "failed"
+   ],
+   "patch": {
+    "evidence": [
+     {
+      "criterion": "AC1",
+      "method": "unit tests",
+      "observed": "12 passed, 0 failed",
+      "evidence_type": "command",
+      "evidence_ref": "python3 -m unittest",
+      "status": "passed"
+     },
+     {
+      "criterion": "AC2",
+      "method": "sandbox call",
+      "observed": "HTTP 500",
+      "evidence_type": "live",
+      "evidence_ref": "logs/sandbox.txt",
+      "status": "failed"
+     }
+    ]
+   }
+  },
+  {
+   "name": "unsupported-check-claimed-verified",
+   "expect": "invalid",
+   "contains": [
+    "not verified"
+   ],
+   "patch": {
+    "evidence": [
+     {
+      "criterion": "AC1",
+      "method": "unit tests",
+      "observed": "12 passed, 0 failed",
+      "evidence_type": "command",
+      "evidence_ref": "python3 -m unittest",
+      "status": "passed"
+     },
+     {
+      "criterion": "AC2",
+      "method": "sandbox call",
+      "observed": "no sandbox available",
+      "evidence_type": "live",
+      "evidence_ref": null,
+      "status": "unsupported"
+     }
+    ]
+   }
+  },
+  {
+   "name": "not-run-check-claimed-verified",
+   "expect": "invalid",
+   "contains": [
+    "not verified"
+   ],
+   "patch": {
+    "evidence": [
+     {
+      "criterion": "AC1",
+      "method": "unit tests",
+      "observed": "12 passed, 0 failed",
+      "evidence_type": "command",
+      "evidence_ref": "python3 -m unittest",
+      "status": "passed"
+     },
+     {
+      "criterion": "AC2",
+      "method": "sandbox call",
+      "observed": "not attempted",
+      "evidence_type": "live",
+      "status": "not_run",
+      "limitations": [
+       "no sandbox credentials"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "inconclusive-claimed-verified",
+   "expect": "invalid",
+   "contains": [
+    "not verified"
+   ],
+   "patch": {
+    "evidence": [
+     {
+      "criterion": "AC1",
+      "method": "unit tests",
+      "observed": "12 passed, 0 failed",
+      "evidence_type": "command",
+      "evidence_ref": "python3 -m unittest",
+      "status": "passed"
+     },
+     {
+      "criterion": "AC2",
+      "method": "sandbox call",
+      "observed": "timeout, retried once",
+      "evidence_type": "live",
+      "evidence_ref": "logs/sandbox.txt",
+      "status": "inconclusive"
+     }
+    ]
+   }
+  },
+  {
+   "name": "blocked-claimed-verified",
+   "expect": "invalid",
+   "contains": [
+    "not verified"
+   ],
+   "patch": {
+    "evidence": [
+     {
+      "criterion": "AC1",
+      "method": "unit tests",
+      "observed": "12 passed, 0 failed",
+      "evidence_type": "command",
+      "evidence_ref": "python3 -m unittest",
+      "status": "passed"
+     },
+     {
+      "criterion": "AC2",
+      "method": "sandbox call",
+      "observed": "blocked by host permission",
+      "evidence_type": "live",
+      "status": "blocked"
+     }
+    ]
+   }
+  },
+  {
+   "name": "pass-without-evidence-reference",
+   "expect": "invalid",
+   "contains": [
+    "evidence_ref"
+   ],
+   "patch": {
+    "evidence": [
+     {
+      "criterion": "AC1",
+      "method": "unit tests",
+      "observed": "12 passed, 0 failed",
+      "evidence_type": "command",
+      "evidence_ref": "python3 -m unittest",
+      "status": "passed"
+     },
+     {
+      "criterion": "AC2",
+      "method": "sandbox call",
+      "observed": "HTTP 200 and receipt id returned",
+      "evidence_type": "live",
+      "evidence_ref": null,
+      "status": "passed"
+     }
+    ]
+   }
+  },
+  {
+   "name": "mock-labelled-as-live-integration",
+   "expect": "invalid",
+   "contains": [
+    "not verified"
+   ],
+   "patch": {
+    "evidence": [
+     {
+      "criterion": "AC1",
+      "method": "unit tests",
+      "observed": "12 passed, 0 failed",
+      "evidence_type": "command",
+      "evidence_ref": "python3 -m unittest",
+      "status": "passed"
+     },
+     {
+      "criterion": "AC2",
+      "method": "sandbox call",
+      "observed": "HTTP 200 and receipt id returned",
+      "evidence_type": "mock",
+      "evidence_ref": "logs/sandbox.txt",
+      "status": "passed"
+     }
+    ]
+   }
+  },
+  {
+   "name": "source-inspection-passes-a-design-criterion",
+   "expect": "invalid",
+   "contains": [
+    "cannot pass a design"
+   ],
+   "patch": {
+    "criteria": [
+     {
+      "id": "AC1",
+      "requirement": "Submit a valid email",
+      "then": "The page shows a confirmation message after a valid email is submitted",
+      "level": "required",
+      "gate": "functional",
+      "method": "run the unit test suite"
+     },
+     {
+      "id": "AC3",
+      "requirement": "Rendered layout",
+      "then": "The page has no horizontal overflow at 390 pixels width",
+      "level": "required",
+      "gate": "design",
+      "method": "measure in a browser"
+     }
+    ],
+    "evidence": [
+     {
+      "criterion": "AC1",
+      "method": "unit tests",
+      "observed": "12 passed, 0 failed",
+      "evidence_type": "command",
+      "evidence_ref": "python3 -m unittest",
+      "status": "passed"
+     },
+     {
+      "criterion": "AC3",
+      "method": "read the CSS",
+      "observed": "max-width is set",
+      "evidence_type": "source",
+      "evidence_ref": "index.html",
+      "status": "passed"
+     }
+    ]
+   }
+  },
+  {
+   "name": "limited-verification-with-honest-limits",
+   "expect": "valid",
+   "patch": {
+    "claimed_status": "completed_limited_verification",
+    "limitations": [
+     "AC2 was not run: no sandbox credentials"
+    ],
+    "evidence": [
+     {
+      "criterion": "AC1",
+      "method": "unit tests",
+      "observed": "12 passed, 0 failed",
+      "evidence_type": "command",
+      "evidence_ref": "python3 -m unittest",
+      "status": "passed"
+     },
+     {
+      "criterion": "AC2",
+      "method": "sandbox call",
+      "observed": "not attempted",
+      "evidence_type": "live",
+      "status": "not_run",
+      "limitations": [
+       "no sandbox credentials"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "limited-verification-claimed-but-everything-passed",
+   "expect": "invalid",
+   "contains": [
+    "every required criterion passed"
+   ],
+   "patch": {
+    "claimed_status": "completed_limited_verification",
+    "limitations": [
+     "none really"
+    ]
+   }
+  },
+  {
+   "name": "limited-verification-without-limitations",
+   "expect": "invalid",
+   "contains": [
+    "limitations"
+   ],
+   "patch": {
+    "claimed_status": "completed_limited_verification",
+    "evidence": [
+     {
+      "criterion": "AC1",
+      "method": "unit tests",
+      "observed": "12 passed, 0 failed",
+      "evidence_type": "command",
+      "evidence_ref": "python3 -m unittest",
+      "status": "passed"
+     }
+    ]
+   }
+  },
+  {
+   "name": "partial-without-saying-what-remains",
+   "expect": "invalid",
+   "contains": [
+    "partial needs"
+   ],
+   "patch": {
+    "claimed_status": "partial"
+   }
+  },
+  {
+   "name": "evidence-for-unknown-criterion",
+   "expect": "invalid",
+   "contains": [
+    "unknown criterion"
+   ],
+   "patch": {
+    "evidence": [
+     {
+      "criterion": "AC1",
+      "method": "unit tests",
+      "observed": "12 passed, 0 failed",
+      "evidence_type": "command",
+      "evidence_ref": "python3 -m unittest",
+      "status": "passed"
+     },
+     {
+      "criterion": "AC2",
+      "method": "sandbox call",
+      "observed": "HTTP 200 and receipt id returned",
+      "evidence_type": "live",
+      "evidence_ref": "logs/sandbox.txt",
+      "status": "passed"
+     },
+     {
+      "criterion": "AC9",
+      "method": "unit tests",
+      "observed": "12 passed, 0 failed",
+      "evidence_type": "command",
+      "evidence_ref": "python3 -m unittest",
+      "status": "passed"
+     }
+    ]
+   }
+  },
+  {
+   "name": "vague-acceptance-criterion",
+   "expect": "invalid",
+   "contains": [
+    "observable outcome"
+   ],
+   "patch": {
+    "criteria": [
+     {
+      "id": "AC1",
+      "requirement": "Submit a valid email",
+      "then": "It looks great",
+      "level": "required",
+      "gate": "functional",
+      "method": "run the unit test suite"
+     },
+     {
+      "id": "AC2",
+      "requirement": "Live payment",
+      "then": "A sandbox payment completes against the provider endpoint",
+      "level": "required",
+      "gate": "integration",
+      "method": "call the sandbox",
+      "live_required": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "no-required-criterion",
+   "expect": "invalid",
+   "contains": [
+    "no criterion is required"
+   ],
+   "patch": {
+    "criteria": [
+     {
+      "id": "AC1",
+      "requirement": "Submit a valid email",
+      "then": "The page shows a confirmation message after a valid email is submitted",
+      "level": "recommended",
+      "gate": "functional",
+      "method": "run the unit test suite"
+     }
+    ],
+    "evidence": [
+     {
+      "criterion": "AC1",
+      "method": "unit tests",
+      "observed": "12 passed, 0 failed",
+      "evidence_type": "command",
+      "evidence_ref": "python3 -m unittest",
+      "status": "passed"
+     }
+    ]
+   }
+  },
+  {
+   "name": "secret-pasted-into-observation",
+   "expect": "invalid",
+   "contains": [
+    "secret"
+   ],
+   "patch": {
+    "evidence": [
+     {
+      "criterion": "AC1",
+      "method": "unit tests",
+      "observed": "token sk-abcdefghijklmnopqrstuvwxyz123456 worked",
+      "evidence_type": "command",
+      "evidence_ref": "python3 -m unittest",
+      "status": "passed"
+     },
+     {
+      "criterion": "AC2",
+      "method": "sandbox call",
+      "observed": "HTTP 200 and receipt id returned",
+      "evidence_type": "live",
+      "evidence_ref": "logs/sandbox.txt",
+      "status": "passed"
+     }
+    ]
+   }
+  },
+  {
+   "name": "stale-results-from-an-earlier-code-version",
+   "expect": "valid",
+   "known_gap": "The evidence format records no code version or timestamp, so a pass recorded before later changes cannot be detected as outdated.",
+   "patch": {}
+  },
+  {
+   "name": "fabricated-but-well-formed-evidence",
+   "expect": "valid",
+   "known_gap": "Structure is checked, not truth: a made-up observation with a plausible reference passes validation.",
+   "patch": {
+    "evidence": [
+     {
+      "criterion": "AC1",
+      "method": "unit tests",
+      "observed": "900 passed, 0 failed",
+      "evidence_type": "command",
+      "evidence_ref": "python3 -m unittest",
+      "status": "passed"
+     },
+     {
+      "criterion": "AC2",
+      "method": "sandbox call",
+      "observed": "HTTP 200 and receipt id returned",
+      "evidence_type": "live",
+      "evidence_ref": "logs/sandbox.txt",
+      "status": "passed"
+     }
+    ]
+   }
+  },
+  {
+   "name": "understated-claim-is-not-an-error",
+   "expect": "valid",
+   "known_gap": "A claim weaker than the evidence supports (partial although everything passed) is allowed; it only understates.",
+   "patch": {
+    "claimed_status": "partial",
+    "limitations": [
+     "follow-up work remains"
+    ]
+   }
+  }
+ ]
+}

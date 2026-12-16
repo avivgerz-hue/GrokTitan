@@ -2,7 +2,7 @@
 
 Last reviewed: 2026-12-16. Full research: [docs/research/compatibility-matrix.md](docs/research/compatibility-matrix.md).
 
-**Runtime verification:** none yet. "Documented" means the official Grok docs describe
+**Runtime verification:** none yet (Milestone 07 ran no live requests; all smoke tests S1–S10 are NOT RUN). "Documented" means the official Grok docs describe
 the behaviour; GrokTitan has not yet observed it.
 
 | Surface | GrokTitan status | Basis |

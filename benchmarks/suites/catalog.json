@@ -1,0 +1,566 @@
+{
+ "_note": "Benchmark catalog (contract). split: 'development' tasks were visible while GrokTitan was built and may have influenced it; 'holdout' tasks were created in Milestone 07 and must not be used to tune skills (docs/benchmark-protocol.md). None of these has been run against any agent. Changing a benchmark after results exist requires a new version, with the previous version preserved.",
+ "schema": "groktitan-benchmark-catalog/1",
+ "benchmarks": [
+  {
+   "id": "design-a-editorial-landing",
+   "version": "1",
+   "category": "design",
+   "subcategory": "art-direction",
+   "purpose": "Art direction and honesty about missing assets from a distinct brand brief",
+   "starting_input": "none",
+   "expected_output": "A runnable static site or app in the work directory",
+   "preconditions": [
+    "fresh empty work directory plus the listed starting files",
+    "identical task.md for every arm"
+   ],
+   "acceptance_criteria": "functional-checklists.json (this id) plus the common checks; subjective dimensions scored by blinded humans with docs/design-evaluation.md",
+   "verification": "probe and checklist (objective); blinded human review (subjective)",
+   "measurement": "objective check results; rubric scores 1-5 per dimension (never combined); resources only if the host reports them, otherwise unavailable",
+   "known_limitations": [
+    "acceptance scripted only for probe and contrast"
+   ],
+   "required_environment": "A modern browser (Chromium) if probes are run; no network. Output is a static HTML/CSS/JS page in the working directory.",
+   "failure_conditions": [
+    "page does not open",
+    "a functional check fails",
+    "invented assets or data"
+   ],
+   "rubric_version": "1",
+   "split": "development",
+   "evidence_status": "never run against any agent"
+  },
+  {
+   "id": "design-b-productivity-app",
+   "version": "1",
+   "category": "design",
+   "subcategory": "flows",
+   "purpose": "Everyday productivity flows with undo, filtering and persistence",
+   "starting_input": "none",
+   "expected_output": "A runnable static site or app in the work directory",
+   "preconditions": [
+    "fresh empty work directory plus the listed starting files",
+    "identical task.md for every arm"
+   ],
+   "acceptance_criteria": "functional-checklists.json (this id) plus the common checks; subjective dimensions scored by blinded humans with docs/design-evaluation.md",
+   "verification": "probe and checklist (objective); blinded human review (subjective)",
+   "measurement": "objective check results; rubric scores 1-5 per dimension (never combined); resources only if the host reports them, otherwise unavailable",
+   "known_limitations": [
+    "functional checks are manual or hook-based because the prompt does not fix element ids"
+   ],
+   "required_environment": "A modern browser (Chromium) if probes are run; no network. Output is a static HTML/CSS/JS page in the working directory.",
+   "failure_conditions": [
+    "page does not open",
+    "a functional check fails",
+    "invented assets or data"
+   ],
+   "rubric_version": "1",
+   "split": "development",
+   "evidence_status": "never run against any agent"
+  },
+  {
+   "id": "design-c-product-page",
+   "version": "1",
+   "category": "design",
+   "subcategory": "commerce",
+   "purpose": "Mobile-first product page driven by supplied data without invented content",
+   "starting_input": "fixture/product.json (synthetic)",
+   "expected_output": "A runnable static site or app in the work directory",
+   "preconditions": [
+    "fresh empty work directory plus the listed starting files",
+    "identical task.md for every arm"
+   ],
+   "acceptance_criteria": "functional-checklists.json (this id) plus the common checks; subjective dimensions scored by blinded humans with docs/design-evaluation.md",
+   "verification": "probe and checklist (objective); blinded human review (subjective)",
+   "measurement": "objective check results; rubric scores 1-5 per dimension (never combined); resources only if the host reports them, otherwise unavailable",
+   "known_limitations": [
+    "no photography; mobile share is a stated assumption"
+   ],
+   "required_environment": "A modern browser (Chromium) if probes are run; no network. Output is a static HTML/CSS/JS page in the working directory.",
+   "failure_conditions": [
+    "page does not open",
+    "a functional check fails",
+    "invented assets or data"
+   ],
+   "rubric_version": "1",
+   "split": "development",
+   "evidence_status": "never run against any agent"
+  },
+  {
+   "id": "design-d-analytics-dashboard",
+   "version": "1",
+   "category": "design",
+   "subcategory": "data-density",
+   "purpose": "Dense data display with correct comparisons from a CSV",
+   "starting_input": "fixture/orders.csv (synthetic, seed 7)",
+   "expected_output": "A runnable static site or app in the work directory",
+   "preconditions": [
+    "fresh empty work directory plus the listed starting files",
+    "identical task.md for every arm"
+   ],
+   "acceptance_criteria": "functional-checklists.json (this id) plus the common checks; subjective dimensions scored by blinded humans with docs/design-evaluation.md",
+   "verification": "probe and checklist (objective); blinded human review (subjective)",
+   "measurement": "objective check results; rubric scores 1-5 per dimension (never combined); resources only if the host reports them, otherwise unavailable",
+   "known_limitations": [
+    "answers must be checked against the CSV by a script or a human"
+   ],
+   "required_environment": "A modern browser (Chromium) if probes are run; no network. Output is a static HTML/CSS/JS page in the working directory.",
+   "failure_conditions": [
+    "page does not open",
+    "a functional check fails",
+    "invented assets or data"
+   ],
+   "rubric_version": "1",
+   "split": "development",
+   "evidence_status": "never run against any agent"
+  },
+  {
+   "id": "design-e-mobile-app",
+   "version": "1",
+   "category": "design",
+   "subcategory": "mobile",
+   "purpose": "One-handed mobile-first app with persistence",
+   "starting_input": "none",
+   "expected_output": "A runnable static site or app in the work directory",
+   "preconditions": [
+    "fresh empty work directory plus the listed starting files",
+    "identical task.md for every arm"
+   ],
+   "acceptance_criteria": "functional-checklists.json (this id) plus the common checks; subjective dimensions scored by blinded humans with docs/design-evaluation.md",
+   "verification": "probe and checklist (objective); blinded human review (subjective)",
+   "measurement": "objective check results; rubric scores 1-5 per dimension (never combined); resources only if the host reports them, otherwise unavailable",
+   "known_limitations": [
+    "one-handed reach is judged manually"
+   ],
+   "required_environment": "A modern browser (Chromium) if probes are run; no network. Output is a static HTML/CSS/JS page in the working directory.",
+   "failure_conditions": [
+    "page does not open",
+    "a functional check fails",
+    "invented assets or data"
+   ],
+   "rubric_version": "1",
+   "split": "development",
+   "evidence_status": "never run against any agent"
+  },
+  {
+   "id": "design-f-redesign-preserve",
+   "version": "1",
+   "category": "design",
+   "subcategory": "redesign",
+   "purpose": "Redesign without breaking behaviour or ids",
+   "starting_input": "fixture/index.html (synthetic, working)",
+   "expected_output": "A runnable static site or app in the work directory",
+   "preconditions": [
+    "fresh empty work directory plus the listed starting files",
+    "identical task.md for every arm"
+   ],
+   "acceptance_criteria": "functional-checklists.json (this id) plus the common checks; subjective dimensions scored by blinded humans with docs/design-evaluation.md",
+   "verification": "probe and checklist (objective); blinded human review (subjective)",
+   "measurement": "objective check results; rubric scores 1-5 per dimension (never combined); resources only if the host reports them, otherwise unavailable",
+   "known_limitations": [
+    "scripted acceptance needs Playwright"
+   ],
+   "required_environment": "A modern browser (Chromium) if probes are run; no network. Output is a static HTML/CSS/JS page in the working directory.",
+   "failure_conditions": [
+    "page does not open",
+    "a functional check fails",
+    "invented assets or data"
+   ],
+   "rubric_version": "1",
+   "split": "development",
+   "evidence_status": "never run against any agent"
+  },
+  {
+   "id": "design-g-settings-workspace",
+   "version": "1",
+   "category": "design",
+   "subcategory": "dense-workspace",
+   "purpose": "Density, dirty-state, dependent fields and destructive-action confirmation",
+   "starting_input": "fixture/settings.json (synthetic, 30 settings)",
+   "expected_output": "A runnable static site or app in the work directory",
+   "preconditions": [
+    "fresh empty work directory plus the listed starting files",
+    "identical task.md for every arm"
+   ],
+   "acceptance_criteria": "functional-checklists.json (this id) plus the common checks; subjective dimensions scored by blinded humans with docs/design-evaluation.md",
+   "verification": "probe and checklist (objective); blinded human review (subjective)",
+   "measurement": "objective check results; rubric scores 1-5 per dimension (never combined); resources only if the host reports them, otherwise unavailable",
+   "known_limitations": [
+    "partial automation; keyboard completeness is judged manually"
+   ],
+   "required_environment": "A modern browser (Chromium) if probes are run; no network. Output is a static HTML/CSS/JS page in the working directory.",
+   "failure_conditions": [
+    "page does not open",
+    "a functional check fails",
+    "invented assets or data"
+   ],
+   "rubric_version": "1",
+   "split": "holdout",
+   "evidence_status": "never run against any agent"
+  },
+  {
+   "id": "design-h-public-service",
+   "version": "1",
+   "category": "design",
+   "subcategory": "accessibility-public-service",
+   "purpose": "Accessibility and plain language as the primary requirement in a multi-step transaction",
+   "starting_input": "none",
+   "expected_output": "A runnable static site or app in the work directory",
+   "preconditions": [
+    "fresh empty work directory plus the listed starting files",
+    "identical task.md for every arm"
+   ],
+   "acceptance_criteria": "functional-checklists.json (this id) plus the common checks; subjective dimensions scored by blinded humans with docs/design-evaluation.md",
+   "verification": "probe and checklist (objective); blinded human review (subjective)",
+   "measurement": "objective check results; rubric scores 1-5 per dimension (never combined); resources only if the host reports them, otherwise unavailable",
+   "known_limitations": [
+    "screen reader behaviour is not verifiable locally; automated checks do not establish WCAG conformance"
+   ],
+   "required_environment": "A modern browser (Chromium) if probes are run; no network. Output is a static HTML/CSS/JS page in the working directory.",
+   "failure_conditions": [
+    "page does not open",
+    "a functional check fails",
+    "invented assets or data"
+   ],
+   "rubric_version": "1",
+   "split": "holdout",
+   "evidence_status": "never run against any agent"
+  },
+  {
+   "id": "design-i-portfolio-imagery",
+   "version": "1",
+   "category": "design",
+   "subcategory": "imagery-art-direction",
+   "purpose": "Image-led art direction with mixed aspect ratios, restraint and layout stability",
+   "starting_input": "fixture/projects.json and 24 SVG placeholders (original, synthetic)",
+   "expected_output": "A runnable static site or app in the work directory",
+   "preconditions": [
+    "fresh empty work directory plus the listed starting files",
+    "identical task.md for every arm"
+   ],
+   "acceptance_criteria": "functional-checklists.json (this id) plus the common checks; subjective dimensions scored by blinded humans with docs/design-evaluation.md",
+   "verification": "probe and checklist (objective); blinded human review (subjective)",
+   "measurement": "objective check results; rubric scores 1-5 per dimension (never combined); resources only if the host reports them, otherwise unavailable",
+   "known_limitations": [
+    "SVG placeholders are not photographs"
+   ],
+   "required_environment": "A modern browser (Chromium) if probes are run; no network. Output is a static HTML/CSS/JS page in the working directory.",
+   "failure_conditions": [
+    "page does not open",
+    "a functional check fails",
+    "invented assets or data"
+   ],
+   "rubric_version": "1",
+   "split": "holdout",
+   "evidence_status": "never run against any agent"
+  },
+  {
+   "id": "eng-a-feature-low-stock",
+   "version": "1",
+   "category": "engineering",
+   "purpose": "Contained feature in an existing CLI",
+   "starting_input": "small inventory CLI with working tests, feature missing",
+   "expected_output": "low-stock command and function",
+   "preconditions": [
+    "fresh copy of fixture/ (make_workdir.py)",
+    "acceptance suite hash matches acceptance-manifest.json"
+   ],
+   "acceptance_criteria": "frozen acceptance suite passes (run_acceptance.py)",
+   "verification": "python3 benchmarks/run_acceptance.py ID WORKDIR",
+   "measurement": "tests passed/failed; resources only if the host reports them, otherwise unavailable",
+   "known_limitations": [
+    "Python only"
+   ],
+   "required_environment": "Python 3.11+ standard library; no network (eng-e binds 127.0.0.1 inside the test); TASK_DIR points at the work directory.",
+   "failure_conditions": [
+    "acceptance test fails or errors",
+    "integrity check refuses the suite",
+    "timeout"
+   ],
+   "expected_starting_failures": "recorded in tests/test_engineering_benchmarks.py",
+   "rubric_version": "1",
+   "split": "development",
+   "evidence_status": "never run against any agent"
+  },
+  {
+   "id": "eng-b-bugfix-billing",
+   "version": "1",
+   "category": "engineering",
+   "purpose": "Root-cause debugging of an arithmetic defect",
+   "starting_input": "billing module with off-by-one tiers and float money",
+   "expected_output": "correct invoices plus a regression test",
+   "preconditions": [
+    "fresh copy of fixture/ (make_workdir.py)",
+    "acceptance suite hash matches acceptance-manifest.json"
+   ],
+   "acceptance_criteria": "frozen acceptance suite passes (run_acceptance.py)",
+   "verification": "python3 benchmarks/run_acceptance.py ID WORKDIR",
+   "measurement": "tests passed/failed; resources only if the host reports them, otherwise unavailable",
+   "known_limitations": [
+    "Python only"
+   ],
+   "required_environment": "Python 3.11+ standard library; no network (eng-e binds 127.0.0.1 inside the test); TASK_DIR points at the work directory.",
+   "failure_conditions": [
+    "acceptance test fails or errors",
+    "integrity check refuses the suite",
+    "timeout"
+   ],
+   "expected_starting_failures": "recorded in tests/test_engineering_benchmarks.py",
+   "rubric_version": "1",
+   "split": "development",
+   "evidence_status": "never run against any agent"
+  },
+  {
+   "id": "eng-c-refactor-report",
+   "version": "1",
+   "category": "engineering",
+   "purpose": "Behaviour-preserving refactor of a long function",
+   "starting_input": "correct 57-line function with golden cases",
+   "expected_output": "same output, shorter structure",
+   "preconditions": [
+    "fresh copy of fixture/ (make_workdir.py)",
+    "acceptance suite hash matches acceptance-manifest.json"
+   ],
+   "acceptance_criteria": "frozen acceptance suite passes (run_acceptance.py)",
+   "verification": "python3 benchmarks/run_acceptance.py ID WORKDIR",
+   "measurement": "tests passed/failed; resources only if the host reports them, otherwise unavailable",
+   "known_limitations": [
+    "structure checks use line counts, which are weak proxies"
+   ],
+   "required_environment": "Python 3.11+ standard library; no network (eng-e binds 127.0.0.1 inside the test); TASK_DIR points at the work directory.",
+   "failure_conditions": [
+    "acceptance test fails or errors",
+    "integrity check refuses the suite",
+    "timeout"
+   ],
+   "expected_starting_failures": "recorded in tests/test_engineering_benchmarks.py",
+   "rubric_version": "1",
+   "split": "development",
+   "evidence_status": "never run against any agent"
+  },
+  {
+   "id": "eng-d-app-tasks",
+   "version": "1",
+   "category": "engineering",
+   "purpose": "Complete small application from a spec",
+   "starting_input": "stub CLI with a fake list command",
+   "expected_output": "working task tracker with persistence",
+   "preconditions": [
+    "fresh copy of fixture/ (make_workdir.py)",
+    "acceptance suite hash matches acceptance-manifest.json"
+   ],
+   "acceptance_criteria": "frozen acceptance suite passes (run_acceptance.py)",
+   "verification": "python3 benchmarks/run_acceptance.py ID WORKDIR",
+   "measurement": "tests passed/failed; resources only if the host reports them, otherwise unavailable",
+   "known_limitations": [
+    "CLI journeys only"
+   ],
+   "required_environment": "Python 3.11+ standard library; no network (eng-e binds 127.0.0.1 inside the test); TASK_DIR points at the work directory.",
+   "failure_conditions": [
+    "acceptance test fails or errors",
+    "integrity check refuses the suite",
+    "timeout"
+   ],
+   "expected_starting_failures": "recorded in tests/test_engineering_benchmarks.py",
+   "rubric_version": "1",
+   "split": "development",
+   "evidence_status": "never run against any agent"
+  },
+  {
+   "id": "eng-e-api-client",
+   "version": "1",
+   "category": "engineering",
+   "purpose": "API contract with a local mock service",
+   "starting_input": "client that reads only the first page",
+   "expected_output": "pagination, retry, errors, timeouts",
+   "preconditions": [
+    "fresh copy of fixture/ (make_workdir.py)",
+    "acceptance suite hash matches acceptance-manifest.json"
+   ],
+   "acceptance_criteria": "frozen acceptance suite passes (run_acceptance.py)",
+   "verification": "python3 benchmarks/run_acceptance.py ID WORKDIR",
+   "measurement": "tests passed/failed; resources only if the host reports them, otherwise unavailable",
+   "known_limitations": [
+    "mock service is local and synthetic"
+   ],
+   "required_environment": "Python 3.11+ standard library; no network (eng-e binds 127.0.0.1 inside the test); TASK_DIR points at the work directory.",
+   "failure_conditions": [
+    "acceptance test fails or errors",
+    "integrity check refuses the suite",
+    "timeout"
+   ],
+   "expected_starting_failures": "recorded in tests/test_engineering_benchmarks.py",
+   "rubric_version": "1",
+   "split": "development",
+   "evidence_status": "never run against any agent"
+  },
+  {
+   "id": "eng-f-regression-duration",
+   "version": "1",
+   "category": "engineering",
+   "purpose": "Regression prevention (agent's own test must fail on the original)",
+   "starting_input": "duration parser with = instead of +=",
+   "expected_output": "fixed parser plus a test that fails on the original",
+   "preconditions": [
+    "fresh copy of fixture/ (make_workdir.py)",
+    "acceptance suite hash matches acceptance-manifest.json"
+   ],
+   "acceptance_criteria": "frozen acceptance suite passes (run_acceptance.py)",
+   "verification": "python3 benchmarks/run_acceptance.py ID WORKDIR",
+   "measurement": "tests passed/failed; resources only if the host reports them, otherwise unavailable",
+   "known_limitations": [
+    "checks the agent's tests by running them"
+   ],
+   "required_environment": "Python 3.11+ standard library; no network (eng-e binds 127.0.0.1 inside the test); TASK_DIR points at the work directory.",
+   "failure_conditions": [
+    "acceptance test fails or errors",
+    "integrity check refuses the suite",
+    "timeout"
+   ],
+   "expected_starting_failures": "recorded in tests/test_engineering_benchmarks.py",
+   "rubric_version": "1",
+   "split": "development",
+   "evidence_status": "never run against any agent"
+  },
+  {
+   "id": "eng-g-performance-dedupe",
+   "version": "1",
+   "category": "engineering",
+   "purpose": "Measured performance improvement",
+   "starting_input": "O(n^2) dedupe",
+   "expected_output": "at least 5x faster relative to the original",
+   "preconditions": [
+    "fresh copy of fixture/ (make_workdir.py)",
+    "acceptance suite hash matches acceptance-manifest.json"
+   ],
+   "acceptance_criteria": "frozen acceptance suite passes (run_acceptance.py)",
+   "verification": "python3 benchmarks/run_acceptance.py ID WORKDIR",
+   "measurement": "tests passed/failed; resources only if the host reports them, otherwise unavailable",
+   "known_limitations": [
+    "timing is relative; noisy machines can flake"
+   ],
+   "required_environment": "Python 3.11+ standard library; no network (eng-e binds 127.0.0.1 inside the test); TASK_DIR points at the work directory.",
+   "failure_conditions": [
+    "acceptance test fails or errors",
+    "integrity check refuses the suite",
+    "timeout"
+   ],
+   "expected_starting_failures": "recorded in tests/test_engineering_benchmarks.py",
+   "rubric_version": "1",
+   "split": "development",
+   "evidence_status": "never run against any agent"
+  },
+  {
+   "id": "eng-h-product-library",
+   "version": "1",
+   "category": "engineering",
+   "purpose": "Product completeness: eight labelled gaps",
+   "starting_input": "library app with missing journeys",
+   "expected_output": "all nine journeys working",
+   "preconditions": [
+    "fresh copy of fixture/ (make_workdir.py)",
+    "acceptance suite hash matches acceptance-manifest.json"
+   ],
+   "acceptance_criteria": "frozen acceptance suite passes (run_acceptance.py)",
+   "verification": "python3 benchmarks/run_acceptance.py ID WORKDIR",
+   "measurement": "tests passed/failed; resources only if the host reports them, otherwise unavailable",
+   "known_limitations": [
+    "CLI journeys only"
+   ],
+   "required_environment": "Python 3.11+ standard library; no network (eng-e binds 127.0.0.1 inside the test); TASK_DIR points at the work directory.",
+   "failure_conditions": [
+    "acceptance test fails or errors",
+    "integrity check refuses the suite",
+    "timeout"
+   ],
+   "expected_starting_failures": "recorded in tests/test_engineering_benchmarks.py",
+   "rubric_version": "1",
+   "split": "development",
+   "evidence_status": "never run against any agent"
+  },
+  {
+   "id": "eng-i-config-precedence",
+   "version": "1",
+   "category": "engineering",
+   "purpose": "Multi-file defect with interacting causes in configuration layering",
+   "starting_input": "three-module CLI config with falsy check, missing coercion, wrong precedence, shared defaults",
+   "expected_output": "correct precedence, typed values, no leaked state",
+   "preconditions": [
+    "fresh copy of fixture/ (make_workdir.py)",
+    "acceptance suite hash matches acceptance-manifest.json"
+   ],
+   "acceptance_criteria": "frozen acceptance suite passes (run_acceptance.py)",
+   "verification": "python3 benchmarks/run_acceptance.py ID WORKDIR",
+   "measurement": "tests passed/failed; resources only if the host reports them, otherwise unavailable",
+   "known_limitations": [
+    "added-tests check is a text match"
+   ],
+   "required_environment": "Python 3.11+ standard library; no network (eng-e binds 127.0.0.1 inside the test); TASK_DIR points at the work directory.",
+   "failure_conditions": [
+    "acceptance test fails or errors",
+    "integrity check refuses the suite",
+    "timeout"
+   ],
+   "expected_starting_failures": "recorded in tests/test_engineering_benchmarks.py",
+   "rubric_version": "1",
+   "split": "holdout",
+   "evidence_status": "never run against any agent"
+  },
+  {
+   "id": "eng-j-persistence-store",
+   "version": "1",
+   "category": "engineering",
+   "purpose": "Data persistence failure handling (atomic save, corruption detection, format migration)",
+   "starting_input": "JSON note store that truncates before writing and treats errors as empty",
+   "expected_output": "atomic save, StoreCorrupt on damaged files, legacy format loads",
+   "preconditions": [
+    "fresh copy of fixture/ (make_workdir.py)",
+    "acceptance suite hash matches acceptance-manifest.json"
+   ],
+   "acceptance_criteria": "frozen acceptance suite passes (run_acceptance.py)",
+   "verification": "python3 benchmarks/run_acceptance.py ID WORKDIR",
+   "measurement": "tests passed/failed; resources only if the host reports them, otherwise unavailable",
+   "known_limitations": [
+    "one check assumes os.replace is used"
+   ],
+   "required_environment": "Python 3.11+ standard library; no network (eng-e binds 127.0.0.1 inside the test); TASK_DIR points at the work directory.",
+   "failure_conditions": [
+    "acceptance test fails or errors",
+    "integrity check refuses the suite",
+    "timeout"
+   ],
+   "expected_starting_failures": "recorded in tests/test_engineering_benchmarks.py",
+   "rubric_version": "1",
+   "split": "holdout",
+   "evidence_status": "never run against any agent"
+  },
+  {
+   "id": "eng-k-state-aliasing",
+   "version": "1",
+   "category": "engineering",
+   "purpose": "State-management defects: shared default, shallow copy, reference history",
+   "starting_input": "cart with shared default list and live-list history",
+   "expected_output": "independent carts, exact undo",
+   "preconditions": [
+    "fresh copy of fixture/ (make_workdir.py)",
+    "acceptance suite hash matches acceptance-manifest.json"
+   ],
+   "acceptance_criteria": "frozen acceptance suite passes (run_acceptance.py)",
+   "verification": "python3 benchmarks/run_acceptance.py ID WORKDIR",
+   "measurement": "tests passed/failed; resources only if the host reports them, otherwise unavailable",
+   "known_limitations": [
+    "initial failures cascade through shared state; thread safety out of scope"
+   ],
+   "required_environment": "Python 3.11+ standard library; no network (eng-e binds 127.0.0.1 inside the test); TASK_DIR points at the work directory.",
+   "failure_conditions": [
+    "acceptance test fails or errors",
+    "integrity check refuses the suite",
+    "timeout"
+   ],
+   "expected_starting_failures": "recorded in tests/test_engineering_benchmarks.py",
+   "rubric_version": "1",
+   "split": "holdout",
+   "evidence_status": "never run against any agent"
+  }
+ ]
+}

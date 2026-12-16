@@ -472,9 +472,9 @@ class ProbeStaticTests(unittest.TestCase):
 
 # ---------------------------------------------------------------- benchmarks
 class BenchmarkFixtureTests(unittest.TestCase):
-    def test_six_design_tasks_have_prompt_and_rubric(self):
+    def test_design_tasks_have_prompt_and_rubric(self):
         tasks = sorted(p for p in TASKS.glob("design-*") if p.is_dir())
-        self.assertEqual(len(tasks), 6)
+        self.assertEqual([t.name[len("design-")] for t in tasks], list("abcdefghi"))  # M03 a-f, M07 g-i
         for t in tasks:
             with self.subTest(task=t.name):
                 self.assertTrue((t / "task.md").is_file())
@@ -489,13 +489,15 @@ class BenchmarkFixtureTests(unittest.TestCase):
                 self.assertNotRegex(t.read_text(encoding="utf-8").lower(), r"groktitan|titan|skill")
 
     def test_fixtures_are_labelled_synthetic_and_offline(self):
-        for p in [*DEFECTIVE.glob("*.html"), CLEAN, *TASKS.glob("design-*/fixture/*")]:
+        task_files = [f for f in TASKS.glob("design-*/fixture/**/*") if f.is_file()]
+        for p in [*DEFECTIVE.glob("*.html"), CLEAN, *task_files]:
             with self.subTest(file=str(p.relative_to(ROOT))):
                 text = p.read_text(encoding="utf-8")
                 if p.suffix in (".html", ".md"):
                     self.assertRegex(text.lower(), r"synthetic")
                 # Only the deliberately blocked D10 stylesheet may reference a remote host.
-                hosts = set(re.findall(r"https?://([^/\"' )]+)", text)) - {"fonts.example.invalid"}
+                allowed = {"fonts.example.invalid"} | ({"www.w3.org"} if p.suffix == ".svg" else set())  # SVG namespace
+                hosts = set(re.findall(r"https?://([^/\"' )]+)", text)) - allowed
                 self.assertEqual(hosts, set(), hosts)
 
 

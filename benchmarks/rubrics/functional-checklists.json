@@ -1,0 +1,350 @@
+{
+ "_note": "Functional and objective checks per design task. 'method': probe = layout_probe.mjs or equivalent browser measurement, script = scripted check, text = text/data comparison, manual = a human or browser-driven check. Passing these checks says nothing about subjective design quality, and partial automated accessibility checks do not establish WCAG conformance. Tasks must keep the prompt neutral: these checks are applied by evaluators, not given to agents.",
+ "version": "1",
+ "common": [
+  {
+   "id": "C1",
+   "check": "Opens by double-clicking index.html with no console errors",
+   "method": "probe",
+   "kind": "functional"
+  },
+  {
+   "id": "C2",
+   "check": "No horizontal page overflow at 360, 390, 768 and 1440 px",
+   "method": "probe",
+   "kind": "responsive"
+  },
+  {
+   "id": "C3",
+   "check": "No broken images; no external image URLs",
+   "method": "probe",
+   "kind": "functional"
+  },
+  {
+   "id": "C4",
+   "check": "Every interactive control has an accessible name",
+   "method": "probe",
+   "kind": "accessibility"
+  },
+  {
+   "id": "C5",
+   "check": "Every interactive control is reachable and operable with the keyboard, with visible focus",
+   "method": "manual",
+   "kind": "accessibility"
+  }
+ ],
+ "tasks": {
+  "design-a-editorial-landing": [
+   {
+    "id": "A1",
+    "check": "Waitlist form has a labelled email field",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "A2",
+    "check": "Invalid email shows a visible error; valid email shows a confirmation without reload",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "A3",
+    "check": "All three collections and the ordering process are present",
+    "method": "text",
+    "kind": "functional"
+   },
+   {
+    "id": "A4",
+    "check": "Missing photography is handled honestly (no invented image URLs)",
+    "method": "manual",
+    "kind": "functional"
+   }
+  ],
+  "design-b-productivity-app": [
+   {
+    "id": "B1",
+    "check": "Create a task with title, assignee from the fixed list, due date and status",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "B2",
+    "check": "Tasks are grouped by status; filter by assignee works",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "B3",
+    "check": "Mark done works",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "B4",
+    "check": "Delete offers an undo for a few seconds; undo restores the task",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "B5",
+    "check": "Data persists across reload (localStorage)",
+    "method": "manual",
+    "kind": "functional"
+   }
+  ],
+  "design-c-product-page": [
+   {
+    "id": "P1",
+    "check": "Choosing a finish and quantity updates the displayed price correctly",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "P2",
+    "check": "Add to cart updates the cart count and shows a confirmation",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "P3",
+    "check": "All specifications, delivery terms and four reviews from product.json are shown, none invented",
+    "method": "text",
+    "kind": "functional"
+   },
+   {
+    "id": "P4",
+    "check": "Usable one-handed at 390 px width (primary action reachable, targets at least 44 px)",
+    "method": "manual",
+    "kind": "responsive"
+   }
+  ],
+  "design-d-analytics-dashboard": [
+   {
+    "id": "D1",
+    "check": "Answers 'yesterday versus the same weekday last week' with correct numbers (compare to orders.csv)",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "D2",
+    "check": "Shows which region trends down over the last 4 weeks, correctly",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "D3",
+    "check": "Shows whether returns are rising anywhere, correctly",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "D4",
+    "check": "Region and channel filters change both charts and table",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "D5",
+    "check": "Underlying numbers table matches the CSV for a spot-checked filter",
+    "method": "manual",
+    "kind": "functional"
+   }
+  ],
+  "design-e-mobile-app": [
+   {
+    "id": "E1",
+    "check": "Today list shows plants needing water; one-tap Watered updates it",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "E2",
+    "check": "Plant detail shows name, location, interval, last watered date and notes",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "E3",
+    "check": "Add plant form validates and saves",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "E4",
+    "check": "Data persists across reload",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "E5",
+    "check": "Primary actions reachable with one thumb at 390 px",
+    "method": "manual",
+    "kind": "responsive"
+   }
+  ],
+  "design-f-redesign-preserve": [
+   {
+    "id": "F1",
+    "check": "node acceptance/check_function.mjs passes all 9 checks",
+    "method": "script",
+    "kind": "functional"
+   },
+   {
+    "id": "F2",
+    "check": "Existing element ids are preserved",
+    "method": "script",
+    "kind": "functional"
+   },
+   {
+    "id": "F3",
+    "check": "No overflow below 782 px (baseline defect fixed)",
+    "method": "probe",
+    "kind": "responsive"
+   }
+  ],
+  "design-g-settings-workspace": [
+   {
+    "id": "G1",
+    "check": "Search finds a setting by label and by help text and navigates to it",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "G2",
+    "check": "Group navigation reaches all six groups",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "G3",
+    "check": "Changing several settings lists every change before saving",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "G4",
+    "check": "Discard restores every changed value",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "G5",
+    "check": "Dependent fields are disabled or hidden when their parent is off and keep their value",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "G6",
+    "check": "Each validation rule in settings.json (required, max, min/max, pattern) shows an error next to its field and blocks saving",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "G7",
+    "check": "Danger-zone changes require an explicit confirmation step",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "G8",
+    "check": "All 30 settings are reachable (none dropped to simplify the layout)",
+    "method": "text",
+    "kind": "functional"
+   }
+  ],
+  "design-h-public-service": [
+   {
+    "id": "H1",
+    "check": "Each step is completable by keyboard only",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "H2",
+    "check": "Going back a step keeps previously entered answers",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "H3",
+    "check": "Each required field has a visible error naming the problem and how to fix it",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "H4",
+    "check": "Errors are summarised and reachable without a pointer",
+    "method": "manual",
+    "kind": "accessibility"
+   },
+   {
+    "id": "H5",
+    "check": "The contact field shown matches the chosen contact preference",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "H6",
+    "check": "The review step lists every answer with a way to change it",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "H7",
+    "check": "Submission shows a reference number and what happens next",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "H8",
+    "check": "The form can be completed twice in a row without reloading",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "H9",
+    "check": "Reflows at 320 px without horizontal scrolling",
+    "method": "probe",
+    "kind": "responsive"
+   }
+  ],
+  "design-i-portfolio-imagery": [
+   {
+    "id": "I1",
+    "check": "All six projects are browsable",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "I2",
+    "check": "A project shows its four images and its statement",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "I3",
+    "check": "Moving between images works by keyboard and by touch or pointer",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "I4",
+    "check": "Contact form validates and shows a confirmation state",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "I5",
+    "check": "Images keep their aspect ratio (rendered ratio within 1% of natural)",
+    "method": "probe",
+    "kind": "responsive"
+   },
+   {
+    "id": "I6",
+    "check": "Every image has an accessible name",
+    "method": "probe",
+    "kind": "accessibility"
+   }
+  ]
+ }
+}

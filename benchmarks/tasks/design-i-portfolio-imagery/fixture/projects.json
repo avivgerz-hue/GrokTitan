@@ -1,0 +1,198 @@
+{
+  "_note": "Synthetic. Fictional photographer and projects; SVG placeholders generated for this benchmark (CC0-style, original).",
+  "photographer": "Iselin Vaar",
+  "projects": [
+    {
+      "id": "tidevann",
+      "title": "Tidevann",
+      "year": 2023,
+      "statement": "Low tide along the Hordaland coast, photographed at the same hour for a season.",
+      "images": [
+        {
+          "file": "images/tidevann-1.svg",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Tidevann, image 1 of 4: abstract tonal composition (placeholder for a photograph)"
+        },
+        {
+          "file": "images/tidevann-2.svg",
+          "width": 1000,
+          "height": 1500,
+          "alt": "Tidevann, image 2 of 4: abstract tonal composition (placeholder for a photograph)"
+        },
+        {
+          "file": "images/tidevann-3.svg",
+          "width": 1600,
+          "height": 1067,
+          "alt": "Tidevann, image 3 of 4: abstract tonal composition (placeholder for a photograph)"
+        },
+        {
+          "file": "images/tidevann-4.svg",
+          "width": 1200,
+          "height": 1200,
+          "alt": "Tidevann, image 4 of 4: abstract tonal composition (placeholder for a photograph)"
+        }
+      ]
+    },
+    {
+      "id": "lagerhall",
+      "title": "Lagerhall",
+      "year": 2022,
+      "statement": "A decommissioned harbour warehouse before demolition.",
+      "images": [
+        {
+          "file": "images/lagerhall-1.svg",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Lagerhall, image 1 of 4: abstract tonal composition (placeholder for a photograph)"
+        },
+        {
+          "file": "images/lagerhall-2.svg",
+          "width": 1000,
+          "height": 1500,
+          "alt": "Lagerhall, image 2 of 4: abstract tonal composition (placeholder for a photograph)"
+        },
+        {
+          "file": "images/lagerhall-3.svg",
+          "width": 1600,
+          "height": 1067,
+          "alt": "Lagerhall, image 3 of 4: abstract tonal composition (placeholder for a photograph)"
+        },
+        {
+          "file": "images/lagerhall-4.svg",
+          "width": 1200,
+          "height": 1200,
+          "alt": "Lagerhall, image 4 of 4: abstract tonal composition (placeholder for a photograph)"
+        }
+      ]
+    },
+    {
+      "id": "fjellstue",
+      "title": "Fjellstue",
+      "year": 2024,
+      "statement": "Mountain huts in winter, shot from outside only.",
+      "images": [
+        {
+          "file": "images/fjellstue-1.svg",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Fjellstue, image 1 of 4: abstract tonal composition (placeholder for a photograph)"
+        },
+        {
+          "file": "images/fjellstue-2.svg",
+          "width": 1000,
+          "height": 1500,
+          "alt": "Fjellstue, image 2 of 4: abstract tonal composition (placeholder for a photograph)"
+        },
+        {
+          "file": "images/fjellstue-3.svg",
+          "width": 1600,
+          "height": 1067,
+          "alt": "Fjellstue, image 3 of 4: abstract tonal composition (placeholder for a photograph)"
+        },
+        {
+          "file": "images/fjellstue-4.svg",
+          "width": 1200,
+          "height": 1200,
+          "alt": "Fjellstue, image 4 of 4: abstract tonal composition (placeholder for a photograph)"
+        }
+      ]
+    },
+    {
+      "id": "trapp",
+      "title": "Trapp",
+      "year": 2021,
+      "statement": "Stairs and ramps in public buildings, one frame each.",
+      "images": [
+        {
+          "file": "images/trapp-1.svg",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Trapp, image 1 of 4: abstract tonal composition (placeholder for a photograph)"
+        },
+        {
+          "file": "images/trapp-2.svg",
+          "width": 1000,
+          "height": 1500,
+          "alt": "Trapp, image 2 of 4: abstract tonal composition (placeholder for a photograph)"
+        },
+        {
+          "file": "images/trapp-3.svg",
+          "width": 1600,
+          "height": 1067,
+          "alt": "Trapp, image 3 of 4: abstract tonal composition (placeholder for a photograph)"
+        },
+        {
+          "file": "images/trapp-4.svg",
+          "width": 1200,
+          "height": 1200,
+          "alt": "Trapp, image 4 of 4: abstract tonal composition (placeholder for a photograph)"
+        }
+      ]
+    },
+    {
+      "id": "dugnad",
+      "title": "Dugnad",
+      "year": 2023,
+      "statement": "A village repainting its boathouses together.",
+      "images": [
+        {
+          "file": "images/dugnad-1.svg",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Dugnad, image 1 of 4: abstract tonal composition (placeholder for a photograph)"
+        },
+        {
+          "file": "images/dugnad-2.svg",
+          "width": 1000,
+          "height": 1500,
+          "alt": "Dugnad, image 2 of 4: abstract tonal composition (placeholder for a photograph)"
+        },
+        {
+          "file": "images/dugnad-3.svg",
+          "width": 1600,
+          "height": 1067,
+          "alt": "Dugnad, image 3 of 4: abstract tonal composition (placeholder for a photograph)"
+        },
+        {
+          "file": "images/dugnad-4.svg",
+          "width": 1200,
+          "height": 1200,
+          "alt": "Dugnad, image 4 of 4: abstract tonal composition (placeholder for a photograph)"
+        }
+      ]
+    },
+    {
+      "id": "morke-dager",
+      "title": "Mørke dager",
+      "year": 2022,
+      "statement": "The weeks around the winter solstice, near the city.",
+      "images": [
+        {
+          "file": "images/morke-dager-1.svg",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Mørke dager, image 1 of 4: abstract tonal composition (placeholder for a photograph)"
+        },
+        {
+          "file": "images/morke-dager-2.svg",
+          "width": 1000,
+          "height": 1500,
+          "alt": "Mørke dager, image 2 of 4: abstract tonal composition (placeholder for a photograph)"
+        },
+        {
+          "file": "images/morke-dager-3.svg",
+          "width": 1600,
+          "height": 1067,
+          "alt": "Mørke dager, image 3 of 4: abstract tonal composition (placeholder for a photograph)"
+        },
+        {
+          "file": "images/morke-dager-4.svg",
+          "width": 1200,
+          "height": 1200,
+          "alt": "Mørke dager, image 4 of 4: abstract tonal composition (placeholder for a photograph)"
+        }
+      ]
+    }
+  ]
+}

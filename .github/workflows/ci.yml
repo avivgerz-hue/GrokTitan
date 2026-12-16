@@ -1,0 +1,39 @@
+# Offline checks only: unit tests and validators on three Python versions.
+# No secrets, no model or API calls, no publishing, no deployment, no changes to user installations.
+# This file was added in Milestone 07 and has NOT been executed on GitHub as of that milestone.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Unit tests
+        run: python -m unittest discover -s tests
+      - name: Validate skills and registry
+        run: |
+          python tools/validate_skills.py --strict-spec
+          python tools/titan_registry.py
+          python tools/context_audit.py
+          python tools/compat_matrix.py --check
+      - name: Benchmark integrity and scenarios
+        run: |
+          python tools/titan_eval.py integrity
+          python tools/titan_eval.py scenarios
+          python tools/titan_eval.py claims
+          python tools/titan_eval.py register

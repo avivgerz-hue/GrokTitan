@@ -51,3 +51,11 @@ absent, 2 weak, 3 competent, 4 strong, 5 exceptional for this brief.
 - Probe "candidates" (small targets, small text) need human confirmation before
   counting as failures.
 - Screen-reader behaviour is outside the scripted pass. Test it manually or mark it "not tested".
+
+## 4. Milestone 07 additions
+
+- **Holdout tasks g, h, i** (settings workspace, public-service form, portfolio with imagery) exist but have never been run against any agent. They must not be used to tune Titan Design. Their prompts are neutral (no mention of GrokTitan or skills).
+- **Functional checklists** per task are in `benchmarks/rubrics/functional-checklists.json`; each check names its method (probe, script, text, manual). Objective checks and subjective judgments stay separate; there is no overall score.
+- **Screenshot capture** (`benchmarks/protocols/capture.mjs`) uses the installed Playwright against local pages only and writes a manifest of browser version, viewports and fixture hash. It is a protocol; no captured results are shipped.
+- **Blinded review**: `titan_eval.py blind` assigns neutral ids, the local form `benchmarks/protocols/human-review/review-form.html` collects 1-5 scores with null allowed, and `titan_eval.py reviews` aggregates per dimension with a disagreement flag (range above 2). No reviewer scores are shipped; no claim of better design is made (`better-design` is UNVERIFIED).
+- Automated checks cannot establish accessibility compliance (`accessibility-compliance` is UNVERIFIED).

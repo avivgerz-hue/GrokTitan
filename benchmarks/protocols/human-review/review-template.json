@@ -1,0 +1,10 @@
+{
+  "_note": "Copy this file per reviewer. Rate only the neutral artifact ids you were given. Use null for a dimension you cannot judge. Do not put names, emails or arm labels here. A reviewer record with SYNTHETIC in its notes is an example, not a rating.",
+  "schema": "groktitan-review/1",
+  "reviewer_id": "rev-01",
+  "rubric_version": "1",
+  "ratings": [
+    {"artifact": "A01-xxxx", "scores": {"art_direction_fit": null, "typography": null, "composition": null, "visual_hierarchy": null, "brand_suitability": null, "visual_consistency": null, "originality": null, "interaction_quality": null, "craftsmanship": null}, "observations": ""}
+  ],
+  "anchors": {"1": "serious deficiencies", "2": "substantial improvement required", "3": "adequate execution for the brief", "4": "strong execution", "5": "exceptional execution for the brief"}
+}

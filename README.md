@@ -7,7 +7,7 @@ and **Grok Bot**. Its goal is better UI/UX, better engineering, less wasted usag
 and honest, evidence-backed results, by changing *how* the agent works rather
 than by piling more instructions into its context.
 
-> **Status: pre-alpha (Milestone 05).** Titan Core, its deterministic tools and eight
+> **Status: pre-alpha (Milestone 07).** Titan Core, its deterministic tools and eight
 > sibling skills exist: Design, Engineering, Verify, Research, Product, Flux, Memory and
 > Workflow. **No agent benchmark has been run and nothing has been runtime-verified on
 > Grok, so this project makes no performance claims.** Context figures are static
@@ -32,12 +32,13 @@ than by piling more instructions into its context.
 | `skills/titan-workflow/` | **Titan Workflow**: lifecycle for documents, reports, data and procedures; non-executable workflow contracts with five examples; approval before any consequential action. Script: `workflow.py` (validate, profile-csv). See [docs/titan-workflow.md](docs/titan-workflow.md) | Implemented (M05), unbenchmarked |
 | `tools/context_plan.py`, `benchmarks/context/` | Deterministic context planner and the before/after audit of eight routes | Implemented, tested |
 | `benchmarks/efficiency/` | Deterministic efficiency fixtures F1–F6 (planning, compaction, discovery, reuse, memory freshness, CSV profiling) | Run on fixtures; **not agent runs** |
-| `benchmarks/tasks/design-*` | Six design benchmark tasks (A–F) with synthetic fixtures and a functional acceptance script for the redesign task | Specs only; **not run** |
-| `benchmarks/tasks/eng-*` | Eight engineering tasks (A–H) with starting code, frozen hash-checked acceptance suites and maintainer-only reference solutions. See [docs/engineering-benchmarks.md](docs/engineering-benchmarks.md) | Self-checked; **not run against any agent** |
+| `benchmarks/tasks/design-*` | Nine design benchmark tasks (A–I; G–I are holdout) with synthetic fixtures and a functional acceptance script for the redesign task | Specs only; **not run** |
+| `benchmarks/tasks/eng-*` | Eleven engineering tasks (A–K; I–K are holdout) with starting code, frozen hash-checked acceptance suites and maintainer-only reference solutions. See [docs/engineering-benchmarks.md](docs/engineering-benchmarks.md) | Self-checked; **not run against any agent** |
 | `skills/groktitan/registry.json` | Capability registry: 9 capability families, all implemented as skills, categories, conditions, checks, platforms | Implemented, validated |
 | `tools/route.py` | Deterministic router from structured task metadata, with rationale | Implemented, tested (38 simulated fixtures) |
 | `tools/titan_registry.py`, `tools/context_audit.py`, `tools/validate_record.py`, `tools/validate_skills.py` | Validators: registry (including dependency cycles), context cost (estimates), execution records and acceptance criteria, skill spec and safety | Implemented, tested |
 | `tools/package.py`, `tools/install.py`, `tools/doctor.py`, `adapters/` | **Titan Connect**: generates the portable plugin, native Grok Build plugin (4 commands), marketplace layout, plain skills package and a Grok Bot kit; a plan-first installer with a manifest, conflict handling and uninstall; a read-only doctor with four evidence levels. See [docs/titan-connect.md](docs/titan-connect.md) | Implemented (M06), tested on synthetic folders; **not installed into or run on any Grok surface** |
+| `tools/titan_eval.py`, `benchmarks/harness/`, `benchmarks/suites/` | **Evaluation framework (M07)**: result records, integrity lock for 20 benchmarks, 78 synthetic scenarios, local context/compaction/package measurements, comparison and manual import tooling, claims registry. Offline and deterministic. See [docs/evaluation-framework.md](docs/evaluation-framework.md) and [docs/local-evaluation-report.md](docs/local-evaluation-report.md) | Implemented (M07), tested. **Completed with zero spend and zero live model requests; no live evidence exists** |
 | `docs/research/` | Research on Grok's extension surfaces, competitors, licensing and the evidence base | Done (M01) |
 
 The profiles are **workflow policies for the agent**. They do not change Grok's
@@ -45,7 +46,7 @@ model, reasoning settings or usage limits.
 
 ## Planned (not yet available)
 
-A live Grok smoke test (plan in [docs/runtime-validation.md](docs/runtime-validation.md), needs your
+A live Grok smoke test (all of S1–S10 are NOT RUN; plan in [docs/runtime-validation.md](docs/runtime-validation.md), needs your
 approval of a request budget) and a paired benchmark against stock Grok. Priorities and sequence are in
 [ROADMAP.md](ROADMAP.md).
 
@@ -170,6 +171,7 @@ Python standard library only, with no third-party dependencies. The tests pass o
   [Verify](docs/titan-verify.md) · [Research](docs/titan-research.md) · [Product](docs/titan-product.md) ·
   [Flux](docs/titan-flux.md) · [Memory](docs/titan-memory.md) · [Workflow](docs/titan-workflow.md) ·
   [coordination](docs/capability-coordination.md) · [evidence contract](docs/verification-evidence.md)
+- Evaluation (M07): [framework](docs/evaluation-framework.md) · [protocol](docs/benchmark-protocol.md) · [local report](docs/local-evaluation-report.md) · [claims policy](docs/claims-policy.md) · [improvement register](docs/improvement-register.md) · [resource measurement](docs/resource-measurement.md) · [context benchmarking](docs/context-benchmarking.md) · [benchmark security](docs/benchmark-security.md) · [manual import](docs/manual-result-import.md) · [design evaluation](docs/design-evaluation.md)
 - [Benchmark methodology](docs/benchmark-methodology.md) · [engineering benchmarks](docs/engineering-benchmarks.md) ·
   [context efficiency report](docs/context-efficiency-report.md)
 - Titan Connect: [overview](docs/titan-connect.md) · [plugin architecture](docs/plugin-architecture.md) · [compatibility matrix](docs/compatibility-matrix.md) · [runtime validation](docs/runtime-validation.md) · [installation](docs/installation/manual.md) · [platform research](docs/research/platform-integration.md)

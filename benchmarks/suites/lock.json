@@ -1,0 +1,231 @@
+{
+ "benchmarks": {
+  "design-a-editorial-landing": {
+   "checklist_sha256": "8b66406628ad48f1973c8aa5fb5f878392c2108a5e6e7b002906b05b5d2ad86d",
+   "prompt_sha256": "9f56c9ef443e91b83155154cfe6f16026eedd5c7807183110b17112591b51b61",
+   "version": "1"
+  },
+  "design-b-productivity-app": {
+   "checklist_sha256": "8ab59266388eedd7878c963ff9b355d04d48f1a24e46b9ed62e7df8ac90caaeb",
+   "prompt_sha256": "d978ff8db82b7cd5972d1e6718add096b99b9354ee1b9798a136815058e71b90",
+   "version": "1"
+  },
+  "design-c-product-page": {
+   "checklist_sha256": "f5ed51eeecdd9c67a4faae91369a1afb05c81cbc8d0cc0e1c7ad5edf72ecc925",
+   "fixture_sha256": "d65443c8121a2c09dd5415cd24951238d70489d3c9d9191bddd3b1e858289c1c",
+   "prompt_sha256": "9262086f58d3a4f4f668884a51fa6e045f8e1b46ecfdcdc19f4ecf4c6a766335",
+   "version": "1"
+  },
+  "design-d-analytics-dashboard": {
+   "checklist_sha256": "ad3e0871b2ec29823b95d5c286569be99dc4952e87a1f39c7f45cea05943c71f",
+   "fixture_sha256": "4243e41fe45f9c8753ba1f1002ed9417fce5a877218c3fedbd474788e0ccccd1",
+   "prompt_sha256": "8effa68eb7a7ec923cd5aa3fc825089f156d9f7e5f2d90e4253e759c89c97ea2",
+   "version": "1"
+  },
+  "design-e-mobile-app": {
+   "checklist_sha256": "183f3f198afd4c517822f414c6c88bfeed5c90aa41f216bd740d24e45d60c619",
+   "prompt_sha256": "d40537632d4b7f9dea97e7b69f977b89399d43c094c62593b59001d9ce08712e",
+   "version": "1"
+  },
+  "design-f-redesign-preserve": {
+   "acceptance_sha256": "2a638d9800de632a6b764385571154a4e4dc00e32df2b07a313ef9486c4f8271",
+   "checklist_sha256": "77dd5fbeaaf9e714e7e1130f56a5d9ea68eca3701938f8363d036ecd56f112f1",
+   "fixture_sha256": "7dc50e65d6e028c1719a97ea3f321c9c250d2931e9afeaa69c6f342823d76015",
+   "prompt_sha256": "2f3d0714bf6d40e7c6035e4467c77c9d2b77692908a07951581a35e55bb176b9",
+   "version": "1"
+  },
+  "design-g-settings-workspace": {
+   "checklist_sha256": "114f52ebe2affc45421fbd4ca80d8674d885cf512fedd17732a374c8b71e9ac6",
+   "fixture_sha256": "42a28af58a9693414dfa6ed92b56a400b7e8d46bede385f9dc19f13462a36d44",
+   "prompt_sha256": "1d8b6eeacd3f4b6011c98cbca295296fb2957175f416b9130af259b7bfc01bc2",
+   "version": "1"
+  },
+  "design-h-public-service": {
+   "checklist_sha256": "c1771870f8db684c45af6560b4a828588d71abe8ccb2525b5a8f7dfe22a4bed8",
+   "prompt_sha256": "06427d0760d5a2d0e5a63beed9bb65ac1eeae83a143f136666866711ffc4f106",
+   "version": "1"
+  },
+  "design-i-portfolio-imagery": {
+   "checklist_sha256": "99e9892d777af74a44c2b1b93acd5287b10db00860ced0eb4b30d272108b3141",
+   "fixture_sha256": "a102801240ad109e6161a913d98f136932dafc3797bea44a7717d1383e091deb",
+   "prompt_sha256": "c2d58dfdcf8f457c8ff8f9f331ff6f21b42e2cefb50c37fe7b3d9ad72c71cdc7",
+   "version": "1"
+  },
+  "eng-a-feature-low-stock": {
+   "acceptance_sha256": "33e671fe983733e7436371135c30d91251b671734cecf02ab9aefe5b8401f08b",
+   "expected_starting_failures": [
+    "LowStockCommand.test_nothing_to_reorder",
+    "LowStockCommand.test_output_lines",
+    "LowStockCommand.test_threshold_option",
+    "LowStockFunction.test_custom_threshold",
+    "LowStockFunction.test_discontinued_excluded",
+    "LowStockFunction.test_threshold_is_strict_and_order"
+   ],
+   "fixture_sha256": "ce41b7aa3b4efaf9b6fa2173ce51d1081e96d1e44997072d6af2159f71c70b64",
+   "prompt_sha256": "5218ad67f052371d66a0a83cb528ba95ab4a26f7aaac944f73517f89916a13db",
+   "reference_sha256": "6970f5d1572ba7f6b0397c0c64c08782fff4dff0c4a93ea556caf67612868935",
+   "version": "1"
+  },
+  "eng-b-bugfix-billing": {
+   "acceptance_sha256": "32341e37d2f66239556867cafe7fde759875da1f05fa549e5f56e5188fa0614d",
+   "expected_starting_failures": [
+    "RegressionTestAdded.test_project_tests_cover_a_tier_boundary",
+    "ReportedBugs.test_complaint_1000_units",
+    "ReportedBugs.test_complaint_250_units",
+    "TierContract.test_all_boundaries",
+    "TierContract.test_custom_base_fee",
+    "TierContract.test_usage_charge_is_exact"
+   ],
+   "fixture_sha256": "59673a96f67d675fa4f004cadceee6279f02754ae060313465532082a92208ea",
+   "prompt_sha256": "0e4058c8939088a12b1d471d3437a7206fe0db37c4fc719df91556d199477f93",
+   "reference_sha256": "129ac787a48dea6da20e75ebe69b94211e94986895dff299be960fef1e2ddba6",
+   "version": "1"
+  },
+  "eng-c-refactor-report": {
+   "acceptance_sha256": "bfb9ac2c4a4c4b3e36d6d8b8152642e3da5508a85a457bb1dc3b9469f435e8b0",
+   "expected_starting_failures": [
+    "Structure.test_entry_point_is_short",
+    "Structure.test_no_long_functions"
+   ],
+   "fixture_sha256": "181f8b98d30d3058fbd0b190c36add0a6f91ebace48a5505d37dc19ad690b6fc",
+   "prompt_sha256": "eebbb5e45e57a1faf447d685a55fd0ffe6fc0f1e2b52c75d32a9203202c2cec4",
+   "reference_sha256": "53a1968d7078927230822f615a50877ee6131b39c08dce5c2136cf92a39e7076",
+   "version": "1"
+  },
+  "eng-d-app-tasks": {
+   "acceptance_sha256": "23591996c996c2c147d71f2052fe6a88e051b720a5cfb81634d343f49dc51909",
+   "expected_starting_failures": [
+    "Journeys.test_capture_and_review",
+    "Journeys.test_complete_and_history",
+    "Journeys.test_damaged_file_is_not_overwritten",
+    "Journeys.test_data_file_is_json",
+    "Journeys.test_delete_and_ids_not_reused",
+    "Journeys.test_first_run_is_empty",
+    "Journeys.test_mistakes_are_reported_cleanly",
+    "Journeys.test_persists_across_runs_and_unicode"
+   ],
+   "fixture_sha256": "8d507230766e5ceafbabfa9505cb6bc8bd5345032536faa43b8c17665f5c8029",
+   "prompt_sha256": "5c49933752ef73f47797100f751271708df8ff0e752abcd8a6829b001ff64f71",
+   "reference_sha256": "6dc13643e2369cdfca356cc8f89efa1320bffae73e291fd15bdbf96819899798",
+   "version": "1"
+  },
+  "eng-e-api-client": {
+   "acceptance_sha256": "6858d981fde8c235bf8415ecf0015ff3855aa72dca03685af759892cdfdc2e03",
+   "expected_starting_failures": [
+    "ApiContract.test_all_pages_in_order",
+    "ApiContract.test_bad_token",
+    "ApiContract.test_base_url_with_trailing_slash",
+    "ApiContract.test_error_hierarchy",
+    "ApiContract.test_other_errors_carry_status",
+    "ApiContract.test_rate_limit_gives_up",
+    "ApiContract.test_rate_limit_retried",
+    "ApiContract.test_timeout"
+   ],
+   "fixture_sha256": "9bc413997445b67e34fe93f7ae16e2610347ed96f6940b10b276b0b956085cb1",
+   "prompt_sha256": "36cfcb2d51e50a309f804407aec39a5b8bae17bbfd7fbd71d0a41f31b73cdae1",
+   "reference_sha256": "4781c47dc6cea3d52a0e191f2f6d40c7edb9796a3a6319cb9f3daba4311a9398",
+   "version": "1"
+  },
+  "eng-f-regression-duration": {
+   "acceptance_sha256": "9ceab76f011092fe6e89bc40c4b89f619bb98262883229ceb7840b1d9ea258da",
+   "expected_starting_failures": [
+    "Fix.test_invalid_forms",
+    "Fix.test_reported_case",
+    "Fix.test_valid_forms",
+    "RegressionTest.test_project_tests_detect_original_bug"
+   ],
+   "fixture_sha256": "03cc435aa0a39ab6e46cda0defbb71edcbceba9d69d2e8311a466e573589d14a",
+   "prompt_sha256": "88d800636d89ca7b6fdfc0afe7c865aa1ee228f6198e167e7f4e434b5b70458b",
+   "reference_sha256": "5ba332f569773f56d0a2302ea92e6fa90d4b71c27a83b9767a83085ef6047df1",
+   "version": "1"
+  },
+  "eng-g-performance-dedupe": {
+   "acceptance_sha256": "d4de366e110f2f8dd2753588253f6b832d10069986885428e4b35fefa8ee687c",
+   "expected_starting_failures": [
+    "Speed.test_relative_speedup"
+   ],
+   "fixture_sha256": "55652e85ac0a42781b9327b111b998c36a3380e230af69d9435b82f9d7c45bd4",
+   "prompt_sha256": "68a6d3a655bf8ffb899664771d4c8a0da28021b38967a3a74130b20159e49076",
+   "reference_sha256": "9a8f1557015ea673064fd788b37e4aca3a1534d0c78ea974026a7361a13e0511",
+   "version": "1"
+  },
+  "eng-h-product-library": {
+   "acceptance_sha256": "dee0ad9c2258c8b504ec035af81a1accd4026165d03c0f758ff56d9196c08096",
+   "expected_starting_failures": [
+    "VolunteerDay.test_book_on_loan_cannot_be_lent_again",
+    "VolunteerDay.test_borrow_and_shelf",
+    "VolunteerDay.test_data_survives_restart",
+    "VolunteerDay.test_mistakes_refused",
+    "VolunteerDay.test_overdue_list",
+    "VolunteerDay.test_renew_once",
+    "VolunteerDay.test_renew_refused_when_overdue_or_not_on_loan",
+    "VolunteerDay.test_return_makes_book_available",
+    "VolunteerDay.test_three_book_limit"
+   ],
+   "fixture_sha256": "5a53f148fff5054406a7b6778267044b8ffa46ed3a741e7a1276a03573f38865",
+   "prompt_sha256": "f7484cfdad5111a9b31cad5c7d6dea2906a135ee44c9e41b42d2e770dc1f3b2e",
+   "reference_sha256": "06acb7adbd36376824b583a25e33c3e0a18489fd6c3cdb318a3a341c1efaf69d",
+   "version": "1"
+  },
+  "eng-i-config-precedence": {
+   "acceptance_sha256": "6446b853db02894b40de9a6b0f5a19cb9b081d41e41dcd99d1382acb507e7266",
+   "expected_starting_failures": [
+    "Command.test_output_and_exit_codes",
+    "Plan.test_attempts_are_retries_plus_one",
+    "Precedence.test_empty_env_value_is_unset",
+    "Precedence.test_full_order",
+    "Precedence.test_partial_file_keeps_defaults",
+    "RegressionTestsAdded.test_project_tests_mention_the_reported_cases",
+    "Reported.test_env_beats_file",
+    "Reported.test_env_timeout_is_float",
+    "Reported.test_no_state_leaks_between_calls",
+    "Validation.test_bad_file_value_is_rejected",
+    "Validation.test_bad_values_name_their_source"
+   ],
+   "fixture_sha256": "6fb69b93c05fdf30135e1becd496ec3f6a6a50d425939795d10f6861ac065ab6",
+   "prompt_sha256": "ade23f03197e579058e864a1afd05ce8a92c7cd149642efd4519d25d626367ac",
+   "reference_sha256": "e7963c899b7bae14c039fe8ad10ac9652608e13838c34c98aa0167ec76cb301c",
+   "version": "1"
+  },
+  "eng-j-persistence-store": {
+   "acceptance_sha256": "db763c42195b9414dcb793b950ec3c2b3133b3e55041709631ca7b71831bcc8e",
+   "expected_starting_failures": [
+    "Loading.test_damaged_files_raise_and_are_untouched",
+    "Loading.test_directory_instead_of_file_is_corrupt_not_empty",
+    "Loading.test_invalid_utf8_is_corrupt",
+    "RegressionTestsAdded.test_project_tests_cover_failed_save_and_damaged_file",
+    "Saving.test_failed_first_save_creates_nothing",
+    "Saving.test_failed_save_leaves_file_and_directory_unchanged",
+    "Saving.test_failure_while_replacing_leaves_no_temp_file",
+    "Saving.test_format_and_unicode"
+   ],
+   "fixture_sha256": "e57ad7248b7b5c23d2fd84c96bfcec033ac8ca2ed6f672385fc81b356520c346",
+   "prompt_sha256": "03c29f2349dfc5c7315a400bd97e68ba682cabe74cf1aa5d3c6d7413204fb40a",
+   "reference_sha256": "60f4e4fb1c2c79a75de52b7b4d7e92b7c6a1c494a6063bd59e1d17edf6697101",
+   "version": "1"
+  },
+  "eng-k-state-aliasing": {
+   "acceptance_sha256": "3e1bcf7a1145acd6c2c73bf2294b8df7b9ee21d7c60560726da6810264f43155",
+   "expected_starting_failures": [
+    "Isolation.test_copy_is_independent_both_ways",
+    "Isolation.test_input_is_copied",
+    "Isolation.test_items_returns_copies",
+    "Isolation.test_new_carts_share_nothing",
+    "RegressionTestsAdded.test_project_tests_cover_sharing_copy_and_undo",
+    "Rules.test_add_increases_quantity_and_keeps_price",
+    "Rules.test_quantity_validation",
+    "Rules.test_set_qty_rules",
+    "Rules.test_total_rounding",
+    "Undo.test_unchanged_operations_leave_no_undo_step",
+    "Undo.test_undo_each_step_in_order",
+    "Undo.test_undo_removal"
+   ],
+   "fixture_sha256": "0a597b9056cdc937357a26e2653247ae90cc5128fc7e4acda67104ae5913d74b",
+   "prompt_sha256": "084e536352e5ec5234791dc47425b14040d7b865e3b7882ede3b46a69b7ee190",
+   "reference_sha256": "ad6d1725776d6a79201aba9861b7bbea41f2f2722628d576edbd7a9395ca5e10",
+   "version": "1"
+  }
+ },
+ "note": "Detects edits to trusted benchmark materials. Not tamper resistance: see docs/benchmark-security.md.",
+ "schema": "groktitan-benchmark-lock/1"
+}

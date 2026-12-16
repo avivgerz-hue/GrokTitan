@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrokTitan blinded review form (local)</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 52rem; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
+  fieldset { margin: 1rem 0; border: 1px solid #888; }
+  label { display: block; margin: .4rem 0 .1rem; }
+  select, input, textarea, button { font: inherit; padding: .3rem; }
+  textarea { width: 100%; min-height: 4rem; }
+  .note { background: #f3f3f3; padding: .6rem; border-left: 4px solid #555; }
+</style>
+</head>
+<body>
+<h1>Blinded review form</h1>
+<p class="note">This page runs entirely in your browser. Nothing is sent anywhere: it builds a JSON file you save and give to the maintainers. Rate only the neutral artifact ids you were given. Use a short reviewer id (no real name or email). 1 = serious deficiencies, 2 = substantial improvement required, 3 = adequate execution for the brief, 4 = strong execution, 5 = exceptional execution for the brief. Leave a dimension at "not rated" if you cannot judge it.</p>
+<form id="f">
+  <label for="rid">Reviewer id</label><input id="rid" value="rev-01" pattern="[a-z0-9][a-z0-9._-]*" required>
+  <label for="aid">Artifact id</label><input id="aid" placeholder="A01-xxxx" required>
+  <fieldset id="dims"><legend>Ratings</legend></fieldset>
+  <label for="obs">Observations</label><textarea id="obs"></textarea>
+  <button type="button" id="add">Add this artifact to the review</button>
+  <button type="submit">Download review JSON</button>
+</form>
+<p id="count" role="status">0 artifacts rated.</p>
+<script>
+const DIMS = ["art_direction_fit","typography","composition","visual_hierarchy","brand_suitability","visual_consistency","originality","interaction_quality","craftsmanship"];
+const dims = document.getElementById("dims");
+for (const d of DIMS) {
+  const l = document.createElement("label"); l.htmlFor = "d-" + d; l.textContent = d.replace(/_/g, " ");
+  const s = document.createElement("select"); s.id = "d-" + d;
+  s.innerHTML = '<option value="">not rated</option>' + [1,2,3,4,5].map(n => `<option>${n}</option>`).join("");
+  dims.append(l, s);
+}
+const ratings = [];
+function current() {
+  const scores = {};
+  for (const d of DIMS) { const v = document.getElementById("d-" + d).value; scores[d] = v === "" ? null : Number(v); }
+  return { artifact: document.getElementById("aid").value.trim(), scores, observations: document.getElementById("obs").value };
+}
+document.getElementById("add").onclick = () => {
+  const r = current(); if (!r.artifact) return;
+  ratings.push(r); document.getElementById("count").textContent = ratings.length + " artifacts rated.";
+  document.getElementById("aid").value = ""; document.getElementById("obs").value = "";
+  for (const d of DIMS) document.getElementById("d-" + d).value = "";
+};
+document.getElementById("f").onsubmit = (e) => {
+  e.preventDefault();
+  const all = ratings.slice(); const r = current(); if (r.artifact) all.push(r);
+  const rec = { schema: "groktitan-review/1", reviewer_id: document.getElementById("rid").value, rubric_version: "1", ratings: all };
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(rec, null, 1)], { type: "application/json" }));
+  a.download = "review-" + rec.reviewer_id + ".json"; a.click();
+};
+</script>
+</body>
+</html>

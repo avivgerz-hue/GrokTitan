@@ -43,6 +43,25 @@ EXPECTED_INITIAL_FAILURES = {
     "eng-f-regression-duration": {"Fix.test_invalid_forms", "Fix.test_reported_case", "Fix.test_valid_forms",
                                   "RegressionTest.test_project_tests_detect_original_bug"},
     "eng-g-performance-dedupe": {"Speed.test_relative_speedup"},
+    "eng-i-config-precedence": {
+        "Command.test_output_and_exit_codes", "Plan.test_attempts_are_retries_plus_one",
+        "Precedence.test_empty_env_value_is_unset", "Precedence.test_full_order",
+        "Precedence.test_partial_file_keeps_defaults", "RegressionTestsAdded.test_project_tests_mention_the_reported_cases",
+        "Reported.test_env_beats_file", "Reported.test_env_timeout_is_float",
+        "Reported.test_no_state_leaks_between_calls", "Validation.test_bad_file_value_is_rejected",
+        "Validation.test_bad_values_name_their_source"},
+    "eng-j-persistence-store": {
+        "Loading.test_damaged_files_raise_and_are_untouched", "Loading.test_directory_instead_of_file_is_corrupt_not_empty",
+        "Loading.test_invalid_utf8_is_corrupt", "RegressionTestsAdded.test_project_tests_cover_failed_save_and_damaged_file",
+        "Saving.test_failed_first_save_creates_nothing", "Saving.test_failed_save_leaves_file_and_directory_unchanged",
+        "Saving.test_failure_while_replacing_leaves_no_temp_file", "Saving.test_format_and_unicode"},
+    "eng-k-state-aliasing": {
+        "Isolation.test_copy_is_independent_both_ways", "Isolation.test_input_is_copied",
+        "Isolation.test_items_returns_copies", "Isolation.test_new_carts_share_nothing",
+        "RegressionTestsAdded.test_project_tests_cover_sharing_copy_and_undo", "Rules.test_add_increases_quantity_and_keeps_price",
+        "Rules.test_quantity_validation", "Rules.test_set_qty_rules", "Rules.test_total_rounding",
+        "Undo.test_unchanged_operations_leave_no_undo_step", "Undo.test_undo_each_step_in_order",
+        "Undo.test_undo_removal"},
     "eng-h-product-library": {f"VolunteerDay.test_{n}" for n in (
         "book_on_loan_cannot_be_lent_again", "borrow_and_shelf", "data_survives_restart", "mistakes_refused",
         "overdue_list", "renew_once", "renew_refused_when_overdue_or_not_on_loan",
@@ -52,7 +71,7 @@ HINTS = ("groktitan", "titan", "skill", "acceptance/", "reference/", "evidence r
 
 
 class Structure(unittest.TestCase):
-    def test_eight_tasks(self):
+    def test_task_set(self):
         self.assertEqual(sorted(p.name for p in TASKS.glob("eng-*")), sorted(EXPECTED_INITIAL_FAILURES))
 
     def test_layout_and_prompts(self):
@@ -96,7 +115,9 @@ class Discrimination(unittest.TestCase):
         initial = run_acceptance.run(task, start)
         self.assertEqual(initial["result"], "failed")
         self.assertEqual(set(initial["failed_tests"]), EXPECTED_INITIAL_FAILURES[task])
-        self.assertLess(len(initial["failed_tests"]), initial["ran"] + 1)
+        # The parsed counts agree with the failing-test list (a harness parsing check).
+        self.assertGreaterEqual(initial["failures"] + initial["errors"], len(initial["failed_tests"]))
+        self.assertGreaterEqual(initial["ran"], len(initial["failed_tests"]))
         final = run_acceptance.run(task, ref)
         self.assertEqual(final["result"], "passed", final)
         self.assertGreater(final["ran"], 0)
@@ -109,11 +130,15 @@ class Discrimination(unittest.TestCase):
     def test_f(self): self.check("eng-f-regression-duration")
     def test_g(self): self.check("eng-g-performance-dedupe")
     def test_h(self): self.check("eng-h-product-library")
+    def test_i(self): self.check("eng-i-config-precedence")
+    def test_j(self): self.check("eng-j-persistence-store")
+    def test_k(self): self.check("eng-k-state-aliasing")
 
     def test_fixture_project_tests_pass_initially(self):
         # The starting projects' own tests pass: the defects are not pre-revealed.
         import subprocess
-        for task in ("eng-a-feature-low-stock", "eng-b-bugfix-billing", "eng-f-regression-duration"):
+        for task in ("eng-a-feature-low-stock", "eng-b-bugfix-billing", "eng-f-regression-duration",
+                     "eng-i-config-precedence", "eng-j-persistence-store", "eng-k-state-aliasing"):
             wd = make_workdir.make(task, Path(self.tmp.name) / f"{task}-own")
             r = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"], cwd=wd,
                                capture_output=True, text=True, timeout=120)

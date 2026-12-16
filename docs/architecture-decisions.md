@@ -322,3 +322,21 @@ B1, …) refer to [`research/evidence-and-methodology.md`](research/evidence-and
 - **Decision:** Doctor computes only `STATICALLY_VALID` and `DOCUMENTATION_SUPPORTED`. `HOST_DISCOVERED` and `LIVE_VERIFIED` are shown only from an evidence file and labelled as claimed.
 - **Why:** A tool that cannot see a Grok host must not report it saw one.
 - **Status:** Accepted (M06).
+
+## ADR-028: Evidence categories A–F and claims registry
+
+- **Decision:** Every public claim is registered with an evidence category (static, deterministic, synthetic, documented, live runtime, live comparative) and a status. Live and comparative categories can only be satisfied by imported records.
+- **Why:** Offline checks show structure and determinism, not model quality. Mixing them is the commonest way to overclaim.
+- **Status:** Accepted (M07).
+
+## ADR-029: Frozen, hash-locked benchmarks with development and holdout splits
+
+- **Decision:** A catalog and lock pin each benchmark by SHA-256. Holdout benchmarks must not be used to tune skills, and skills must not name benchmark ids.
+- **Why:** A benchmark that can be edited or learned from cannot show improvement. The lock detects edits only; it is not a security boundary.
+- **Status:** Accepted (M07).
+
+## ADR-030: Missing is null; no composite scores; synthetic is labelled
+
+- **Decision:** Unmeasured values are null, percent change is undefined for a zero baseline, comparisons are refused when benchmark, fixture, prompt or model differ, and synthetic records cannot be live evidence.
+- **Why:** Zero-filled or blended numbers hide what was not measured.
+- **Status:** Accepted (M07).

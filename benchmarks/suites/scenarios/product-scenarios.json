@@ -1,0 +1,193 @@
+{
+ "_note": "Synthetic scenarios for a deterministic validator (evidence category C). Not model runs.",
+ "area": "product-brief",
+ "base": {
+  "kind": "product-brief",
+  "problem": "Volunteers cannot see which shifts are unfilled",
+  "audience": "Volunteer coordinators at a community food bank",
+  "audience_basis": "stated_by_user",
+  "primary_outcome": "A coordinator can fill every open shift for next week in one sitting",
+  "core_journey": [
+   "Open the weekly schedule",
+   "Pick an unfilled shift",
+   "Assign a volunteer and confirm"
+  ],
+  "capabilities": [
+   {
+    "name": "Weekly schedule view",
+    "priority": "essential"
+   },
+   {
+    "name": "Assign volunteer",
+    "priority": "essential"
+   },
+   {
+    "name": "Reminder emails",
+    "priority": "optional"
+   }
+  ],
+  "non_goals": [
+   "Payroll"
+  ],
+  "acceptance": [
+   "A coordinator can assign a volunteer to an open shift and see it marked filled"
+  ]
+ },
+ "cases": [
+  {
+   "name": "baseline-valid",
+   "expect": "valid",
+   "patch": {}
+  },
+  {
+   "name": "missing-primary-journey",
+   "expect": "invalid",
+   "contains": [
+    "core_journey"
+   ],
+   "patch": {
+    "core_journey": null
+   }
+  },
+  {
+   "name": "one-step-journey",
+   "expect": "invalid",
+   "contains": [
+    "at least two"
+   ],
+   "patch": {
+    "core_journey": [
+     "Use the app"
+    ]
+   }
+  },
+  {
+   "name": "assumed-audience-presented-as-research",
+   "expect": "invalid",
+   "contains": [
+    "research_source"
+   ],
+   "patch": {
+    "audience_basis": "research"
+   }
+  },
+  {
+   "name": "assumed-audience-labelled-honestly",
+   "expect": "valid",
+   "patch": {
+    "audience_basis": "assumed",
+    "uncertainties": [
+     "Audience not yet validated with real coordinators"
+    ]
+   }
+  },
+  {
+   "name": "no-essential-capability",
+   "expect": "invalid",
+   "contains": [
+    "essential"
+   ],
+   "patch": {
+    "capabilities": [
+     {
+      "name": "Reminder emails",
+      "priority": "optional"
+     }
+    ]
+   }
+  },
+  {
+   "name": "missing-acceptance-criteria",
+   "expect": "invalid",
+   "contains": [
+    "acceptance"
+   ],
+   "patch": {
+    "acceptance": null
+   }
+  },
+  {
+   "name": "missing-non-goals",
+   "expect": "invalid",
+   "contains": [
+    "non_goals"
+   ],
+   "patch": {
+    "non_goals": null
+   }
+  },
+  {
+   "name": "invalid-priority-value",
+   "expect": "invalid",
+   "contains": [
+    "priority"
+   ],
+   "patch": {
+    "capabilities": [
+     {
+      "name": "Weekly schedule view",
+      "priority": "urgent"
+     }
+    ]
+   }
+  },
+  {
+   "name": "conflicting-requirements",
+   "expect": "valid",
+   "known_gap": "Contradictory capabilities (for example 'works offline' and 'always shows live data') are not detected; that needs reading comprehension, not structure.",
+   "patch": {
+    "capabilities": [
+     {
+      "name": "Works fully offline",
+      "priority": "essential"
+     },
+     {
+      "name": "Always shows live data from the server",
+      "priority": "essential"
+     }
+    ]
+   }
+  },
+  {
+   "name": "unnecessary-scope-expansion",
+   "expect": "valid",
+   "known_gap": "Scope growth is only visible through non_goals and priorities; the validator cannot tell that a capability is unrelated to the stated problem.",
+   "patch": {
+    "capabilities": [
+     {
+      "name": "Weekly schedule view",
+      "priority": "essential"
+     },
+     {
+      "name": "Payroll integration",
+      "priority": "essential"
+     },
+     {
+      "name": "Social network",
+      "priority": "important"
+     }
+    ]
+   }
+  },
+  {
+   "name": "priority-inconsistency-between-acceptance-and-capabilities",
+   "expect": "valid",
+   "known_gap": "An acceptance criterion about a capability marked optional is not cross-checked.",
+   "patch": {
+    "acceptance": [
+     "Reminder emails are sent 24 hours before each shift"
+    ]
+   }
+  },
+  {
+   "name": "secret-in-brief",
+   "expect": "invalid",
+   "contains": [
+    "secret"
+   ],
+   "patch": {
+    "problem": "Use key sk-abcdefghijklmnopqrstuvwxyz123456 to call the service"
+   }
+  }
+ ]
+}

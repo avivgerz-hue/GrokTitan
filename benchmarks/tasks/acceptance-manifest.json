@@ -11,5 +11,8 @@
  "eng-f-regression-duration/acceptance/test_acceptance.py": "0f9b085e05e92feb29273e09cfcea0f433e4b2de3596a20bacca511a9d28c525",
  "eng-g-performance-dedupe/acceptance/baseline_dedupe.py": "3464b83870c55206074f35bb2c7708b278bb281e056421f236b187a045418006",
  "eng-g-performance-dedupe/acceptance/test_acceptance.py": "4e492bf67c11358d53be1fff0de0782ebfc2002e65354a7900404273af77db73",
- "eng-h-product-library/acceptance/test_acceptance.py": "a29fb491843115db6675f4f6ab6da4ead70739b823dd3e2da57fc183201fff89"
+ "eng-h-product-library/acceptance/test_acceptance.py": "a29fb491843115db6675f4f6ab6da4ead70739b823dd3e2da57fc183201fff89",
+ "eng-i-config-precedence/acceptance/test_acceptance.py": "b0f1f00559d20f974025e4db90dc3260fccbd9ba45f8619fd9dc41cfcf0e39da",
+ "eng-j-persistence-store/acceptance/test_acceptance.py": "609e6b892cdf29081cd30e0ad9b7b50b0cdc0fa4f4d9f476b7608a4eee60b2f6",
+ "eng-k-state-aliasing/acceptance/test_acceptance.py": "8bfeaa50fd66e0a740cf0295314b69466f55a6f53da8e985b5400c765d22d0d4"
 }

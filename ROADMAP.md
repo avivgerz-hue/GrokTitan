@@ -79,7 +79,15 @@ Packaging, installer, doctor, Bot kit, compatibility matrix and smoke-test plan
 (`docs/titan-connect.md`, `docs/runtime-validation.md`). Statically validated only; nothing
 installed into or run on a live Grok surface.
 
-## M07: Grok smoke test and Benchmark Phase 1 (needs approval of the request budget)
+## M07: Zero-cost evaluation infrastructure (done, local)
+
+Evaluation framework, benchmark integrity lock, holdout benchmarks (design g–i, engineering i–k),
+78 synthetic scenarios, local measurements, claims registry, improvement register and manual
+result import (`docs/evaluation-framework.md`). Completed with zero monetary expenditure and
+zero live model requests. No live evidence exists; live activation and any comparison with
+stock Grok remain unverified. CI workflow added, not yet executed on GitHub.
+
+## M08: Grok smoke test and Benchmark Phase 1 (needs approval of the request budget)
 
 1. Smallest smoke test: install the nine folders in a scratch repository, confirm
    discovery without model spend if the host offers it, then **one** explicit
@@ -89,7 +97,7 @@ installed into or run on a live Grok surface.
    3 seeds. Publish results, including negative ones.
 3. Decide ADR-004 (one router vs standalone skills) on the evidence.
 
-## M08: P1 (after the release)
+## M09: P1 (after the release)
 
 - Installer: done in M06 (static validation only); remaining work is live verification.
 - Grok Bot adaptation: verify how a Bot saves a provided skill (briefs exist since M06); extend Bot-safe

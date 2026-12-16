@@ -1,0 +1,24 @@
+{
+ "schema": "groktitan-result/1",
+ "experiment_id": "demo-stock",
+ "benchmark_id": "eng-b-bugfix-billing",
+ "benchmark_version": "1",
+ "arm": "stock",
+ "evidence_category": "C",
+ "synthetic": true,
+ "provenance": "synthetic",
+ "status": "partial",
+ "acceptance": {
+  "ran": 9,
+  "passed": 7,
+  "failed": 2
+ },
+ "measurements": {
+  "tests_passed": 7,
+  "output_chars": 12000,
+  "provider_tokens": null
+ },
+ "limitations": [
+  "SYNTHETIC: invented values."
+ ]
+}

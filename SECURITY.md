@@ -42,6 +42,13 @@ Details: [docs/security-architecture.md](docs/security-architecture.md).
   malicious package: read what you install, and prefer building from a checkout you trust.
 - Nothing ships hooks, MCP servers, subagents or scripts that run on their own.
 
+## Evaluation tooling (M07)
+
+- Evaluation commands are offline: no network, credentials, telemetry or model calls. Only the test runner starts a subprocess.
+- Imported results and agent outputs are data. They are validated, never executed; traversal, symlinks and oversized files are rejected.
+- The benchmark integrity lock detects edits, not a determined attacker. Acceptance tests are Python run with your permissions, so run untrusted agent output only in a disposable, isolated place. See `docs/benchmark-security.md`.
+- CI has read-only permissions and no secrets.
+
 ## Supported versions
 
 Pre-alpha: only the latest commit on the default branch is supported.

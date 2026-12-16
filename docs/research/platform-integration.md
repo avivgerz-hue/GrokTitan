@@ -42,3 +42,7 @@ All pages fetched 2026-12-16 from official hosts. Saved copies were kept outside
 ## Limits of this research
 
 Competing frameworks' installers were not re-inspected in M06; M01's competitive analysis stands, and no originality claim beyond "this design is documented in this repository" is made. Pages can change; dates are above. Private APIs, tokens and logins were not used.
+
+## Re-check during Milestone 07 (2026-12-16, read-only)
+
+Re-fetched `docs.grok.com` pages `/build/features/skills-plugins-marketplaces`, `/build/agents-window/skills` and `/grok-bot/skills-routines-and-automations`, and the agentskills.io specification page. The skill locations named earlier (`.agents/skills/`, `.grok/skills/`, `.cursor/skills/`, plus `.claude/skills/` and `.codex/skills/` on the Agents Window page) still appear, and the Grok Bot page still describes no SKILL.md import. Plugin and marketplace details were not re-read in M07 and are marked **not reverified** here. This was a documentation read only; no live behaviour was observed.

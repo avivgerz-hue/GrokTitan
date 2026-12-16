@@ -1,0 +1,24 @@
+{
+ "schema": "groktitan-result/1",
+ "experiment_id": "demo-titan",
+ "benchmark_id": "eng-b-bugfix-billing",
+ "benchmark_version": "1",
+ "arm": "titan",
+ "evidence_category": "C",
+ "synthetic": true,
+ "provenance": "synthetic",
+ "status": "completed_verified",
+ "acceptance": {
+  "ran": 9,
+  "passed": 9,
+  "failed": 0
+ },
+ "measurements": {
+  "tests_passed": 9,
+  "output_chars": 9000,
+  "provider_tokens": null
+ },
+ "limitations": [
+  "SYNTHETIC: invented values."
+ ]
+}
