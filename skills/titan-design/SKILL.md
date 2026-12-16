@@ -151,5 +151,6 @@ network calls.
 | `scripts/design.py archetypes` / `typography` / `antipatterns` | filtered lookups in `data/` |
 | `scripts/design.py brief FILE` | checks a design brief for missing fields and generic theses |
 | `scripts/design.py issues FILE` | checks critique issues for required fields, evidence and severity rules |
+| `scripts/static_check.py PATH` | source-level HTML/CSS diagnostics; see `references/advanced.md` |
 | `scripts/design.py tokens PATH` | heuristic count of raw colors and sizes outside token definitions |
 | `scripts/layout_probe.mjs` | optional rendered layout diagnostics for local pages |

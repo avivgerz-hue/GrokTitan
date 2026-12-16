@@ -60,7 +60,7 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 - **Dependencies:** none
 - **Remaining uncertainty:** Warning may be intended for memory because users may choose to store contact names.
 
-## Architecture opportunity (7)
+## Architecture opportunity (9)
 
 ### IR-05 Evidence records have no code-version field (P1, open)
 
@@ -93,7 +93,7 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 ### IR-07 Product briefs: no cross-checking of capabilities, priorities and acceptance (P2, open)
 
 - **Problem or need:** Conflicting requirements, scope growth and acceptance criteria for optional capabilities are not detected.
-- **Evidence:** Three documented gaps in the product scenarios. (`benchmarks/suites/scenarios/product-scenarios.json`)
+- **Evidence:** Three documented gaps in the product scenarios. M08 added requirement-to-acceptance cross-checks for the new requirements record, not for product briefs, so this stays open. (`benchmarks/suites/scenarios/product-scenarios.json`)
 - **Capability:** Product
 - **Proposal:** Add optional links from acceptance criteria to capabilities and flag criteria that target optional or out-of-scope capabilities.
 - **Expected benefit:** Catches priority inconsistencies.
@@ -132,10 +132,10 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 - **Dependencies:** A tokenizer the contributor already has locally
 - **Remaining uncertainty:** Which tokenizer matches Grok is unknown.
 
-### IR-12 Better repository intelligence for large projects (P2, open)
+### IR-12 Better repository intelligence for large projects (P2, partly-fixed)
 
 - **Problem or need:** Titan Engineering's inventory lists manifests and tests but offers no dependency or symbol map. Whether agents are held back by this is unknown.
-- **Evidence:** Opportunity only; no observed weakness.
+- **Evidence:** M08 added skills/titan-engineering/scripts/repo_map.py (import graph, test links, change impact) with fixture tests; Python is analysed with the ast module, JS/TS only approximately. (`tests/test_titan_intelligence.py`)
 - **Capability:** Engineering
 - **Proposal:** Evaluate a compact import graph for supported languages as an optional helper.
 - **Expected benefit:** Faster, cheaper orientation in unfamiliar repositories (hypothesis).
@@ -144,7 +144,7 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 - **Security:** reads files only
 - **Verification:** Fixture repositories with known structure.
 - **Dependencies:** none
-- **Remaining uncertainty:** Not demonstrated to be a bottleneck; do not build before evidence.
+- **Remaining uncertainty:** Whether agents are held back by orientation cost is still not shown; the helper is unmeasured on large live repositories and heuristic links can be wrong.
 
 ### IR-13 Reduce duplicated procedure text across skills (P2, open)
 
@@ -160,7 +160,35 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 - **Dependencies:** none
 - **Remaining uncertainty:** Current audit reports 0 warnings; benefit may be small.
 
-## Hypothesis needs live validation (3)
+### IR-17 Static design checks cover only source-level problems (P2, open)
+
+- **Problem or need:** static_check.py reads HTML and CSS text; it cannot see rendered layout, contrast in context, focus order or dynamic states.
+- **Evidence:** Documented limitation in the script output and skills/titan-design/references/advanced.md.
+- **Capability:** Design
+- **Proposal:** Keep rendered checks (layout_probe) for pages that can be opened locally; consider more source checks only if defects recur.
+- **Expected benefit:** Honest division between objective source checks and rendered judgment.
+- **Complexity:** small
+- **Context overhead:** none
+- **Security:** reads files only
+- **Verification:** Fixture pages with known defects.
+- **Dependencies:** none
+- **Remaining uncertainty:** Unknown how many real defects source checks miss.
+
+### IR-18 Pattern library is small and hand-authored (P2, open)
+
+- **Problem or need:** 14 patterns and 17 failure modes cover common cases only; relevance relies on tags the agent supplies.
+- **Evidence:** patterns.py check passes; retrieval is deterministic but its usefulness to live agents is unmeasured.
+- **Capability:** Engineering
+- **Proposal:** Grow the library only from observed failures, keeping each card short.
+- **Expected benefit:** Targeted guidance without loading everything.
+- **Complexity:** small
+- **Context overhead:** small when used
+- **Security:** none
+- **Verification:** Add a fixture per new card.
+- **Dependencies:** none
+- **Remaining uncertainty:** May be unnecessary for strong hosts.
+
+## Hypothesis needs live validation (5)
 
 ### IR-10 Live behaviour of selective loading is unobserved (P0, open)
 
@@ -203,3 +231,31 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 - **Verification:** docs/runtime-validation.md S3
 - **Dependencies:** Authorised host
 - **Remaining uncertainty:** No data.
+
+### IR-15 Structured plans, requirement traces and hand-offs may reduce rework on large tasks (P1, open)
+
+- **Problem or need:** Large tasks can lose requirements or repeat work across sessions; whether structured records reduce this is unknown.
+- **Evidence:** M08 implemented validators for task plans, requirements, hand-offs, strategy changes and state models. Only fixture scenarios exist (evidence category C).
+- **Capability:** Core, Verify, Product
+- **Proposal:** Run paired live tasks with and without the records once live runs are allowed and compare omissions found by independent review.
+- **Expected benefit:** Fewer dropped requirements (hypothesis).
+- **Complexity:** medium
+- **Context overhead:** deep references only; not loaded for simple tasks
+- **Security:** records are local JSON; no execution
+- **Verification:** Live paired runs imported as E/F evidence.
+- **Dependencies:** live access
+- **Remaining uncertainty:** Records could cost more tokens than the rework they prevent; effect size unknown.
+
+### IR-16 Deterministic strategy suggestion may or may not match what hosts do (P2, open)
+
+- **Problem or need:** route.py now suggests a strategy and phases from structured metadata; whether hosts follow or benefit from it is untested.
+- **Evidence:** tests/test_titan_intelligence.py checks determinism and mapping only.
+- **Capability:** Core
+- **Proposal:** Observe live whether the suggested strategy is followed and whether outcomes improve.
+- **Expected benefit:** Proportionate workflow (hypothesis).
+- **Complexity:** small
+- **Context overhead:** none beyond route output
+- **Security:** none
+- **Verification:** Live observation.
+- **Dependencies:** live access
+- **Remaining uncertainty:** The mapping rules are judgments, not measured optima.

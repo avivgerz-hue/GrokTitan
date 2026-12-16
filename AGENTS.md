@@ -20,6 +20,9 @@ The source of truth for design decisions is `docs/architecture.md` and
   `python3 skills/titan-verify/scripts/artifacts.py KIND FILE [--baseline OLD]`
 - Flux/Memory/Workflow: `skills/titan-flux/scripts/compact_output.py FILE`,
   `skills/titan-memory/scripts/memory.py validate|stale FILE`, `skills/titan-workflow/scripts/workflow.py validate|profile-csv FILE`
+- Advanced (M08): `python3 skills/titan-engineering/scripts/repo_map.py ROOT [--impact PATH...]`, `python3 skills/titan-engineering/scripts/patterns.py select --tag T|check`,
+  `python3 skills/titan-design/scripts/static_check.py DIR`, `python3 tools/route.py task.json --phases`, and `artifacts.py` kinds `task-plan|requirements|handoff|strategy-change|state-model`
+  (see `docs/advanced-intelligence.md`). Keep these local, bounded and free of execution; static results must say they are heuristics.
 - Context: `python3 tools/context_plan.py benchmarks/context/routes.json`. After changing any
   SKILL.md, reference or index, regenerate `benchmarks/context/after-m05.json` (`--json`) and
   `benchmarks/results/efficiency-m05-fixtures.json` and say why if context grew.

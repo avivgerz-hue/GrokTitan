@@ -49,6 +49,12 @@ Details: [docs/security-architecture.md](docs/security-architecture.md).
 - The benchmark integrity lock detects edits, not a determined attacker. Acceptance tests are Python run with your permissions, so run untrusted agent output only in a disposable, isolated place. See `docs/benchmark-security.md`.
 - CI has read-only permissions and no secrets.
 
+## Advanced helpers (M08)
+
+- `repo_map.py`, `patterns.py`, `static_check.py` and `plan_artifacts.py` read local files only. They never execute project code, make network requests or read credentials. They skip symlinks and sensitive file names, cap file counts and sizes, and refuse the filesystem root and the home directory.
+- Records (plans, hand-offs, strategy changes) are validated for secrets and size; a hand-off is a bounded summary, never a transcript. A strategy-change record that proposes working around a permission or limit is rejected.
+- Static results are heuristics: "no findings" or "no dependents found" is not proof.
+
 ## Supported versions
 
 Pre-alpha: only the latest commit on the default branch is supported.

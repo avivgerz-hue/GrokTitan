@@ -1,0 +1,212 @@
+{
+ "area": "handoff",
+ "note": "Capability hand-offs and shared-fact ownership. Synthetic cases (evidence category C): they test a deterministic validator, not how a live model behaves.",
+ "base": {
+  "kind": "handoff",
+  "deliverable": "Settings page for the notes app",
+  "from": "product",
+  "to": "design",
+  "requirements": [
+   "R1",
+   "R2"
+  ],
+  "decisions": [
+   {
+    "id": "D1",
+    "topic": "brief",
+    "text": "Single-user, local-only notes",
+    "owner": "product",
+    "status": "established"
+   },
+   {
+    "id": "D2",
+    "topic": "journeys",
+    "text": "Edit settings, see saved confirmation",
+    "owner": "product",
+    "status": "established"
+   }
+  ],
+  "state": "Requirements agreed; no design yet",
+  "inputs": [
+   "docs/brief.md"
+  ],
+  "expected_output": "Design direction and component states",
+  "constraints": [
+   "no new fonts from remote hosts"
+  ],
+  "evidence": [
+   "docs/brief.md"
+  ],
+  "open_questions": [
+   {
+    "question": "Is dark mode needed?",
+    "blocking": false
+   }
+  ],
+  "next_action": "Write the art-direction brief"
+ },
+ "cases": [
+  {
+   "name": "valid-handoff",
+   "expect": "valid"
+  },
+  {
+   "name": "same-capability",
+   "expect": "invalid",
+   "contains": [
+    "same capability"
+   ],
+   "patch": {
+    "to": "product"
+   }
+  },
+  {
+   "name": "unknown-capability",
+   "expect": "invalid",
+   "contains": [
+    "from must be one of"
+   ],
+   "patch": {
+    "from": "strategy"
+   }
+  },
+  {
+   "name": "design-owns-acceptance",
+   "expect": "invalid",
+   "contains": [
+    "owned by verify"
+   ],
+   "patch": {
+    "decisions": [
+     {
+      "id": "D1",
+      "topic": "acceptance",
+      "text": "Looks right",
+      "owner": "design",
+      "status": "established"
+     }
+    ]
+   }
+  },
+  {
+   "name": "superseded-without-successor",
+   "expect": "invalid",
+   "contains": [
+    "superseded without a valid superseded_by"
+   ],
+   "patch": {
+    "decisions": [
+     {
+      "id": "D1",
+      "topic": "brief",
+      "text": "old",
+      "owner": "product",
+      "status": "superseded",
+      "reason": "new evidence"
+     }
+    ]
+   }
+  },
+  {
+   "name": "superseded-without-reason",
+   "expect": "invalid",
+   "contains": [
+    "needs a reason"
+   ],
+   "patch": {
+    "decisions": [
+     {
+      "id": "D1",
+      "topic": "brief",
+      "text": "old",
+      "owner": "product",
+      "status": "superseded",
+      "superseded_by": "D2"
+     },
+     {
+      "id": "D2",
+      "topic": "brief",
+      "text": "new",
+      "owner": "product",
+      "status": "established"
+     }
+    ]
+   }
+  },
+  {
+   "name": "transcript-field",
+   "expect": "invalid",
+   "contains": [
+    "is not allowed"
+   ],
+   "patch": {
+    "transcript": "user: hello"
+   }
+  },
+  {
+   "name": "oversized-handoff",
+   "expect": "invalid",
+   "contains": [
+    "characters (max 4000)"
+   ],
+   "patch": {
+    "constraints": [
+     "c0 word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+     "c1 word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+     "c2 word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+     "c3 word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+     "c4 word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+     "c5 word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+     "c6 word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+     "c7 word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+     "c8 word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+     "c9 word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+     "c10 word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+     "c11 word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+     "c12 word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+     "c13 word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word "
+    ]
+   }
+  },
+  {
+   "name": "question-needs-blocking-flag",
+   "expect": "invalid",
+   "contains": [
+    "boolean 'blocking'"
+   ],
+   "patch": {
+    "open_questions": [
+     {
+      "question": "Dark mode?"
+     }
+    ]
+   }
+  },
+  {
+   "name": "missing-next-action",
+   "expect": "invalid",
+   "contains": [
+    "missing"
+   ],
+   "patch": {
+    "next_action": null
+   }
+  },
+  {
+   "name": "handoff-cannot-prove-facts-are-true",
+   "expect": "valid",
+   "known_gap": "The validator checks shape and ownership, not whether an established decision is actually correct.",
+   "patch": {
+    "decisions": [
+     {
+      "id": "D1",
+      "topic": "brief",
+      "text": "Everyone wants dark mode",
+      "owner": "product",
+      "status": "established"
+     }
+    ]
+   }
+  }
+ ]
+}

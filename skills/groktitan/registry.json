@@ -15,7 +15,7 @@
       "depends_on": [],
       "optional": [],
       "load_from_profile": "eco",
-      "references": ["SKILL.md", "references/routing.md", "references/profiles.md", "references/recovery.md", "references/platforms.md"],
+      "references": ["SKILL.md", "references/routing.md", "references/profiles.md", "references/recovery.md", "references/platforms.md", "references/strategy.md"],
       "planned_references": [],
       "outputs": ["Profile and capability choice", "Completion report"],
       "verification": ["Report lists the checks actually run"],

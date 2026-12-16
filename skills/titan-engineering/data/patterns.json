@@ -1,0 +1,644 @@
+{
+ "_note": "Original, compact engineering knowledge. Pattern cards and failure modes are reference reasoning, not guaranteed solutions and not mandatory technology choices. Select with scripts/patterns.py; do not load the whole file.",
+ "schema": "groktitan-patterns/1",
+ "patterns": [
+  {
+   "id": "idempotent-submission",
+   "title": "Idempotent form or request submission",
+   "problem": "Repeated submits (double click, retry, refresh) create duplicate records or repeat side effects.",
+   "context": {
+    "categories": [
+     "feature",
+     "new-app",
+     "ui-creation",
+     "bugfix"
+    ],
+    "tags": [
+     "form",
+     "api",
+     "persistence",
+     "retry"
+    ],
+    "app_types": [
+     "web",
+     "full-stack",
+     "api"
+    ]
+   },
+   "preconditions": [
+    "The operation changes state",
+    "Duplicates would be harmful or confusing"
+   ],
+   "approach": "Track the submission lifecycle in the UI (disable or ignore repeats while saving) and, where the integration allows, make the receiving side safe to repeat: a client-generated request key checked server-side, or a natural unique key.",
+   "constraints": [
+    "Client-side disabling alone does not protect against retries or two tabs",
+    "Keys must be stored with the result, not only checked in memory"
+   ],
+   "common_mistakes": [
+    "Only disabling the button",
+    "Generating a new key on every retry",
+    "Treating a timeout as failure when the first request succeeded"
+   ],
+   "alternatives": [
+    "Natural unique constraint",
+    "Upsert instead of insert",
+    "Accept duplicates and de-duplicate later"
+   ],
+   "verification": "Send the same operation twice in a test; exactly one record or effect exists and both calls return a coherent result.",
+   "security": "A repeat-safe endpoint can still be abused; keep authorization and rate limits separate.",
+   "not_when": "Read-only operations, or operations where duplicates are harmless and cheap to remove.",
+   "related_failure_modes": [
+    "form-double-submit",
+    "repeat-operation-duplicates"
+   ]
+  },
+  {
+   "id": "validate-at-boundary",
+   "title": "Validate and normalise input at the boundary",
+   "problem": "Bad input travels deep into the code and fails far from its cause.",
+   "context": {
+    "categories": [
+     "feature",
+     "new-app",
+     "bugfix",
+     "data-processing",
+     "small-fix"
+    ],
+    "tags": [
+     "input",
+     "form",
+     "api",
+     "cli",
+     "file"
+    ],
+    "app_types": [
+     "any"
+    ]
+   },
+   "preconditions": [
+    "You control the entry point (form handler, CLI parser, API route, file reader)"
+   ],
+   "approach": "Check type, range, length and required fields once where data enters, convert to the internal representation, and reject with a specific message naming the field. Inside the boundary trust the validated shape.",
+   "constraints": [
+    "Validate on the side that enforces the rule; client checks are convenience",
+    "Do not echo secrets in error messages"
+   ],
+   "common_mistakes": [
+    "Validating the same thing in five places differently",
+    "Silent coercion (empty string to 0)",
+    "Rejecting valid unusual input (names, addresses)"
+   ],
+   "alternatives": [
+    "Schema library when the project already has one",
+    "Parse, don't validate: construct typed values"
+   ],
+   "verification": "Table of invalid and edge inputs, one expectation each; valid unusual input still passes.",
+   "security": "Treat validation as a usability and integrity aid, not the only defence against injection; use parameterised queries and output encoding as well.",
+   "not_when": "Throwaway scripts with a single trusted caller.",
+   "related_failure_modes": [
+    "input-assumed-valid"
+   ]
+  },
+  {
+   "id": "result-or-error-contract",
+   "title": "Explicit error contract between components",
+   "problem": "Callers cannot tell which failures to expect, so errors are swallowed or surface as generic crashes.",
+   "context": {
+    "categories": [
+     "feature",
+     "refactor",
+     "architecture",
+     "bugfix"
+    ],
+    "tags": [
+     "api",
+     "error",
+     "integration"
+    ],
+    "app_types": [
+     "any"
+    ]
+   },
+   "preconditions": [
+    "More than one component or an external call is involved"
+   ],
+   "approach": "Decide per boundary what failures mean to the caller (not found, invalid, conflict, unavailable, bug), represent them consistently (exception types, result values or status codes already used in the project) and document them next to the function or route.",
+   "constraints": [
+    "Follow the project's existing convention before introducing a new one",
+    "Keep internal details out of user-facing messages"
+   ],
+   "common_mistakes": [
+    "Catching everything and continuing",
+    "Using one generic error for every case",
+    "Different conventions in neighbouring modules"
+   ],
+   "alternatives": [
+    "Let it crash for programmer errors",
+    "Result types where the language supports them well"
+   ],
+   "verification": "One test per documented failure shows the caller receives that failure; unexpected errors are not swallowed.",
+   "security": "Error text can leak paths, queries or identities; log details privately, show a safe message.",
+   "not_when": "Single-function utilities with an obvious failure mode.",
+   "related_failure_modes": [
+    "error-swallowed",
+    "api-timeout-no-handling"
+   ]
+  },
+  {
+   "id": "cursor-pagination",
+   "title": "Pagination that survives changing data",
+   "problem": "Page numbers skip or repeat items when data changes; large lists load slowly or not at all.",
+   "context": {
+    "categories": [
+     "feature",
+     "new-app",
+     "performance"
+    ],
+    "tags": [
+     "list",
+     "api",
+     "search",
+     "performance"
+    ],
+    "app_types": [
+     "web",
+     "full-stack",
+     "api"
+    ]
+   },
+   "preconditions": [
+    "Lists can grow beyond what fits on one screen or response"
+   ],
+   "approach": "Return a bounded page with a stable order and a continuation token (cursor, or last key plus tiebreaker). The client asks for the next page with that token and handles an empty or final page.",
+   "constraints": [
+    "Order must be total and stable (add id as tiebreaker)",
+    "Cap the page size server-side"
+   ],
+   "common_mistakes": [
+    "Offset paging over frequently changing data",
+    "Unbounded page size parameters",
+    "No empty-state or end-of-list handling"
+   ],
+   "alternatives": [
+    "Offset paging for small, static data",
+    "Infinite scroll with explicit load-more fallback"
+   ],
+   "verification": "Insert and delete between requests; no item appears twice or is skipped; the last page ends cleanly.",
+   "security": "Opaque tokens should not let a client reach rows they are not authorised to see.",
+   "not_when": "Lists known to stay small (dozens of items).",
+   "related_failure_modes": [
+    "state-stale-after-mutation"
+   ]
+  },
+  {
+   "id": "filter-state-in-url",
+   "title": "Search and filter state you can restore",
+   "problem": "Filters reset on reload, cannot be shared, and the back button behaves unexpectedly.",
+   "context": {
+    "categories": [
+     "feature",
+     "new-app",
+     "ui-creation"
+    ],
+    "tags": [
+     "search",
+     "filter",
+     "list",
+     "navigation",
+     "state"
+    ],
+    "app_types": [
+     "web",
+     "full-stack"
+    ]
+   },
+   "preconditions": [
+    "The view has user-adjustable filters, sort or search"
+   ],
+   "approach": "Keep one source of truth for the filter values (query parameters or the router state), derive the visible list from it, debounce text input, and give a clear empty-result state with a way to clear filters.",
+   "constraints": [
+    "Do not put sensitive values in URLs",
+    "Validate parameters coming from the URL"
+   ],
+   "common_mistakes": [
+    "Duplicating filters in component state and the URL",
+    "Filtering the full list on every keystroke without limits",
+    "No empty state"
+   ],
+   "alternatives": [
+    "Local component state when sharing and reload do not matter"
+   ],
+   "verification": "Reload and back/forward restore the same view; an impossible filter shows the empty state with a clear action.",
+   "security": "URL parameters are user-controlled input.",
+   "not_when": "Single-purpose tools with no navigation.",
+   "related_failure_modes": [
+    "state-stale-after-mutation"
+   ]
+  },
+  {
+   "id": "submission-lifecycle",
+   "title": "Explicit saving, success and failure states",
+   "problem": "Interfaces show only the happy path, so users cannot tell whether something saved or how to recover.",
+   "context": {
+    "categories": [
+     "feature",
+     "new-app",
+     "ui-creation",
+     "bugfix"
+    ],
+    "tags": [
+     "form",
+     "state",
+     "ui",
+     "save"
+    ],
+    "app_types": [
+     "web",
+     "full-stack",
+     "mobile"
+    ]
+   },
+   "preconditions": [
+    "An action takes time or can fail"
+   ],
+   "approach": "Model idle, saving, success and recoverable error as distinct states; keep the user's input after a failure; offer retry; announce results to assistive technology; leave the control usable again only when the state allows.",
+   "constraints": [
+    "Keep error messages specific and near the field",
+    "Never discard input on failure"
+   ],
+   "common_mistakes": [
+    "Clearing the form on error",
+    "Spinner with no timeout or failure path",
+    "Success shown before the server confirms"
+   ],
+   "alternatives": [
+    "Optimistic update with rollback when latency matters and rollback is defined"
+   ],
+   "verification": "Force a failing response in a test; input remains, an error is shown, retry works; double activation does not duplicate.",
+   "security": "Do not expose server internals in the error message.",
+   "not_when": "Instant local actions with no failure mode.",
+   "related_failure_modes": [
+    "form-lost-input-on-error",
+    "form-double-submit"
+   ]
+  },
+  {
+   "id": "atomic-file-write",
+   "title": "Atomic replace for files that must not be half-written",
+   "problem": "A crash or error during a write leaves a truncated or corrupt data file.",
+   "context": {
+    "categories": [
+     "feature",
+     "bugfix",
+     "data-processing",
+     "new-app"
+    ],
+    "tags": [
+     "file",
+     "persistence",
+     "storage",
+     "json"
+    ],
+    "app_types": [
+     "cli",
+     "local",
+     "desktop",
+     "any"
+    ]
+   },
+   "preconditions": [
+    "The file is the only copy of data the user cares about"
+   ],
+   "approach": "Write the new content to a temporary file in the same directory, flush it, then replace the target in one step (for example os.replace). Handle a missing, empty or corrupt file on read with a clear error or a documented fallback.",
+   "constraints": [
+    "Temp file must be on the same filesystem as the target",
+    "Do not silently overwrite a file you cannot parse"
+   ],
+   "common_mistakes": [
+    "Opening the target with truncate mode and writing directly",
+    "Swallowing a parse error and starting empty",
+    "Leaving temp files behind"
+   ],
+   "alternatives": [
+    "A real database when concurrency or size grows",
+    "Append-only log for event data"
+   ],
+   "verification": "Simulate a failure mid-write; the old file is intact. A corrupt file produces a clear error, not data loss.",
+   "security": "Use restrictive permissions for private data; never build the path from untrusted input without checking it stays in the intended directory.",
+   "not_when": "Disposable files or caches that can be rebuilt.",
+   "related_failure_modes": [
+    "file-partial-write",
+    "persistence-corrupt-or-legacy-data"
+   ]
+  },
+  {
+   "id": "layered-configuration",
+   "title": "Layered configuration with one documented precedence",
+   "problem": "Settings come from several places and the effective value is a surprise.",
+   "context": {
+    "categories": [
+     "feature",
+     "bugfix",
+     "refactor",
+     "new-app"
+    ],
+    "tags": [
+     "config",
+     "cli",
+     "environment"
+    ],
+    "app_types": [
+     "cli",
+     "api",
+     "any"
+    ]
+   },
+   "preconditions": [
+    "Values can come from defaults, a file, the environment or arguments"
+   ],
+   "approach": "Pick one precedence (typically defaults, then file, then environment, then command line), apply it in one function that returns a fresh object, coerce and validate each value once, and make the effective value inspectable.",
+   "constraints": [
+    "Never mutate shared defaults",
+    "Unset is different from falsy (0 and empty string can be real values)"
+   ],
+   "common_mistakes": [
+    "Checking truthiness instead of presence",
+    "Parsing booleans with bool('false')",
+    "Reading the environment in many places"
+   ],
+   "alternatives": [
+    "Single config source when only one exists"
+   ],
+   "verification": "A table test across layers: each pair of layers produces the documented winner; zero and empty values survive.",
+   "security": "Do not print secret values when showing effective configuration.",
+   "not_when": "Programs with one or two constants.",
+   "related_failure_modes": [
+    "config-precedence-surprise",
+    "state-shared-mutable-default"
+   ]
+  },
+  {
+   "id": "retry-with-limits",
+   "title": "Retry with backoff, limits and cancellation",
+   "problem": "Transient failures break operations, or naive retries hammer a struggling service.",
+   "context": {
+    "categories": [
+     "feature",
+     "bugfix",
+     "new-app",
+     "architecture"
+    ],
+    "tags": [
+     "api",
+     "retry",
+     "network",
+     "timeout"
+    ],
+    "app_types": [
+     "any"
+    ]
+   },
+   "preconditions": [
+    "The failing operation is safe to repeat, or made so (see idempotent submission)"
+   ],
+   "approach": "Retry only failures that can be transient, a small bounded number of times, with growing delays and jitter, honour any server-provided wait, set a per-attempt timeout and an overall deadline, and let callers cancel.",
+   "constraints": [
+    "Do not retry validation or authorization failures",
+    "Retries multiply load; cap them"
+   ],
+   "common_mistakes": [
+    "Infinite retry loops",
+    "Retrying non-idempotent writes blindly",
+    "No timeout, so a hung call blocks forever"
+   ],
+   "alternatives": [
+    "Fail fast and surface the error",
+    "Circuit breaker for shared dependencies"
+   ],
+   "verification": "A fake service that fails N times then succeeds: attempts, delays and the final result match; a permanent failure stops after the limit.",
+   "security": "Do not log request bodies with credentials while retrying.",
+   "not_when": "Local, in-process calls.",
+   "related_failure_modes": [
+    "api-timeout-no-handling",
+    "repeat-operation-duplicates"
+   ]
+  },
+  {
+   "id": "cache-with-invalidation",
+   "title": "Local cache with a stated invalidation rule",
+   "problem": "Cached data is served after it changed, or the cache grows without bound.",
+   "context": {
+    "categories": [
+     "performance",
+     "feature",
+     "architecture"
+    ],
+    "tags": [
+     "cache",
+     "performance",
+     "persistence",
+     "state"
+    ],
+    "app_types": [
+     "any"
+    ]
+   },
+   "preconditions": [
+    "You measured a real cost and the data can be stale for a defined time or until a known event"
+   ],
+   "approach": "Cache only after measuring. Define the key, the lifetime or the event that invalidates it, a size bound, and what happens on a miss or error. Prefer the cache your framework already provides.",
+   "constraints": [
+    "Include every input that changes the result in the key",
+    "Keep per-user data out of shared caches"
+   ],
+   "common_mistakes": [
+    "Caching before measuring",
+    "No invalidation path",
+    "Caching errors as if they were results"
+   ],
+   "alternatives": [
+    "Make the underlying operation cheaper",
+    "Precompute at build time"
+   ],
+   "verification": "A test changes the source and shows the cache refreshes by rule; size stays bounded under load.",
+   "security": "Cached private data must be scoped to the user or session.",
+   "not_when": "Cheap operations, or data that must always be fresh.",
+   "related_failure_modes": [
+    "state-stale-after-mutation"
+   ]
+  },
+  {
+   "id": "import-export-roundtrip",
+   "title": "Import and export that round-trip",
+   "problem": "Exports cannot be imported back, or imports corrupt data with unexpected formats.",
+   "context": {
+    "categories": [
+     "feature",
+     "data-processing",
+     "new-app",
+     "workflow-automation"
+    ],
+    "tags": [
+     "import",
+     "export",
+     "csv",
+     "json",
+     "file"
+    ],
+    "app_types": [
+     "any"
+    ]
+   },
+   "preconditions": [
+    "Users move data in or out of the application"
+   ],
+   "approach": "Define the format and version, write a reader that reports row-level problems without aborting everything, make the exporter's output readable by the importer, and preview the effect of an import before applying it when changes are destructive.",
+   "constraints": [
+    "Treat imported files as untrusted data",
+    "State encoding and delimiter handling"
+   ],
+   "common_mistakes": [
+    "Importing directly into live data without validation",
+    "Dropping rows silently",
+    "Formula injection in spreadsheets (cells starting with = + - @)"
+   ],
+   "alternatives": [
+    "Single supported format only"
+   ],
+   "verification": "Round-trip a sample including awkward values (commas, quotes, unicode, empty); the result equals the original; a malformed row is reported.",
+   "security": "Never execute content from imported files; neutralise spreadsheet formulas on export.",
+   "not_when": "One-off conversions with a human checking the output.",
+   "related_failure_modes": [
+    "persistence-corrupt-or-legacy-data",
+    "input-assumed-valid"
+   ]
+  },
+  {
+   "id": "cli-exit-contract",
+   "title": "Command-line tools with a clear exit contract",
+   "problem": "Scripts cannot tell success from failure, and output mixes data with messages.",
+   "context": {
+    "categories": [
+     "feature",
+     "new-app",
+     "small-fix"
+    ],
+    "tags": [
+     "cli",
+     "error"
+    ],
+    "app_types": [
+     "cli"
+    ]
+   },
+   "preconditions": [
+    "The program may be called by scripts or other tools"
+   ],
+   "approach": "Write results to standard output and diagnostics to standard error, return 0 only on success, use distinct non-zero codes for usage errors and runtime failures, and provide --help that matches behaviour.",
+   "constraints": [
+    "Keep machine-readable output stable"
+   ],
+   "common_mistakes": [
+    "Printing errors to stdout",
+    "Always exiting 0",
+    "Prompting interactively when input is piped"
+   ],
+   "alternatives": [
+    "Library function without a CLI"
+   ],
+   "verification": "Run the tool with valid, invalid and missing arguments; assert exit codes and which stream carries the message.",
+   "security": "Do not echo secrets from arguments or environment.",
+   "not_when": "Programs never used by other programs.",
+   "related_failure_modes": [
+    "error-swallowed"
+   ]
+  },
+  {
+   "id": "table-driven-tests",
+   "title": "Table-driven tests with boundary values",
+   "problem": "Tests cover one example, so boundaries and combinations fail unseen.",
+   "context": {
+    "categories": [
+     "testing",
+     "bugfix",
+     "feature",
+     "refactor",
+     "small-fix"
+    ],
+    "tags": [
+     "test",
+     "boundary",
+     "regression"
+    ],
+    "app_types": [
+     "any"
+    ]
+   },
+   "preconditions": [
+    "The behaviour is a function of inputs that can be listed"
+   ],
+   "approach": "List cases as data: typical, boundary (zero, one, maximum, just over), empty, duplicate and invalid. Give each a name that says what it shows. Add a case for every bug found.",
+   "constraints": [
+    "Expected values come from the specification, not from the code under test"
+   ],
+   "common_mistakes": [
+    "Tests that recompute the expected value with the implementation's own logic",
+    "One giant test with many unrelated checks"
+   ],
+   "alternatives": [
+    "Property-based tests when the project already uses them",
+    "Snapshot tests for stable output only"
+   ],
+   "verification": "A deliberately broken implementation (off-by-one, swapped comparison) fails at least one case.",
+   "security": "Do not put real personal data in fixtures.",
+   "not_when": "Code that is deleted next week.",
+   "related_failure_modes": [
+    "input-assumed-valid"
+   ]
+  },
+  {
+   "id": "accessible-widget",
+   "title": "Interactive widgets with a name, role, state and keyboard path",
+   "problem": "Custom controls work with a mouse but not with keyboard or assistive technology.",
+   "context": {
+    "categories": [
+     "ui-creation",
+     "feature",
+     "new-app",
+     "visual-redesign"
+    ],
+    "tags": [
+     "ui",
+     "accessibility",
+     "form",
+     "navigation"
+    ],
+    "app_types": [
+     "web",
+     "mobile"
+    ]
+   },
+   "preconditions": [
+    "You build or restyle an interactive element"
+   ],
+   "approach": "Prefer the native element; if custom, give it an accessible name, the correct role and state, a visible focus indicator, keyboard operation, and announce changes that matter. Check target size and contrast.",
+   "constraints": [
+    "ARIA that contradicts the element's real behaviour is worse than none"
+   ],
+   "common_mistakes": [
+    "Clickable divs",
+    "Removing focus outlines without a replacement",
+    "Error text not tied to its field"
+   ],
+   "alternatives": [
+    "Established accessible component library already in the project"
+   ],
+   "verification": "Operate the control with the keyboard only; inspect name, role and state in the accessibility tree where available; run the design contrast and overflow checks.",
+   "security": "Not applicable beyond not exposing sensitive data in labels.",
+   "not_when": "Non-interactive content.",
+   "related_failure_modes": [
+    "responsive-unreachable-controls"
+   ]
+  }
+ ]
+}

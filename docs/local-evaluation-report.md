@@ -15,28 +15,28 @@ Size units: characters, bytes, words, and `est_tokens` = characters / 4. est_tok
 | `context_audit.py` | exit 0; RESULT: OK (0 errors, 0 warnings) |
 | `compat_matrix.py --check` | exit 0 |
 
-Inventory: 9 skills; registry 9 capabilities {'implemented': 9}; 38 routing fixture cases; 12 test modules; benchmark tasks: 9 design, 11 engineering.
+Inventory: 9 skills; registry 9 capabilities {'implemented': 9}; 38 routing fixture cases; 13 test modules; benchmark tasks: 9 design, 11 engineering.
 
 Test suite (this repository's own tests, run per interpreter):
 
 | Interpreter | Version | Tests run | Result |
 |---|---|---|---|
-| python3.11 | 3.11.18 | 488 | OK |
-| python3.12 | 3.12.3 | 488 | OK |
-| python3.13 | 3.13.18 | 488 | OK |
+| python3.11 | 3.11.18 | 539 | OK |
+| python3.12 | 3.12.3 | 539 | OK |
+| python3.13 | 3.13.18 | 539 | OK |
 
 ## B. Skill structure and size
 
 | Skill | SKILL.md chars | words | est_tokens | references | reference chars | scripts |
 |---|---|---|---|---|---|---|
-| groktitan | 8763 | 1311 | 2191 | 6 | 24375 | 0 |
-| titan-design | 8073 | 1195 | 2018 | 11 | 37982 | 3 |
-| titan-engineering | 7575 | 1173 | 1894 | 10 | 32772 | 1 |
+| groktitan | 8874 | 1325 | 2218 | 7 | 30717 | 0 |
+| titan-design | 8174 | 1205 | 2044 | 12 | 41792 | 4 |
+| titan-engineering | 7842 | 1205 | 1960 | 11 | 37457 | 3 |
 | titan-flux | 4660 | 779 | 1165 | 3 | 9391 | 1 |
 | titan-memory | 5054 | 800 | 1264 | 2 | 6482 | 1 |
 | titan-product | 5362 | 872 | 1340 | 2 | 7126 | 0 |
 | titan-research | 5889 | 936 | 1472 | 3 | 8326 | 0 |
-| titan-verify | 7026 | 1110 | 1756 | 4 | 14925 | 1 |
+| titan-verify | 7228 | 1126 | 1807 | 5 | 16328 | 2 |
 | titan-workflow | 4753 | 743 | 1188 | 3 | 8216 | 1 |
 
 ## C. Distribution validation
@@ -45,10 +45,10 @@ Each distribution was built twice into temporary directories, validated, and com
 
 | Distribution | Files | Bytes | Validates | Reproducible |
 |---|---|---|---|---|
-| agent-plugin | 82 | 436781 | yes | yes |
-| native-plugin | 86 | 439352 | yes | yes |
-| marketplace | 88 | 442511 | yes | yes |
-| skills | 80 | 435031 | yes | yes |
+| agent-plugin | 92 | 581029 | yes | yes |
+| native-plugin | 96 | 583600 | yes | yes |
+| marketplace | 98 | 586859 | yes | yes |
+| skills | 90 | 579279 | yes | yes |
 | bot-kit | 11 | 18668 | yes | yes |
 
 ## D. Installer fixture
@@ -61,14 +61,14 @@ Planned context per representative route (`tools/context_plan.py`). `hypothetica
 
 | Route | Profile | Initial files | Initial chars | Initial words | Initial est_tokens | Expanded est_tokens | Hypothetical eager | M04 baseline | Recorded | Advisory target | Dup. removed |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| eco-small-correction | eco | 1 | 12364 | 1878 | 3092 | 12450 | 24375 | 3185 | 3092 | 3185 | 0 |
-| eco-small-bugfix | eco | 1 | 12364 | 1878 | 3092 | 12450 | 24375 | 3185 | 3092 | 3185 | 0 |
-| balanced-feature | balanced | 3 | 22355 | 3454 | 5590 | 15068 | 24375 | 8974 | 5590 | 6000 | 0 |
-| balanced-bugfix | balanced | 3 | 23632 | 3604 | 5909 | 14369 | 24375 | 8355 | 5909 | 5500 | 0 |
-| balanced-research | balanced | 5 | 26718 | 4198 | 6680 | 15621 | 20834 | 7267 | 6680 | none | 0 |
-| balanced-document | balanced | 3 | 18970 | 2956 | 4743 | 12403 | 17486 | 5330 | 4743 | none | 0 |
-| apex-premium-website | apex | 14 | 70325 | 10980 | 17582 | 31118 | 38629 | 27496 | 17582 | 14000 | 0 |
-| apex-complete-app | apex | 15 | 74132 | 11559 | 18534 | 32748 | 38629 | 29126 | 18534 | 14000 | 0 |
+| eco-small-correction | eco | 1 | 12475 | 1892 | 3119 | 14181 | 27628 | 3185 | 3119 | 3185 | 0 |
+| eco-small-bugfix | eco | 1 | 12475 | 1892 | 3119 | 14181 | 27628 | 3185 | 3119 | 3185 | 0 |
+| balanced-feature | balanced | 3 | 22733 | 3500 | 5684 | 17970 | 27628 | 8974 | 5684 | 6000 | 0 |
+| balanced-bugfix | balanced | 3 | 24010 | 3650 | 6003 | 17271 | 27628 | 8355 | 6003 | 5500 | 0 |
+| balanced-research | balanced | 5 | 26829 | 4212 | 6707 | 17285 | 22849 | 7267 | 6707 | none | 0 |
+| balanced-document | balanced | 3 | 19081 | 2970 | 4770 | 14067 | 19501 | 5330 | 4770 | none | 0 |
+| apex-premium-website | apex | 14 | 71006 | 11052 | 17752 | 35348 | 42859 | 27496 | 17752 | 14000 | 0 |
+| apex-complete-app | apex | 15 | 74813 | 11631 | 18704 | 36978 | 42859 | 29126 | 18704 | 14000 | 0 |
 
 Routes above their advisory (unenforced) target: balanced-bugfix, apex-premium-website, apex-complete-app. Routes beyond the regression tolerance versus the recorded measurement: none.
 
@@ -76,14 +76,14 @@ Largest contributing files per route:
 
 | Route | Largest files (est_tokens) |
 |---|---|
-| eco-small-correction | groktitan/SKILL.md (1986) |
-| eco-small-bugfix | groktitan/SKILL.md (1986) |
-| balanced-feature | groktitan/SKILL.md (1986); titan-engineering/SKILL.md (1698); titan-engineering/references/implementation.md (800) |
-| balanced-bugfix | groktitan/SKILL.md (1986); titan-engineering/SKILL.md (1698); titan-engineering/references/debugging.md (1119) |
-| balanced-research | groktitan/SKILL.md (1986); titan-research/SKILL.md (1266); titan-workflow/SKILL.md (948) |
-| balanced-document | groktitan/SKILL.md (1986); titan-workflow/SKILL.md (948); titan-workflow/references/documents.md (703) |
-| apex-premium-website | groktitan/SKILL.md (1986); titan-design/SKILL.md (1823); titan-engineering/SKILL.md (1698) |
-| apex-complete-app | groktitan/SKILL.md (1986); titan-design/SKILL.md (1823); titan-engineering/SKILL.md (1698) |
+| eco-small-correction | groktitan/SKILL.md (2013) |
+| eco-small-bugfix | groktitan/SKILL.md (2013) |
+| balanced-feature | groktitan/SKILL.md (2013); titan-engineering/SKILL.md (1765); titan-engineering/references/implementation.md (800) |
+| balanced-bugfix | groktitan/SKILL.md (2013); titan-engineering/SKILL.md (1765); titan-engineering/references/debugging.md (1119) |
+| balanced-research | groktitan/SKILL.md (2013); titan-research/SKILL.md (1266); titan-workflow/SKILL.md (948) |
+| balanced-document | groktitan/SKILL.md (2013); titan-workflow/SKILL.md (948); titan-workflow/references/documents.md (703) |
+| apex-premium-website | groktitan/SKILL.md (2013); titan-design/SKILL.md (1848); titan-engineering/SKILL.md (1765) |
+| apex-complete-app | groktitan/SKILL.md (2013); titan-design/SKILL.md (1848); titan-engineering/SKILL.md (1765) |
 
 Provider-reported tokens: NOT MEASURED (unavailable). Subscription usage: NOT MEASURED. Real tokenizer counts: NOT MEASURED (no compatible local tokenizer is shipped).
 
@@ -109,25 +109,35 @@ Existing fixture benchmarks F4 (redundancy), F5 (memory freshness) and F6 (workf
 
 ## K. Synthetic validator scenarios (category C) and L. verification consistency
 
-78 scenarios across the shipped validators; 0 unexpected outcomes. A scenario passes when the validator behaves as the maintainer specified; a 'known gap' is a documented case the validator accepts because detecting it needs more than structural checks.
+138 scenarios across the shipped validators; 0 unexpected outcomes. A scenario passes when the validator behaves as the maintainer specified; a 'known gap' is a documented case the validator accepts because detecting it needs more than structural checks.
 
 | Area | Scenarios | As expected | Rejected as expected | Documented gaps |
 |---|---|---|---|---|
 | acceptance | 7 | 7 | 5 | 0 |
 | evidence | 21 | 21 | 16 | 3 |
+| handoff | 11 | 11 | 9 | 1 |
 | memory | 13 | 13 | 10 | 1 |
 | product-brief | 13 | 13 | 8 | 3 |
+| requirements | 10 | 10 | 8 | 1 |
 | research | 13 | 13 | 7 | 2 |
+| state-model | 12 | 12 | 9 | 1 |
+| strategy-change | 13 | 13 | 10 | 1 |
+| task-plan | 14 | 14 | 12 | 1 |
 | workflow | 11 | 11 | 9 | 1 |
 
 Documented validator gaps (these are limits, not defects hidden by the tests):
 
+- **handoff / handoff-cannot-prove-facts-are-true**: The validator checks shape and ownership, not whether an established decision is actually correct.
 - **memory / conflicting-current-facts**: Two current entries that contradict each other ('uses SQLite' and 'uses Postgres') are not detected; only duplicates and supersession are checked.
+- **task-plan / plan-cannot-prove-the-plan-is-wise**: A structurally valid plan can still be a poor plan; the validator checks graph rules, not quality.
 - **product-brief / conflicting-requirements**: Contradictory capabilities (for example 'works offline' and 'always shows live data') are not detected; that needs reading comprehension, not structure.
 - **product-brief / unnecessary-scope-expansion**: Scope growth is only visible through non_goals and priorities; the validator cannot tell that a capability is unrelated to the stated problem.
 - **product-brief / priority-inconsistency-between-acceptance-and-capabilities**: An acceptance criterion about a capability marked optional is not cross-checked.
+- **requirements / structural-trace-does-not-prove-behaviour**: A requirement can be marked verified with an evidence reference that does not actually test it; only the references are checked.
 - **research / different-versions-of-one-dependency-across-claims**: Two claims may state different versions of the same dependency; the validator does not compare claims with each other.
 - **research / contradictory-source-metadata-between-claims**: The same source cited with different checked dates or versions is not cross-checked.
+- **state-model / model-can-differ-from-implementation**: A valid model says nothing about whether the implemented feature follows it; tests of real behaviour are still needed.
+- **strategy-change / stated-new-approach-may-still-be-wrong**: Only the difference between approaches is checked, not whether the new approach is sound.
 - **evidence / stale-results-from-an-earlier-code-version**: The evidence format records no code version or timestamp, so a pass recorded before later changes cannot be detected as outdated.
 - **evidence / fabricated-but-well-formed-evidence**: Structure is checked, not truth: a made-up observation with a plausible reference passes validation.
 - **evidence / understated-claim-is-not-an-error**: A claim weaker than the evidence supports (partial although everything passed) is allowed; it only understates.

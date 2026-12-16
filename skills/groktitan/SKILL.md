@@ -57,7 +57,8 @@ For a `question`, answer directly and ground the answer in what you read.
 criteria before Execute, Verify after each stage. *Blocked:* report `blocked`
 with what is needed and finish the independent parts. *Debugging:* reproduce
 first, one hypothesis at a time; `references/recovery.md` covers repeated
-failure.
+failure. For unclear requirements, conflicting advice, a large task or a failed
+approach read `references/strategy.md`.
 
 ## Select: categories and capabilities
 

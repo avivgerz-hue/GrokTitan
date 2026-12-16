@@ -82,12 +82,22 @@ installed into or run on a live Grok surface.
 ## M07: Zero-cost evaluation infrastructure (done, local)
 
 Evaluation framework, benchmark integrity lock, holdout benchmarks (design g–i, engineering i–k),
-78 synthetic scenarios, local measurements, claims registry, improvement register and manual
+138 synthetic scenarios, local measurements, claims registry, improvement register and manual
 result import (`docs/evaluation-framework.md`). Completed with zero monetary expenditure and
 zero live model requests. No live evidence exists; live activation and any comparison with
 stock Grok remain unverified. CI workflow added, not yet executed on GitHub.
 
-## M08: Grok smoke test and Benchmark Phase 1 (needs approval of the request budget)
+## M08: Titan Intelligence (done, local)
+
+Advanced capabilities added to the existing skills without new top-level skills: strategy
+guidance and `route.py` strategy/phase suggestions (Core), repository map, impact analysis,
+pattern retrieval and reliability guidance (Engineering), plan, requirement, hand-off,
+strategy-change and state-model validators (Verify), source-level design checks and issue
+classes (Design). 60 new fixture scenarios cover the validators (evidence category C). Completed with zero spend and zero live model
+requests; whether any of it improves live results is unverified (`docs/improvement-register.md`
+IR-15 to IR-18). See `docs/advanced-intelligence.md`.
+
+## Pending: Grok smoke test and Benchmark Phase 1 (needs approval of the request budget)
 
 1. Smallest smoke test: install the nine folders in a scratch repository, confirm
    discovery without model spend if the host offers it, then **one** explicit
@@ -97,7 +107,11 @@ stock Grok remain unverified. CI workflow added, not yet executed on GitHub.
    3 seeds. Publish results, including negative ones.
 3. Decide ADR-004 (one router vs standalone skills) on the evidence.
 
-## M09: P1 (after the release)
+## M09: Deep optimization and cross-capability intelligence (planned)
+
+Not started. Candidates are tracked in `docs/improvement-register.md`.
+
+## P1 (after the release)
 
 - Installer: done in M06 (static validation only); remaining work is live verification.
 - Grok Bot adaptation: verify how a Bot saves a provided skill (briefs exist since M06); extend Bot-safe

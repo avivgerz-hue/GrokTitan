@@ -39,6 +39,15 @@ RECORD = {"eco": "not needed", "balanced": "compact record in the final report",
           "apex": "compact record in the final report"}
 
 
+STRATEGIES = ("direct", "discover", "clarify", "debug", "measure-first", "architect", "explore", "staged",
+              "incremental")
+STAGED_CATEGORIES = ("new-app", "ui-creation", "visual-redesign", "multi-stage")
+# Which phase each capability mostly serves. Flux (policy) and Core span every phase.
+PHASE_OF = {"product": "discovery", "research": "discovery", "memory": "discovery", "design": "design",
+            "engineering": "implementation", "workflow": "implementation", "verify": "verification"}
+PHASES = ("discovery", "design", "implementation", "verification", "refinement")
+
+
 class TaskError(ValueError):
     """Raised for invalid task metadata."""
 
@@ -153,6 +162,109 @@ def host_status(cap_name: str, task: dict, platform: dict) -> str:
     if declared == "unavailable":
         return "unavailable"
     return "verify_first"
+
+
+def recommend_strategy(task: dict, category: str, profile: str) -> dict:
+    """Deterministic strategy suggestion from structured metadata. It does not read or understand the request.
+
+    The host agent still judges whether the metadata is right; this makes the choice transparent and repeatable."""
+    complexity = task.get("complexity", "moderate")
+    risk = task.get("risk", "low")
+    uncertainty = task.get("uncertainty", "low")
+    why: list[str] = []
+    extra: list[str] = []
+    if category == "question":
+        primary = "direct"
+        why.append("question: answer from evidence, no workflow")
+    elif category in ("bugfix",):
+        primary = "debug"
+        why.append("bugfix: reproduce, one hypothesis at a time")
+    elif category == "performance":
+        primary = "measure-first"
+        why.append("performance: measure before changing")
+    elif category == "architecture":
+        primary = "architect"
+        why.append("architecture: record alternatives and reversibility before building")
+    elif category == "research":
+        primary = "discover"
+        why.append("research: sources first, then synthesis")
+    elif category == "refactor":
+        primary = "incremental"
+        why.append("refactor: small verified steps that preserve behaviour")
+    elif category in STAGED_CATEGORIES or complexity == "substantial":
+        primary = "staged"
+        why.append("substantial or multi-part deliverable: working vertical slice first, then dependent parts")
+    else:
+        primary = "direct"
+        why.append(f"{category} at {complexity} complexity: act directly with a proportionate check")
+    if primary == "direct" and complexity == "small" and uncertainty == "low":
+        why.append("small and well understood: no planning artifact")
+    if uncertainty == "high" and primary != "discover":
+        extra.append("discover")
+        why.append("high uncertainty: gather project evidence before choosing; ask the user only about essential ambiguity")
+    elif uncertainty == "medium" and category not in ("question", "small-fix"):
+        why.append("medium uncertainty: state assumptions you proceed on")
+    ui = category in ("ui-creation", "visual-redesign") or task.get("ui_affected") is True
+    if ui and category in ("ui-creation", "visual-redesign", "new-app") \
+            and (task.get("quality_bar") == "premium" or complexity == "substantial"):
+        extra.append("explore")
+        why.append("premium or substantial interface: weigh visual directions in the brief before building")
+    if risk == "high" or (category in ("bugfix", "refactor", "performance") and complexity != "small"):
+        extra.append("incremental")
+    if risk == "high":
+        why.append("high risk: smaller steps and independent verification before completion")
+    extra = list(dict.fromkeys(e for e in extra if e and e != primary))
+    plan = "none"
+    if profile != "eco" and (primary in ("staged", "architect") or complexity == "substantial"):
+        plan = "task-plan" if profile == "apex" and complexity == "substantial" else "short ordered plan"
+    elif profile != "eco" and complexity == "moderate" and primary in ("incremental", "debug", "measure-first"):
+        plan = "short ordered plan"
+    return {"primary": primary, "also": extra, "planning_artifact": plan,
+            "independent_verification": bool(risk == "high" or (profile == "apex" and primary == "staged")),
+            "why": why,
+            "note": "Recommendation from structured metadata, not understanding of the request. Do not write a "
+                    "visible plan unless the planning_artifact says so or the user asks."}
+
+
+def phase_plan(result: dict, reg: dict) -> dict:
+    """Group the route's capabilities and references by task phase (planning only).
+
+    This is a behavioural and planning aid: it does not remove anything from the host's context."""
+    caps = tr.capability_map(reg)
+    by_skill = {c.get("skill", "groktitan"): c["id"] for c in caps.values()}
+    selected = result["capabilities"]["primary"] + result["capabilities"]["supporting"]
+    staged = result["strategy"]["primary"] == "staged" or result["strategy"]["also"] == ["explore"]
+    refs = {}
+    for shown in result["load"] + result["on_demand"]:
+        refs.setdefault(by_skill.get(shown.split("/")[0], "core"), []).append(shown)
+    phases = []
+    if not staged:
+        phases.append({"phase": "work", "capabilities": ["core"] + selected,
+                       "references_now": result["load"], "deferred_references": result["on_demand"]})
+        applicable = {"work"}
+    else:
+        order = [p for p in PHASES if p != "refinement"]
+        applicable = set()
+        for ph in order:
+            members = [c for c in selected if PHASE_OF.get(c) == ph]
+            if not members:
+                continue
+            applicable.add(ph)
+            phases.append({"phase": ph, "capabilities": members,
+                           "references_now": [r for c in members for r in refs.get(c, []) if r in result["load"]],
+                           "deferred_references": [r for c in members for r in refs.get(c, []) if r in result["on_demand"]]})
+        if "flux" in selected:
+            phases.append({"phase": "all", "capabilities": ["flux"], "references_now": refs.get("flux", []),
+                           "deferred_references": []})
+        phases.append({"phase": "refinement", "capabilities": [],
+                       "references_now": [], "deferred_references": [],
+                       "note": "Load only the capability whose check found a concrete deficiency."})
+    retained = ["brief and journeys (product)", "design direction and tokens (design)", "architecture and decisions "
+                "(engineering)", "acceptance contract and evidence (verify)", "source records (research)"]
+    return {"phases": phases,
+            "retained_artifacts": retained if staged else [],
+            "note": "Planning aid. The host may keep earlier phases in context; nothing here unloads tokens. "
+                    "Pass established artifacts forward instead of re-deriving them (see docs/capability-handoffs.md)."}
 
 
 def route(task: dict, reg: dict) -> dict:
@@ -273,6 +385,7 @@ def route(task: dict, reg: dict) -> dict:
         "checks": checks,
         "refinement_passes": REFINEMENT_PASSES[profile],
         "execution_record": RECORD[profile],
+        "strategy": recommend_strategy(task, cat_name, profile),
         "completion_ceiling": ceiling,
         "rationale": why,
         "notes": notes,
@@ -283,6 +396,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Recommend a Titan Core route from structured task metadata.")
     parser.add_argument("task", help="path to a JSON task object or list, or '-' for stdin")
     parser.add_argument("--registry", default=str(tr.DEFAULT_REGISTRY))
+    parser.add_argument("--phases", action="store_true", help="also group capabilities and references by task phase")
     args = parser.parse_args(argv)
     try:
         reg = tr.load(args.registry)
@@ -302,6 +416,9 @@ def main(argv: list[str] | None = None) -> int:
     tasks = data if isinstance(data, list) else [data]
     try:
         out = [route(t, reg) for t in tasks]
+        if args.phases:
+            for r in out:
+                r["phase_plan"] = phase_plan(r, reg)
     except TaskError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

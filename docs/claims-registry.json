@@ -1,304 +1,432 @@
 {
- "_note": "Public claims and the evidence behind them. SUPPORTED needs deterministic or static evidence and a method; DOCUMENTED rests on dated official documentation; UNVERIFIED claims must not appear as plain statements in the README, website or announcements. Statuses change only when the evidence does (docs/claims-policy.md).",
- "schema": "groktitan-claims/1",
- "claims": [
-  {
-   "id": "modular-skills",
-   "claim": "GrokTitan provides nine modular skills (a Core router plus eight specialists) with deterministic validation utilities.",
-   "evidence_category": [
-    "A",
-    "B"
-   ],
-   "status": "SUPPORTED",
-   "artifacts": [
-    "skills/groktitan/registry.json",
-    "tools/validate_skills.py",
-    "docs/local-evaluation-report.md"
-   ],
-   "version": "0.6.0-draft",
-   "limitations": [
-    "Says nothing about how a model uses the skills."
-   ],
-   "measurement_method": "python3 tools/validate_skills.py --strict-spec; python3 tools/titan_registry.py"
-  },
-  {
-   "id": "planner-selects-less-than-eager",
-   "claim": "For each of eight documented routes the context planner selects a smaller set of instruction files than hypothetical eager loading of the same skills.",
-   "evidence_category": [
-    "B"
-   ],
-   "status": "SUPPORTED",
-   "artifacts": [
-    "docs/local-evaluation-report.md",
-    "benchmarks/context/routes.json"
-   ],
-   "version": "0.6.0-draft",
-   "limitations": [
-    "Eager loading is a hypothetical reference configuration, not stock Grok behaviour.",
-    "Sizes are characters/4 estimates, not provider tokens."
-   ],
-   "measurement_method": "python3 tools/titan_eval.py context"
-  },
-  {
-   "id": "context-below-m04-baseline",
-   "claim": "Planned initial context for the eight routes is lower than the M04 recorded baseline on every route.",
-   "evidence_category": [
-    "B"
-   ],
-   "status": "SUPPORTED",
-   "artifacts": [
-    "benchmarks/context/baseline-4867e75.json",
-    "benchmarks/context/after-m05.json"
-   ],
-   "version": "0.6.0-draft",
-   "limitations": [
-    "Estimates (characters/4); planned context, not measured model consumption."
-   ],
-   "measurement_method": "python3 tools/context_plan.py benchmarks/context/routes.json --json"
-  },
-  {
-   "id": "compaction-keeps-material-lines",
-   "claim": "On nine synthetic diagnostic fixtures, Titan Flux compaction kept every maintainer-listed material line.",
-   "evidence_category": [
-    "B"
-   ],
-   "status": "SUPPORTED",
-   "artifacts": [
-    "benchmarks/efficiency/f2-compaction/expected.json",
-    "docs/local-evaluation-report.md"
-   ],
-   "version": "0.6.0-draft",
-   "limitations": [
-    "Nine author-written fixtures; real tool output may differ.",
-    "Character and byte reductions are not provider token savings."
-   ],
-   "measurement_method": "python3 tools/titan_eval.py compaction"
-  },
-  {
-   "id": "reproducible-packages",
-   "claim": "Five distribution formats are generated deterministically from skills/ and rebuild byte-identically.",
-   "evidence_category": [
-    "B"
-   ],
-   "status": "SUPPORTED",
-   "artifacts": [
-    "tools/package.py",
-    "tests/test_titan_connect.py",
-    "docs/local-evaluation-report.md"
-   ],
-   "version": "0.6.0-draft",
-   "limitations": [
-    "Checksums detect accidental change, not a malicious publisher.",
-    "Local fixture validation only; not installed into a real Grok environment."
-   ],
-   "measurement_method": "build twice, compare SHA-256 over sorted paths and contents"
-  },
-  {
-   "id": "installer-safe-on-fixtures",
-   "claim": "On local fixtures the installer previews by default, refuses symlinks and path traversal, preserves unrelated skills and removes only files recorded in its manifest.",
-   "evidence_category": [
-    "B",
-    "C"
-   ],
-   "status": "SUPPORTED",
-   "artifacts": [
-    "tools/install.py",
-    "tests/test_titan_connect.py"
-   ],
-   "version": "0.6.0-draft",
-   "limitations": [
-    "Not run against a real authenticated Grok environment.",
-    "Not a defence against a malicious package."
-   ],
-   "measurement_method": "python3 -m unittest tests.test_titan_connect"
-  },
-  {
-   "id": "offline-evaluation-framework",
-   "claim": "GrokTitan includes an offline evaluation framework: experiment manifests, result records, manual result import, deterministic comparison and reports.",
-   "evidence_category": [
-    "B"
-   ],
-   "status": "SUPPORTED",
-   "artifacts": [
-    "tools/titan_eval.py",
-    "benchmarks/harness/evidence.py",
-    "tests/test_evaluation.py"
-   ],
-   "version": "0.6.0-draft",
-   "limitations": [
-    "It evaluates records; it does not run any model."
-   ],
-   "measurement_method": "python3 -m unittest tests.test_evaluation"
-  },
-  {
-   "id": "benchmark-suite-exists",
-   "claim": "The repository contains nine design and eleven engineering benchmark tasks with frozen materials; none has been run against any agent.",
-   "evidence_category": [
-    "A"
-   ],
-   "status": "SUPPORTED",
-   "artifacts": [
-    "benchmarks/suites/catalog.json",
-    "benchmarks/suites/lock.json"
-   ],
-   "version": "0.6.0-draft",
-   "limitations": [
-    "The lock detects edits; it is not tamper resistance.",
-    "No agent results exist."
-   ],
-   "measurement_method": "python3 tools/titan_eval.py integrity --selfcheck"
-  },
-  {
-   "id": "agent-plugin-layout-documented",
-   "claim": "The agent-plugin package follows the Agent Plugins format described by agent-plugins.org on 2026-12-16.",
-   "evidence_category": [
-    "D"
-   ],
-   "status": "DOCUMENTED",
-   "artifacts": [
-    "docs/research/platform-integration.md",
-    "docs/plugin-architecture.md"
-   ],
-   "version": "0.6.0-draft",
-   "limitations": [
-    "Documentation read on one date; not re-verified live; no live load test."
-   ]
-  },
-  {
-   "id": "skill-discovery-paths-documented",
-   "claim": "Grok Build documents loading Agent Skills from project and user skills folders, as recorded on 2026-12-16.",
-   "evidence_category": [
-    "D"
-   ],
-   "status": "DOCUMENTED",
-   "artifacts": [
-    "docs/research/platform-integration.md",
-    "docs/installation/manual.md"
-   ],
-   "version": "0.6.0-draft",
-   "limitations": [
-    "Documentation, not an observed load."
-   ]
-  },
-  {
-   "id": "live-activation",
-   "claim": "GrokTitan skills activate in a live Grok Build or Grok Bot session.",
-   "evidence_category": [
-    "E"
-   ],
-   "status": "UNVERIFIED",
-   "artifacts": [
-    "docs/runtime-validation.md"
-   ],
-   "version": "0.6.0-draft",
-   "limitations": [
-    "Smoke tests S1-S10 are prepared and NOT RUN."
-   ]
-  },
-  {
-   "id": "token-savings",
-   "claim": "GrokTitan reduces the provider-reported tokens a Grok session uses.",
-   "evidence_category": [
-    "F"
-   ],
-   "status": "UNVERIFIED",
-   "artifacts": [
-    "docs/resource-measurement.md"
-   ],
-   "version": "0.6.0-draft",
-   "limitations": [
-    "No provider-reported usage has been collected."
-   ]
-  },
-  {
-   "id": "subscription-savings",
-   "claim": "GrokTitan reduces actual Grok subscription usage.",
-   "evidence_category": [
-    "F"
-   ],
-   "status": "UNVERIFIED",
-   "artifacts": [
-    "docs/resource-measurement.md"
-   ],
-   "version": "0.6.0-draft",
-   "limitations": [
-    "Subscription usage is not measurable by GrokTitan."
-   ]
-  },
-  {
-   "id": "better-design",
-   "claim": "GrokTitan produces better designs than stock Grok.",
-   "evidence_category": [
-    "F"
-   ],
-   "status": "UNVERIFIED",
-   "artifacts": [
-    "docs/design-evaluation.md"
-   ],
-   "version": "0.6.0-draft",
-   "limitations": [
-    "No agent has been run on the design benchmarks; no human ratings exist."
-   ]
-  },
-  {
-   "id": "better-engineering",
-   "claim": "GrokTitan raises engineering task success compared with stock Grok.",
-   "evidence_category": [
-    "F"
-   ],
-   "status": "UNVERIFIED",
-   "artifacts": [
-    "docs/engineering-benchmarks.md"
-   ],
-   "version": "0.6.0-draft",
-   "limitations": [
-    "No agent has been run on the engineering benchmarks."
-   ]
-  },
-  {
-   "id": "bot-native-import",
-   "claim": "Grok Bot imports GrokTitan skills natively.",
-   "evidence_category": [
-    "D"
-   ],
-   "status": "UNVERIFIED",
-   "artifacts": [
-    "docs/research/platform-integration.md"
-   ],
-   "version": "0.6.0-draft",
-   "limitations": [
-    "No documented SKILL.md import for Grok Bot was found; the Bot kit is a set of text briefs."
-   ]
-  },
-  {
-   "id": "accessibility-compliance",
-   "claim": "GrokTitan output is WCAG compliant.",
-   "evidence_category": [
-    "B"
-   ],
-   "status": "UNVERIFIED",
-   "artifacts": [
-    "docs/design-evaluation.md"
-   ],
-   "version": "0.6.0-draft",
-   "limitations": [
-    "Partial automated checks cannot establish conformance; no output has been evaluated."
-   ]
-  },
-  {
-   "id": "profiles-are-native-modes",
-   "claim": "ECO, BALANCED and APEX are native Grok reasoning modes.",
-   "evidence_category": [
-    "A"
-   ],
-   "status": "REJECTED",
-   "artifacts": [
-    "docs/execution-profiles.md"
-   ],
-   "version": "0.6.0-draft",
-   "limitations": [
-    "The profiles are behavioural workflow policies expressed as instructions; they do not change the model or provider-side inference settings."
-   ]
-  }
- ]
+  "_note": "Public claims and the evidence behind them. SUPPORTED needs deterministic or static evidence and a method; DOCUMENTED rests on dated official documentation; UNVERIFIED claims must not appear as plain statements in the README, website or announcements. Statuses change only when the evidence does (docs/claims-policy.md).",
+  "schema": "groktitan-claims/1",
+  "claims": [
+    {
+      "id": "modular-skills",
+      "claim": "GrokTitan provides nine modular skills (a Core router plus eight specialists) with deterministic validation utilities.",
+      "evidence_category": [
+        "A",
+        "B"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "skills/groktitan/registry.json",
+        "tools/validate_skills.py",
+        "docs/local-evaluation-report.md"
+      ],
+      "version": "0.6.0-draft",
+      "limitations": [
+        "Says nothing about how a model uses the skills."
+      ],
+      "measurement_method": "python3 tools/validate_skills.py --strict-spec; python3 tools/titan_registry.py"
+    },
+    {
+      "id": "planner-selects-less-than-eager",
+      "claim": "For each of eight documented routes the context planner selects a smaller set of instruction files than hypothetical eager loading of the same skills.",
+      "evidence_category": [
+        "B"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "docs/local-evaluation-report.md",
+        "benchmarks/context/routes.json"
+      ],
+      "version": "0.6.0-draft",
+      "limitations": [
+        "Eager loading is a hypothetical reference configuration, not stock Grok behaviour.",
+        "Sizes are characters/4 estimates, not provider tokens."
+      ],
+      "measurement_method": "python3 tools/titan_eval.py context"
+    },
+    {
+      "id": "context-below-m04-baseline",
+      "claim": "Planned initial context for the eight routes is lower than the M04 recorded baseline on every route.",
+      "evidence_category": [
+        "B"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "benchmarks/context/baseline-4867e75.json",
+        "benchmarks/context/after-m05.json"
+      ],
+      "version": "0.6.0-draft",
+      "limitations": [
+        "Estimates (characters/4); planned context, not measured model consumption."
+      ],
+      "measurement_method": "python3 tools/context_plan.py benchmarks/context/routes.json --json"
+    },
+    {
+      "id": "compaction-keeps-material-lines",
+      "claim": "On nine synthetic diagnostic fixtures, Titan Flux compaction kept every maintainer-listed material line.",
+      "evidence_category": [
+        "B"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "benchmarks/efficiency/f2-compaction/expected.json",
+        "docs/local-evaluation-report.md"
+      ],
+      "version": "0.6.0-draft",
+      "limitations": [
+        "Nine author-written fixtures; real tool output may differ.",
+        "Character and byte reductions are not provider token savings."
+      ],
+      "measurement_method": "python3 tools/titan_eval.py compaction"
+    },
+    {
+      "id": "reproducible-packages",
+      "claim": "Five distribution formats are generated deterministically from skills/ and rebuild byte-identically.",
+      "evidence_category": [
+        "B"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "tools/package.py",
+        "tests/test_titan_connect.py",
+        "docs/local-evaluation-report.md"
+      ],
+      "version": "0.6.0-draft",
+      "limitations": [
+        "Checksums detect accidental change, not a malicious publisher.",
+        "Local fixture validation only; not installed into a real Grok environment."
+      ],
+      "measurement_method": "build twice, compare SHA-256 over sorted paths and contents"
+    },
+    {
+      "id": "installer-safe-on-fixtures",
+      "claim": "On local fixtures the installer previews by default, refuses symlinks and path traversal, preserves unrelated skills and removes only files recorded in its manifest.",
+      "evidence_category": [
+        "B",
+        "C"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "tools/install.py",
+        "tests/test_titan_connect.py"
+      ],
+      "version": "0.6.0-draft",
+      "limitations": [
+        "Not run against a real authenticated Grok environment.",
+        "Not a defence against a malicious package."
+      ],
+      "measurement_method": "python3 -m unittest tests.test_titan_connect"
+    },
+    {
+      "id": "offline-evaluation-framework",
+      "claim": "GrokTitan includes an offline evaluation framework: experiment manifests, result records, manual result import, deterministic comparison and reports.",
+      "evidence_category": [
+        "B"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "tools/titan_eval.py",
+        "benchmarks/harness/evidence.py",
+        "tests/test_evaluation.py"
+      ],
+      "version": "0.6.0-draft",
+      "limitations": [
+        "It evaluates records; it does not run any model."
+      ],
+      "measurement_method": "python3 -m unittest tests.test_evaluation"
+    },
+    {
+      "id": "benchmark-suite-exists",
+      "claim": "The repository contains nine design and eleven engineering benchmark tasks with frozen materials; none has been run against any agent.",
+      "evidence_category": [
+        "A"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "benchmarks/suites/catalog.json",
+        "benchmarks/suites/lock.json"
+      ],
+      "version": "0.6.0-draft",
+      "limitations": [
+        "The lock detects edits; it is not tamper resistance.",
+        "No agent results exist."
+      ],
+      "measurement_method": "python3 tools/titan_eval.py integrity --selfcheck"
+    },
+    {
+      "id": "agent-plugin-layout-documented",
+      "claim": "The agent-plugin package follows the Agent Plugins format described by agent-plugins.org on 2026-12-16.",
+      "evidence_category": [
+        "D"
+      ],
+      "status": "DOCUMENTED",
+      "artifacts": [
+        "docs/research/platform-integration.md",
+        "docs/plugin-architecture.md"
+      ],
+      "version": "0.6.0-draft",
+      "limitations": [
+        "Documentation read on one date; not re-verified live; no live load test."
+      ]
+    },
+    {
+      "id": "skill-discovery-paths-documented",
+      "claim": "Grok Build documents loading Agent Skills from project and user skills folders, as recorded on 2026-12-16.",
+      "evidence_category": [
+        "D"
+      ],
+      "status": "DOCUMENTED",
+      "artifacts": [
+        "docs/research/platform-integration.md",
+        "docs/installation/manual.md"
+      ],
+      "version": "0.6.0-draft",
+      "limitations": [
+        "Documentation, not an observed load."
+      ]
+    },
+    {
+      "id": "live-activation",
+      "claim": "GrokTitan skills activate in a live Grok Build or Grok Bot session.",
+      "evidence_category": [
+        "E"
+      ],
+      "status": "UNVERIFIED",
+      "artifacts": [
+        "docs/runtime-validation.md"
+      ],
+      "version": "0.6.0-draft",
+      "limitations": [
+        "Smoke tests S1-S10 are prepared and NOT RUN."
+      ]
+    },
+    {
+      "id": "token-savings",
+      "claim": "GrokTitan reduces the provider-reported tokens a Grok session uses.",
+      "evidence_category": [
+        "F"
+      ],
+      "status": "UNVERIFIED",
+      "artifacts": [
+        "docs/resource-measurement.md"
+      ],
+      "version": "0.6.0-draft",
+      "limitations": [
+        "No provider-reported usage has been collected."
+      ]
+    },
+    {
+      "id": "subscription-savings",
+      "claim": "GrokTitan reduces actual Grok subscription usage.",
+      "evidence_category": [
+        "F"
+      ],
+      "status": "UNVERIFIED",
+      "artifacts": [
+        "docs/resource-measurement.md"
+      ],
+      "version": "0.6.0-draft",
+      "limitations": [
+        "Subscription usage is not measurable by GrokTitan."
+      ]
+    },
+    {
+      "id": "better-design",
+      "claim": "GrokTitan produces better designs than stock Grok.",
+      "evidence_category": [
+        "F"
+      ],
+      "status": "UNVERIFIED",
+      "artifacts": [
+        "docs/design-evaluation.md"
+      ],
+      "version": "0.6.0-draft",
+      "limitations": [
+        "No agent has been run on the design benchmarks; no human ratings exist."
+      ]
+    },
+    {
+      "id": "better-engineering",
+      "claim": "GrokTitan raises engineering task success compared with stock Grok.",
+      "evidence_category": [
+        "F"
+      ],
+      "status": "UNVERIFIED",
+      "artifacts": [
+        "docs/engineering-benchmarks.md"
+      ],
+      "version": "0.6.0-draft",
+      "limitations": [
+        "No agent has been run on the engineering benchmarks."
+      ]
+    },
+    {
+      "id": "bot-native-import",
+      "claim": "Grok Bot imports GrokTitan skills natively.",
+      "evidence_category": [
+        "D"
+      ],
+      "status": "UNVERIFIED",
+      "artifacts": [
+        "docs/research/platform-integration.md"
+      ],
+      "version": "0.6.0-draft",
+      "limitations": [
+        "No documented SKILL.md import for Grok Bot was found; the Bot kit is a set of text briefs."
+      ]
+    },
+    {
+      "id": "accessibility-compliance",
+      "claim": "GrokTitan output is WCAG compliant.",
+      "evidence_category": [
+        "B"
+      ],
+      "status": "UNVERIFIED",
+      "artifacts": [
+        "docs/design-evaluation.md"
+      ],
+      "version": "0.6.0-draft",
+      "limitations": [
+        "Partial automated checks cannot establish conformance; no output has been evaluated."
+      ]
+    },
+    {
+      "id": "profiles-are-native-modes",
+      "claim": "ECO, BALANCED and APEX are native Grok reasoning modes.",
+      "evidence_category": [
+        "A"
+      ],
+      "status": "REJECTED",
+      "artifacts": [
+        "docs/execution-profiles.md"
+      ],
+      "version": "0.6.0-draft",
+      "limitations": [
+        "The profiles are behavioural workflow policies expressed as instructions; they do not change the model or provider-side inference settings."
+      ]
+    },
+    {
+      "id": "structured-record-validation",
+      "claim": "GrokTitan provides structured validation for task plans, requirements, hand-offs, strategy changes and state models.",
+      "evidence_category": [
+        "B",
+        "C"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "skills/titan-verify/scripts/plan_artifacts.py",
+        "tests/test_titan_intelligence.py",
+        "benchmarks/suites/scenarios/plan-scenarios.json"
+      ],
+      "version": "0.8.0-draft",
+      "limitations": [
+        "Checks structure and rules only, not whether a plan or decision is wise.",
+        "Says nothing about whether agents use the records."
+      ],
+      "measurement_method": "python3 -m unittest tests.test_titan_intelligence; python3 tools/titan_eval.py scenarios"
+    },
+    {
+      "id": "repo-map-and-impact",
+      "claim": "GrokTitan provides a bounded static repository map and change-impact helper that never executes project code.",
+      "evidence_category": [
+        "B",
+        "C"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "skills/titan-engineering/scripts/repo_map.py",
+        "tests/test_titan_intelligence.py"
+      ],
+      "version": "0.8.0-draft",
+      "limitations": [
+        "Python is analysed with ast; JS/TS imports are approximate.",
+        "'No dependents found' is not proof of safety."
+      ],
+      "measurement_method": "python3 -m unittest tests.test_titan_intelligence.RepoMap"
+    },
+    {
+      "id": "pattern-retrieval",
+      "claim": "GrokTitan provides deterministic pattern and failure-mode retrieval that returns only tag-matched cards, each with a reason.",
+      "evidence_category": [
+        "B",
+        "C"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "skills/titan-engineering/scripts/patterns.py",
+        "skills/titan-engineering/data/patterns.json",
+        "tests/test_titan_intelligence.py"
+      ],
+      "version": "0.8.0-draft",
+      "limitations": [
+        "Card relevance depends on tags the agent supplies.",
+        "Usefulness to live agents is unmeasured."
+      ],
+      "measurement_method": "python3 skills/titan-engineering/scripts/patterns.py check; python3 -m unittest tests.test_titan_intelligence.Patterns"
+    },
+    {
+      "id": "source-level-design-checks",
+      "claim": "GrokTitan provides source-level HTML/CSS checks and design issue classes that separate objective defects from judgment.",
+      "evidence_category": [
+        "B",
+        "C"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "skills/titan-design/scripts/static_check.py",
+        "skills/titan-design/scripts/design.py",
+        "tests/test_titan_intelligence.py"
+      ],
+      "version": "0.8.0-draft",
+      "limitations": [
+        "Cannot see rendered layout or real contrast.",
+        "No findings does not mean a design is good or accessible."
+      ],
+      "measurement_method": "python3 -m unittest tests.test_titan_intelligence.StaticCheck tests.test_titan_intelligence.DesignIssues"
+    },
+    {
+      "id": "strategy-suggestion-deterministic",
+      "claim": "GrokTitan suggests a work strategy deterministically from structured task metadata; free text is ignored.",
+      "evidence_category": [
+        "B",
+        "C"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "tools/route.py",
+        "tests/test_titan_intelligence.py"
+      ],
+      "version": "0.8.0-draft",
+      "limitations": [
+        "The mapping is a judgment, not a measured optimum.",
+        "Hosts may ignore the suggestion."
+      ],
+      "measurement_method": "python3 -m unittest tests.test_titan_intelligence.Strategy"
+    },
+    {
+      "id": "better-planning-outcomes",
+      "claim": "Structured plans and traces improve results on large tasks.",
+      "evidence_category": [
+        "F"
+      ],
+      "status": "UNVERIFIED",
+      "artifacts": [
+        "docs/improvement-register.md"
+      ],
+      "version": "0.8.0-draft",
+      "limitations": [
+        "No live or comparative run has been performed."
+      ]
+    },
+    {
+      "id": "strategy-improves-outcomes",
+      "claim": "The suggested strategy improves agent outcomes.",
+      "evidence_category": [
+        "F"
+      ],
+      "status": "UNVERIFIED",
+      "artifacts": [
+        "docs/improvement-register.md"
+      ],
+      "version": "0.8.0-draft",
+      "limitations": [
+        "No live or comparative run has been performed."
+      ]
+    }
+  ]
 }

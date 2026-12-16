@@ -68,6 +68,10 @@ architecture. Keep **facts** (read or ran), **inferences** (likely, unchecked)
 and **assumptions** (state them) apart.
 
 Reuse what exists (helpers, components, patterns, libraries) before writing new.
+`scripts/repo_map.py ROOT [--impact PATH]` maps imports, entry points and likely
+dependents (static, approximate). For a shared or risky change read
+`references/reliability.md`; `scripts/patterns.py select --tag ...` returns
+matching failure modes and pattern cards.
 
 ## 3. Size the process to the task
 

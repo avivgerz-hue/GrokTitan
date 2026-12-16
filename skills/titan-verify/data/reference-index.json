@@ -16,7 +16,8 @@
         "references/tests.md"
       ],
       "deep": [
-        "references/evidence.md"
+        "references/evidence.md",
+        "references/traceability.md"
       ]
     },
     "bugfix": {
@@ -36,7 +37,8 @@
       "deep": [
         "references/tests.md",
         "references/evidence.md",
-        "references/false-completion.md"
+        "references/false-completion.md",
+        "references/traceability.md"
       ]
     },
     "integration": {
@@ -46,7 +48,8 @@
         "references/evidence.md"
       ],
       "deep": [
-        "references/acceptance.md"
+        "references/acceptance.md",
+        "references/traceability.md"
       ]
     },
     "completion-audit": {
@@ -55,7 +58,9 @@
         "references/false-completion.md",
         "references/evidence.md"
       ],
-      "deep": []
+      "deep": [
+        "references/traceability.md"
+      ]
     }
   },
   "facets": {

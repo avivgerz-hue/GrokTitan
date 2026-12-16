@@ -1,0 +1,160 @@
+{
+ "area": "strategy-change",
+ "note": "Evidence-based changes of approach (adapt). Synthetic cases (evidence category C): they test a deterministic validator, not how a live model behaves.",
+ "base": {
+  "kind": "strategy-change",
+  "trigger": {
+   "class": "test_failed",
+   "observed": "test_export fails: export has 9 rows, expected 10",
+   "evidence_ref": "pytest output, tests/test_export.py"
+  },
+  "failure_class": "incorrect_implementation",
+  "previous_approach": "Join rows with a trailing newline filter",
+  "attempts": 2,
+  "new_evidence": true,
+  "new_approach": "Write rows with the csv module and a header, then compare row counts",
+  "what_changed": "uses the csv writer instead of manual string handling",
+  "preserved_work": [
+   "data loading",
+   "search"
+  ],
+  "verification": "rerun tests/test_export.py and the round-trip test"
+ },
+ "cases": [
+  {
+   "name": "valid-change",
+   "expect": "valid"
+  },
+  {
+   "name": "identical-approach-repeated",
+   "expect": "invalid",
+   "contains": [
+    "identical to the previous one"
+   ],
+   "patch": {
+    "new_approach": "join rows with a trailing newline filter"
+   }
+  },
+  {
+   "name": "no-description-of-change",
+   "expect": "invalid",
+   "contains": [
+    "what_changed must say"
+   ],
+   "patch": {
+    "what_changed": null
+   }
+  },
+  {
+   "name": "transient-retry-needs-reason",
+   "expect": "invalid",
+   "contains": [
+    "retry_justification"
+   ],
+   "patch": {
+    "failure_class": "transient",
+    "attempts": 1,
+    "new_approach": "Join rows with a trailing newline filter",
+    "what_changed": null
+   }
+  },
+  {
+   "name": "transient-retry-with-reason",
+   "expect": "valid",
+   "patch": {
+    "failure_class": "transient",
+    "attempts": 1,
+    "new_approach": "Join rows with a trailing newline filter",
+    "what_changed": null,
+    "retry_justification": "the file server returned a 503 that cleared on its own"
+   }
+  },
+  {
+   "name": "repeated-transient-is-not-transient",
+   "expect": "invalid",
+   "contains": [
+    "no longer treated as transient"
+   ],
+   "patch": {
+    "failure_class": "transient",
+    "attempts": 2,
+    "new_approach": "Join rows with a trailing newline filter",
+    "retry_justification": "try again"
+   }
+  },
+  {
+   "name": "invalid-assumption-needs-correction",
+   "expect": "invalid",
+   "contains": [
+    "assumption_updated"
+   ],
+   "patch": {
+    "failure_class": "invalid_assumption"
+   }
+  },
+  {
+   "name": "working-around-a-permission",
+   "expect": "invalid",
+   "contains": [
+    "work around a limit"
+   ],
+   "patch": {
+    "failure_class": "permission_limitation",
+    "new_approach": "Bypass the sandbox and write to the protected folder"
+   }
+  },
+  {
+   "name": "generic-dependency-install",
+   "expect": "invalid",
+   "contains": [
+    "dependency_justification"
+   ],
+   "patch": {
+    "adds_dependency": true
+   }
+  },
+  {
+   "name": "destructive-without-approval",
+   "expect": "invalid",
+   "contains": [
+    "approved_by"
+   ],
+   "patch": {
+    "destructive": true
+   }
+  },
+  {
+   "name": "no-evidence-of-the-failure",
+   "expect": "invalid",
+   "contains": [
+    "trigger needs"
+   ],
+   "patch": {
+    "trigger": {
+     "evidence_ref": null
+    }
+   }
+  },
+  {
+   "name": "profile-change-without-reason",
+   "expect": "invalid",
+   "contains": [
+    "profile_change needs"
+   ],
+   "patch": {
+    "profile_change": {
+     "from": "eco",
+     "to": "balanced"
+    }
+   }
+  },
+  {
+   "name": "stated-new-approach-may-still-be-wrong",
+   "expect": "valid",
+   "known_gap": "Only the difference between approaches is checked, not whether the new approach is sound.",
+   "patch": {
+    "new_approach": "Write rows with the csv module but still skip the header"
+   }
+  }
+ ]
+}

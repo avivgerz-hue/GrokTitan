@@ -7,7 +7,7 @@ and **Grok Bot**. Its goal is better UI/UX, better engineering, less wasted usag
 and honest, evidence-backed results, by changing *how* the agent works rather
 than by piling more instructions into its context.
 
-> **Status: pre-alpha (Milestone 07).** Titan Core, its deterministic tools and eight
+> **Status: pre-alpha (Milestone 08).** Titan Core, its deterministic tools and eight
 > sibling skills exist: Design, Engineering, Verify, Research, Product, Flux, Memory and
 > Workflow. **No agent benchmark has been run and nothing has been runtime-verified on
 > Grok, so this project makes no performance claims.** Context figures are static
@@ -38,7 +38,8 @@ than by piling more instructions into its context.
 | `tools/route.py` | Deterministic router from structured task metadata, with rationale | Implemented, tested (38 simulated fixtures) |
 | `tools/titan_registry.py`, `tools/context_audit.py`, `tools/validate_record.py`, `tools/validate_skills.py` | Validators: registry (including dependency cycles), context cost (estimates), execution records and acceptance criteria, skill spec and safety | Implemented, tested |
 | `tools/package.py`, `tools/install.py`, `tools/doctor.py`, `adapters/` | **Titan Connect**: generates the portable plugin, native Grok Build plugin (4 commands), marketplace layout, plain skills package and a Grok Bot kit; a plan-first installer with a manifest, conflict handling and uninstall; a read-only doctor with four evidence levels. See [docs/titan-connect.md](docs/titan-connect.md) | Implemented (M06), tested on synthetic folders; **not installed into or run on any Grok surface** |
-| `tools/titan_eval.py`, `benchmarks/harness/`, `benchmarks/suites/` | **Evaluation framework (M07)**: result records, integrity lock for 20 benchmarks, 78 synthetic scenarios, local context/compaction/package measurements, comparison and manual import tooling, claims registry. Offline and deterministic. See [docs/evaluation-framework.md](docs/evaluation-framework.md) and [docs/local-evaluation-report.md](docs/local-evaluation-report.md) | Implemented (M07), tested. **Completed with zero spend and zero live model requests; no live evidence exists** |
+| `skills/titan-verify/scripts/plan_artifacts.py`, `skills/titan-engineering/scripts/{repo_map,patterns}.py`, `skills/titan-design/scripts/static_check.py`, `tools/route.py --phases` | **Advanced capabilities (M08)**: validators for task plans, requirement traces, hand-offs, strategy changes and state models; bounded static repository map and change impact; pattern and failure-mode retrieval; source-level design checks and issue classes; deterministic strategy suggestion. All local and deterministic. See [docs/advanced-intelligence.md](docs/advanced-intelligence.md) | Implemented (M08), tested on fixtures. **No live evidence that they improve agent results** |
+| `tools/titan_eval.py`, `benchmarks/harness/`, `benchmarks/suites/` | **Evaluation framework (M07)**: result records, integrity lock for 20 benchmarks, 138 synthetic scenarios, local context/compaction/package measurements, comparison and manual import tooling, claims registry. Offline and deterministic. See [docs/evaluation-framework.md](docs/evaluation-framework.md) and [docs/local-evaluation-report.md](docs/local-evaluation-report.md) | Implemented (M07), tested. **Completed with zero spend and zero live model requests; no live evidence exists** |
 | `docs/research/` | Research on Grok's extension surfaces, competitors, licensing and the evidence base | Done (M01) |
 
 The profiles are **workflow policies for the agent**. They do not change Grok's
@@ -171,6 +172,7 @@ Python standard library only, with no third-party dependencies. The tests pass o
   [Verify](docs/titan-verify.md) · [Research](docs/titan-research.md) · [Product](docs/titan-product.md) ·
   [Flux](docs/titan-flux.md) · [Memory](docs/titan-memory.md) · [Workflow](docs/titan-workflow.md) ·
   [coordination](docs/capability-coordination.md) · [evidence contract](docs/verification-evidence.md)
+- Advanced capabilities (M08): [overview](docs/advanced-intelligence.md)
 - Evaluation (M07): [framework](docs/evaluation-framework.md) · [protocol](docs/benchmark-protocol.md) · [local report](docs/local-evaluation-report.md) · [claims policy](docs/claims-policy.md) · [improvement register](docs/improvement-register.md) · [resource measurement](docs/resource-measurement.md) · [context benchmarking](docs/context-benchmarking.md) · [benchmark security](docs/benchmark-security.md) · [manual import](docs/manual-result-import.md) · [design evaluation](docs/design-evaluation.md)
 - [Benchmark methodology](docs/benchmark-methodology.md) · [engineering benchmarks](docs/engineering-benchmarks.md) ·
   [context efficiency report](docs/context-efficiency-report.md)

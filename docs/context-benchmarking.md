@@ -7,3 +7,22 @@
 - The numbers say what a planner would load, not what Grok actually loads or what it costs.
 
 After changing any SKILL.md, reference or index: regenerate `benchmarks/context/after-m05.json` and `benchmarks/results/efficiency-m05-fixtures.json` and state why context grew (AGENTS.md).
+
+## Milestone 08 change
+
+Planned initial context (estimated tokens), before (`benchmarks/context/before-m08.json`, the M05 values) and after:
+
+| Route | Before | After |
+|---|---|---|
+| eco-small-correction, eco-small-bugfix | 3092 | 3119 |
+| balanced-feature | 5590 | 5684 |
+| balanced-bugfix | 5909 | 6003 |
+| balanced-research | 6680 | 6707 |
+| balanced-document | 4743 | 4770 |
+| apex-premium-website | 17582 | 17752 |
+| apex-complete-app | 18534 | 18704 |
+
+Growth is at most about 1 percent. Cause: one pointer sentence in the Core `SKILL.md`, a pointer and a
+table row in the Engineering and Verify `SKILL.md` files, and a row in the Design `SKILL.md`. The new
+references are deep or on-demand and are not counted in initial context. Apex routes remain above their
+advisory targets (IR-03). Earlier attempts that appended to up-front references grew apex routes by about 6 percent and were reverted.

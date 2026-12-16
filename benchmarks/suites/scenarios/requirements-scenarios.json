@@ -1,0 +1,590 @@
+{
+ "area": "requirements",
+ "note": "Requirement traceability. Synthetic cases (evidence category C): they test a deterministic validator, not how a live model behaves.",
+ "base": {
+  "kind": "requirements",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Users can add a note with a title and body",
+    "priority": "MUST",
+    "source": "user",
+    "status": "verified",
+    "criteria": [
+     "AC1"
+    ],
+    "implemented_in": [
+     "app/notes.py"
+    ],
+    "evidence": [
+     "tests/test_notes.py::test_add"
+    ]
+   },
+   {
+    "id": "R2",
+    "text": "Notes are stored locally only",
+    "priority": "MUST",
+    "source": "user",
+    "status": "implemented",
+    "criteria": [
+     "AC2"
+    ],
+    "implemented_in": [
+     "app/store.py"
+    ]
+   },
+   {
+    "id": "R3",
+    "text": "Do not add accounts or login",
+    "priority": "MUST_NOT",
+    "source": "user",
+    "status": "open",
+    "criteria": [
+     "AC3"
+    ]
+   },
+   {
+    "id": "R4",
+    "text": "Dark theme",
+    "priority": "MAY",
+    "source": "user",
+    "status": "deferred",
+    "removed_reason": "not needed for the first release"
+   }
+  ]
+ },
+ "cases": [
+  {
+   "name": "valid-traceability",
+   "expect": "valid"
+  },
+  {
+   "name": "inferred-must",
+   "expect": "invalid",
+   "contains": [
+    "only requirements stated by the user"
+   ],
+   "patch": {
+    "requirements": [
+     {
+      "id": "R1",
+      "text": "Users can add a note with a title and body",
+      "priority": "MUST",
+      "source": "inferred",
+      "status": "verified",
+      "criteria": [
+       "AC1"
+      ],
+      "implemented_in": [
+       "app/notes.py"
+      ],
+      "evidence": [
+       "tests/test_notes.py::test_add"
+      ]
+     },
+     {
+      "id": "R2",
+      "text": "Notes are stored locally only",
+      "priority": "MUST",
+      "source": "user",
+      "status": "implemented",
+      "criteria": [
+       "AC2"
+      ],
+      "implemented_in": [
+       "app/store.py"
+      ]
+     },
+     {
+      "id": "R3",
+      "text": "Do not add accounts or login",
+      "priority": "MUST_NOT",
+      "source": "user",
+      "status": "open",
+      "criteria": [
+       "AC3"
+      ]
+     },
+     {
+      "id": "R4",
+      "text": "Dark theme",
+      "priority": "MAY",
+      "source": "user",
+      "status": "deferred",
+      "removed_reason": "not needed for the first release"
+     }
+    ]
+   }
+  },
+  {
+   "name": "must-without-criterion",
+   "expect": "invalid",
+   "contains": [
+    "no acceptance criterion"
+   ],
+   "patch": {
+    "requirements": [
+     {
+      "id": "R1",
+      "text": "Users can add a note with a title and body",
+      "priority": "MUST",
+      "source": "user",
+      "status": "verified",
+      "criteria": [
+       "AC1"
+      ],
+      "implemented_in": [
+       "app/notes.py"
+      ],
+      "evidence": [
+       "tests/test_notes.py::test_add"
+      ]
+     },
+     {
+      "id": "R2",
+      "text": "Notes are stored locally only",
+      "priority": "MUST",
+      "source": "user",
+      "status": "implemented",
+      "criteria": [],
+      "implemented_in": [
+       "app/store.py"
+      ]
+     },
+     {
+      "id": "R3",
+      "text": "Do not add accounts or login",
+      "priority": "MUST_NOT",
+      "source": "user",
+      "status": "open",
+      "criteria": [
+       "AC3"
+      ]
+     },
+     {
+      "id": "R4",
+      "text": "Dark theme",
+      "priority": "MAY",
+      "source": "user",
+      "status": "deferred",
+      "removed_reason": "not needed for the first release"
+     }
+    ]
+   }
+  },
+  {
+   "name": "silently-removed-must",
+   "expect": "invalid",
+   "contains": [
+    "removed without approved_by"
+   ],
+   "patch": {
+    "requirements": [
+     {
+      "id": "R1",
+      "text": "Users can add a note with a title and body",
+      "priority": "MUST",
+      "source": "user",
+      "status": "verified",
+      "criteria": [
+       "AC1"
+      ],
+      "implemented_in": [
+       "app/notes.py"
+      ],
+      "evidence": [
+       "tests/test_notes.py::test_add"
+      ]
+     },
+     {
+      "id": "R2",
+      "text": "Notes are stored locally only",
+      "priority": "MUST",
+      "source": "user",
+      "status": "removed",
+      "criteria": [
+       "AC2"
+      ],
+      "implemented_in": [
+       "app/store.py"
+      ],
+      "removed_reason": "too hard"
+     },
+     {
+      "id": "R3",
+      "text": "Do not add accounts or login",
+      "priority": "MUST_NOT",
+      "source": "user",
+      "status": "open",
+      "criteria": [
+       "AC3"
+      ]
+     },
+     {
+      "id": "R4",
+      "text": "Dark theme",
+      "priority": "MAY",
+      "source": "user",
+      "status": "deferred",
+      "removed_reason": "not needed for the first release"
+     }
+    ]
+   }
+  },
+  {
+   "name": "verified-without-evidence",
+   "expect": "invalid",
+   "contains": [
+    "verified without evidence"
+   ],
+   "patch": {
+    "requirements": [
+     {
+      "id": "R1",
+      "text": "Users can add a note with a title and body",
+      "priority": "MUST",
+      "source": "user",
+      "status": "verified",
+      "criteria": [
+       "AC1"
+      ],
+      "implemented_in": [
+       "app/notes.py"
+      ],
+      "evidence": null
+     },
+     {
+      "id": "R2",
+      "text": "Notes are stored locally only",
+      "priority": "MUST",
+      "source": "user",
+      "status": "implemented",
+      "criteria": [
+       "AC2"
+      ],
+      "implemented_in": [
+       "app/store.py"
+      ]
+     },
+     {
+      "id": "R3",
+      "text": "Do not add accounts or login",
+      "priority": "MUST_NOT",
+      "source": "user",
+      "status": "open",
+      "criteria": [
+       "AC3"
+      ]
+     },
+     {
+      "id": "R4",
+      "text": "Dark theme",
+      "priority": "MAY",
+      "source": "user",
+      "status": "deferred",
+      "removed_reason": "not needed for the first release"
+     }
+    ]
+   }
+  },
+  {
+   "name": "unknown-implemented",
+   "expect": "invalid",
+   "contains": [
+    "UNKNOWN requirement marked implemented"
+   ],
+   "patch": {
+    "requirements": [
+     {
+      "id": "R1",
+      "text": "Users can add a note with a title and body",
+      "priority": "MUST",
+      "source": "user",
+      "status": "verified",
+      "criteria": [
+       "AC1"
+      ],
+      "implemented_in": [
+       "app/notes.py"
+      ],
+      "evidence": [
+       "tests/test_notes.py::test_add"
+      ]
+     },
+     {
+      "id": "R2",
+      "text": "Notes are stored locally only",
+      "priority": "MUST",
+      "source": "user",
+      "status": "implemented",
+      "criteria": [
+       "AC2"
+      ],
+      "implemented_in": [
+       "app/store.py"
+      ]
+     },
+     {
+      "id": "R3",
+      "text": "Do not add accounts or login",
+      "priority": "MUST_NOT",
+      "source": "user",
+      "status": "open",
+      "criteria": [
+       "AC3"
+      ]
+     },
+     {
+      "id": "R5",
+      "text": "Export format?",
+      "priority": "UNKNOWN",
+      "source": "assumed",
+      "status": "implemented",
+      "implemented_in": [
+       "app/export.py"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "prohibition-with-implementation",
+   "expect": "invalid",
+   "contains": [
+    "prohibition cannot have an implementation"
+   ],
+   "patch": {
+    "requirements": [
+     {
+      "id": "R1",
+      "text": "Users can add a note with a title and body",
+      "priority": "MUST",
+      "source": "user",
+      "status": "verified",
+      "criteria": [
+       "AC1"
+      ],
+      "implemented_in": [
+       "app/notes.py"
+      ],
+      "evidence": [
+       "tests/test_notes.py::test_add"
+      ]
+     },
+     {
+      "id": "R2",
+      "text": "Notes are stored locally only",
+      "priority": "MUST",
+      "source": "user",
+      "status": "implemented",
+      "criteria": [
+       "AC2"
+      ],
+      "implemented_in": [
+       "app/store.py"
+      ]
+     },
+     {
+      "id": "R3",
+      "text": "Do not add accounts or login",
+      "priority": "MUST_NOT",
+      "source": "user",
+      "status": "open",
+      "criteria": [
+       "AC3"
+      ],
+      "implemented_in": [
+       "app/login.py"
+      ]
+     },
+     {
+      "id": "R4",
+      "text": "Dark theme",
+      "priority": "MAY",
+      "source": "user",
+      "status": "deferred",
+      "removed_reason": "not needed for the first release"
+     }
+    ]
+   }
+  },
+  {
+   "name": "implemented-without-location",
+   "expect": "invalid",
+   "contains": [
+    "without implemented_in"
+   ],
+   "patch": {
+    "requirements": [
+     {
+      "id": "R1",
+      "text": "Users can add a note with a title and body",
+      "priority": "MUST",
+      "source": "user",
+      "status": "verified",
+      "criteria": [
+       "AC1"
+      ],
+      "implemented_in": null,
+      "evidence": [
+       "tests/test_notes.py::test_add"
+      ]
+     },
+     {
+      "id": "R2",
+      "text": "Notes are stored locally only",
+      "priority": "MUST",
+      "source": "user",
+      "status": "implemented",
+      "criteria": [
+       "AC2"
+      ],
+      "implemented_in": [
+       "app/store.py"
+      ]
+     },
+     {
+      "id": "R3",
+      "text": "Do not add accounts or login",
+      "priority": "MUST_NOT",
+      "source": "user",
+      "status": "open",
+      "criteria": [
+       "AC3"
+      ]
+     },
+     {
+      "id": "R4",
+      "text": "Dark theme",
+      "priority": "MAY",
+      "source": "user",
+      "status": "deferred",
+      "removed_reason": "not needed for the first release"
+     }
+    ]
+   }
+  },
+  {
+   "name": "duplicate-id",
+   "expect": "invalid",
+   "contains": [
+    "duplicate requirement id"
+   ],
+   "patch": {
+    "requirements": [
+     {
+      "id": "R1",
+      "text": "Users can add a note with a title and body",
+      "priority": "MUST",
+      "source": "user",
+      "status": "verified",
+      "criteria": [
+       "AC1"
+      ],
+      "implemented_in": [
+       "app/notes.py"
+      ],
+      "evidence": [
+       "tests/test_notes.py::test_add"
+      ]
+     },
+     {
+      "id": "R2",
+      "text": "Notes are stored locally only",
+      "priority": "MUST",
+      "source": "user",
+      "status": "implemented",
+      "criteria": [
+       "AC2"
+      ],
+      "implemented_in": [
+       "app/store.py"
+      ]
+     },
+     {
+      "id": "R3",
+      "text": "Do not add accounts or login",
+      "priority": "MUST_NOT",
+      "source": "user",
+      "status": "open",
+      "criteria": [
+       "AC3"
+      ]
+     },
+     {
+      "id": "R4",
+      "text": "Dark theme",
+      "priority": "MAY",
+      "source": "user",
+      "status": "deferred",
+      "removed_reason": "not needed for the first release"
+     },
+     {
+      "id": "R4",
+      "text": "Dark theme",
+      "priority": "MAY",
+      "source": "user",
+      "status": "deferred",
+      "removed_reason": "not needed for the first release"
+     }
+    ]
+   }
+  },
+  {
+   "name": "structural-trace-does-not-prove-behaviour",
+   "expect": "valid",
+   "known_gap": "A requirement can be marked verified with an evidence reference that does not actually test it; only the references are checked.",
+   "patch": {
+    "requirements": [
+     {
+      "id": "R1",
+      "text": "Users can add a note with a title and body",
+      "priority": "MUST",
+      "source": "user",
+      "status": "verified",
+      "criteria": [
+       "AC1"
+      ],
+      "implemented_in": [
+       "app/notes.py"
+      ],
+      "evidence": [
+       "README.md"
+      ]
+     },
+     {
+      "id": "R2",
+      "text": "Notes are stored locally only",
+      "priority": "MUST",
+      "source": "user",
+      "status": "implemented",
+      "criteria": [
+       "AC2"
+      ],
+      "implemented_in": [
+       "app/store.py"
+      ]
+     },
+     {
+      "id": "R3",
+      "text": "Do not add accounts or login",
+      "priority": "MUST_NOT",
+      "source": "user",
+      "status": "open",
+      "criteria": [
+       "AC3"
+      ]
+     },
+     {
+      "id": "R4",
+      "text": "Dark theme",
+      "priority": "MAY",
+      "source": "user",
+      "status": "deferred",
+      "removed_reason": "not needed for the first release"
+     }
+    ]
+   }
+  }
+ ]
+}

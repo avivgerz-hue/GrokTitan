@@ -42,6 +42,11 @@ VAGUE_WORDS = {"modern", "clean", "premium", "sleek", "innovative", "minimal", "
                "but", "of", "in", "for", "to", "that", "is", "it", "and/or", "highly", "ultra", "super", "experience"}
 ISSUE_FIELDS = ("id", "location", "observation", "evidence", "evidence_type", "impact", "severity", "correction",
                 "verification")
+OPTIONAL_ISSUE_FIELDS = ("class", "category", "brief_link")
+ISSUE_CLASSES = ("objective", "judgment", "preference")
+# Approximate order in which to fix things (earlier problems make later ones moot).
+ISSUE_CATEGORIES = ("functionality", "requirement", "accessibility", "responsive", "usability", "hierarchy",
+                    "consistency", "art-direction", "polish")
 SEVERITIES = ("blocking", "high", "polish", "preference")
 EVIDENCE_TYPES = ("rendered", "measured", "source", "artifact", "judgment")
 VAGUE_ISSUE = re.compile(r"^\s*(make it|improve|enhance|add more|more)\b.*\b(premium|better|modern|personality|pop|"
@@ -204,9 +209,10 @@ def check_issues(data) -> list[str]:
         missing = [f for f in ISSUE_FIELDS if not isinstance(issue.get(f), str) or not issue[f].strip()]
         if missing:
             errs.append(f"{where}: missing or empty {missing}")
-        extra = set(issue) - set(ISSUE_FIELDS)
+        extra = set(issue) - set(ISSUE_FIELDS) - set(OPTIONAL_ISSUE_FIELDS)
         if extra:
             errs.append(f"{where}: unknown fields {sorted(extra)}")
+        errs += _check_issue_class(where, issue)
         if issue.get("id") in seen:
             errs.append(f"{where}: duplicate id {issue.get('id')}")
         seen.add(issue.get("id"))
@@ -227,11 +233,47 @@ def check_issues(data) -> list[str]:
     return errs
 
 
+def _check_issue_class(where: str, issue: dict) -> list[str]:
+    """Optional classification: objective defect, design judgment or personal preference."""
+    errs = []
+    cls, sev, ev = issue.get("class"), issue.get("severity"), issue.get("evidence_type")
+    if "class" in issue and cls not in ISSUE_CLASSES:
+        errs.append(f"{where}: class must be one of {ISSUE_CLASSES}")
+    if "category" in issue and issue["category"] not in ISSUE_CATEGORIES:
+        errs.append(f"{where}: category must be one of {ISSUE_CATEGORIES}")
+    if cls == "objective" and ev == "judgment":
+        errs.append(f"{where}: an objective defect needs rendered, measured, source or artifact evidence, not judgment")
+    if cls == "judgment":
+        if sev == "blocking":
+            errs.append(f"{where}: a design judgment cannot be blocking; blocking issues are reproducible defects")
+        if not (isinstance(issue.get("brief_link"), str) and len(issue["brief_link"].split()) >= 3):
+            errs.append(f"{where}: a design judgment must say how it follows from the brief (brief_link)")
+    if cls == "preference" and sev not in ("preference", "polish"):
+        errs.append(f"{where}: a personal preference cannot be {sev}; it has no demonstrated advantage")
+    if sev == "preference" and "class" in issue and cls != "preference":
+        errs.append(f"{where}: severity preference means class preference")
+    return errs
+
+
+def refinement_queue(issues: list[dict], limit: int = 5) -> dict:
+    """Order issues by fix priority and cap the batch; preferences are listed last and never queued."""
+    sev_rank = {s: i for i, s in enumerate(SEVERITIES)}
+    cat_rank = {c: i for i, c in enumerate(ISSUE_CATEGORIES)}
+    ranked = sorted(issues, key=lambda x: (x.get("class") == "preference" or x.get("severity") == "preference",
+                                           cat_rank.get(x.get("category"), len(cat_rank)),
+                                           sev_rank.get(x.get("severity"), 9), str(x.get("id"))))
+    queue = [x for x in ranked if x.get("severity") != "preference" and x.get("class") != "preference"][:max(0, limit)]
+    return {"queue": [x.get("id") for x in queue], "deferred": [x.get("id") for x in ranked if x not in queue],
+            "note": "Fix the queued issues, then re-check. Do not redesign what already works; preferences are not queued."}
+
+
 def scan_tokens(paths: list[Path]) -> dict:
     """Count raw color and px literals outside custom-property definitions."""
     raw_colors: dict[str, int] = {}
     raw_px: dict[str, int] = {}
     token_defs = 0
+    font_sizes: dict[str, int] = {}
+    radii: dict[str, int] = {}
     files = []
     for p in paths:
         files += [p] if p.is_file() else sorted(q for q in p.rglob("*") if q.suffix in (".css", ".scss", ".less"))
@@ -245,6 +287,11 @@ def scan_tokens(paths: list[Path]) -> dict:
             if prop.strip().startswith("--"):
                 token_defs += 1
                 continue
+            pname = prop.strip().lower()
+            if pname == "font-size":
+                font_sizes[value.strip().lower()] = font_sizes.get(value.strip().lower(), 0) + 1
+            if pname.startswith("border") and pname.endswith("radius"):
+                radii[value.strip().lower()] = radii.get(value.strip().lower(), 0) + 1
             for c in COLOR_LITERAL.findall(value):
                 raw_colors[c.lower()] = raw_colors.get(c.lower(), 0) + 1
             for n in PX_LITERAL.findall(value):
@@ -255,7 +302,12 @@ def scan_tokens(paths: list[Path]) -> dict:
             "distinct_raw_colors": len(raw_colors),
             "raw_px_values": dict(sorted(raw_px.items(), key=lambda x: -x[1])),
             "distinct_raw_px_values": len(raw_px),
-            "note": "Heuristic. Literals outside custom-property definitions; 0/1px ignored. Review before acting."}
+            "off_grid_px_values": sorted((k for k in raw_px if float(k[:-2]) % 4 != 0), key=lambda k: float(k[:-2])),
+            "distinct_font_sizes": len(font_sizes), "distinct_radii": len(radii),
+            "font_sizes": dict(sorted(font_sizes.items(), key=lambda x: -x[1])[:12]),
+            "radii": dict(sorted(radii.items(), key=lambda x: -x[1])[:12]),
+            "note": "Heuristic. Literals outside custom-property definitions; 0/1px ignored; off-grid means not a multiple "
+                    "of 4px, which is only a prompt to check whether a scale is intended. Deliberate exceptions are fine."}
 
 
 # ------------------------------------------------------------------ CLI
@@ -284,6 +336,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("file")
     p = sub.add_parser("issues")
     p.add_argument("file")
+    p.add_argument("--queue", type=int, metavar="N", help="also print the N highest-priority issues to fix next")
     p = sub.add_parser("tokens")
     p.add_argument("paths", nargs="+")
     sub.add_parser("check-data")
@@ -352,6 +405,9 @@ def run(args) -> int:
             raise InputError(f"issues JSON invalid: {exc}") from exc
         errs = check_issues(data)
         emit(errs, args.json)
+        if not errs and args.queue is not None:
+            items = data.get("issues") if isinstance(data, dict) else data
+            emit(refinement_queue(items, args.queue), True)
         return 1 if errs else 0
     if args.cmd == "tokens":
         emit(scan_tokens([Path(p) for p in args.paths]), True)

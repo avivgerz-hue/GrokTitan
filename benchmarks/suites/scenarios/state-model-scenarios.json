@@ -1,0 +1,482 @@
+{
+ "area": "state-model",
+ "note": "State transitions. Synthetic cases (evidence category C): they test a deterministic validator, not how a live model behaves.",
+ "base": {
+  "kind": "state-model",
+  "feature": "Save note",
+  "initial": "editing",
+  "states": [
+   {
+    "id": "editing",
+    "kind": "editing"
+   },
+   {
+    "id": "saving",
+    "kind": "saving"
+   },
+   {
+    "id": "saved",
+    "kind": "success"
+   },
+   {
+    "id": "save_failed",
+    "kind": "error_recoverable"
+   },
+   {
+    "id": "closed",
+    "kind": "terminal"
+   }
+  ],
+  "transitions": [
+   {
+    "from": "editing",
+    "event": "submit",
+    "to": "saving"
+   },
+   {
+    "from": "saving",
+    "event": "ok",
+    "to": "saved"
+   },
+   {
+    "from": "saving",
+    "event": "fail",
+    "to": "save_failed"
+   },
+   {
+    "from": "save_failed",
+    "event": "retry",
+    "to": "saving"
+   },
+   {
+    "from": "save_failed",
+    "event": "edit",
+    "to": "editing"
+   },
+   {
+    "from": "saved",
+    "event": "close",
+    "to": "closed"
+   }
+  ]
+ },
+ "cases": [
+  {
+   "name": "valid-model",
+   "expect": "valid"
+  },
+  {
+   "name": "undefined-state",
+   "expect": "invalid",
+   "contains": [
+    "undefined state"
+   ],
+   "patch": {
+    "transitions": [
+     {
+      "from": "editing",
+      "event": "submit",
+      "to": "saving"
+     },
+     {
+      "from": "saving",
+      "event": "ok",
+      "to": "saved"
+     },
+     {
+      "from": "saving",
+      "event": "fail",
+      "to": "save_failed"
+     },
+     {
+      "from": "save_failed",
+      "event": "retry",
+      "to": "saving"
+     },
+     {
+      "from": "save_failed",
+      "event": "edit",
+      "to": "editing"
+     },
+     {
+      "from": "saved",
+      "event": "close",
+      "to": "closed"
+     },
+     {
+      "from": "saving",
+      "event": "cancel",
+      "to": "cancelled"
+     }
+    ]
+   }
+  },
+  {
+   "name": "unreachable-state",
+   "expect": "invalid",
+   "contains": [
+    "unreachable states"
+   ],
+   "patch": {
+    "states": [
+     {
+      "id": "editing",
+      "kind": "editing"
+     },
+     {
+      "id": "saving",
+      "kind": "saving"
+     },
+     {
+      "id": "saved",
+      "kind": "success"
+     },
+     {
+      "id": "save_failed",
+      "kind": "error_recoverable"
+     },
+     {
+      "id": "closed",
+      "kind": "terminal"
+     },
+     {
+      "id": "archived",
+      "kind": "other"
+     }
+    ],
+    "transitions": [
+     {
+      "from": "editing",
+      "event": "submit",
+      "to": "saving"
+     },
+     {
+      "from": "saving",
+      "event": "ok",
+      "to": "saved"
+     },
+     {
+      "from": "saving",
+      "event": "fail",
+      "to": "save_failed"
+     },
+     {
+      "from": "save_failed",
+      "event": "retry",
+      "to": "saving"
+     },
+     {
+      "from": "save_failed",
+      "event": "edit",
+      "to": "editing"
+     },
+     {
+      "from": "saved",
+      "event": "close",
+      "to": "closed"
+     },
+     {
+      "from": "archived",
+      "event": "restore",
+      "to": "editing"
+     }
+    ]
+   }
+  },
+  {
+   "name": "saving-without-failure-path",
+   "expect": "invalid",
+   "contains": [
+    "failure path is missing"
+   ],
+   "patch": {
+    "transitions": [
+     {
+      "from": "editing",
+      "event": "submit",
+      "to": "saving"
+     },
+     {
+      "from": "saving",
+      "event": "ok",
+      "to": "saved"
+     },
+     {
+      "from": "save_failed",
+      "event": "retry",
+      "to": "saving"
+     },
+     {
+      "from": "save_failed",
+      "event": "edit",
+      "to": "editing"
+     },
+     {
+      "from": "saved",
+      "event": "close",
+      "to": "closed"
+     }
+    ]
+   }
+  },
+  {
+   "name": "saving-without-success",
+   "expect": "invalid",
+   "contains": [
+    "no transition to a success or ready outcome"
+   ],
+   "patch": {
+    "transitions": [
+     {
+      "from": "editing",
+      "event": "submit",
+      "to": "saving"
+     },
+     {
+      "from": "saving",
+      "event": "fail",
+      "to": "save_failed"
+     },
+     {
+      "from": "save_failed",
+      "event": "retry",
+      "to": "saving"
+     },
+     {
+      "from": "save_failed",
+      "event": "edit",
+      "to": "editing"
+     },
+     {
+      "from": "saved",
+      "event": "close",
+      "to": "closed"
+     }
+    ]
+   }
+  },
+  {
+   "name": "recoverable-error-without-way-back",
+   "expect": "invalid",
+   "contains": [
+    "no way back"
+   ],
+   "patch": {
+    "transitions": [
+     {
+      "from": "editing",
+      "event": "submit",
+      "to": "saving"
+     },
+     {
+      "from": "saving",
+      "event": "ok",
+      "to": "saved"
+     },
+     {
+      "from": "saving",
+      "event": "fail",
+      "to": "save_failed"
+     },
+     {
+      "from": "saved",
+      "event": "close",
+      "to": "closed"
+     },
+     {
+      "from": "save_failed",
+      "event": "fail-again",
+      "to": "save_failed"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ambiguous-event",
+   "expect": "invalid",
+   "contains": [
+    "ambiguous"
+   ],
+   "patch": {
+    "transitions": [
+     {
+      "from": "editing",
+      "event": "submit",
+      "to": "saving"
+     },
+     {
+      "from": "saving",
+      "event": "ok",
+      "to": "saved"
+     },
+     {
+      "from": "saving",
+      "event": "fail",
+      "to": "save_failed"
+     },
+     {
+      "from": "save_failed",
+      "event": "retry",
+      "to": "saving"
+     },
+     {
+      "from": "save_failed",
+      "event": "edit",
+      "to": "editing"
+     },
+     {
+      "from": "saved",
+      "event": "close",
+      "to": "closed"
+     },
+     {
+      "from": "saving",
+      "event": "ok",
+      "to": "editing"
+     }
+    ]
+   }
+  },
+  {
+   "name": "terminal-state-with-exit",
+   "expect": "invalid",
+   "contains": [
+    "terminal state has outgoing"
+   ],
+   "patch": {
+    "transitions": [
+     {
+      "from": "editing",
+      "event": "submit",
+      "to": "saving"
+     },
+     {
+      "from": "saving",
+      "event": "ok",
+      "to": "saved"
+     },
+     {
+      "from": "saving",
+      "event": "fail",
+      "to": "save_failed"
+     },
+     {
+      "from": "save_failed",
+      "event": "retry",
+      "to": "saving"
+     },
+     {
+      "from": "save_failed",
+      "event": "edit",
+      "to": "editing"
+     },
+     {
+      "from": "saved",
+      "event": "close",
+      "to": "closed"
+     },
+     {
+      "from": "closed",
+      "event": "reopen",
+      "to": "editing"
+     }
+    ]
+   }
+  },
+  {
+   "name": "dead-end",
+   "expect": "invalid",
+   "contains": [
+    "dead end"
+   ],
+   "patch": {
+    "transitions": [
+     {
+      "from": "editing",
+      "event": "submit",
+      "to": "saving"
+     },
+     {
+      "from": "saving",
+      "event": "ok",
+      "to": "saved"
+     },
+     {
+      "from": "saving",
+      "event": "fail",
+      "to": "save_failed"
+     },
+     {
+      "from": "save_failed",
+      "event": "retry",
+      "to": "saving"
+     },
+     {
+      "from": "save_failed",
+      "event": "edit",
+      "to": "editing"
+     }
+    ]
+   }
+  },
+  {
+   "name": "undefined-initial",
+   "expect": "invalid",
+   "contains": [
+    "not a defined state"
+   ],
+   "patch": {
+    "initial": "start"
+   }
+  },
+  {
+   "name": "guarded-branching-is-allowed",
+   "expect": "valid",
+   "patch": {
+    "transitions": [
+     {
+      "from": "editing",
+      "event": "submit",
+      "to": "saving"
+     },
+     {
+      "from": "saving",
+      "event": "ok",
+      "to": "saved"
+     },
+     {
+      "from": "saving",
+      "event": "fail",
+      "to": "save_failed"
+     },
+     {
+      "from": "save_failed",
+      "event": "retry",
+      "to": "saving"
+     },
+     {
+      "from": "save_failed",
+      "event": "edit",
+      "to": "editing"
+     },
+     {
+      "from": "saved",
+      "event": "close",
+      "to": "closed"
+     },
+     {
+      "from": "saving",
+      "event": "ok",
+      "to": "editing",
+      "guard": "user kept editing"
+     }
+    ]
+   }
+  },
+  {
+   "name": "model-can-differ-from-implementation",
+   "expect": "valid",
+   "known_gap": "A valid model says nothing about whether the implemented feature follows it; tests of real behaviour are still needed."
+  }
+ ]
+}

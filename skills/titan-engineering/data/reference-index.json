@@ -16,7 +16,8 @@
       ],
       "deep": [
         "references/workflows.md",
-        "references/architecture.md"
+        "references/architecture.md",
+        "references/reliability.md"
       ]
     },
     "bugfix": {
@@ -25,7 +26,8 @@
         "references/debugging.md"
       ],
       "deep": [
-        "references/implementation.md"
+        "references/implementation.md",
+        "references/reliability.md"
       ]
     },
     "refactor": {
@@ -34,7 +36,8 @@
         "references/refactoring.md"
       ],
       "deep": [
-        "references/architecture.md"
+        "references/architecture.md",
+        "references/reliability.md"
       ]
     },
     "new-app": {
@@ -46,7 +49,8 @@
       "deep": [
         "references/workflows.md",
         "references/implementation.md",
-        "references/production.md"
+        "references/production.md",
+        "references/reliability.md"
       ]
     },
     "app-redesign": {
@@ -65,7 +69,8 @@
         "references/integration.md"
       ],
       "deep": [
-        "references/production.md"
+        "references/production.md",
+        "references/reliability.md"
       ]
     },
     "performance": {
@@ -92,7 +97,8 @@
         "references/production.md"
       ],
       "deep": [
-        "references/integration.md"
+        "references/integration.md",
+        "references/reliability.md"
       ]
     }
   },

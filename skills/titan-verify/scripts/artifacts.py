@@ -9,6 +9,12 @@ One validator for the compact JSON artifacts that capabilities exchange:
     debug          structured debugging record           (titan-engineering)
     research       research evidence record              (titan-research)
     product-brief  product brief                         (titan-product)
+    task-plan      dependency-aware task plan             (titan-core; optional)
+    requirements   requirement traceability               (titan-verify, titan-product)
+    handoff        compact capability hand-off            (titan-core)
+    strategy-change  recorded change of approach          (titan-core, titan-flux)
+    state-model    states and transitions of a feature    (titan-engineering)
+    (the last five live in plan_artifacts.py; see docs/capability-handoffs.md and friends)
 
 It checks *structure and consistency only*: required fields, allowed values,
 and rules such as "a missing result is never a pass" or "a failed required
@@ -17,9 +23,11 @@ genuine. It never executes commands found in a record, makes no network calls
 and writes nothing.
 
 Usage:
-    python3 artifacts.py KIND FILE [--baseline OLD_FILE] [--json]
+    python3 artifacts.py KIND FILE [--baseline OLD_FILE] [--acceptance FILE] [--order] [--json]
     (--baseline: acceptance/evidence only; reports criteria removed or weakened
-     since OLD_FILE without an entry in "changes")
+     since OLD_FILE without an entry in "changes". --acceptance: requirements only;
+     cross-checks criteria ids and evidence results. --order: task-plan only; prints
+     dependency order, ready tasks and independent groups, which authorise nothing.)
 Exit code: 0 valid, 1 invalid, 2 unreadable input or usage error.
 """
 
@@ -535,7 +543,26 @@ VALIDATORS = {
 }
 
 
-def validate(kind: str, doc, baseline=None) -> list[str]:
+def _load_sibling(name: str):
+    """Import a module that sits next to this script by explicit path (works under `python -I`)."""
+    import importlib.util
+    path = Path(__file__).resolve().parent / f"{name}.py"
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+plan_artifacts = _load_sibling("plan_artifacts")  # plan, requirements, handoff, change and state kinds
+plan_artifacts.bind(sys.modules[__name__])
+VALIDATORS.update(plan_artifacts.EXTRA_VALIDATORS)
+
+
+def validate(kind: str, doc, baseline=None, acceptance=None) -> list[str]:
+    if kind == "requirements":
+        errs = plan_artifacts.validate_requirements(doc, acceptance)
+        return errs
     errs = VALIDATORS[kind](doc)
     if baseline is not None and kind in ("acceptance", "evidence") and isinstance(doc, dict):
         if not isinstance(baseline, dict):
@@ -554,6 +581,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("kind", choices=sorted(VALIDATORS))
     parser.add_argument("file")
     parser.add_argument("--baseline", help="earlier version of an acceptance/evidence file")
+    parser.add_argument("--acceptance", help="acceptance or evidence file to cross-check (requirements only)")
+    parser.add_argument("--order", action="store_true", help="task-plan only: print order and independent groups")
     parser.add_argument("--json", action="store_true")
     try:
         args = parser.parse_args(argv)
@@ -562,10 +591,14 @@ def main(argv: list[str] | None = None) -> int:
     try:
         doc = _read(args.file)
         base = _read(args.baseline) if args.baseline else None
+        acc = _read(args.acceptance) if args.acceptance else None
     except (OSError, json.JSONDecodeError, UnicodeDecodeError) as exc:
         print(f"error: cannot read input: {exc}", file=sys.stderr)
         return 2
-    errs = validate(args.kind, doc, base)
+    if (args.order and args.kind != "task-plan") or (args.acceptance and args.kind != "requirements"):
+        print("error: --order is for task-plan and --acceptance is for requirements", file=sys.stderr)
+        return 2
+    errs = validate(args.kind, doc, base, acc)
     out = {"kind": args.kind, "valid": not errs, "errors": errs,
            "note": "Structural check only; it does not prove the evidence is genuine."}
     if args.kind == "evidence" and isinstance(doc, dict) and isinstance(doc.get("criteria"), list):
@@ -573,6 +606,13 @@ def main(argv: list[str] | None = None) -> int:
             out["criteria_results"] = summarize(doc)
         except (AttributeError, TypeError):
             pass
+    if not errs and isinstance(doc, dict):
+        if args.kind == "task-plan" and args.order:
+            out["analysis"] = plan_artifacts.analyze_plan(doc)
+        elif args.kind == "requirements":
+            out["trace"] = plan_artifacts.trace_summary(doc)
+        elif args.kind == "state-model":
+            out["summary"] = plan_artifacts.state_summary(doc)
     if args.json:
         print(json.dumps(out, indent=2))
     else:
@@ -581,6 +621,14 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  - {e}")
         if "criteria_results" in out:
             print("  criteria: " + ", ".join(f"{k}={v}" for k, v in out["criteria_results"].items()))
+        if "analysis" in out:
+            a = out["analysis"]
+            print("  order: " + " -> ".join(a["order"]))
+            print("  levels: " + " | ".join(", ".join(g) for g in a["levels"]))
+            print("  ready now: " + (", ".join(a["ready_now"]) or "none"))
+            print(f"  {a['note']}")
+        if "trace" in out:
+            print(f"  status counts: {out['trace']['by_status']}; MUST not yet verified: {out['trace']['must_not_yet_verified']}")
         print(f"  ({out['note']})")
     return 0 if not errs else 1
 

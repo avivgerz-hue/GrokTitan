@@ -340,3 +340,21 @@ B1, …) refer to [`research/evidence-and-methodology.md`](research/evidence-and
 - **Decision:** Unmeasured values are null, percent change is undefined for a zero baseline, comparisons are refused when benchmark, fixture, prompt or model differ, and synthetic records cannot be live evidence.
 - **Why:** Zero-filled or blended numbers hide what was not measured.
 - **Status:** Accepted (M07).
+
+## ADR-031: Advanced capabilities extend existing skills; one validator CLI with sibling modules
+
+- **Decision:** M08 adds no top-level skill. New record kinds are validated by `plan_artifacts.py`, loaded by path from `artifacts.py` so the single CLI (ADR-018) still works under `python3 -I` and from installed copies. Advanced guidance lives in deep or on-demand references.
+- **Why:** Nine skills already cover the capability areas; a second validator CLI would duplicate privacy, size and secret checks, and loading advanced guidance for every task would add context to simple ones.
+- **Status:** Accepted (M08).
+
+## ADR-032: Strategy suggestion is deterministic metadata mapping
+
+- **Decision:** `route.py` maps structured fields to a strategy and phase plan. Free text is ignored; ECO gets no planning artifact. The host agent still decides.
+- **Why:** Repeatable, auditable and not steerable by request text. The mapping is a judgment, not a measured optimum (IR-16).
+- **Status:** Accepted (M08).
+
+## ADR-033: Static analysis states its limits
+
+- **Decision:** The repository map uses `ast` for Python and approximate regex for JS/TS; heuristic links are labelled as guesses and results say that absence of dependents is not proof. Design static checks mark findings objective or candidate.
+- **Why:** Over-confident impact or accessibility output would be worse than none.
+- **Status:** Accepted (M08).

@@ -4,71 +4,71 @@
     "rows": [
       {
         "route": "eco-small-correction",
-        "eager_est_tokens": 24375,
-        "planned_initial_est_tokens": 3092,
-        "planned_expanded_est_tokens": 12450,
+        "eager_est_tokens": 27628,
+        "planned_initial_est_tokens": 3119,
+        "planned_expanded_est_tokens": 14181,
         "initial_files": 1,
         "duplicates_removed": 0
       },
       {
         "route": "eco-small-bugfix",
-        "eager_est_tokens": 24375,
-        "planned_initial_est_tokens": 3092,
-        "planned_expanded_est_tokens": 12450,
+        "eager_est_tokens": 27628,
+        "planned_initial_est_tokens": 3119,
+        "planned_expanded_est_tokens": 14181,
         "initial_files": 1,
         "duplicates_removed": 0
       },
       {
         "route": "balanced-feature",
-        "eager_est_tokens": 24375,
-        "planned_initial_est_tokens": 5590,
-        "planned_expanded_est_tokens": 15068,
+        "eager_est_tokens": 27628,
+        "planned_initial_est_tokens": 5684,
+        "planned_expanded_est_tokens": 17970,
         "initial_files": 3,
         "duplicates_removed": 0
       },
       {
         "route": "balanced-bugfix",
-        "eager_est_tokens": 24375,
-        "planned_initial_est_tokens": 5909,
-        "planned_expanded_est_tokens": 14369,
+        "eager_est_tokens": 27628,
+        "planned_initial_est_tokens": 6003,
+        "planned_expanded_est_tokens": 17271,
         "initial_files": 3,
         "duplicates_removed": 0
       },
       {
         "route": "balanced-research",
-        "eager_est_tokens": 20834,
-        "planned_initial_est_tokens": 6680,
-        "planned_expanded_est_tokens": 15621,
+        "eager_est_tokens": 22849,
+        "planned_initial_est_tokens": 6707,
+        "planned_expanded_est_tokens": 17285,
         "initial_files": 5,
         "duplicates_removed": 0
       },
       {
         "route": "balanced-document",
-        "eager_est_tokens": 17486,
-        "planned_initial_est_tokens": 4743,
-        "planned_expanded_est_tokens": 12403,
+        "eager_est_tokens": 19501,
+        "planned_initial_est_tokens": 4770,
+        "planned_expanded_est_tokens": 14067,
         "initial_files": 3,
         "duplicates_removed": 0
       },
       {
         "route": "apex-premium-website",
-        "eager_est_tokens": 38629,
-        "planned_initial_est_tokens": 17582,
-        "planned_expanded_est_tokens": 31118,
+        "eager_est_tokens": 42859,
+        "planned_initial_est_tokens": 17752,
+        "planned_expanded_est_tokens": 35348,
         "initial_files": 14,
         "duplicates_removed": 0
       },
       {
         "route": "apex-complete-app",
-        "eager_est_tokens": 38629,
-        "planned_initial_est_tokens": 18534,
-        "planned_expanded_est_tokens": 32748,
+        "eager_est_tokens": 42859,
+        "planned_initial_est_tokens": 18704,
+        "planned_expanded_est_tokens": 36978,
         "initial_files": 15,
         "duplicates_removed": 0
       }
     ],
     "checks": 8,
-    "duration_s": 0.031,
+    "duration_s": 0.027,
     "passed": 8,
     "failed": []
   },
@@ -166,7 +166,7 @@
       }
     ],
     "checks": 29,
-    "duration_s": 0.022,
+    "duration_s": 0.019,
     "passed": 29,
     "failed": []
   },

@@ -1,0 +1,450 @@
+{
+ "_note": "Original, compact engineering knowledge. Pattern cards and failure modes are reference reasoning, not guaranteed solutions and not mandatory technology choices. Select with scripts/patterns.py; do not load the whole file.",
+ "schema": "groktitan-failure-modes/1",
+ "failure_modes": [
+  {
+   "id": "form-double-submit",
+   "category": "forms",
+   "condition": "The same action runs twice",
+   "symptom": "Two records, two emails or a double charge after a quick second click or a retry",
+   "cause": "No lifecycle state; no server-side protection",
+   "evidence_needed": "The handler and the receiving side; whether the action is repeat-safe",
+   "prevention": "Lifecycle state in the UI plus repeat-safe handling where duplicates matter",
+   "verification": "Activate twice in a test; one effect",
+   "unnecessary_when": "Actions with harmless or reversible duplicates",
+   "task_categories": [
+    "feature",
+    "new-app",
+    "ui-creation",
+    "bugfix"
+   ],
+   "tags": [
+    "form",
+    "api",
+    "save"
+   ],
+   "min_risk": "medium",
+   "related_patterns": [
+    "idempotent-submission",
+    "submission-lifecycle"
+   ]
+  },
+  {
+   "id": "form-lost-input-on-error",
+   "category": "forms",
+   "condition": "Input is lost when saving fails",
+   "symptom": "User retypes everything after an error",
+   "cause": "The form resets or navigates before success is confirmed",
+   "evidence_needed": "What the UI does on a failing response",
+   "prevention": "Keep input until success; show a specific recoverable error",
+   "verification": "Fail the request in a test; fields keep values",
+   "unnecessary_when": "Single-field instant actions",
+   "task_categories": [
+    "feature",
+    "new-app",
+    "ui-creation"
+   ],
+   "tags": [
+    "form",
+    "state",
+    "ui"
+   ],
+   "min_risk": "low",
+   "related_patterns": [
+    "submission-lifecycle"
+   ]
+  },
+  {
+   "id": "input-assumed-valid",
+   "category": "input",
+   "condition": "Code assumes input is well formed",
+   "symptom": "Crash or wrong result with empty, huge, negative, duplicate or unexpected-type input",
+   "cause": "Validation missing or scattered",
+   "evidence_needed": "Where data enters and what is checked",
+   "prevention": "Validate and normalise once at the boundary; add boundary cases",
+   "verification": "Table of edge inputs",
+   "unnecessary_when": "Fully trusted internal values",
+   "task_categories": [
+    "feature",
+    "bugfix",
+    "data-processing",
+    "small-fix",
+    "new-app"
+   ],
+   "tags": [
+    "input",
+    "cli",
+    "api",
+    "file",
+    "boundary"
+   ],
+   "min_risk": "low",
+   "related_patterns": [
+    "validate-at-boundary",
+    "import-export-roundtrip",
+    "table-driven-tests"
+   ]
+  },
+  {
+   "id": "api-timeout-no-handling",
+   "category": "api integrations",
+   "condition": "A slow or failing external call hangs or crashes the feature",
+   "symptom": "Spinner forever, unhandled exception, blocked thread",
+   "cause": "No timeout, no failure path",
+   "evidence_needed": "The client call site and installed library version",
+   "prevention": "Timeouts, bounded retries for transient failures, a user-visible failure state",
+   "verification": "Fake service that hangs and fails",
+   "unnecessary_when": "Calls to local in-process code",
+   "task_categories": [
+    "feature",
+    "bugfix",
+    "new-app"
+   ],
+   "tags": [
+    "api",
+    "network",
+    "timeout",
+    "retry",
+    "integration"
+   ],
+   "min_risk": "medium",
+   "related_patterns": [
+    "result-or-error-contract",
+    "retry-with-limits"
+   ]
+  },
+  {
+   "id": "api-schema-drift",
+   "category": "api integrations",
+   "condition": "Response shape differs from what the code expects",
+   "symptom": "Missing field errors, undefined values, wrong types",
+   "cause": "Assumed contract not checked against documentation or a real response",
+   "evidence_needed": "Official documentation for the installed version; a captured sample",
+   "prevention": "Parse defensively at the boundary; verify against documented contract; add a contract test with a fixture",
+   "verification": "Fixture with missing and extra fields",
+   "unnecessary_when": "Stable internal modules you own and can read",
+   "task_categories": [
+    "feature",
+    "bugfix",
+    "new-app",
+    "architecture"
+   ],
+   "tags": [
+    "api",
+    "integration",
+    "contract"
+   ],
+   "min_risk": "medium",
+   "related_patterns": []
+  },
+  {
+   "id": "auth-boundary-client-only",
+   "category": "authentication",
+   "condition": "Access control exists only in the interface",
+   "symptom": "Hidden buttons but reachable endpoints",
+   "cause": "Checks implemented in the client only",
+   "evidence_needed": "Whether the server or data layer enforces the rule",
+   "prevention": "Enforce on the side that holds the data; treat client checks as UX",
+   "verification": "Call the endpoint directly without the UI",
+   "unnecessary_when": "Local single-user tools with no access boundary",
+   "task_categories": [
+    "feature",
+    "new-app",
+    "bugfix"
+   ],
+   "tags": [
+    "auth",
+    "security",
+    "api"
+   ],
+   "min_risk": "medium",
+   "related_patterns": []
+  },
+  {
+   "id": "authz-missing-object-check",
+   "category": "authorization",
+   "condition": "A user can read or change another user's object by changing an id",
+   "symptom": "Access to records of other users",
+   "cause": "Lookup by id without checking ownership",
+   "evidence_needed": "The query or handler that loads the object",
+   "prevention": "Check ownership or permission on every object access",
+   "verification": "A test using user A's session with user B's id",
+   "unnecessary_when": "Single-user applications",
+   "task_categories": [
+    "feature",
+    "new-app",
+    "bugfix"
+   ],
+   "tags": [
+    "auth",
+    "security",
+    "api",
+    "persistence"
+   ],
+   "min_risk": "medium",
+   "related_patterns": []
+  },
+  {
+   "id": "file-partial-write",
+   "category": "file operations",
+   "condition": "A failure mid-write corrupts a file",
+   "symptom": "Truncated or empty data file after a crash or error",
+   "cause": "Writing directly to the target path",
+   "evidence_needed": "How the file is written and what happens on exception",
+   "prevention": "Write to a temporary file and replace atomically",
+   "verification": "Simulate failure during write",
+   "unnecessary_when": "Disposable or rebuildable files",
+   "task_categories": [
+    "feature",
+    "bugfix",
+    "data-processing"
+   ],
+   "tags": [
+    "file",
+    "persistence",
+    "storage"
+   ],
+   "min_risk": "medium",
+   "related_patterns": [
+    "atomic-file-write"
+   ]
+  },
+  {
+   "id": "file-path-escape",
+   "category": "file operations",
+   "condition": "A path built from input reaches outside the intended directory",
+   "symptom": "Reading or writing unintended files via ../ or absolute paths",
+   "cause": "Joining untrusted names to a base path",
+   "evidence_needed": "How the path is built",
+   "prevention": "Resolve and verify the result stays under the base; reject separators in names",
+   "verification": "Test with ../ and absolute path inputs",
+   "unnecessary_when": "Paths fully controlled by the program",
+   "task_categories": [
+    "feature",
+    "bugfix",
+    "new-app",
+    "data-processing"
+   ],
+   "tags": [
+    "file",
+    "input",
+    "security"
+   ],
+   "min_risk": "medium",
+   "related_patterns": []
+  },
+  {
+   "id": "persistence-corrupt-or-legacy-data",
+   "category": "data persistence",
+   "condition": "Existing stored data does not match the new code's expectations",
+   "symptom": "Crash on startup or silent data loss after an update",
+   "cause": "No versioning or migration; parse errors swallowed",
+   "evidence_needed": "What the stored format looked like in earlier versions",
+   "prevention": "Version the format; migrate explicitly; fail loudly rather than start empty",
+   "verification": "Load an old-format and a corrupt fixture",
+   "unnecessary_when": "Data created and read within one run",
+   "task_categories": [
+    "feature",
+    "bugfix",
+    "refactor",
+    "new-app"
+   ],
+   "tags": [
+    "persistence",
+    "file",
+    "json",
+    "storage",
+    "import"
+   ],
+   "min_risk": "medium",
+   "related_patterns": [
+    "atomic-file-write",
+    "import-export-roundtrip"
+   ]
+  },
+  {
+   "id": "state-stale-after-mutation",
+   "category": "state management",
+   "condition": "The screen or cache shows old data after a change",
+   "symptom": "Edit saved but list unchanged until reload",
+   "cause": "Derived data stored separately and not refreshed",
+   "evidence_needed": "Where each value is stored and what updates it",
+   "prevention": "One source of truth; derive views; invalidate or refetch on change",
+   "verification": "Mutate, then assert the dependent view updated",
+   "unnecessary_when": "Static content",
+   "task_categories": [
+    "feature",
+    "bugfix",
+    "new-app",
+    "ui-creation"
+   ],
+   "tags": [
+    "state",
+    "cache",
+    "list",
+    "ui"
+   ],
+   "min_risk": "low",
+   "related_patterns": [
+    "cursor-pagination",
+    "filter-state-in-url",
+    "cache-with-invalidation"
+   ]
+  },
+  {
+   "id": "state-shared-mutable-default",
+   "category": "state management",
+   "condition": "State leaks between calls or instances",
+   "symptom": "Second call behaves differently from the first; tests pass alone and fail together",
+   "cause": "A mutable default or module-level object is modified in place",
+   "evidence_needed": "Default arguments, module globals and shallow copies",
+   "prevention": "Create fresh objects per call; copy deeply where nested data is returned",
+   "verification": "Run the same operation twice in one process",
+   "unnecessary_when": "Immutable data",
+   "task_categories": [
+    "bugfix",
+    "refactor",
+    "feature"
+   ],
+   "tags": [
+    "state",
+    "config",
+    "python"
+   ],
+   "min_risk": "medium",
+   "related_patterns": [
+    "layered-configuration"
+   ]
+  },
+  {
+   "id": "responsive-unreachable-controls",
+   "category": "responsive interaction",
+   "condition": "Controls are clipped, overlapped or unreachable at some viewport",
+   "symptom": "Horizontal scroll, buttons off screen, tiny targets on mobile",
+   "cause": "Fixed widths, absolute positioning, untested breakpoints",
+   "evidence_needed": "Rendered pages at narrow and wide viewports",
+   "prevention": "Test at the real breakpoints; flexible layout; adequate target size",
+   "verification": "Layout probe or screenshots at 360, 768 and desktop widths",
+   "unnecessary_when": "Non-visual code",
+   "task_categories": [
+    "ui-creation",
+    "visual-redesign",
+    "feature",
+    "new-app"
+   ],
+   "tags": [
+    "ui",
+    "responsive",
+    "accessibility"
+   ],
+   "min_risk": "medium",
+   "related_patterns": [
+    "accessible-widget"
+   ]
+  },
+  {
+   "id": "dependency-version-mismatch",
+   "category": "dependency compatibility",
+   "condition": "Code uses an API that the installed version does not have",
+   "symptom": "Import errors, missing methods, deprecated warnings",
+   "cause": "Written from memory of a different version",
+   "evidence_needed": "The installed version and its documentation",
+   "prevention": "Check the version in the lockfile or environment; read the matching docs",
+   "verification": "Run a small call against the installed version",
+   "unnecessary_when": "Standard library calls already in use",
+   "task_categories": [
+    "feature",
+    "bugfix",
+    "new-app",
+    "architecture"
+   ],
+   "tags": [
+    "dependency",
+    "api",
+    "integration"
+   ],
+   "min_risk": "medium",
+   "related_patterns": []
+  },
+  {
+   "id": "config-precedence-surprise",
+   "category": "configuration",
+   "condition": "The effective setting is not the one the user set",
+   "symptom": "Environment ignored, zero treated as unset, defaults shared",
+   "cause": "Several readers, truthiness checks, undocumented precedence",
+   "evidence_needed": "Every place the setting is read",
+   "prevention": "One precedence function; presence checks; show effective values",
+   "verification": "Table test across layers",
+   "unnecessary_when": "Single hard-coded constant",
+   "task_categories": [
+    "feature",
+    "bugfix",
+    "refactor"
+   ],
+   "tags": [
+    "config",
+    "cli",
+    "environment"
+   ],
+   "min_risk": "low",
+   "related_patterns": [
+    "layered-configuration"
+   ]
+  },
+  {
+   "id": "repeat-operation-duplicates",
+   "category": "repeated operations",
+   "condition": "Repeating an operation changes the result again",
+   "symptom": "Duplicate rows, double totals, repeated notifications after retries or reruns",
+   "cause": "Operation not repeat-safe",
+   "evidence_needed": "What happens on the second run",
+   "prevention": "Make the operation repeat-safe or detect that it already happened",
+   "verification": "Run twice; compare to once",
+   "unnecessary_when": "Read-only operations",
+   "task_categories": [
+    "feature",
+    "bugfix",
+    "workflow-automation",
+    "data-processing"
+   ],
+   "tags": [
+    "retry",
+    "persistence",
+    "api",
+    "workflow"
+   ],
+   "min_risk": "medium",
+   "related_patterns": [
+    "idempotent-submission",
+    "retry-with-limits"
+   ]
+  },
+  {
+   "id": "error-swallowed",
+   "category": "error recovery",
+   "condition": "An error is caught and ignored",
+   "symptom": "The feature appears to work but nothing happened",
+   "cause": "Broad except/catch with a pass or default",
+   "evidence_needed": "Every catch block on the path",
+   "prevention": "Handle what you can; re-raise or report what you cannot; log context",
+   "verification": "Inject a failure; it is visible",
+   "unnecessary_when": "Cleanup code where the failure is known to be harmless",
+   "task_categories": [
+    "bugfix",
+    "feature",
+    "refactor",
+    "small-fix"
+   ],
+   "tags": [
+    "error",
+    "api",
+    "cli"
+   ],
+   "min_risk": "low",
+   "related_patterns": [
+    "result-or-error-contract",
+    "cli-exit-contract"
+   ]
+  }
+ ]
+}

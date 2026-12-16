@@ -560,7 +560,8 @@ class Scenarios(unittest.TestCase):
 
     def test_every_area_has_rejections_with_specific_messages(self):
         by_area = scenarios.summarize(scenarios.run_all())
-        self.assertEqual(set(by_area), {"evidence", "acceptance", "research", "product-brief", "memory", "workflow"})
+        self.assertEqual(set(by_area), {"evidence", "acceptance", "research", "product-brief", "memory", "workflow",
+                                    "task-plan", "requirements", "handoff", "strategy-change", "state-model"})
         for area, s in by_area.items():
             self.assertGreaterEqual(s["rejected_as_expected"], 5, area)
         for spec in scenarios.load_files():
@@ -605,7 +606,9 @@ class ContextEvaluation(unittest.TestCase):
         core = (ROOT / "skills" / "groktitan" / "SKILL.md").read_text(encoding="utf-8")
         r = rows["eco-small-correction"]
         self.assertGreater(len(core), 4000)
-        self.assertEqual(r["file_est_tokens"]["groktitan/SKILL.md"], r["recorded_file_est_tokens"]["groktitan/SKILL.md"])
+        import context_plan as cp
+        expected = cp.measure(cp.skill_text(ROOT / "skills" / "groktitan" / "SKILL.md"))["est_tokens"]
+        self.assertEqual(r["file_est_tokens"]["groktitan/SKILL.md"], expected)
         self.assertLess(r["file_est_tokens"]["groktitan/SKILL.md"], r["initial_est_tokens"])
 
     def test_regression_detection_attributes_growth_to_files(self):

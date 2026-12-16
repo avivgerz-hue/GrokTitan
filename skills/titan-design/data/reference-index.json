@@ -18,7 +18,8 @@
         "references/responsive.md"
       ],
       "deep": [
-        "references/critique.md"
+        "references/critique.md",
+        "references/advanced.md"
       ]
     },
     "new-surface": {
@@ -33,7 +34,8 @@
       "deep": [
         "references/responsive.md",
         "references/critique.md",
-        "references/accessibility.md"
+        "references/accessibility.md",
+        "references/advanced.md"
       ]
     },
     "redesign": {
@@ -47,7 +49,8 @@
       "deep": [
         "references/typography.md",
         "references/color.md",
-        "references/responsive.md"
+        "references/responsive.md",
+        "references/advanced.md"
       ]
     },
     "density": {
@@ -59,7 +62,8 @@
       ],
       "deep": [
         "references/responsive.md",
-        "references/critique.md"
+        "references/critique.md",
+        "references/advanced.md"
       ]
     },
     "critique": {
@@ -68,7 +72,8 @@
         "references/critique.md"
       ],
       "deep": [
-        "references/accessibility.md"
+        "references/accessibility.md",
+        "references/advanced.md"
       ]
     }
   },

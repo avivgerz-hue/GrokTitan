@@ -1,0 +1,737 @@
+{
+ "area": "task-plan",
+ "note": "Dependency-aware task plans. Synthetic cases (evidence category C): they test a deterministic validator, not how a live model behaves.",
+ "base": {
+  "kind": "task-plan",
+  "objective": "Notes app with search and export",
+  "tasks": [
+   {
+    "id": "req",
+    "objective": "Confirm requirements",
+    "status": "done",
+    "acceptance": [
+     "brief agreed with user"
+    ],
+    "evidence": [
+     "docs/brief.md"
+    ]
+   },
+   {
+    "id": "slice",
+    "objective": "Vertical slice: add and list notes",
+    "status": "in_progress",
+    "depends_on": [
+     "req"
+    ],
+    "acceptance": [
+     "a note added in the UI appears in the list after reload"
+    ]
+   },
+   {
+    "id": "search",
+    "objective": "Search notes",
+    "status": "pending",
+    "depends_on": [
+     "slice"
+    ],
+    "acceptance": [
+     "search returns matching notes only"
+    ]
+   },
+   {
+    "id": "export",
+    "objective": "Export notes",
+    "status": "pending",
+    "depends_on": [
+     "slice"
+    ],
+    "acceptance": [
+     "export file re-imports to the same notes"
+    ]
+   }
+  ]
+ },
+ "cases": [
+  {
+   "name": "valid-plan",
+   "expect": "valid"
+  },
+  {
+   "name": "duplicate-id",
+   "expect": "invalid",
+   "contains": [
+    "duplicate task id"
+   ],
+   "patch": {
+    "tasks": [
+     {
+      "id": "req",
+      "objective": "Confirm requirements",
+      "status": "done",
+      "acceptance": [
+       "brief agreed with user"
+      ],
+      "evidence": [
+       "docs/brief.md"
+      ]
+     },
+     {
+      "id": "slice",
+      "objective": "Vertical slice: add and list notes",
+      "status": "in_progress",
+      "depends_on": [
+       "req"
+      ],
+      "acceptance": [
+       "a note added in the UI appears in the list after reload"
+      ]
+     },
+     {
+      "id": "search",
+      "objective": "Search notes",
+      "status": "pending",
+      "depends_on": [
+       "slice"
+      ],
+      "acceptance": [
+       "search returns matching notes only"
+      ]
+     },
+     {
+      "id": "export",
+      "objective": "Export notes",
+      "status": "pending",
+      "depends_on": [
+       "slice"
+      ],
+      "acceptance": [
+       "export file re-imports to the same notes"
+      ]
+     },
+     {
+      "id": "export",
+      "objective": "Again",
+      "status": "pending",
+      "acceptance": [
+       "x"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "missing-dependency",
+   "expect": "invalid",
+   "contains": [
+    "unknown task 'ghost'"
+   ],
+   "patch": {
+    "tasks": [
+     {
+      "id": "req",
+      "objective": "Confirm requirements",
+      "status": "done",
+      "acceptance": [
+       "brief agreed with user"
+      ],
+      "evidence": [
+       "docs/brief.md"
+      ]
+     },
+     {
+      "id": "slice",
+      "objective": "Vertical slice: add and list notes",
+      "status": "in_progress",
+      "depends_on": [
+       "ghost"
+      ],
+      "acceptance": [
+       "a note added in the UI appears in the list after reload"
+      ]
+     },
+     {
+      "id": "search",
+      "objective": "Search notes",
+      "status": "pending",
+      "depends_on": [
+       "slice"
+      ],
+      "acceptance": [
+       "search returns matching notes only"
+      ]
+     },
+     {
+      "id": "export",
+      "objective": "Export notes",
+      "status": "pending",
+      "depends_on": [
+       "slice"
+      ],
+      "acceptance": [
+       "export file re-imports to the same notes"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "cycle",
+   "expect": "invalid",
+   "contains": [
+    "dependency cycle"
+   ],
+   "patch": {
+    "tasks": [
+     {
+      "id": "req",
+      "objective": "Confirm requirements",
+      "status": "pending",
+      "acceptance": [
+       "brief agreed with user"
+      ],
+      "evidence": null,
+      "depends_on": [
+       "export"
+      ]
+     },
+     {
+      "id": "slice",
+      "objective": "Vertical slice: add and list notes",
+      "status": "in_progress",
+      "depends_on": [
+       "req"
+      ],
+      "acceptance": [
+       "a note added in the UI appears in the list after reload"
+      ]
+     },
+     {
+      "id": "search",
+      "objective": "Search notes",
+      "status": "pending",
+      "depends_on": [
+       "slice"
+      ],
+      "acceptance": [
+       "search returns matching notes only"
+      ]
+     },
+     {
+      "id": "export",
+      "objective": "Export notes",
+      "status": "pending",
+      "depends_on": [
+       "slice"
+      ],
+      "acceptance": [
+       "export file re-imports to the same notes"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "self-dependency",
+   "expect": "invalid",
+   "contains": [
+    "depends on itself"
+   ],
+   "patch": {
+    "tasks": [
+     {
+      "id": "req",
+      "objective": "Confirm requirements",
+      "status": "done",
+      "acceptance": [
+       "brief agreed with user"
+      ],
+      "evidence": [
+       "docs/brief.md"
+      ]
+     },
+     {
+      "id": "slice",
+      "objective": "Vertical slice: add and list notes",
+      "status": "in_progress",
+      "depends_on": [
+       "slice"
+      ],
+      "acceptance": [
+       "a note added in the UI appears in the list after reload"
+      ]
+     },
+     {
+      "id": "search",
+      "objective": "Search notes",
+      "status": "pending",
+      "depends_on": [
+       "slice"
+      ],
+      "acceptance": [
+       "search returns matching notes only"
+      ]
+     },
+     {
+      "id": "export",
+      "objective": "Export notes",
+      "status": "pending",
+      "depends_on": [
+       "slice"
+      ],
+      "acceptance": [
+       "export file re-imports to the same notes"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "no-acceptance",
+   "expect": "invalid",
+   "contains": [
+    "acceptance criterion"
+   ],
+   "patch": {
+    "tasks": [
+     {
+      "id": "req",
+      "objective": "Confirm requirements",
+      "status": "done",
+      "acceptance": [
+       "brief agreed with user"
+      ],
+      "evidence": [
+       "docs/brief.md"
+      ]
+     },
+     {
+      "id": "slice",
+      "objective": "Vertical slice: add and list notes",
+      "status": "in_progress",
+      "depends_on": [
+       "req"
+      ],
+      "acceptance": null
+     },
+     {
+      "id": "search",
+      "objective": "Search notes",
+      "status": "pending",
+      "depends_on": [
+       "slice"
+      ],
+      "acceptance": [
+       "search returns matching notes only"
+      ]
+     },
+     {
+      "id": "export",
+      "objective": "Export notes",
+      "status": "pending",
+      "depends_on": [
+       "slice"
+      ],
+      "acceptance": [
+       "export file re-imports to the same notes"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "done-without-evidence",
+   "expect": "invalid",
+   "contains": [
+    "without evidence"
+   ],
+   "patch": {
+    "tasks": [
+     {
+      "id": "req",
+      "objective": "Confirm requirements",
+      "status": "done",
+      "acceptance": [
+       "brief agreed with user"
+      ],
+      "evidence": null
+     },
+     {
+      "id": "slice",
+      "objective": "Vertical slice: add and list notes",
+      "status": "in_progress",
+      "depends_on": [
+       "req"
+      ],
+      "acceptance": [
+       "a note added in the UI appears in the list after reload"
+      ]
+     },
+     {
+      "id": "search",
+      "objective": "Search notes",
+      "status": "pending",
+      "depends_on": [
+       "slice"
+      ],
+      "acceptance": [
+       "search returns matching notes only"
+      ]
+     },
+     {
+      "id": "export",
+      "objective": "Export notes",
+      "status": "pending",
+      "depends_on": [
+       "slice"
+      ],
+      "acceptance": [
+       "export file re-imports to the same notes"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "done-with-unfinished-prerequisite",
+   "expect": "invalid",
+   "contains": [
+    "prerequisite 'slice' is in_progress"
+   ],
+   "patch": {
+    "tasks": [
+     {
+      "id": "req",
+      "objective": "Confirm requirements",
+      "status": "done",
+      "acceptance": [
+       "brief agreed with user"
+      ],
+      "evidence": [
+       "docs/brief.md"
+      ]
+     },
+     {
+      "id": "slice",
+      "objective": "Vertical slice: add and list notes",
+      "status": "in_progress",
+      "depends_on": [
+       "req"
+      ],
+      "acceptance": [
+       "a note added in the UI appears in the list after reload"
+      ]
+     },
+     {
+      "id": "search",
+      "objective": "Search notes",
+      "status": "done",
+      "depends_on": [
+       "slice"
+      ],
+      "acceptance": [
+       "search returns matching notes only"
+      ],
+      "evidence": [
+       "tests/test_search.py"
+      ]
+     },
+     {
+      "id": "export",
+      "objective": "Export notes",
+      "status": "pending",
+      "depends_on": [
+       "slice"
+      ],
+      "acceptance": [
+       "export file re-imports to the same notes"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "started-before-prerequisite",
+   "expect": "invalid",
+   "contains": [
+    "in progress before prerequisite"
+   ],
+   "patch": {
+    "tasks": [
+     {
+      "id": "req",
+      "objective": "Confirm requirements",
+      "status": "pending",
+      "acceptance": [
+       "brief agreed with user"
+      ],
+      "evidence": null
+     },
+     {
+      "id": "slice",
+      "objective": "Vertical slice: add and list notes",
+      "status": "in_progress",
+      "depends_on": [
+       "req"
+      ],
+      "acceptance": [
+       "a note added in the UI appears in the list after reload"
+      ]
+     },
+     {
+      "id": "search",
+      "objective": "Search notes",
+      "status": "pending",
+      "depends_on": [
+       "slice"
+      ],
+      "acceptance": [
+       "search returns matching notes only"
+      ]
+     },
+     {
+      "id": "export",
+      "objective": "Export notes",
+      "status": "pending",
+      "depends_on": [
+       "slice"
+      ],
+      "acceptance": [
+       "export file re-imports to the same notes"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "blocked-without-blocker",
+   "expect": "invalid",
+   "contains": [
+    "blocked without naming the blocker"
+   ],
+   "patch": {
+    "tasks": [
+     {
+      "id": "req",
+      "objective": "Confirm requirements",
+      "status": "done",
+      "acceptance": [
+       "brief agreed with user"
+      ],
+      "evidence": [
+       "docs/brief.md"
+      ]
+     },
+     {
+      "id": "slice",
+      "objective": "Vertical slice: add and list notes",
+      "status": "in_progress",
+      "depends_on": [
+       "req"
+      ],
+      "acceptance": [
+       "a note added in the UI appears in the list after reload"
+      ]
+     },
+     {
+      "id": "search",
+      "objective": "Search notes",
+      "status": "pending",
+      "depends_on": [
+       "slice"
+      ],
+      "acceptance": [
+       "search returns matching notes only"
+      ]
+     },
+     {
+      "id": "export",
+      "objective": "Export notes",
+      "status": "blocked",
+      "depends_on": [
+       "slice"
+      ],
+      "acceptance": [
+       "export file re-imports to the same notes"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "unreachable-after-drop",
+   "expect": "invalid",
+   "contains": [
+    "unreachable"
+   ],
+   "patch": {
+    "tasks": [
+     {
+      "id": "req",
+      "objective": "Confirm requirements",
+      "status": "done",
+      "acceptance": [
+       "brief agreed with user"
+      ],
+      "evidence": [
+       "docs/brief.md"
+      ]
+     },
+     {
+      "id": "slice",
+      "objective": "Vertical slice: add and list notes",
+      "status": "dropped",
+      "depends_on": [
+       "req"
+      ],
+      "acceptance": [
+       "a note added in the UI appears in the list after reload"
+      ]
+     },
+     {
+      "id": "search",
+      "objective": "Search notes",
+      "status": "pending",
+      "depends_on": [
+       "slice"
+      ],
+      "acceptance": [
+       "search returns matching notes only"
+      ]
+     },
+     {
+      "id": "export",
+      "objective": "Export notes",
+      "status": "pending",
+      "depends_on": [
+       "slice"
+      ],
+      "acceptance": [
+       "export file re-imports to the same notes"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "pending-with-evidence",
+   "expect": "invalid",
+   "contains": [
+    "pending but carries evidence"
+   ],
+   "patch": {
+    "tasks": [
+     {
+      "id": "req",
+      "objective": "Confirm requirements",
+      "status": "done",
+      "acceptance": [
+       "brief agreed with user"
+      ],
+      "evidence": [
+       "docs/brief.md"
+      ]
+     },
+     {
+      "id": "slice",
+      "objective": "Vertical slice: add and list notes",
+      "status": "in_progress",
+      "depends_on": [
+       "req"
+      ],
+      "acceptance": [
+       "a note added in the UI appears in the list after reload"
+      ]
+     },
+     {
+      "id": "search",
+      "objective": "Search notes",
+      "status": "pending",
+      "depends_on": [
+       "slice"
+      ],
+      "acceptance": [
+       "search returns matching notes only"
+      ]
+     },
+     {
+      "id": "export",
+      "objective": "Export notes",
+      "status": "pending",
+      "depends_on": [
+       "slice"
+      ],
+      "acceptance": [
+       "export file re-imports to the same notes"
+      ],
+      "evidence": [
+       "out.csv"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "secret-in-plan",
+   "expect": "invalid",
+   "contains": [
+    "secret"
+   ],
+   "patch": {
+    "notes": "token sk-abcdefghijklmnopqrstuvwxyz123456"
+   }
+  },
+  {
+   "name": "plan-cannot-prove-the-plan-is-wise",
+   "expect": "valid",
+   "known_gap": "A structurally valid plan can still be a poor plan; the validator checks graph rules, not quality.",
+   "patch": {
+    "tasks": [
+     {
+      "id": "req",
+      "objective": "Confirm requirements",
+      "status": "done",
+      "acceptance": [
+       "brief agreed with user"
+      ],
+      "evidence": [
+       "docs/brief.md"
+      ]
+     },
+     {
+      "id": "slice",
+      "objective": "Do everything",
+      "status": "in_progress",
+      "depends_on": [
+       "req"
+      ],
+      "acceptance": [
+       "a note added in the UI appears in the list after reload"
+      ]
+     },
+     {
+      "id": "search",
+      "objective": "Search notes",
+      "status": "pending",
+      "depends_on": [
+       "slice"
+      ],
+      "acceptance": [
+       "search returns matching notes only"
+      ]
+     },
+     {
+      "id": "export",
+      "objective": "Export notes",
+      "status": "pending",
+      "depends_on": [
+       "slice"
+      ],
+      "acceptance": [
+       "export file re-imports to the same notes"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
