@@ -98,13 +98,16 @@ Conditions:
 - Limited budget → flux.
 - Substantial or premium product work → product.
 
-**Available now:** Core (this file), Verify
-(`references/quality-governor.md`) and Design. Design is the separate
-`titan-design` skill: when the route includes design, activate it (or read its
-`SKILL.md`). If it isn't installed, use the craft notes below. **Planned, not
-implemented:** engineering, flux, research, memory, product, workflow. When the
-route names a planned capability, don't look for its files. Apply the Core
-baseline: the loop above, the craft notes below and the required checks.
+**Available now:** Core (this file) and five sibling skills: verify
+(`titan-verify`, methods on top of `references/quality-governor.md`), design
+(`titan-design`), engineering (`titan-engineering`), research (`titan-research`)
+and product (`titan-product`). When the route's `load` lists one, activate it (or
+read its `SKILL.md`). Below APEX, Verify's entry point is on demand: read it when
+you write an acceptance contract or evidence record. If a skill isn't installed,
+use the craft notes below. **Planned, not
+implemented:** flux, memory, workflow. When the route names a planned capability,
+don't look for its files. Apply the Core baseline: the loop above, the craft
+notes below and the required checks.
 
 ## Profiles
 
@@ -128,7 +131,7 @@ baseline: the loop above, the craft notes below and the required checks.
 
 Detail and examples: `references/profiles.md`.
 
-## Craft (the Core baseline until the specialist capabilities ship)
+## Craft (the Core baseline when a specialist skill isn't installed)
 
 - **UI:** set an art direction from the brief before you code: audience,
   purpose, tone and what makes the product different. Let it choose type,

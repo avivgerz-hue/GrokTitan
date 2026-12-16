@@ -45,21 +45,35 @@ reference.
 5. Runtime smoke test in the **Grok Build TUI** without model spend if possible
    (`grok inspect`), then **one** explicit `/groktitan` session (needs approval).
 
-## M04: Benchmark Phase 1 (needs approval of the request budget)
+## M04: Engineering, Verify, Research and Product (done, local only)
 
-1. Build fixtures T1–T6 and the SDK harness (`benchmarks/`).
+Done: four sibling skills (`titan-engineering`, `titan-verify`, `titan-research`,
+`titan-product`) registered through qualified references (ADR-017), with Core
+keeping the governor. Shared artifact validator `artifacts.py` (ADR-018), bounded
+read-only `repo_inventory.py` (ADR-019), the evidence contract
+([docs/verification-evidence.md](docs/verification-evidence.md)), and eight
+engineering benchmark tasks with frozen, hash-checked acceptance suites
+(`benchmarks/tasks/eng-*`). Not runtime-verified on Grok; no benchmark run.
+
+Not done and carried forward: the Grok runtime smoke test (needs approval) and an
+agent-facing UI check beyond the M03 layout probe.
+
+## M05: Benchmark Phase 1 (needs approval of the request budget)
+
+1. Fixtures exist for T2/T3 (eng-a, eng-b, eng-f), T4/T5 (design-a, design-d);
+   build T1 and T6 and the SDK harness (`benchmarks/`).
 2. A 2-run harness dry run, then 36 runs (6 tasks × 2 arms × 3 seeds).
 3. Publish results, including negative ones. Revise the skill based on observed
    failures only.
 4. Decide ADR-004 (one router vs standalone skills) on the evidence.
 
-## M05: P1 (after the release)
+## M06: P1 (after the release)
 
 - Transparent installer (dry run, path listing, uninstall) for the TUI, Agents Window and Cloud
   Agents (`.cursor/skills`).
 - Grok Bot adaptation: verify how a Bot saves a provided skill; write Bot-safe
   workflow guidance (approvals, no-data and stale-data policy, idempotent retries).
-- "Decide" pack (research and product), Titan Memory convention.
+- Titan Memory convention; Titan Flux.
 - Documentation site / public demo using benchmark artifacts.
 
 ## P2: Future

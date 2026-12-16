@@ -16,6 +16,10 @@ The source of truth for design decisions is `docs/architecture.md` and
 - Design: `python3 skills/titan-design/scripts/design.py check-data` (data and index),
   `refs --mode M --profile P`, `contrast.py FG BG`. Probe (optional, local pages only):
   `node skills/titan-design/scripts/layout_probe.mjs PAGE`
+- Engineering/Verify: `python3 skills/titan-engineering/scripts/repo_inventory.py ROOT`,
+  `python3 skills/titan-verify/scripts/artifacts.py KIND FILE [--baseline OLD]`
+- Benchmarks: `python3 benchmarks/run_acceptance.py TASK WORKDIR`. After an intended
+  acceptance change, regenerate `benchmarks/tasks/acceptance-manifest.json` and say why.
 - Tests: `python3 -m unittest discover -s tests -v`. Must pass before you finish.
 
 ## Rules
@@ -26,7 +30,8 @@ The source of truth for design decisions is `docs/architecture.md` and
 2. **Planned is not implemented.** README, COMPATIBILITY and ROADMAP must reflect actual
    status. `skills/groktitan/registry.json` is the source of truth for capability
    status. Keep the routing tables in `SKILL.md` and `references/routing.md` in sync
-   with it (tests enforce this).
+   with it (tests enforce this). Each specialist skill's mode table must match its
+   `data/reference-index.json`; artifact formats are documented once (ADR-018).
 3. **Skills stay lean.** Shipped `SKILL.md` files use spec-only frontmatter and have a body of at most
    2,000 words. Move detail to `references/` (one level deep). Don't invent Grok config
    formats or paths. Cite `docs/research/grok-ecosystem.md`.

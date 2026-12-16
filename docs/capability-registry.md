@@ -17,13 +17,13 @@ python3 tools/titan_registry.py
 | id | Status | Depends on | Notes |
 |---|---|---|---|
 | core | implemented | none | Always loaded. Entry point, loop, routing, profiles, recovery, platforms |
-| verify | implemented | none | Quality governor and completion report; loaded from BALANCED |
+| verify | implemented | none | Sibling skill `titan-verify` for methods; Core's quality governor and completion report through qualified `groktitan:` references (ADR-017); loaded from BALANCED |
 | design | implemented | verify | Sibling skill `titan-design` (field `skill`). Loads its `SKILL.md` from ECO; the skill loads its own references by mode and facet |
-| engineering | planned | verify | Contract only. Debugging, testing, architecture packs |
+| engineering | implemented | verify | Sibling skill `titan-engineering`; loads its references by mode and facet |
 | flux | planned | none | Contract only. Core already carries the lean-work rules; Flux adds deeper techniques and scripts |
-| research | planned | none | Contract only. Needs a host with web research |
+| research | implemented | none | Sibling skill `titan-research`; external lookups use the host's web tools when available, otherwise local sources |
 | memory | planned | none | Contract only. Local, user-reviewable notes; needs persistence |
-| product | planned | none | Contract only. Scope, prioritisation, journeys, copy |
+| product | implemented | none | Sibling skill `titan-product`; substantial, premium or multi-stage product work only |
 | workflow | planned | verify | Contract only. Documents, data, recurring workflows (Grok Bot focus) |
 
 Each entry has these fields: `id`, `name`, `purpose`, `status`, `platforms`,
@@ -36,6 +36,20 @@ holds the capability, as `design` → `titan-design` does (ADR-014). The
 validator checks that the folder has a `SKILL.md` and resolves `references` against
 that folder. The router reports them as `<skill>/<path>`, for example
 `titan-design/SKILL.md`.
+
+A reference may be **qualified** as `<skill>:<path>` to point into another skill
+folder (ADR-017). `verify` uses this to load Core's governor
+(`groktitan:references/quality-governor.md`) alongside `titan-verify/SKILL.md`.
+The validator checks that the skill id is well formed, that the path is relative
+without `..`, and that the file exists. The router shows Core files unprefixed
+and other skills' files as `<skill>/<path>`.
+
+Another optional field, `reference_profiles`, maps a reference to a higher
+profile than the capability's `load_from_profile`. Below that profile the router
+lists it under `on_demand` instead of `load`. `verify` uses
+`{"SKILL.md": "apex"}`, so a BALANCED task loads Core's governor and completion
+report but not the Verify entry point (about 1.5k estimated tokens), which it reads
+only when it writes an acceptance contract or evidence record.
 
 ## Invariants enforced by `titan_registry.validate`
 

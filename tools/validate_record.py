@@ -24,7 +24,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import titan_registry as tr  # noqa: E402
 
 STATUSES = ("completed_verified", "completed_limited_verification", "partial", "blocked", "failed")
-RESULTS = ("passed", "failed", "not_run", "unsupported")
+RESULTS = ("passed", "failed", "not_run", "unsupported", "blocked", "inconclusive")
+UNVERIFIED = ("not_run", "unsupported", "blocked", "inconclusive")  # same vocabulary as titan-verify
 LEVELS = ("required", "recommended", "optional")
 TOP_FIELDS = {"status", "category", "profile", "platform", "capabilities", "checks", "acceptance",
               "measurements", "limitations", "follow_ups", "summary"}
@@ -136,7 +137,7 @@ def validate(rec, reg: dict | None = None) -> list[str]:
             errs.append(f"{where}: result must be one of {RESULTS}")
         if c.get("result") == "passed" and not _text(c.get("evidence")):
             errs.append(f"{where}: a passed check needs evidence (command and actual result)")
-        if c.get("result") in ("not_run", "unsupported", "failed") and not (_text(c.get("reason")) or _text(c.get("evidence"))):
+        if c.get("result") in UNVERIFIED + ("failed",) and not (_text(c.get("reason")) or _text(c.get("evidence"))):
             errs.append(f"{where}: a {c.get('result')} check needs a reason")
         if (reg and c.get("result") == "unsupported" and cid in reg.get("checks", {})
                 and not reg["checks"][cid]["requires"]):
@@ -151,11 +152,11 @@ def validate(rec, reg: dict | None = None) -> list[str]:
                 errs.append(f"check '{need}' is required for category '{rec['category']}' and cannot be recorded as {by_id_level[need]}")
     required = [c for c in checks if isinstance(c, dict) and c.get("level") == "required"]
     failed_req = [c.get("id") for c in required if c.get("result") == "failed"]
-    unrun_req = [c.get("id") for c in required if c.get("result") in ("not_run", "unsupported")]
+    unrun_req = [c.get("id") for c in required if c.get("result") in UNVERIFIED]
     if status in ("completed_verified", "completed_limited_verification") and failed_req:
         errs.append(f"status {status} is not allowed: required checks failed {failed_req}")
     if status == "completed_verified" and unrun_req:
-        errs.append(f"status completed_verified is not allowed: required checks did not run {unrun_req}; "
+        errs.append(f"status completed_verified is not allowed: required checks were not verified {unrun_req}; "
                     "use completed_limited_verification")
     if status == "completed_verified" and not required:
         errs.append("status completed_verified needs at least one required check that passed")

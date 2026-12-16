@@ -249,6 +249,7 @@
     ],
     "refinement_passes": 1,
     "load": [
+     "titan-engineering/SKILL.md",
      "references/quality-governor.md",
      "references/completion-report.md"
     ]

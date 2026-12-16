@@ -1,0 +1,7 @@
+{"items": [
+  {"sku": "A-100", "name": "Notebook", "quantity": 12, "unit_cost": "2.50", "discontinued": false},
+  {"sku": "B-200", "name": "Fountain pen", "quantity": 2, "unit_cost": "18.00", "discontinued": false},
+  {"sku": "C-300", "name": "Ink bottle", "quantity": 0, "unit_cost": "6.75", "discontinued": false},
+  {"sku": "D-400", "name": "Blotter", "quantity": 1, "unit_cost": "3.10", "discontinued": true},
+  {"sku": "A-050", "name": "Pocket notebook", "quantity": 2, "unit_cost": "1.20", "discontinued": false}
+]}

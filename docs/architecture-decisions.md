@@ -185,6 +185,50 @@ B1, …) refer to [`research/evidence-and-methodology.md`](research/evidence-and
   without external raters are false precision (see Rejected concepts).
 - **Status:** Accepted (M03). Effect on output quality is unmeasured.
 
+## ADR-017: Qualified references; Verify becomes a sibling skill, the governor stays in Core
+
+- **Context:** M04 adds four skills. `verify` was implemented inside Core
+  (governor and completion report). Moving everything to `titan-verify` would
+  remove the governor from Core's ECO path; duplicating it would create two
+  governors.
+- **Decision:** Registry references may be qualified as `<skill>:<path>`. The
+  `verify` capability points at `titan-verify` but lists
+  `groktitan:references/quality-governor.md` and
+  `groktitan:references/completion-report.md`, so Core keeps check selection,
+  statuses and stopping rules, and Verify supplies methods only. The validator
+  checks the skill id and the relative path (no `..`, no absolute path) and that the
+  file exists. The router shows Core files unprefixed and sibling files as
+  `skill/path`.
+- **Alternatives:** Copy the governor into titan-verify (duplication). Keep Verify
+  methods in Core (Core's entry point would exceed its budget).
+- **Status:** Accepted (M04).
+
+## ADR-018: One shared artifact validator; formats documented once
+
+- **Decision:** `skills/titan-verify/scripts/artifacts.py` validates acceptance,
+  evidence, ADR, debugging, research and product-brief records. Each format is
+  documented once, in its owning skill's reference, as a marked JSON example that
+  tests extract and validate. The design brief stays in `design.py` and the
+  completion record in `tools/validate_record.py`, which shares the result
+  vocabulary.
+- **Why:** One script means one result vocabulary and one privacy filter. The
+  alternative, a validator per skill, would drift.
+- **Trade-off:** Engineering, Research and Product depend on titan-verify being
+  installed for their optional validators. Their instructions don't depend on it.
+- **Status:** Accepted (M04).
+
+## ADR-019: Repository inventory is bounded, read-only and secret-blind
+
+- **Decision:** `repo_inventory.py` scans only under an explicit root (never `/` or
+  the home directory), never follows symlinks, never opens secret-looking files,
+  skips dependency and VCS directories, caps files, depth and list lengths, reads
+  only small manifests as data, and executes nothing. It reports file facts and
+  labels entry points as candidates.
+- **Why:** An inventory is useful only if it is safe to run on any repository.
+  The agent's own search tools remain the primary way to read code.
+- **Status:** Accepted (M04). Tested on Linux; the symlink tests skip where
+  symlinks are unavailable.
+
 ## Rejected concepts
 
 | Concept | Reason |
@@ -194,3 +238,5 @@ B1, …) refer to [`research/evidence-and-methodology.md`](research/evidence-and
 | Command-rewriting output compression | Hides information; binary dependency; licensing (BUSL) |
 | Numeric design scores | No external raters; false precision |
 | Mandatory multi-agent debate or review | No evidence of benefit for routine tasks; cost |
+| Mandatory test-first for every change | Wrong for exploratory, UI and config work; cost on small tasks (M04) |
+| Executing commands found in evidence records | Injection risk; validators only read (M04) |

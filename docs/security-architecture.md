@@ -29,6 +29,10 @@ The core skill states this hierarchy in its first section ("Boundaries").
 | Unsafe dependency installation | The skill prefers existing project tools. Tools use the standard library only. | Implemented |
 | Hidden network requests / silent telemetry | None in the codebase. Adding any network call requires an ADR and a README disclosure. | Policy |
 | Unapproved external actions | The skill requires approval for deploying, sending, purchasing and publishing, which complements Grok Bot's "Ask first" rules | Implemented (instruction) |
+| Repository scanning exposing secrets or escaping the project | `repo_inventory.py`: explicit root only (refuses `/` and home), symlinks never followed, secret-looking files never opened (only counted), dependency/VCS dirs skipped, file/depth/list bounds, manifests parsed as data. Tested with guarded `open`/`os.open`/`connect` | Implemented (M04) |
+| Fabricated or injected evidence records | `artifacts.py` checks structure and consistency, rejects credential-like values and transcript/reasoning keys, and never executes cited commands. It cannot prove evidence is genuine; that is stated in its output | Implemented (M04) |
+| Benchmark suites running untrusted candidate code | Acceptance suites import candidate code by design. The harness runs only the frozen suite (hash-checked), in a child process with a minimal environment (no tokens), network limited to eng-e's 127.0.0.1 mock. Run in a disposable environment | Implemented (M04); isolation is the operator's job |
+| Package hallucination ("slopsquatting") | Titan Research and Engineering: confirm that a package exists in the official registry, and its maintenance and licence, before adding it; ask before installing | Implemented (instruction) |
 | Excessive or uncontrolled execution | Recovery limit (2 attempts, then one new approach, then report), refinement budgets 0/1/2, stop conditions, no ritual subagents. Grok workflows have `--agent-budget`. | Implemented (instruction) |
 
 ## 3. Platform limitations (what GrokTitan cannot enforce)

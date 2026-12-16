@@ -127,9 +127,9 @@ def classify_levels(skill_dir: Path, reg: dict | None) -> dict[str, str]:
     if not reg:
         return levels
     for cap in reg["capabilities"]:
-        if cap["status"] not in tr.LOADABLE or cap.get("skill", tr.HOME_SKILL) != tr.HOME_SKILL:
+        if cap["status"] not in tr.LOADABLE:
             continue
-        for ref in cap["references"]:
+        for ref in home_refs(cap):
             if ref == "SKILL.md":
                 continue
             if cap["id"] == "core":
@@ -137,6 +137,11 @@ def classify_levels(skill_dir: Path, reg: dict | None) -> dict[str, str]:
             else:
                 levels[ref] = "L2"
     return levels
+
+
+def home_refs(cap: dict) -> list[str]:
+    """The capability's references that live in Core's own skill folder."""
+    return [path for skill, path in (tr.ref_home(cap, r) for r in cap["references"]) if skill == tr.HOME_SKILL]
 
 
 def audit(skill_dir: Path) -> Audit:
@@ -238,10 +243,13 @@ def audit(skill_dir: Path) -> Audit:
         for prof in tr.PROFILES:
             total = base
             for cap in reg["capabilities"]:
-                if cap["id"] == "core" or cap["status"] not in tr.LOADABLE or cap.get("skill", tr.HOME_SKILL) != tr.HOME_SKILL:
+                if cap["id"] == "core" or cap["status"] not in tr.LOADABLE:
                     continue
-                if tr.PROFILES.index(prof) >= tr.PROFILES.index(cap["load_from_profile"]):
-                    total += sum(by_path[r].est_tokens for r in cap["references"] if r in by_path)
+                for raw in cap["references"]:
+                    skill, path = tr.ref_home(cap, raw)
+                    if (skill == tr.HOME_SKILL and path in by_path and path != "SKILL.md"
+                            and tr.PROFILES.index(prof) >= tr.PROFILES.index(tr.ref_min_profile(cap, raw))):
+                        total += by_path[path].est_tokens
             a.profile_load_est_tokens[prof] = total
     return a
 

@@ -31,13 +31,16 @@ cost) supports **fewer, reachable units**. Decision ADR-004:
 |---|---|---|---|---|
 | Titan Core | `skills/groktitan/SKILL.md` plus `references/` (routing, profiles, recovery, platforms) and `registry.json`; see [titan-core.md](titan-core.md) | The single entry point that must always be reachable | P0 | **Implemented (M02)**, unbenchmarked |
 | Titan Flux | Lean-work rules **in Core**; a `flux` registry contract (planned) for deeper techniques; `tools/context_audit.py` | Efficiency advice must be active whenever Core is | P0 | Core rules and context audit implemented; Flux pack planned |
-| Titan Verify | `references/quality-governor.md` + `completion-report.md`; `tools/validate_record.py`; rendered UI checks via Titan Design's optional probe | Verification is cross-cutting | P0 | **Implemented (M02)**; UI probe M03 (optional) |
+| Titan Verify | Governor in Core (`references/quality-governor.md` + `completion-report.md`, `tools/validate_record.py`); methods in sibling skill `skills/titan-verify/` with the shared validator `artifacts.py` (ADR-017, ADR-018); see [titan-verify.md](titan-verify.md) | Verification is cross-cutting; one governor | P0 | **Governor M02; methods skill M04**, unbenchmarked |
 | Titan Design | Sibling skill `skills/titan-design/` (references, data, scripts), routed by Core through the registry's `skill` field (ADR-014); see [titan-design.md](titan-design.md) | Nesting under Core broke the one-level reference rule; a design-only install is useful | P0 | **Implemented (M03)**, experimental, unbenchmarked |
-| Titan Engineering | Reference pack `references/engineering/` (debugging, testing, architecture, dependencies) | Same | P0 | Registry contract only (planned) |
-| Titan Research | Reference pack; defers to Grok's built-in `/deep-research` workflow for broad research | Don't duplicate host features | P1 | Planned |
-| Titan Product | Separate registry contract (`product`) so routing can add it only for substantial or premium product work; may share a pack with Research | Overlapping methods | P1 | Registry contract only (planned) |
+| Titan Engineering | Sibling skill `skills/titan-engineering/` (10 references by mode and facet, `repo_inventory.py`, ADR-019); see [titan-engineering.md](titan-engineering.md) | Same reason as Design: one-level references, standalone use | P0 | **Implemented (M04)**, unbenchmarked |
+| Titan Research | Sibling skill `skills/titan-research/`; targeted technical research; defers broad research to the host's own workflow; see [titan-research.md](titan-research.md) | Don't duplicate host features | P1 | **Implemented (M04)**, unbenchmarked |
+| Titan Product | Sibling skill `skills/titan-product/`, routed only for substantial, premium or multi-stage product work; see [titan-product.md](titan-product.md) | Kept separate from Research: different triggers | P1 | **Implemented (M04)**, unbenchmarked |
 | Titan Memory | A convention: plain-Markdown decision log and progress notes in the user's repo, user-reviewed | Grok Bot has native memory; Build has `AGENTS.md`. Hidden state is a security risk | P1 | Planned |
 | Titan Workflow | Grok Bot adaptation: teachable skill text plus routine-safety checklist | Bot skill format is undocumented (see the compatibility matrix) | P1 | Planned |
+
+Cross-skill ownership and shared artifacts are mapped in
+[capability-coordination.md](capability-coordination.md).
 
 Titan Design became a standalone sibling skill in M03 for a structural reason
 (ADR-014), not because separate triggering was shown to be better. Whether agents
@@ -120,14 +123,19 @@ skills/titan-design/         Titan Design sibling skill (ADR-014)
   references/                11 design references, loaded by mode/facet
   data/                      reference index, archetypes, anti-patterns, typography
   scripts/                   contrast.py, design.py (stdlib); layout_probe.mjs (optional Node)
+skills/titan-engineering/    engineering skill: 10 references, data/reference-index.json, scripts/repo_inventory.py
+skills/titan-verify/         verification methods: 4 references, data/, scripts/artifacts.py (shared validator)
+skills/titan-research/       research skill: 3 references, data/
+skills/titan-product/        product skill: 2 references, data/
 tools/validate_skills.py     spec + policy + safety validator
 tools/titan_registry.py      registry validator (schema, references, dependency cycles)
 tools/route.py               deterministic router from structured task metadata
 tools/context_audit.py       context-cost and hygiene audit (estimates)
 tools/validate_record.py     execution record and acceptance-criteria validator
 tests/                       unittest suite; tests/fixtures/routing.json (38 simulated routing cases)
-benchmarks/                  methodology pointers, task specs (6 design tasks), synthetic
-                             diagnostic fixtures, results (empty until runs exist)
+benchmarks/                  task specs (6 design, 8 engineering with frozen acceptance suites),
+                             run_acceptance.py and make_workdir.py, synthetic diagnostic
+                             fixtures, results (empty until runs exist)
 docs/                        architecture, ADRs, benchmark and security docs, research
 ```
 

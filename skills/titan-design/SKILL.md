@@ -20,7 +20,8 @@ software doesn't work.
 If the `groktitan` skill (Titan Core) is active, its boundaries, profiles
 (ECO / BALANCED / APEX), required checks and completion statuses apply. This
 skill adds the design layer. Without Core, use BALANCED behaviour and report
-honestly what you verified.
+honestly what you verified. If Titan Product wrote a product brief, take the
+audience, purpose and journeys from it instead of restating them.
 
 ## Boundaries
 

@@ -11,6 +11,15 @@ ui-ux-pro-max-skill among them, are analysed in
 [docs/research/design-competitive-analysis.md](docs/research/design-competitive-analysis.md);
 none of their text, data or code was copied.
 
+Titan Engineering, Verify, Research and Product (M04) add no third-party material.
+Their references, scripts and benchmark fixtures are original. The engineering
+projects studied (superpowers, mattpocock/skills, anthropics/skills,
+vercel-labs/agent-skills) are analysed in
+[docs/research/engineering-research.md](docs/research/engineering-research.md); none
+of their text or code was copied. Papers and documentation (SWE-bench Verified,
+Nygard's ADR article, Hypothesis, the USENIX Security 2025 package-hallucination
+study) are cited for facts only.
+
 Projects studied for research (not copied) are listed with their licenses in
 [docs/research/licensing.md](docs/research/licensing.md). Specifications and documentation
 cited as factual sources:

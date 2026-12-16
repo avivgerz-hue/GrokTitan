@@ -11,6 +11,12 @@ treated as security-relevant.
 - No telemetry, hidden network requests or credential access. Tools use the Python
   standard library and run only when invoked.
 - Destructive, irreversible or external actions require the user's approval.
+- Scripts never execute content they read. `repo_inventory.py` stays inside the
+  root you give it, never follows symlinks and never opens secret-looking files;
+  `artifacts.py` rejects records containing credentials, transcripts or hidden
+  reasoning and never runs the commands they cite.
+- Benchmark acceptance suites run candidate code by design; run them only in a
+  disposable environment.
 - Memory, when implemented, is local, plain-text and user-reviewable, and never stores
   secrets or transcripts.
 

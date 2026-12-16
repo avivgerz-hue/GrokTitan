@@ -224,16 +224,15 @@ def route(task: dict, reg: dict) -> dict:
         if reason:
             unavailable.append({"id": cid, "reason": reason})
             continue
-        if cap.get("skill") and cap["skill"] != tr.HOME_SKILL:
-            refs = [tr.display_ref(cap, r) for r in cap["references"]]  # sibling skill: its SKILL.md is the entry
-        else:
-            refs = [r for r in cap["references"] if r != "SKILL.md"]
-        if cid == "core":
-            on_demand += refs
-        elif LEVEL[profile] >= LEVEL[cap["load_from_profile"]]:
-            load += refs
-        else:
-            on_demand += refs
+        # Core's own SKILL.md is already loaded; a sibling skill's SKILL.md is its entry point.
+        for r in cap["references"]:
+            shown = tr.display_ref(cap, r)
+            if shown == "SKILL.md":
+                continue
+            if cid != "core" and LEVEL[profile] >= LEVEL[tr.ref_min_profile(cap, r)]:
+                load.append(shown)
+            else:
+                on_demand.append(shown)
 
     recommended = [c for c in recommended if c not in required]
     def check_entry(name: str, level: str) -> dict:

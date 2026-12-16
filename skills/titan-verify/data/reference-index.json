@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "note": "Selective loading for Titan Verify. Pick one mode, add facets that apply. ECO loads only the mode's core files; BALANCED adds facet files; APEX also adds the mode's apex files.",
+  "modes": {
+    "quick": {"when": "Small, low-risk change.", "core": [], "apex": ["references/tests.md"]},
+    "feature": {"when": "New or changed behaviour.", "core": ["references/acceptance.md", "references/tests.md"], "apex": ["references/evidence.md"]},
+    "bugfix": {"when": "A reported failure is being fixed.", "core": ["references/tests.md"], "apex": ["references/false-completion.md"]},
+    "application": {"when": "New application or multi-journey work.", "core": ["references/acceptance.md", "references/tests.md", "references/evidence.md"], "apex": ["references/false-completion.md"]},
+    "integration": {"when": "External API, service or data source.", "core": ["references/tests.md", "references/evidence.md"], "apex": ["references/acceptance.md"]},
+    "completion-audit": {"when": "Reviewing a completion claim.", "core": ["references/false-completion.md", "references/evidence.md"], "apex": []}
+  },
+  "facets": {
+    "record": {"when": "A written evidence file is wanted or the work is APEX.", "add": ["references/evidence.md"]},
+    "live": {"when": "A criterion needs a real service, not a mock.", "add": ["references/evidence.md"]},
+    "claims": {"when": "The report makes readiness, performance or accessibility claims.", "add": ["references/false-completion.md"]}
+  }
+}

@@ -47,22 +47,55 @@ CAP_FIELDS = {
     "verification": list, "resources": str, "limitations": list,
 }
 
-OPTIONAL_CAP_FIELDS = {"skill": str}  # sibling skill folder that holds the capability's files
+OPTIONAL_CAP_FIELDS = {
+    "skill": str,  # sibling skill folder that holds the capability's files
+    # ref -> lowest profile that loads it up front; below that it is offered on demand
+    "reference_profiles": dict,
+}
+
+
+def ref_min_profile(cap: dict, ref: str) -> str:
+    """Lowest profile at which a reference is loaded up front."""
+    own = cap.get("reference_profiles", {}).get(ref)
+    base = cap.get("load_from_profile", "eco")
+    if own in PROFILES and PROFILES.index(own) > PROFILES.index(base):
+        return own
+    return base
 HOME_SKILL = "groktitan"
 
 
 def capability_dir(cap: dict, skill_dir: Path) -> Path:
-    """Directory that a capability's references are relative to."""
-    skill = cap.get("skill")
-    if not skill or skill == Path(skill_dir).name:
-        return Path(skill_dir)
-    return Path(skill_dir).parent / skill
+    """Directory that a capability's unqualified references are relative to."""
+    return skill_root(cap.get("skill") or Path(skill_dir).name, skill_dir)
+
+
+def skill_root(skill: str, skill_dir: Path) -> Path:
+    """Folder of a skill, given the folder of the registry's own skill."""
+    return Path(skill_dir) if skill == Path(skill_dir).name else Path(skill_dir).parent / skill
+
+
+def ref_home(cap: dict, ref: str) -> tuple[str, str]:
+    """Split a reference into (skill, path).
+
+    A reference is relative to the capability's skill (``skill`` field, default
+    groktitan), or qualified as ``<skill>:<path>`` when the file belongs to
+    another skill, e.g. Core's quality governor used by the titan-verify capability.
+    """
+    if ":" in ref:
+        skill, path = ref.split(":", 1)
+        return skill, path
+    return cap.get("skill") or HOME_SKILL, ref
+
+
+def ref_path(cap: dict, ref: str, skill_dir: Path) -> Path:
+    skill, path = ref_home(cap, ref)
+    return skill_root(skill, skill_dir) / path
 
 
 def display_ref(cap: dict, ref: str) -> str:
-    """Reference path as shown to agents: relative to groktitan, or '<skill>/<ref>' for a sibling skill."""
-    skill = cap.get("skill")
-    return ref if not skill or skill == HOME_SKILL else f"{skill}/{ref}"
+    """Reference path as shown to agents: relative to groktitan, or '<skill>/<path>' for another skill."""
+    skill, path = ref_home(cap, ref)
+    return path if skill == HOME_SKILL else f"{skill}/{path}"
 
 
 class RegistryError(Exception):
@@ -158,6 +191,16 @@ def validate(reg: dict, skill_dir: Path | None = None) -> list[str]:
             errors.append(f"{where}: status must be one of {STATUSES}")
         if cap.get("load_from_profile") not in PROFILES:
             errors.append(f"{where}: load_from_profile must be one of {PROFILES}")
+        rp = cap.get("reference_profiles", {})
+        if isinstance(rp, dict):
+            for ref, prof in rp.items():
+                if ref not in cap.get("references", []):
+                    errors.append(f"{where}: reference_profiles names '{ref}', which is not in references")
+                if prof not in PROFILES:
+                    errors.append(f"{where}: reference_profiles['{ref}'] must be one of {PROFILES}")
+                elif cap.get("load_from_profile") in PROFILES and \
+                        PROFILES.index(prof) <= PROFILES.index(cap["load_from_profile"]):
+                    errors.append(f"{where}: reference_profiles['{ref}'] must be above load_from_profile")
         for p in cap.get("platforms", []):
             if p not in platforms:
                 errors.append(f"{where}: unknown platform '{p}'")
@@ -180,7 +223,13 @@ def validate(reg: dict, skill_dir: Path | None = None) -> list[str]:
             if not refs:
                 errors.append(f"{where}: {cap['status']} capability must list references")
             for r in refs:
-                if not (base / r).exists():
+                if not isinstance(r, str):
+                    errors.append(f"{where}: references must be strings")
+                    continue
+                skill, path = ref_home(cap, r)
+                if not ID_RE.match(skill) or not path or path.startswith("/") or ".." in Path(path).parts:
+                    errors.append(f"{where}: invalid reference '{r}' (use a relative path or '<skill>:<path>')")
+                elif not ref_path(cap, r, skill_dir).exists():
                     errors.append(f"{where}: reference '{r}' does not exist")
         elif refs:
             errors.append(f"{where}: planned capability must not list loadable references (use planned_references)")

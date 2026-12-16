@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "note": "Selective loading for Titan Research. Pick one mode, add facets that apply. ECO loads only the mode's core files; BALANCED adds facet files; APEX also adds the mode's apex files.",
+  "modes": {
+    "lookup": {"when": "Confirm one fact, method or option for a known version.", "core": [], "apex": ["references/dependencies.md"]},
+    "api-verification": {"when": "Before relying on an unfamiliar API, SDK or CLI.", "core": ["references/dependencies.md"], "apex": ["references/records.md"]},
+    "dependency": {"when": "Choosing, adding or upgrading a package.", "core": ["references/dependencies.md"], "apex": ["references/sources.md"]},
+    "comparison": {"when": "Comparing technical options for a decision.", "core": ["references/sources.md"], "apex": ["references/records.md"]},
+    "synthesis": {"when": "A researched answer the user will rely on.", "core": ["references/sources.md", "references/records.md"], "apex": []}
+  },
+  "facets": {
+    "record": {"when": "Findings drive a decision or will be reused.", "add": ["references/records.md"]},
+    "conflict": {"when": "Sources disagree.", "add": ["references/sources.md"]}
+  }
+}

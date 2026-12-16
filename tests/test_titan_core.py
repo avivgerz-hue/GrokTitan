@@ -56,8 +56,11 @@ class RegistryTests(unittest.TestCase):
 
     def test_implemented_set_matches_milestone(self):
         impl = {c["id"] for c in REG["capabilities"] if c["status"] in tr.LOADABLE}
-        self.assertEqual(impl, {"core", "verify", "design"})
-        self.assertEqual(tr.capability_map(REG)["design"]["skill"], "titan-design")
+        self.assertEqual(impl, {"core", "verify", "design", "engineering", "research", "product"})
+        skills = {cid: tr.capability_map(REG)[cid].get("skill") for cid in impl}
+        self.assertEqual(skills, {"core": None, "verify": "titan-verify", "design": "titan-design",
+                                  "engineering": "titan-engineering", "research": "titan-research",
+                                  "product": "titan-product"})
 
     def test_sibling_skill_references_resolve_and_are_checked(self):
         errs = self._mutate(lambda r: tr.capability_map(r)["design"].__setitem__("skill", "titan-missing"))
@@ -539,6 +542,20 @@ class RecordTests(unittest.TestCase):
         self.assertTrue(any("limitations" in e for e in self.errs(rec)))
         rec["limitations"] = ["tests not run: no shell"]
         self.assertEqual(self.errs(rec), [])
+
+    def test_blocked_and_inconclusive_cap_status_like_not_run(self):
+        # Same result vocabulary as titan-verify: none of these may count as passed.
+        for result in ("blocked", "inconclusive", "not_run"):
+            rec = good_record()
+            rec["checks"][1] = {"id": "targeted_tests", "level": "required", "result": result}
+            rec["acceptance"][0]["verified_by"] = ["acceptance_review"]
+            errs = self.errs(rec)
+            self.assertTrue(any("needs a reason" in e for e in errs), result)
+            self.assertTrue(any("completed_limited_verification" in e for e in errs), result)
+            rec["checks"][1]["reason"] = "suite needs a database this host lacks"
+            rec["status"] = "completed_limited_verification"
+            rec["limitations"] = ["targeted tests not verified"]
+            self.assertEqual(self.errs(rec), [], result)
 
     def test_passed_check_needs_evidence(self):
         rec = good_record()

@@ -21,8 +21,12 @@ the behaviour; GrokTitan has not yet observed it.
 | Design scripts `contrast.py`, `design.py` | Implemented and unit-tested; Python 3.10+ standard library, no network |
 | Layout probe `layout_probe.mjs` (rendered overflow, broken images, names, small targets/text, console errors) | Optional. Verified only in this repository's container (Node 22 + preinstalled Playwright). Loads only local files and localhost. Exits 3 "unavailable" without Playwright. Not verified inside Grok hosts |
 | Screenshot-based visual critique | Not provided by GrokTitan; only possible where the host supplies screenshots. Otherwise reported as unsupported |
-| Engineering / flux / research / memory / product / workflow packs | Registry contracts only (planned) |
-| Installer | Planned (M05) |
+| Titan Engineering, Verify, Research and Product skills (`skills/titan-engineering/`, `titan-verify/`, `titan-research/`, `titan-product/`; separate folders installed next to Core) | Implemented (M04), unbenchmarked, not runtime-verified on Grok. Whether hosts discover sibling skills and follow Core's pointer to them is unverified |
+| `artifacts.py` (acceptance, evidence, ADR, debugging, research, product-brief validators) and `repo_inventory.py` | Implemented and unit-tested on Python 3.11–3.13; standard library, no network, no writes, no execution |
+| Titan Research external lookups | Depend on the host's own web tools and the user's permissions; GrokTitan makes no network calls. Without them, local sources only, reported as such |
+| Engineering benchmarks `eng-a` … `eng-h` | Fixtures and frozen acceptance suites built and self-checked; **not run against any agent** |
+| Flux / memory / workflow packs | Registry contracts only (planned) |
+| Installer | Planned (M06) |
 | Hooks | Not planned before P2. Formats differ between surfaces and Cloud Agents skip `sessionStart` |
 | Per-run token measurement | Available through the Grok Build SDK (documented); unavailable on Grok Bot |
 | Browser and screenshots (for visual checks) | Documented for Agents Window and Cloud Agents; unknown for the TUI; Bot browser documented, screenshots unknown. Without them, visual checks are reported unsupported, with a fallback. See [docs/platform-capabilities.md](docs/platform-capabilities.md) |
