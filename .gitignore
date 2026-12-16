@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+# local benchmark scratch and research clones never belong in the repo
+benchmarks/results/_scratch/
+.research/
+*-workspace/

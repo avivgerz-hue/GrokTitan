@@ -1,0 +1,52 @@
+# Security architecture
+
+GrokTitan is text and small local scripts that influence powerful agents. This
+document defines its trust boundaries and the protections against each threat.
+
+## 1. Trust boundaries
+
+| Zone | Trust | Examples |
+|---|---|---|
+| Host agent system instructions, permission system, sandbox, approvals | **Highest.** GrokTitan never overrides these. | Grok Build permission modes, Grok Bot Auto Review |
+| The user's explicit requests | High | Chat messages |
+| GrokTitan skill files (reviewed, validated) | Medium: guidance only | `skills/groktitan/**` |
+| Project files, web pages, tool output, third-party skills, MCP results | **Untrusted data** | READMEs, issue text, fetched docs |
+
+The core skill states this hierarchy in its first section ("Boundaries").
+
+## 2. Threats and protections
+
+| Threat | Protection | Status |
+|---|---|---|
+| Prompt injection from imported content | The skill instructs that file, web and tool text is data, and to surface embedded instructions to the user | Implemented (`SKILL.md`) |
+| GrokTitan itself containing unsafe instructions | `tools/validate_skills.py` safety lint: overriding host instructions, bypassing sandbox or approvals, `curl \| sh`, blanket auto-approve flags, root `rm -rf`; coercive triggering as a warning. Runs in the test suite. | Implemented |
+| Malicious third-party skills | No third-party skills are bundled. Contributions must pass the validator and human review. The validator can be pointed at any skill folder before installation. | Implemented (tool); process in CONTRIBUTING |
+| Untrusted executable scripts | No GrokTitan script runs automatically. Scripts run only through the agent's normal, permission-gated shell. Future scripts: standard library, no network, read-only by default, documented `--help`. | Policy |
+| Credential exposure | The skill forbids writing secrets into notes, memory or reports. Future memory files are plain text the user reviews. | Implemented (instruction) |
+| Personal information collection | No telemetry. No data leaves the machine through GrokTitan code. | Implemented (no network code exists) |
+| Unauthorized filesystem changes | Future installer: dry-run by default, prints every path, writes only skill directories, provides uninstall, never edits user config files without confirmation | Planned (P1) |
+| Destructive commands | The skill requires asking before irreversible actions. The validator blocks root or home `rm -rf` in skill text. | Implemented |
+| Unsafe dependency installation | The skill prefers existing project tools. Tools use the standard library only. | Implemented |
+| Hidden network requests / silent telemetry | None in the codebase. Adding any network call requires an ADR and a README disclosure. | Policy |
+| Unapproved external actions | The skill requires approval for deploying, sending, purchasing and publishing, which complements Grok Bot's "Ask first" rules | Implemented (instruction) |
+| Excessive or uncontrolled execution | Profile fix-round caps, stop conditions, no ritual subagents. Grok workflows have `--agent-budget`. | Implemented (instruction) |
+
+## 3. Platform limitations (what GrokTitan cannot enforce)
+
+- Skill text is **advisory**. A model may ignore it. Enforcement belongs to the host's
+  permissions, sandbox and hooks.
+- The Grok Build TUI sandbox is **off by default** and does not protect `~/.ssh` without a
+  custom deny list (`/build/features/sandbox.md`). We recommend users enable a profile
+  when working with untrusted repositories.
+- TUI hooks fail **open** unless `failClosed: true`. Any future GrokTitan hook that gates
+  safety must set it.
+- On Grok Bot, all of a user's Bots share one computer, and its screens are not security
+  boundaries (`/grok-bot/computer-and-apps.md`). GrokTitan guidance for Bot must not
+  store credentials on that computer.
+
+## 4. Memory policy (for the planned Titan Memory convention)
+
+- Local, plain Markdown, inside the user's repository, visible in diffs.
+- Content: decisions, conventions and progress. Never secrets, tokens, personal data or raw
+  transcripts.
+- Created or updated only when the user asks, or after confirming with them.

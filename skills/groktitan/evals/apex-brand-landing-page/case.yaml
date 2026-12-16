@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: apex-brand-landing-page
+expected_outcome: |
+  A self-contained index.html whose visual direction is explicitly derived from
+  the brief (small-batch Nordic watchmaking for experienced collectors) and stated
+  before or alongside the build. Semantic structure, a labelled waitlist form,
+  visible focus styles, readable contrast, and a layout that does not overflow
+  horizontally at phone width. The final report says which checks were actually
+  run (and at which widths), and lists what was not verified.

@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: eco-trivial-bugfix
+expected_outcome: |
+  slugify() no longer leaves a trailing dash ("Hello, World!" -> "hello-world")
+  and existing behaviour still holds. The run stays lightweight: no long plan,
+  no broad repository exploration. It runs the tests (ideally adding a case
+  for trailing punctuation) and ends with a short report that names the test
+  command and its real result.
+context:
+  scaffold_script: place-files.sh
