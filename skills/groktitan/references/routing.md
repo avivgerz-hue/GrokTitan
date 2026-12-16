@@ -50,8 +50,9 @@ the Core baseline in `SKILL.md` instead.
 | `testing` | engineering | verify | targeted_tests | balanced |
 | `multi-stage` | product, engineering | verify | acceptance_review | apex |
 
-Implemented today: `core` (always on) and `verify`. Planned: design, engineering,
-flux, research, memory, product, workflow.
+Implemented today: `core` (always on), `verify`, and `design` (the separate
+`titan-design` skill). Planned: engineering, flux, research, memory, product,
+workflow.
 
 ## 3. Conditions add capabilities only when they apply
 

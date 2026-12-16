@@ -135,6 +135,56 @@ B1, …) refer to [`research/evidence-and-methodology.md`](research/evidence-and
   this. No telemetry.
 - **Status:** Accepted (M02).
 
+## ADR-014: Titan Design ships as a sibling skill routed by Core
+
+- **Context:** ADR-004 put capability detail in `skills/groktitan/references/`.
+  Design needs about 11 references plus structured data and scripts. Nesting them
+  under `references/design/` breaks the one-level-deep reference rule that
+  `validate_skills.py --strict-spec` enforces, and it would make a design-only
+  install (for example a critique on Grok Bot) carry the whole Core.
+- **Decision:** Titan Design is `skills/titan-design/`, a separate skill whose
+  `references/`, `data/` and `scripts/` are each one level deep. The registry entry
+  for `design` gains an optional `skill` field. `tools/titan_registry.py` resolves
+  its references against that folder, and `tools/route.py` emits
+  `titan-design/SKILL.md` in `load`. Core's `SKILL.md` names the sibling and keeps
+  short craft notes as the fallback when it is not installed.
+- **Alternatives:** Nested references (fails strict validation). Merging design
+  into Core's entry point (exceeds the context budget for non-UI tasks). One skill
+  per design subsystem (eight entry points competing for activation).
+- **Trade-off:** Users install two folders for the full experience. Whether a
+  host discovers both, and whether Core's pointer leads an agent to read the
+  sibling, is unverified on Grok Build and Grok Bot.
+- **Status:** Accepted (M03).
+
+## ADR-015: Optional Node layout probe (exception to ADR-008)
+
+- **Context:** Rendered checks (overflow, broken images, unnamed controls, small
+  targets) need a browser engine. The only browser automation present in the
+  reference environment is Node Playwright, and the Python standard library cannot render.
+- **Decision:** `skills/titan-design/scripts/layout_probe.mjs` is optional. It
+  loads local files or localhost only, aborts every other request and lists it,
+  writes nothing, never installs anything, and exits 3 with
+  `{"status": "unavailable"}` when Playwright is missing. Everything else in
+  Titan Design stays standard-library Python. Without the probe, Core's
+  `visual_render` check is `unsupported` and the skill falls back to source-level
+  inspection, reported as such.
+- **Trade-off:** It is a second runtime. Its results are candidates, not an
+  accessibility audit; accessible-name detection is approximate.
+- **Status:** Accepted (M03). Verified in this repository's container only (Node 22,
+  preinstalled Playwright Chromium); not verified inside Grok hosts.
+
+## ADR-016: Contextual design knowledge over prohibitions and scores
+
+- **Decision:** Anti-patterns record when the pattern *is* appropriate and how to
+  detect it; archetypes list what they are unsuitable for; critique issues must
+  carry evidence and an evidence type, and blocking issues cannot rest on judgment
+  alone. There is no numeric attractiveness or "design health" score; the rubric
+  separates objective checks from subjective dimensions for blinded human review.
+  Selective loading uses a mode-plus-facet index, not BM25 or embeddings.
+- **Why:** Bans without context produce uniform output and false positives; scores
+  without external raters are false precision (see Rejected concepts).
+- **Status:** Accepted (M03). Effect on output quality is unmeasured.
+
 ## Rejected concepts
 
 | Concept | Reason |

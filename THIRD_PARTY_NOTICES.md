@@ -3,6 +3,14 @@
 GrokTitan currently includes **no third-party code, text, data, fonts or images**.
 Every file in this repository is original project material under the MIT license.
 
+Titan Design (M03) adds no third-party material. Its references and data are original
+text. `skills/titan-design/data/typography.json` names open-licence font families as
+**examples only**: no font files, CSS or URLs are included, and the data tells agents
+to confirm each licence. The design projects studied, impeccable and
+ui-ux-pro-max-skill among them, are analysed in
+[docs/research/design-competitive-analysis.md](docs/research/design-competitive-analysis.md);
+none of their text, data or code was copied.
+
 Projects studied for research (not copied) are listed with their licenses in
 [docs/research/licensing.md](docs/research/licensing.md). Specifications and documentation
 cited as factual sources:
@@ -11,6 +19,11 @@ cited as factual sources:
   `agentskills/agentskills`, Apache-2.0). GrokTitan's validator is an independent
   implementation of the published rules.
 - Grok Build and Grok Bot documentation: https://docs.grok.com (cited for facts only).
+- W3C WCAG 2.2 and its Understanding documents (relative luminance, contrast ratio,
+  thresholds, target size): https://www.w3.org/WAI/ (cited for facts only;
+  `contrast.py` is an independent implementation of the published formula).
+- Playwright (Apache-2.0) is **not bundled**. The optional layout probe and the
+  benchmark F acceptance script load it only if the user already has it installed.
 
 ## Template for future entries
 

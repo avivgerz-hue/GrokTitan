@@ -224,7 +224,10 @@ def route(task: dict, reg: dict) -> dict:
         if reason:
             unavailable.append({"id": cid, "reason": reason})
             continue
-        refs = [r for r in cap["references"] if r != "SKILL.md"]
+        if cap.get("skill") and cap["skill"] != tr.HOME_SKILL:
+            refs = [tr.display_ref(cap, r) for r in cap["references"]]  # sibling skill: its SKILL.md is the entry
+        else:
+            refs = [r for r in cap["references"] if r != "SKILL.md"]
         if cid == "core":
             on_demand += refs
         elif LEVEL[profile] >= LEVEL[cap["load_from_profile"]]:

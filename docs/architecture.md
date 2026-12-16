@@ -31,17 +31,18 @@ cost) supports **fewer, reachable units**. Decision ADR-004:
 |---|---|---|---|---|
 | Titan Core | `skills/groktitan/SKILL.md` plus `references/` (routing, profiles, recovery, platforms) and `registry.json`; see [titan-core.md](titan-core.md) | The single entry point that must always be reachable | P0 | **Implemented (M02)**, unbenchmarked |
 | Titan Flux | Lean-work rules **in Core**; a `flux` registry contract (planned) for deeper techniques; `tools/context_audit.py` | Efficiency advice must be active whenever Core is | P0 | Core rules and context audit implemented; Flux pack planned |
-| Titan Verify | `references/quality-governor.md` + `completion-report.md`; `tools/validate_record.py`; UI check script planned | Verification is cross-cutting | P0 | **Implemented (M02)**; UI script planned |
-| Titan Design | Reference pack `references/design/` inside the groktitan skill, loaded by the router for UI work | Must be reachable by path. One install, one description | P0 | Registry contract only (planned, M03) |
+| Titan Verify | `references/quality-governor.md` + `completion-report.md`; `tools/validate_record.py`; rendered UI checks via Titan Design's optional probe | Verification is cross-cutting | P0 | **Implemented (M02)**; UI probe M03 (optional) |
+| Titan Design | Sibling skill `skills/titan-design/` (references, data, scripts), routed by Core through the registry's `skill` field (ADR-014); see [titan-design.md](titan-design.md) | Nesting under Core broke the one-level reference rule; a design-only install is useful | P0 | **Implemented (M03)**, experimental, unbenchmarked |
 | Titan Engineering | Reference pack `references/engineering/` (debugging, testing, architecture, dependencies) | Same | P0 | Registry contract only (planned) |
 | Titan Research | Reference pack; defers to Grok's built-in `/deep-research` workflow for broad research | Don't duplicate host features | P1 | Planned |
 | Titan Product | Separate registry contract (`product`) so routing can add it only for substantial or premium product work; may share a pack with Research | Overlapping methods | P1 | Registry contract only (planned) |
 | Titan Memory | A convention: plain-Markdown decision log and progress notes in the user's repo, user-reviewed | Grok Bot has native memory; Build has `AGENTS.md`. Hidden state is a security risk | P1 | Planned |
 | Titan Workflow | Grok Bot adaptation: teachable skill text plus routine-safety checklist | Bot skill format is undocumented (see the compatibility matrix) | P1 | Planned |
 
-Standalone skills (for example `titan-design` with its own description) may be
-**exported** later if evals show that separate triggering beats router loading.
-That is an evidence question for M3, not a default.
+Titan Design became a standalone sibling skill in M03 for a structural reason
+(ADR-014), not because separate triggering was shown to be better. Whether agents
+reach it more reliably through Core's routing or through its own description is
+still an evidence question for the benchmark milestone.
 
 ## 3. Runtime flow (implemented in `SKILL.md`, M02)
 
@@ -109,18 +110,24 @@ Cloud Agents do not run `sessionStart`.
 ## 7. Repository layout
 
 ```
-skills/groktitan/            the only shipped skill (Agent Skills format)
+skills/groktitan/            Titan Core skill (Agent Skills format)
   SKILL.md                   Titan Core entry point: loop, routing index, profiles, completion
   registry.json              capabilities, categories, conditions, checks, platforms (source of truth)
   references/                routing, profiles, quality-governor, completion-report, recovery, platforms
   evals/                     live-agent test cases in claude-plugin-eval layout (not instructions)
+skills/titan-design/         Titan Design sibling skill (ADR-014)
+  SKILL.md                   modes, workflow, scripts
+  references/                11 design references, loaded by mode/facet
+  data/                      reference index, archetypes, anti-patterns, typography
+  scripts/                   contrast.py, design.py (stdlib); layout_probe.mjs (optional Node)
 tools/validate_skills.py     spec + policy + safety validator
 tools/titan_registry.py      registry validator (schema, references, dependency cycles)
 tools/route.py               deterministic router from structured task metadata
 tools/context_audit.py       context-cost and hygiene audit (estimates)
 tools/validate_record.py     execution record and acceptance-criteria validator
 tests/                       unittest suite; tests/fixtures/routing.json (38 simulated routing cases)
-benchmarks/                  methodology pointers, task specs, results (empty until runs exist)
+benchmarks/                  methodology pointers, task specs (6 design tasks), synthetic
+                             diagnostic fixtures, results (empty until runs exist)
 docs/                        architecture, ADRs, benchmark and security docs, research
 ```
 

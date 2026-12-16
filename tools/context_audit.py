@@ -39,7 +39,7 @@ ENTRY_WORDS_WARN = 1500
 REFERENCE_WORDS_WARN = 1200
 DUP_MIN_WORDS = 8
 LINK_RE = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
-PATH_RE = re.compile(r"`((?:references|scripts|assets)/[A-Za-z0-9_./-]+)`")
+PATH_RE = re.compile(r"`((?:references|scripts|assets|data)/[A-Za-z0-9_./-]+)`")
 SKIP_DIRS = {"evals", "__pycache__"}
 
 
@@ -110,10 +110,24 @@ def skill_files(skill_dir: Path) -> list[Path]:
 
 def classify_levels(skill_dir: Path, reg: dict | None) -> dict[str, str]:
     levels: dict[str, str] = {"SKILL.md": "L1"}
+    index_path = Path(skill_dir) / "data" / "reference-index.json"
+    if index_path.is_file():  # skill-local selective loading (e.g. titan-design)
+        try:
+            index = json.loads(index_path.read_text(encoding="utf-8"))
+            for mode in index.get("modes", {}).values():
+                for ref in mode.get("core", []):
+                    levels[ref] = "L2"
+                for ref in mode.get("apex", []):
+                    levels.setdefault(ref, "L3")
+            for facet in index.get("facets", {}).values():
+                for ref in facet.get("add", []):
+                    levels.setdefault(ref, "L3")
+        except (OSError, json.JSONDecodeError, AttributeError, TypeError):
+            pass  # validated by the skill's own checks
     if not reg:
         return levels
     for cap in reg["capabilities"]:
-        if cap["status"] not in tr.LOADABLE:
+        if cap["status"] not in tr.LOADABLE or cap.get("skill", tr.HOME_SKILL) != tr.HOME_SKILL:
             continue
         for ref in cap["references"]:
             if ref == "SKILL.md":
@@ -163,7 +177,7 @@ def audit(skill_dir: Path) -> Audit:
             content = raw.decode("utf-8", errors="replace")
             if rel.startswith("scripts/"):
                 level = "L4"
-            elif rel == "registry.json":
+            elif rel == "registry.json" or rel.startswith("data/"):
                 level = "data"
             else:
                 level = levels.get(rel, "unrouted")
@@ -224,7 +238,7 @@ def audit(skill_dir: Path) -> Audit:
         for prof in tr.PROFILES:
             total = base
             for cap in reg["capabilities"]:
-                if cap["id"] == "core" or cap["status"] not in tr.LOADABLE:
+                if cap["id"] == "core" or cap["status"] not in tr.LOADABLE or cap.get("skill", tr.HOME_SKILL) != tr.HOME_SKILL:
                     continue
                 if tr.PROFILES.index(prof) >= tr.PROFILES.index(cap["load_from_profile"]):
                     total += sum(by_path[r].est_tokens for r in cap["references"] if r in by_path)

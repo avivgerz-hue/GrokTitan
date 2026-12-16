@@ -54,9 +54,16 @@ class RegistryTests(unittest.TestCase):
         self.assertTrue({"core", "design", "engineering", "verify", "flux", "research", "memory",
                          "product", "workflow"} <= ids)
 
-    def test_only_core_and_verify_implemented(self):
+    def test_implemented_set_matches_milestone(self):
         impl = {c["id"] for c in REG["capabilities"] if c["status"] in tr.LOADABLE}
-        self.assertEqual(impl, {"core", "verify"})
+        self.assertEqual(impl, {"core", "verify", "design"})
+        self.assertEqual(tr.capability_map(REG)["design"]["skill"], "titan-design")
+
+    def test_sibling_skill_references_resolve_and_are_checked(self):
+        errs = self._mutate(lambda r: tr.capability_map(r)["design"].__setitem__("skill", "titan-missing"))
+        self.assertTrue(any("titan-missing" in e for e in errs), errs)
+        errs = self._mutate(lambda r: tr.capability_map(r)["design"].__setitem__("skill", "../etc"))
+        self.assertTrue(any("invalid skill folder" in e for e in errs), errs)
 
     def test_sixteen_categories(self):
         self.assertEqual(len(REG["categories"]), 16)
@@ -383,10 +390,14 @@ class InstructionConsistencyTests(unittest.TestCase):
     def test_skill_lists_implementation_status_honestly(self):
         text = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
         planned = [c["id"] for c in REG["capabilities"] if c["status"] == "planned"]
-        line = next(l for l in text.splitlines() if "Planned, not implemented" in l or "not implemented:**" in l)
-        para = text[text.index(line): text.index(line) + 400]
+        flat = " ".join(text.split())
+        start = flat.index("Planned, not implemented")
+        para = flat[start: start + 200]
         for cid in planned:
             self.assertIn(cid, para)
+        available = flat[flat.index("Available now"): start]
+        for cid in [c["id"] for c in REG["capabilities"] if c["status"] in tr.LOADABLE]:
+            self.assertIn(cid if cid != "core" else "Core", available.replace("Verify", "verify").replace("Design", "design"))
 
     def test_skill_size_budget(self):
         _, body = __import__("validate_skills").parse_frontmatter((SKILL_DIR / "SKILL.md").read_text(encoding="utf-8"))
@@ -473,7 +484,7 @@ class ContextAuditTests(unittest.TestCase):
 
     def test_flags_link_to_planned_module(self):
         with tempfile.TemporaryDirectory() as d:
-            s = self._skill(Path(d), "See [design](references/design/README.md).")
+            s = self._skill(Path(d), "See [flux](references/flux.md).")
             reg = copy.deepcopy(REG)
             for c in reg["capabilities"]:
                 if c["status"] in tr.LOADABLE:
@@ -607,7 +618,7 @@ class RecordTests(unittest.TestCase):
         self.assertTrue(any("not allowed" in e for e in self.errs(rec)))
 
     def test_planned_capability_cannot_be_claimed(self):
-        self.assertTrue(any("planned" in e for e in self.errs(good_record(capabilities=["core", "design"]))))
+        self.assertTrue(any("planned" in e for e in self.errs(good_record(capabilities=["core", "flux"]))))
 
     def test_partial_needs_remaining_work(self):
         self.assertTrue(self.errs(good_record(status="partial")))

@@ -1,0 +1,16 @@
+{
+  "note": "Expected findings for the synthetic defective storefront. Used by tests/test_titan_design.py.",
+  "viewport_390": {
+    "pageOverflowX_min": 1,
+    "overflowing_contains": "div.promo",
+    "brokenImages_contains": "missing-product.jpg",
+    "imagesMissingAlt_min": 1,
+    "unnamedControls_contains": ["button.cart", "input"],
+    "smallTargetCandidates_contains": "button.close",
+    "smallTextCandidates_contains": "p.legal",
+    "consoleErrors_min": 1,
+    "blockedExternalRequests_contains": "fonts.example.invalid",
+    "must_not_overflow": "table.size-table"
+  },
+  "contrast": {"fg": "#aaaaaa", "bg": "#ffffff", "ratio": 2.32, "text_pass": false}
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- SYNTHETIC CONTROL FIXTURE: a small page with no known probe-detectable defects. Hand-written, not agent output. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: clean page</title>
+<style>
+  :root { --text: #1a1a1a; --bg: #ffffff; --muted: #595959; --accent: #0b5cad; }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--text); background: var(--bg); }
+  main { max-width: 65ch; margin: 0 auto; padding: 24px 16px; }
+  .muted { color: var(--muted); }
+  button { min-height: 44px; padding: 0 16px; background: var(--accent); color: #fff; border: 0; border-radius: 4px; }
+  button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  label { display: block; margin-bottom: 4px; }
+  input { min-height: 44px; width: 100%; box-sizing: border-box; border: 1px solid #767676; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Restock alerts</h1>
+  <p class="muted">Get one email when the linen overshirt is back in your size.</p>
+  <form>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email">
+    <p><button type="submit">Notify me</button></p>
+  </form>
+</main>
+</body>
+</html>

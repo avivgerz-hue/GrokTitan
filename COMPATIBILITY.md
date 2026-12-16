@@ -17,8 +17,11 @@ the behaviour; GrokTitan has not yet observed it.
 |---|---|
 | Titan Core skill (loop, routing, profiles, quality governor, recovery, platform degradation, completion statuses) | Implemented (M02), unbenchmarked, not runtime-verified on Grok |
 | Deterministic tools (registry validator, router, context audit, record validator) | Implemented and unit-tested; run locally with Python 3.10+ |
-| Design / engineering / flux / research / memory / product / workflow packs | Registry contracts only (planned) |
-| UI objective checks script | Planned (M03) |
+| Titan Design skill (`skills/titan-design/`, a separate folder; install alongside Core) | Implemented (M03), experimental, unbenchmarked, not runtime-verified on Grok |
+| Design scripts `contrast.py`, `design.py` | Implemented and unit-tested; Python 3.10+ standard library, no network |
+| Layout probe `layout_probe.mjs` (rendered overflow, broken images, names, small targets/text, console errors) | Optional. Verified only in this repository's container (Node 22 + preinstalled Playwright). Loads only local files and localhost. Exits 3 "unavailable" without Playwright. Not verified inside Grok hosts |
+| Screenshot-based visual critique | Not provided by GrokTitan; only possible where the host supplies screenshots. Otherwise reported as unsupported |
+| Engineering / flux / research / memory / product / workflow packs | Registry contracts only (planned) |
 | Installer | Planned (M05) |
 | Hooks | Not planned before P2. Formats differ between surfaces and Cloud Agents skip `sessionStart` |
 | Per-run token measurement | Available through the Grok Build SDK (documented); unavailable on Grok Bot |

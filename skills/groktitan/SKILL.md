@@ -98,11 +98,13 @@ Conditions:
 - Limited budget → flux.
 - Substantial or premium product work → product.
 
-**Available now:** Core (this file) and Verify
-(`references/quality-governor.md`). **Planned, not implemented:** design,
-engineering, flux, research, memory, product, workflow. When the route names a
-planned capability, don't look for its files. Apply the Core baseline: the loop
-above, the craft notes below and the required checks.
+**Available now:** Core (this file), Verify
+(`references/quality-governor.md`) and Design. Design is the separate
+`titan-design` skill: when the route includes design, activate it (or read its
+`SKILL.md`). If it isn't installed, use the craft notes below. **Planned, not
+implemented:** engineering, flux, research, memory, product, workflow. When the
+route names a planned capability, don't look for its files. Apply the Core
+baseline: the loop above, the craft notes below and the required checks.
 
 ## Profiles
 

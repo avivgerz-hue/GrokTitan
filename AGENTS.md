@@ -13,6 +13,9 @@ The source of truth for design decisions is `docs/architecture.md` and
 - Validate skills: `python3 tools/validate_skills.py` (`--strict-spec`, `--json`)
 - Validate the registry: `python3 tools/titan_registry.py`. Context audit: `python3 tools/context_audit.py`
 - Route a task: `python3 tools/route.py task.json`. Validate a record: `python3 tools/validate_record.py rec.json`
+- Design: `python3 skills/titan-design/scripts/design.py check-data` (data and index),
+  `refs --mode M --profile P`, `contrast.py FG BG`. Probe (optional, local pages only):
+  `node skills/titan-design/scripts/layout_probe.mjs PAGE`
 - Tests: `python3 -m unittest discover -s tests -v`. Must pass before you finish.
 
 ## Rules

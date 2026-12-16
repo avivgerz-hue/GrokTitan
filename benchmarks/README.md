@@ -2,7 +2,8 @@
 
 Methodology: [../docs/benchmark-methodology.md](../docs/benchmark-methodology.md).
 
-- `tasks/`: task specifications and fixtures (fixtures arrive in M03).
+- `tasks/`: task specifications and fixtures. The six design tasks exist (M03); engineering fixtures do not yet.
+- `fixtures/`: synthetic pages for testing the design tools (not agent tasks).
 - `results/`: published results only, one folder per run set
   (`<date>-<model>/`). **Empty: no benchmark has been run.**
 

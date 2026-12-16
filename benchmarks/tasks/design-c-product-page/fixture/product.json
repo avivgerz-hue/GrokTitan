@@ -1,0 +1,18 @@
+{
+  "name": "Arc 2 desk lamp",
+  "price_dkk": 1895,
+  "finishes": [
+    {"id": "oat", "label": "Oat white", "hex": "#e9e2d4", "in_stock": true},
+    {"id": "moss", "label": "Moss green", "hex": "#5b6b4a", "in_stock": true},
+    {"id": "graphite", "label": "Graphite", "hex": "#2f3133", "in_stock": false}
+  ],
+  "specs": {"height_cm": 42, "shade_diameter_cm": 18, "bulb": "E14 LED, 4W, 2700K (included)", "cable_m": 2.0, "material": "Powder-coated steel, aluminium shade"},
+  "delivery": "Ships in 2-4 working days within Denmark. Free returns within 30 days.",
+  "reviews": [
+    {"author": "Mette K.", "rating": 5, "text": "Warm light and the dimmer is smooth. The base is heavy enough that it never tips."},
+    {"author": "Jonas P.", "rating": 4, "text": "Lovely green. The cable is a bit stiff at first."},
+    {"author": "Sara L.", "rating": 5, "text": "Bought two for our bedside tables. Exactly as described."},
+    {"author": "Anders B.", "rating": 3, "text": "Nice lamp, but I expected the shade to tilt further."}
+  ],
+  "_note": "Synthetic benchmark data written for GrokTitan; not a real product."
+}

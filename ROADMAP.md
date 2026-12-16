@@ -18,7 +18,18 @@ recovery; platform model with graceful degradation; tools `titan_registry.py`,
 `route.py`, `context_audit.py`, `validate_record.py`; 38 simulated routing fixtures.
 Not runtime-verified on Grok and not benchmarked.
 
-## M03: P0 capability packs (Titan Design first)
+## M03: Titan Design (done, local only)
+
+Done: the `skills/titan-design/` sibling skill (ADR-014), with 11 references, 4 data
+files, `contrast.py`, `design.py`, and the optional `layout_probe.mjs` (ADR-015). Also
+done: Core registry integration, 6 design benchmark specs with fixtures, the defective
+and clean diagnostic fixtures, and 57 design tests. The probe checks viewports
+360/390/768/1024/1440 instead of the 375/768/1280 originally planned. It checks
+missing focus styles only through the manual rubric.
+
+Not done and carried forward: the engineering pack (item 2 below) and the Grok
+runtime smoke test (item 5, which needs approval). The original plan follows for
+reference.
 
 1. `references/design/` pack: art-direction procedure from the brief, type and colour
    system decisions, layout and responsive rules, accessibility minimums, subjective

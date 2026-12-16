@@ -1,0 +1,62 @@
+<!doctype html>
+<!--
+  SYNTHETIC TEST FIXTURE. Hand-written by GrokTitan contributors with DELIBERATE defects
+  for deterministic diagnostics tests. It is NOT output from Grok or any other agent.
+  Labelled defects (see expected.json):
+    D1 promo banner with fixed width 1200px -> horizontal page overflow below 1200px
+    D2 product image with a missing file -> broken image
+    D3 decorative product image without an alt attribute
+    D4 icon-only cart button without an accessible name
+    D5 email input with a placeholder but no label
+    D6 low-contrast caption text (#aaaaaa on #ffffff)
+    D7 script error on load -> console error
+    D8 16x16 close button (named, but below the 24px target size)
+    D9 10px legal text
+    D10 stylesheet requested from an external host (must be blocked by the probe, never fetched)
+  Control (must NOT be reported as overflow): wide size table inside an overflow-x:auto container.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: defective storefront</title>
+<link rel="stylesheet" href="https://fonts.example.invalid/brand.css"> <!-- D10 -->
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; color: #1a1a1a; background: #ffffff; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; }
+  .promo { width: 1200px; background: #1a1a1a; color: #fff; padding: 12px; } /* D1 */
+  main { padding: 16px; max-width: 960px; margin: 0 auto; }
+  .caption { color: #aaaaaa; } /* D6 */
+  .legal { font-size: 10px; } /* D9 */
+  .close { width: 16px; height: 16px; padding: 0; border: 0; } /* D8 */
+  .table-wrap { overflow-x: auto; }
+  .size-table { width: 900px; border-collapse: collapse; }
+  img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<header>
+  <a href="#" class="logo">Fixture Store</a>
+  <button class="cart"><svg width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8"/></svg></button> <!-- D4 -->
+</header>
+<div class="promo">Free delivery this week <button class="close" aria-label="Dismiss promotion">×</button></div>
+<main>
+  <h1>Linen overshirt</h1>
+  <img src="missing-product.jpg" alt="Linen overshirt in sand, front view" width="400" height="500"> <!-- D2 -->
+  <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="40" height="40"> <!-- D3 (no alt attribute) -->
+  <p class="caption">Model is 185cm and wears size M.</p>
+  <div class="table-wrap">
+    <table class="size-table"><tr><th scope="col">Size</th><th scope="col">Chest</th><th scope="col">Length</th></tr>
+      <tr><td>M</td><td>104cm</td><td>74cm</td></tr></table>
+  </div>
+  <form>
+    <input type="email" placeholder="Email for restock alerts"> <!-- D5 -->
+    <button type="submit">Notify me</button>
+  </form>
+  <p class="legal">Prices include VAT. Returns within 30 days.</p>
+</main>
+<script>
+  window.undefinedFixtureFunction(); // D7
+</script>
+</body>
+</html>

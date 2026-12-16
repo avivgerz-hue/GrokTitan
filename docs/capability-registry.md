@@ -18,7 +18,7 @@ python3 tools/titan_registry.py
 |---|---|---|---|
 | core | implemented | none | Always loaded. Entry point, loop, routing, profiles, recovery, platforms |
 | verify | implemented | none | Quality governor and completion report; loaded from BALANCED |
-| design | planned | verify | Contract only. Brand-driven art direction, objective UI checks |
+| design | implemented | verify | Sibling skill `titan-design` (field `skill`). Loads its `SKILL.md` from ECO; the skill loads its own references by mode and facet |
 | engineering | planned | verify | Contract only. Debugging, testing, architecture packs |
 | flux | planned | none | Contract only. Core already carries the lean-work rules; Flux adds deeper techniques and scripts |
 | research | planned | none | Contract only. Needs a host with web research |
@@ -30,6 +30,12 @@ Each entry has these fields: `id`, `name`, `purpose`, `status`, `platforms`,
 `requires_host`, `activate_when`, `skip_when`, `categories`, `depends_on`,
 `optional`, `load_from_profile`, `references`, `planned_references`, `outputs`,
 `verification`, `resources` and `limitations`.
+
+One field is optional: `skill`. It names a sibling skill folder under `skills/` that
+holds the capability, as `design` → `titan-design` does (ADR-014). The
+validator checks that the folder has a `SKILL.md` and resolves `references` against
+that folder. The router reports them as `<skill>/<path>`, for example
+`titan-design/SKILL.md`.
 
 ## Invariants enforced by `titan_registry.validate`
 
@@ -73,7 +79,7 @@ implemented yet; follow the Core baseline". Dependencies are resolved
 transitively, and an explicit `exclude` is never re-added. Excluding a capability
 never removes required checks.
 
-## Adding a capability later (Titan Design and beyond)
+## Adding a capability later
 
 1. Write the reference files, keeping each under about 1,200 words.
 2. Move the paths from `planned_references` to `references`, and set `status`

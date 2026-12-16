@@ -7,9 +7,9 @@ and **Grok Bot**. Its goal is better UI/UX, better engineering, less wasted usag
 and honest, evidence-backed results, by changing *how* the agent works rather
 than by piling more instructions into its context.
 
-> **Status: pre-alpha (Milestone 02, Titan Core).** The core skill and its
-> deterministic tools exist. Specialist packs (design, engineering, and others) are
-> planned. **No benchmark has been run and nothing has been runtime-verified on
+> **Status: pre-alpha (Milestone 03, Titan Design).** Titan Core, its deterministic
+> tools and the Titan Design skill exist. The other specialist packs (engineering and
+> others) are planned. **No benchmark has been run and nothing has been runtime-verified on
 > Grok, so this project makes no performance claims.** See [ROADMAP.md](ROADMAP.md).
 >
 > GrokTitan is a community project. It is not affiliated with, endorsed by or
@@ -20,7 +20,9 @@ than by piling more instructions into its context.
 | Component | What it is | Status |
 |---|---|---|
 | `skills/groktitan/` | **Titan Core** (Agent Skills format). It classifies the task into one of 16 categories, selects the minimum capability set, and picks an **ECO / BALANCED / APEX** workflow profile. It verifies with checks that can fail, degrades gracefully when tools are missing, and ends with an explicit completion status | Implemented (M02), unbenchmarked |
-| `skills/groktitan/registry.json` | Capability registry: 9 capability families (2 implemented, 7 planned contracts), categories, conditions, checks, platforms | Implemented, validated |
+| `skills/titan-design/` | **Titan Design**, a sibling skill that Core routes to for UI work. Mode-based loading (6 modes, 6 facets), art-direction brief with a concrete visual thesis, 12 archetypes, 31 contextual anti-patterns, 10 type strategies, evidence-typed critique and bounded refinement. Scripts: WCAG contrast, brief/issue validators, token scan (Python stdlib) and an optional local-only layout probe (Node + Playwright). See [docs/titan-design.md](docs/titan-design.md) | Implemented (M03), experimental, unbenchmarked |
+| `benchmarks/tasks/design-*` | Six design benchmark tasks (A–F) with synthetic fixtures and a functional acceptance script for the redesign task | Specs only; **not run** |
+| `skills/groktitan/registry.json` | Capability registry: 9 capability families (3 implemented, 6 planned contracts), categories, conditions, checks, platforms | Implemented, validated |
 | `tools/route.py` | Deterministic router from structured task metadata, with rationale | Implemented, tested (38 simulated fixtures) |
 | `tools/titan_registry.py`, `tools/context_audit.py`, `tools/validate_record.py`, `tools/validate_skills.py` | Validators: registry (including dependency cycles), context cost (estimates), execution records and acceptance criteria, skill spec and safety | Implemented, tested |
 | `docs/research/` | Research on Grok's extension surfaces, competitors, licensing and the evidence base | Done (M01) |
@@ -30,9 +32,8 @@ model, reasoning settings or usage limits.
 
 ## Planned (not yet available)
 
-Titan Design, Engineering, Flux, Research, Memory, Product and Workflow packs (only
-their registry contracts exist), an objective UI check script (contrast, overflow,
-labels, focus), a transparent installer, Grok Bot adaptation, and a paired benchmark
+Titan Engineering, Flux, Research, Memory, Product and Workflow packs (only
+their registry contracts exist), a transparent installer, Grok Bot adaptation, and a paired benchmark
 against stock Grok. Priorities and sequence are in
 [ROADMAP.md](ROADMAP.md).
 
@@ -44,22 +45,24 @@ The paths below come from the official Grok Build docs (inspected 2026-12-16).
 
 ```bash
 # Grok Build Terminal UI, project scope
-mkdir -p .grok/skills && cp -R /path/to/GrokTitan/skills/groktitan .grok/skills/
+mkdir -p .grok/skills && cp -R /path/to/GrokTitan/skills/groktitan /path/to/GrokTitan/skills/titan-design .grok/skills/
 ```
 
 ```bash
 # Grok Build Agents Window, project scope
-mkdir -p .agents/skills && cp -R /path/to/GrokTitan/skills/groktitan .agents/skills/
+mkdir -p .agents/skills && cp -R /path/to/GrokTitan/skills/groktitan /path/to/GrokTitan/skills/titan-design .agents/skills/
 # For Cloud Agents, commit the folder under the target repo's .cursor/skills/ instead
 ```
 
 ```bash
 # Both local Build surfaces, user scope
-mkdir -p ~/.agents/skills && cp -R /path/to/GrokTitan/skills/groktitan ~/.agents/skills/
+mkdir -p ~/.agents/skills && cp -R /path/to/GrokTitan/skills/groktitan /path/to/GrokTitan/skills/titan-design ~/.agents/skills/
 ```
 
-To remove it, delete the copied `groktitan` folder. The skill activates when the agent
-judges it relevant, or explicitly with `/groktitan`.
+To remove them, delete the copied `groktitan` and `titan-design` folders. Each skill
+activates when the agent judges it relevant, or explicitly with `/groktitan` or
+`/titan-design`. Titan Design also works alone, without Core's routing. Its layout probe is
+optional and needs Node and Playwright already installed. Nothing is installed for you.
 
 ## Develop
 
@@ -77,6 +80,18 @@ python3 tools/context_audit.py            # context cost per level (estimates)
 
 ```bash
 echo '{"category":"bugfix","risk":"high"}' | python3 tools/route.py -
+```
+
+```bash
+python3 skills/titan-design/scripts/design.py refs --mode new-surface --profile balanced
+```
+
+```bash
+python3 skills/titan-design/scripts/contrast.py "#767676" "#ffffff"
+```
+
+```bash
+node skills/titan-design/scripts/layout_probe.mjs benchmarks/fixtures/defective-storefront/index.html --viewports 390x844
 ```
 
 ```bash

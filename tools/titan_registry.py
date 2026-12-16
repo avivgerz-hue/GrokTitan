@@ -47,6 +47,23 @@ CAP_FIELDS = {
     "verification": list, "resources": str, "limitations": list,
 }
 
+OPTIONAL_CAP_FIELDS = {"skill": str}  # sibling skill folder that holds the capability's files
+HOME_SKILL = "groktitan"
+
+
+def capability_dir(cap: dict, skill_dir: Path) -> Path:
+    """Directory that a capability's references are relative to."""
+    skill = cap.get("skill")
+    if not skill or skill == Path(skill_dir).name:
+        return Path(skill_dir)
+    return Path(skill_dir).parent / skill
+
+
+def display_ref(cap: dict, ref: str) -> str:
+    """Reference path as shown to agents: relative to groktitan, or '<skill>/<ref>' for a sibling skill."""
+    skill = cap.get("skill")
+    return ref if not skill or skill == HOME_SKILL else f"{skill}/{ref}"
+
 
 class RegistryError(Exception):
     """Raised when the registry cannot be read or parsed."""
@@ -123,7 +140,10 @@ def validate(reg: dict, skill_dir: Path | None = None) -> list[str]:
                 errors.append(f"{where}: missing field '{field}'")
             elif not isinstance(cap[field], typ):
                 errors.append(f"{where}: field '{field}' must be {typ.__name__}")
-        extra = set(cap) - set(CAP_FIELDS)
+        for field, typ in OPTIONAL_CAP_FIELDS.items():
+            if field in cap and not isinstance(cap[field], typ):
+                errors.append(f"{where}: field '{field}' must be {typ.__name__}")
+        extra = set(cap) - set(CAP_FIELDS) - set(OPTIONAL_CAP_FIELDS)
         if extra:
             errors.append(f"{where}: unknown fields {sorted(extra)}")
         cid = cap.get("id", "")
@@ -148,16 +168,24 @@ def validate(reg: dict, skill_dir: Path | None = None) -> list[str]:
             if c != "*" and c not in categories:
                 errors.append(f"{where}: unknown category '{c}'")
         refs = cap.get("references", [])
+        base = skill_dir
+        if isinstance(cap.get("skill"), str):
+            if not ID_RE.match(cap["skill"]):
+                errors.append(f"{where}: invalid skill folder name {cap['skill']!r}")
+            else:
+                base = capability_dir(cap, skill_dir)
+                if cap.get("status") in LOADABLE and not (base / "SKILL.md").is_file():
+                    errors.append(f"{where}: skill folder '{cap['skill']}' has no SKILL.md")
         if cap.get("status") in LOADABLE:
             if not refs:
                 errors.append(f"{where}: {cap['status']} capability must list references")
             for r in refs:
-                if not (skill_dir / r).exists():
+                if not (base / r).exists():
                     errors.append(f"{where}: reference '{r}' does not exist")
         elif refs:
             errors.append(f"{where}: planned capability must not list loadable references (use planned_references)")
         for r in cap.get("planned_references", []):
-            if (skill_dir / r).exists() and cap.get("status") == "planned":
+            if (base / r).exists() and cap.get("status") == "planned":
                 errors.append(f"{where}: planned reference '{r}' exists; update status")
 
     ids = seen
