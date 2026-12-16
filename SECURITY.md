@@ -15,10 +15,19 @@ treated as security-relevant.
   root you give it, never follows symlinks and never opens secret-looking files;
   `artifacts.py` rejects records containing credentials, transcripts or hidden
   reasoning and never runs the commands they cite.
-- Benchmark acceptance suites run candidate code by design; run them only in a
-  disposable environment.
-- Memory, when implemented, is local, plain-text and user-reviewable, and never stores
-  secrets or transcripts.
+- Benchmark acceptance suites run candidate code by design. The harness's minimal
+  environment is **not a sandbox** and its hash check is not tamper-proof against
+  code it runs: run untrusted candidates only in a disposable, isolated environment
+  (see [docs/engineering-benchmarks.md](docs/engineering-benchmarks.md#harness-security)).
+- Titan Memory is opt-in, local, plain JSON and user-reviewable. It never stores
+  secrets, personal data, transcripts or hidden reasoning, and never runs a command
+  stored in an entry. `memory.py` flags secret-like text as an error (a heuristic,
+  not a guarantee) and is read-only.
+- Titan Workflow contracts are data, not programs: no stored commands are run, and
+  sending, publishing, purchasing, scheduling, deleting or overwriting needs the
+  user's approval at that step.
+- `compact_output.py` never runs commands and never drops errors, warnings,
+  security messages or stack traces.
 
 Details: [docs/security-architecture.md](docs/security-architecture.md).
 

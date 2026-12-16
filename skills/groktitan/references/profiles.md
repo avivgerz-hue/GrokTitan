@@ -23,6 +23,13 @@ level.
 None → **ECO**. One or two → **BALANCED**. Three or more, or any irreversible
 high-risk step → **APEX**.
 
+## Context per profile
+
+- **ECO:** only what the change touches.
+- **BALANCED:** search, then the relevant files.
+- **APEX:** map the affected area; official docs for uncertain APIs. Read deep
+  references when their decision arrives, not all at the start.
+
 | Example request | Profile | Why |
 |---|---|---|
 | "Rename this prop and update its callers" | ECO | Mechanical; the type checker verifies it |

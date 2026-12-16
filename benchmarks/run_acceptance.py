@@ -9,9 +9,12 @@ TASK_DIR=WORKDIR. It never runs commands found in the work directory or in any
 record, makes no network calls (eng-e's mock service binds 127.0.0.1 inside the
 test), and writes nothing to WORKDIR itself; tests use temporary directories. The
 child process gets a minimal environment (PATH, locale, temp dir), so candidate
-code cannot read the maintainer's tokens from environment variables.
-Before running, it checks the acceptance files against acceptance-manifest.json
-so an edited suite is refused instead of silently trusted.
+code does not inherit tokens from environment variables. This is not a sandbox:
+candidate code runs as the current user with full filesystem, process and network
+access. Before running, it checks the acceptance files against
+acceptance-manifest.json so an accidentally edited suite is refused; code that runs
+can still change files after the check. Run untrusted candidates only in a
+disposable, isolated environment.
 
 Exit codes: 0 all tests passed, 1 a test failed or errored, 2 usage/integrity error.
 """

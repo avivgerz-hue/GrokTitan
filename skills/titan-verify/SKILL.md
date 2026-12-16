@@ -1,6 +1,6 @@
 ---
 name: titan-verify
-description: Evidence-based verification for software, UI and data work. Use this skill whenever you define what "done" means for a change, choose which tests or checks to run, decide whether a bug is really fixed, verify an integration or user journey, or are about to report work as complete, even if the user only says "make sure it works". It turns requirements into observable acceptance criteria, picks proportionate tests and quality gates, records evidence, catches false completion claims, and reports precisely what was and was not verified. Skip it for questions answered from context.
+description: Evidence-based verification for software, UI and data work. Use it whenever you define what "done" means, choose tests or checks, decide whether a bug is really fixed, verify an integration or journey, or are about to report work complete, even if the user only says "make sure it works". It turns requirements into observable criteria, records evidence, catches false completion claims and reports what was not verified. Skip it for questions answered from context.
 license: MIT
 compatibility: Companion to the groktitan skill (Titan Core); works alone. Optional script needs Python 3 (standard library). Uses only the host's normal tools.
 metadata:
@@ -37,7 +37,7 @@ methods. Without Core, use the five statuses below and BALANCED depth.
 | `quick` | small, low-risk change | none: use section 3 |
 | `feature` | new or changed behaviour | acceptance, tests |
 | `bugfix` | a reported failure | tests |
-| `application` | new app or multi-journey work | acceptance, tests, evidence |
+| `application` | new app or multi-journey work | acceptance |
 | `integration` | external API, service or data source | tests, evidence |
 | `completion-audit` | reviewing a completion claim (yours or another agent's) | false-completion, evidence |
 
@@ -48,8 +48,9 @@ methods. Without Core, use the five statuses below and BALANCED depth.
 | claims: the report makes readiness, performance or accessibility claims | false-completion |
 
 All files are in `references/`. ECO loads only the mode's own references, and
-often none. BALANCED adds facets. APEX also adds the extras in
-`data/reference-index.json`.
+often none. BALANCED and APEX add facets. A mode's `deep` files in
+`data/reference-index.json` (for `application`: tests, evidence) are read when you
+write tests or the evidence record.
 
 ## 2. Turn the request into acceptance criteria
 

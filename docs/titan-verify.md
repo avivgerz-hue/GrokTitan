@@ -10,7 +10,9 @@ is one governor, not two.
 The router puts the Verify entry point in `load` only at APEX
 (`reference_profiles` in the registry). At BALANCED it is offered on demand, and
 the agent reads it when it writes an acceptance contract or an evidence record.
-This keeps routine BALANCED tasks about 1.5k estimated tokens lighter.
+Since M05 the governor and completion report are `on_demand` at every profile
+(ADR-020): Core's `SKILL.md` carries the blocking list, statuses and report
+template, and the agent opens the governor when a check fails or can't run.
 
 | Part | Kind | Status |
 |---|---|---|
@@ -20,14 +22,14 @@ This keeps routine BALANCED tasks about 1.5k estimated tokens lighter.
 
 ## Modes
 
-| Mode | Loads |
-|---|---|
-| quick | nothing (the SKILL.md gate table suffices) |
-| feature | acceptance, tests |
-| bugfix | tests |
-| application | acceptance, tests, evidence |
-| integration | tests, evidence |
-| completion-audit | false-completion, evidence |
+| Mode | Loads | Deep, on demand |
+|---|---|---|
+| quick | nothing (the SKILL.md gate table suffices) | tests |
+| feature | acceptance, tests | evidence |
+| bugfix | tests | false-completion |
+| application | acceptance | tests, evidence, false-completion |
+| integration | tests, evidence | acceptance |
+| completion-audit | false-completion, evidence | none |
 
 Facets: `record` and `live` add evidence; `claims` adds false-completion.
 

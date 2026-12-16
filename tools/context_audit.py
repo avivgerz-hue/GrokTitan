@@ -117,7 +117,7 @@ def classify_levels(skill_dir: Path, reg: dict | None) -> dict[str, str]:
             for mode in index.get("modes", {}).values():
                 for ref in mode.get("core", []):
                     levels[ref] = "L2"
-                for ref in mode.get("apex", []):
+                for ref in mode.get("deep", []):
                     levels.setdefault(ref, "L3")
             for facet in index.get("facets", {}).values():
                 for ref in facet.get("add", []):
@@ -248,7 +248,7 @@ def audit(skill_dir: Path) -> Audit:
                 for raw in cap["references"]:
                     skill, path = tr.ref_home(cap, raw)
                     if (skill == tr.HOME_SKILL and path in by_path and path != "SKILL.md"
-                            and tr.PROFILES.index(prof) >= tr.PROFILES.index(tr.ref_min_profile(cap, raw))):
+                            and tr.loads_up_front(cap, raw, prof)):
                         total += by_path[path].est_tokens
             a.profile_load_est_tokens[prof] = total
     return a

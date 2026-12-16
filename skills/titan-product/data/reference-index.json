@@ -1,12 +1,38 @@
 {
-  "schema_version": "1.0",
-  "note": "Selective loading for Titan Product. Pick one mode, add facets that apply. ECO loads only the mode's core files; BALANCED adds facet files; APEX also adds the mode's apex files.",
+  "schema_version": "1.1",
+  "note": "Selective loading for Titan Product. Pick one mode, add facets that apply. ECO loads only the mode's core files; BALANCED and APEX add facet files. A mode's deep files are on demand at every profile: read one when the decision it covers comes up.",
   "modes": {
-    "scope": {"when": "Clarify or trim the scope of a request.", "core": ["references/brief.md"], "apex": []},
-    "new-product": {"when": "A new application or substantial feature from a loose request.", "core": ["references/brief.md", "references/journeys.md"], "apex": []},
-    "journey-review": {"when": "Check that an existing app's journeys are complete.", "core": ["references/journeys.md"], "apex": ["references/brief.md"]}
+    "scope": {
+      "when": "Clarify or trim the scope of a request.",
+      "core": [
+        "references/brief.md"
+      ],
+      "deep": []
+    },
+    "new-product": {
+      "when": "A new application or substantial feature from a loose request.",
+      "core": [
+        "references/brief.md",
+        "references/journeys.md"
+      ],
+      "deep": []
+    },
+    "journey-review": {
+      "when": "Check that an existing app's journeys are complete.",
+      "core": [
+        "references/journeys.md"
+      ],
+      "deep": [
+        "references/brief.md"
+      ]
+    }
   },
   "facets": {
-    "copy": {"when": "Labels, errors, empty states or onboarding text matter.", "add": ["references/journeys.md"]}
+    "copy": {
+      "when": "Labels, errors, empty states or onboarding text matter.",
+      "add": [
+        "references/journeys.md"
+      ]
+    }
   }
 }

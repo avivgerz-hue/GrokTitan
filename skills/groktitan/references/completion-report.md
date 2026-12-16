@@ -35,8 +35,9 @@ that has nothing to say, except **Not verified**.
 
 ## Status line
 
-The status comes from the check results, not from how the work feels. The rules
-for each status are in the quality governor reference, section 6.
+The status comes from the check results, not from how the work feels: the
+rules are in `SKILL.md` ("Complete") and the blocking list in
+`references/quality-governor.md`, section 4.
 
 ## Optional execution record
 

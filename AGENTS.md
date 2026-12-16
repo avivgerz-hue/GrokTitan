@@ -18,8 +18,13 @@ The source of truth for design decisions is `docs/architecture.md` and
   `node skills/titan-design/scripts/layout_probe.mjs PAGE`
 - Engineering/Verify: `python3 skills/titan-engineering/scripts/repo_inventory.py ROOT`,
   `python3 skills/titan-verify/scripts/artifacts.py KIND FILE [--baseline OLD]`
-- Benchmarks: `python3 benchmarks/run_acceptance.py TASK WORKDIR`. After an intended
-  acceptance change, regenerate `benchmarks/tasks/acceptance-manifest.json` and say why.
+- Flux/Memory/Workflow: `skills/titan-flux/scripts/compact_output.py FILE`,
+  `skills/titan-memory/scripts/memory.py validate|stale FILE`, `skills/titan-workflow/scripts/workflow.py validate|profile-csv FILE`
+- Context: `python3 tools/context_plan.py benchmarks/context/routes.json`. After changing any
+  SKILL.md, reference or index, regenerate `benchmarks/context/after-m05.json` (`--json`) and
+  `benchmarks/results/efficiency-m05-fixtures.json` and say why if context grew.
+- Benchmarks: `python3 benchmarks/run_acceptance.py TASK WORKDIR`, `python3 benchmarks/efficiency/run.py`.
+  After an intended acceptance change, regenerate `benchmarks/tasks/acceptance-manifest.json` and say why.
 - Tests: `python3 -m unittest discover -s tests -v`. Must pass before you finish.
 
 ## Rules

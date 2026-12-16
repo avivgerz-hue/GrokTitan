@@ -57,6 +57,26 @@ the most information per request:
 
 The workflow category (document and data transformation) is deferred to Phase 2 with Grok Bot.
 
+### Deterministic efficiency fixtures (M05)
+
+Before any agent run, `benchmarks/efficiency/run.py` checks the M05 tools on fixed
+inputs. These are tool tests, not agent benchmarks, and their numbers are never
+reported as Grok results.
+
+| ID | What it checks | Measured as |
+|---|---|---|
+| F1 | Planned context per route versus eager loading of every selected skill's files | Estimated tokens (characters / 4) |
+| F2 | Output compaction keeps every required failure, warning, security line and stack trace; unrecognised and malformed input is kept in full | Characters and lines; must-keep strings |
+| F3 | Repository discovery (`repo_inventory.py`) finds manifests, entry points and tests, skips dependency, build and log folders, and never prints the fixture's fake secret | Checks versus expected; inventory size versus fixture size |
+| F4 | Reuse decisions: reuse a result only while its input fingerprints match | Decisions versus expected |
+| F5 | Memory freshness: changed fingerprints and commits are flagged; the handoff drops superseded entries | Entries flagged versus expected |
+| F6 | Workflow contract validation and CSV profiling (delimiter, duplicates, missing values, formula-like cells, types, sums) | Findings versus expected |
+
+Results: `benchmarks/results/efficiency-m05-fixtures.json`. Planned-context
+method and the M04 → M05 audit: `docs/context-efficiency-report.md`. A smaller
+planned load is a static estimate; only the paired runs below can show whether an
+agent's provider-reported usage changes.
+
 ## 5. Metrics
 
 | Metric | Source | Notes |
@@ -97,3 +117,6 @@ The workflow category (document and data transformation) is deferred to Phase 2 
   external raters when possible.
 - Activation in arm B depends on the host's skill selection, which may change between
   releases.
+- The acceptance harness is not a sandbox and its hash check is not tamper-proof
+  against the code it runs. Run arms only in disposable, isolated environments
+  (`docs/engineering-benchmarks.md#harness-security`).

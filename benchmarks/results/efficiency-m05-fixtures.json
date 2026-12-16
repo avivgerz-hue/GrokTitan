@@ -1,0 +1,260 @@
+{
+  "note": "deterministic fixture results; not live-agent or provider measurements",
+  "F1": {
+    "rows": [
+      {
+        "route": "eco-small-correction",
+        "eager_est_tokens": 24375,
+        "planned_initial_est_tokens": 3092,
+        "planned_expanded_est_tokens": 12450,
+        "initial_files": 1,
+        "duplicates_removed": 0
+      },
+      {
+        "route": "eco-small-bugfix",
+        "eager_est_tokens": 24375,
+        "planned_initial_est_tokens": 3092,
+        "planned_expanded_est_tokens": 12450,
+        "initial_files": 1,
+        "duplicates_removed": 0
+      },
+      {
+        "route": "balanced-feature",
+        "eager_est_tokens": 24375,
+        "planned_initial_est_tokens": 5590,
+        "planned_expanded_est_tokens": 15068,
+        "initial_files": 3,
+        "duplicates_removed": 0
+      },
+      {
+        "route": "balanced-bugfix",
+        "eager_est_tokens": 24375,
+        "planned_initial_est_tokens": 5909,
+        "planned_expanded_est_tokens": 14369,
+        "initial_files": 3,
+        "duplicates_removed": 0
+      },
+      {
+        "route": "balanced-research",
+        "eager_est_tokens": 20834,
+        "planned_initial_est_tokens": 6680,
+        "planned_expanded_est_tokens": 15621,
+        "initial_files": 5,
+        "duplicates_removed": 0
+      },
+      {
+        "route": "balanced-document",
+        "eager_est_tokens": 17486,
+        "planned_initial_est_tokens": 4743,
+        "planned_expanded_est_tokens": 12403,
+        "initial_files": 3,
+        "duplicates_removed": 0
+      },
+      {
+        "route": "apex-premium-website",
+        "eager_est_tokens": 38629,
+        "planned_initial_est_tokens": 17582,
+        "planned_expanded_est_tokens": 31118,
+        "initial_files": 14,
+        "duplicates_removed": 0
+      },
+      {
+        "route": "apex-complete-app",
+        "eager_est_tokens": 38629,
+        "planned_initial_est_tokens": 18534,
+        "planned_expanded_est_tokens": 32748,
+        "initial_files": 15,
+        "duplicates_removed": 0
+      }
+    ],
+    "checks": 8,
+    "duration_s": 0.031,
+    "passed": 8,
+    "failed": []
+  },
+  "F2": {
+    "rows": [
+      {
+        "case": "repeated-harmless",
+        "original_chars": 17434,
+        "compacted_chars": 348,
+        "original_lines": 602,
+        "compacted_lines": 9,
+        "char_reduction_pct": 98,
+        "must_keep": "2/2",
+        "format": "none recognised"
+      },
+      {
+        "case": "multiple-failures",
+        "original_chars": 6538,
+        "compacted_chars": 741,
+        "original_lines": 323,
+        "compacted_lines": 16,
+        "char_reduction_pct": 89,
+        "must_keep": "7/7",
+        "format": "unittest"
+      },
+      {
+        "case": "security-warnings",
+        "original_chars": 5306,
+        "compacted_chars": 715,
+        "original_lines": 205,
+        "compacted_lines": 21,
+        "char_reduction_pct": 87,
+        "must_keep": "5/5",
+        "format": "none recognised"
+      },
+      {
+        "case": "multiline-error",
+        "original_chars": 5557,
+        "compacted_chars": 899,
+        "original_lines": 208,
+        "compacted_lines": 32,
+        "char_reduction_pct": 84,
+        "must_keep": "5/5",
+        "format": "none recognised"
+      },
+      {
+        "case": "non-english",
+        "original_chars": 2637,
+        "compacted_chars": 536,
+        "original_lines": 126,
+        "compacted_lines": 21,
+        "char_reduction_pct": 80,
+        "must_keep": "6/6",
+        "format": "none recognised"
+      },
+      {
+        "case": "malformed-json",
+        "original_chars": 93,
+        "compacted_chars": 93,
+        "original_lines": 1,
+        "compacted_lines": 1,
+        "char_reduction_pct": 0,
+        "must_keep": "1/1",
+        "format": "none recognised"
+      },
+      {
+        "case": "unexpected-format",
+        "original_chars": 2550,
+        "compacted_chars": 2549,
+        "original_lines": 80,
+        "compacted_lines": 80,
+        "char_reduction_pct": 0,
+        "must_keep": "2/2",
+        "format": "none recognised"
+      },
+      {
+        "case": "mixed-success-failure",
+        "original_chars": 1767,
+        "compacted_chars": 245,
+        "original_lines": 90,
+        "compacted_lines": 9,
+        "char_reduction_pct": 86,
+        "must_keep": "6/6",
+        "format": "jest-like"
+      },
+      {
+        "case": "near-truncation-boundary",
+        "original_chars": 4426,
+        "compacted_chars": 661,
+        "original_lines": 300,
+        "compacted_lines": 42,
+        "char_reduction_pct": 85,
+        "must_keep": "4/4",
+        "format": "none recognised"
+      }
+    ],
+    "checks": 29,
+    "duration_s": 0.022,
+    "passed": 29,
+    "failed": []
+  },
+  "F3": {
+    "rows": [
+      {
+        "files_seen": 8,
+        "inventory_chars": 722,
+        "fixture_chars_total": 992
+      }
+    ],
+    "checks": 10,
+    "duration_s": 0.004,
+    "passed": 10,
+    "failed": []
+  },
+  "F4": {
+    "rows": [
+      {
+        "id": "R1",
+        "operation": "pip install -r requirements.txt",
+        "decision": "reuse"
+      },
+      {
+        "id": "R2",
+        "operation": "unit tests",
+        "decision": "rerun"
+      },
+      {
+        "id": "R3",
+        "operation": "read tests/test_app.py",
+        "decision": "reuse"
+      },
+      {
+        "id": "R4",
+        "operation": "lint config",
+        "decision": "rerun"
+      },
+      {
+        "id": "R5",
+        "operation": "typecheck",
+        "decision": "rerun"
+      }
+    ],
+    "checks": 5,
+    "duration_s": 0.0,
+    "passed": 5,
+    "failed": []
+  },
+  "F5": {
+    "rows": [
+      {
+        "entries": 7,
+        "flagged": [
+          "F1",
+          "F2",
+          "O1",
+          "V1"
+        ],
+        "warnings": 0,
+        "handoff_chars": 853
+      }
+    ],
+    "checks": 10,
+    "duration_s": 0.001,
+    "passed": 10,
+    "failed": []
+  },
+  "F6": {
+    "rows": [
+      {
+        "dataset": "orders-a.csv",
+        "rows": 5,
+        "duplicate_rows": 1,
+        "key_duplicates": 1,
+        "warnings": 1
+      },
+      {
+        "dataset": "orders-b.csv",
+        "rows": 5,
+        "duplicate_rows": 1,
+        "key_duplicates": 1,
+        "warnings": 0
+      }
+    ],
+    "checks": 19,
+    "duration_s": 0.001,
+    "passed": 19,
+    "failed": []
+  }
+}

@@ -120,7 +120,7 @@ class SelectiveLoadingTests(unittest.TestCase):
     def test_every_index_path_exists_and_every_reference_is_reachable(self):
         listed = set()
         for entry in [*self.INDEX["modes"].values(), *self.INDEX["facets"].values()]:
-            for p in entry.get("core", []) + entry.get("apex", []) + entry.get("add", []):
+            for p in entry.get("core", []) + entry.get("deep", []) + entry.get("add", []):
                 self.assertTrue((DESIGN / p).is_file(), p)
                 listed.add(p)
         on_disk = {f"references/{p.name}" for p in (DESIGN / "references").glob("*.md")}

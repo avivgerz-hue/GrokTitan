@@ -1,0 +1,43 @@
+{
+ "_note": "The csv-cleanup contract's profiling step applied to two datasets with different delimiters and defects. Values computed by hand from the fixture rows.",
+ "contract": "skills/titan-workflow/data/workflows/csv-cleanup.json",
+ "datasets": {
+  "orders-a.csv": {
+   "key": "order_id",
+   "rows": 5,
+   "duplicate_rows": 1,
+   "key_duplicates": 1,
+   "missing": {
+    "customer": 1
+   },
+   "formula_like": {
+    "amount": 1
+   },
+   "types": {
+    "order_id": "number",
+    "date": "date",
+    "amount": "mixed(number,text)"
+   },
+   "delimiter": ","
+  },
+  "orders-b.csv": {
+   "key": "order_id",
+   "rows": 5,
+   "duplicate_rows": 1,
+   "key_duplicates": 1,
+   "missing": {
+    "amount": 1
+   },
+   "formula_like": {},
+   "types": {
+    "order_id": "number",
+    "amount": "number",
+    "date": "mixed(date,text)"
+   },
+   "sums": {
+    "amount": 211.0
+   },
+   "delimiter": ";"
+  }
+ }
+}

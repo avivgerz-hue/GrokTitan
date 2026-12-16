@@ -59,7 +59,30 @@ The harness runs only the task's own suite, in a child Python process with
 runs nothing from the work directory directly, makes no network
 calls beyond eng-e's mock on 127.0.0.1, and writes nothing to the work directory.
 Acceptance code *does* import and run the candidate's code, as any test suite does.
-Run it in a disposable environment.
+
+## Harness security
+
+The harness reduces accidents; it does not contain hostile code.
+
+- **A minimal environment is not a sandbox.** Dropping environment variables keeps
+  tokens in the maintainer's environment out of the child process. Candidate code
+  still runs as the current user and can read any file that user can (SSH keys,
+  cloud and package-manager credentials, browser profiles), start processes and
+  open network connections. The "no network calls" statement describes the harness,
+  not the candidate.
+- **The hash check is not tamper-proof.** It catches an edited, missing or extra
+  acceptance file before the run. Code that runs during the suite can rewrite
+  files, the manifest or the harness, and can patch the test runner in memory, so a
+  pass from an untrusted candidate is not proof the suite ran unmodified.
+- **Run untrusted candidates only inside isolation** you control: a throwaway
+  container or VM with no credentials mounted, network off unless the task needs
+  the loopback mock, and a fresh copy of the acceptance files from version control
+  for each run. Re-check the manifest from outside the isolated environment after
+  the run.
+- If no such isolation is available, do not run untrusted candidates. Record the
+  run as not performed rather than running it on a workstation.
+- `--skip-hash-check` exists for maintainers editing a suite; never use it for a
+  recorded run.
 
 ## What to record per run
 

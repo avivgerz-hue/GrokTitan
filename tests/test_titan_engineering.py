@@ -33,10 +33,15 @@ import route  # noqa: E402
 import titan_registry as tr  # noqa: E402
 
 REG = json.loads((SKILLS / "groktitan" / "registry.json").read_text(encoding="utf-8"))
-NEW_SKILLS = ("titan-engineering", "titan-verify", "titan-research", "titan-product")
+NEW_SKILLS = ("titan-engineering", "titan-verify", "titan-research", "titan-product",
+              "titan-flux", "titan-memory", "titan-workflow")
 ALL_SKILLS = ("groktitan", "titan-design") + NEW_SKILLS
 SCRIPTS = [SKILLS / "titan-verify" / "scripts" / "artifacts.py",
-           SKILLS / "titan-engineering" / "scripts" / "repo_inventory.py"]
+           SKILLS / "titan-engineering" / "scripts" / "repo_inventory.py",
+           SKILLS / "titan-flux" / "scripts" / "compact_output.py",
+           SKILLS / "titan-memory" / "scripts" / "memory.py",
+           SKILLS / "titan-workflow" / "scripts" / "workflow.py",
+           ROOT / "tools" / "context_plan.py"]
 
 
 def body_words(skill: str) -> int:
@@ -88,11 +93,20 @@ class ReferenceProfiles(unittest.TestCase):
     def test_verify_entry_point_is_apex_up_front_and_on_demand_below(self):
         bal = route_for(category="feature", complexity="moderate")
         self.assertEqual(bal["profile"], "balanced")
-        self.assertIn("references/quality-governor.md", bal["load"])
+        for ref in ("references/quality-governor.md", "references/completion-report.md"):
+            self.assertNotIn(ref, bal["load"])  # on_demand at every profile (M05)
+            self.assertIn(ref, bal["on_demand"])
         self.assertNotIn("titan-verify/SKILL.md", bal["load"])
         self.assertIn("titan-verify/SKILL.md", bal["on_demand"])
         apex = route_for(category="feature", complexity="substantial")
         self.assertIn("titan-verify/SKILL.md", apex["load"])
+        self.assertIn("references/quality-governor.md", apex["on_demand"])
+
+    def test_on_demand_reference_profile_is_valid_and_never_loads(self):
+        cap = tr.capability_map(REG)["verify"]
+        self.assertEqual(tr.ref_min_profile(cap, "groktitan:references/quality-governor.md"), tr.ON_DEMAND)
+        for prof in tr.PROFILES:
+            self.assertFalse(tr.loads_up_front(cap, "groktitan:references/quality-governor.md", prof))
 
     def test_reference_profiles_validated(self):
         for bad in ({"missing.md": "apex"}, {"SKILL.md": "turbo"}, {"SKILL.md": "balanced"}):
@@ -165,7 +179,7 @@ class SelectiveLoading(unittest.TestCase):
             idx = self.index(skill)
             listed = set()
             for m in idx["modes"].values():
-                listed |= set(m["core"]) | set(m["apex"])
+                listed |= set(m["core"]) | set(m["deep"])
             for f in idx["facets"].values():
                 listed |= set(f["add"])
             refs = {p.relative_to(SKILLS / skill).as_posix() for p in (SKILLS / skill / "references").glob("*.md")}
@@ -175,7 +189,7 @@ class SelectiveLoading(unittest.TestCase):
     def test_eco_mode_loads_less_than_apex(self):
         for skill in NEW_SKILLS:
             for name, m in self.index(skill)["modes"].items():
-                self.assertFalse(set(m["core"]) & set(m["apex"]), f"{skill}/{name}: apex repeats core")
+                self.assertFalse(set(m["core"]) & set(m["deep"]), f"{skill}/{name}: deep repeats core")
 
     def test_roots_and_references_stay_compact(self):
         for skill in NEW_SKILLS:

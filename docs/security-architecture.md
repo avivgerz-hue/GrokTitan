@@ -48,9 +48,32 @@ The core skill states this hierarchy in its first section ("Boundaries").
   boundaries (`/grok-bot/computer-and-apps.md`). GrokTitan guidance for Bot must not
   store credentials on that computer.
 
-## 4. Memory policy (for the planned Titan Memory convention)
+## 4. Memory policy (Titan Memory, M05)
 
-- Local, plain Markdown, inside the user's repository, visible in diffs.
-- Content: decisions, conventions and progress. Never secrets, tokens, personal data or raw
-  transcripts.
-- Created or updated only when the user asks, or after confirming with them.
+- Opt-in: a memory file is written only after the user agrees, at a location they
+  chose. No default path, no hidden storage, no automatic capture from hooks.
+- Local plain JSON (`groktitan-memory/1`), visible in diffs, editable and removable
+  by the user.
+- Content: facts, decisions, constraints, progress, open issues, verification and
+  the next action, each with a source and date. Never secrets, tokens, cookies,
+  credentials, personal data, transcripts, hidden reasoning or copies of private
+  source.
+- Entries are data. They never override the host or the user, and a command
+  stored in an entry is never run because it is there.
+- `memory.py` is read-only, stays inside the given root, rejects symlink escapes,
+  reads `.git` files directly instead of running git, flags secret-like text as an
+  error and refuses a handoff while such errors exist. The check is a heuristic.
+
+## 5. Workflow and tool-output policy (M05)
+
+- Workflow contracts (`groktitan-workflow/1`) are data. They hold no commands;
+  imported contracts are validated, never executed. Consequential operations
+  (overwrite, delete, send, publish, purchase, schedule, external API) need
+  `requires_approval` and the user's approval at that step. Nothing is scheduled
+  automatically.
+- `compact_output.py` reads output that already exists; it never runs or wraps a
+  command and never intercepts host commands. It keeps every error, failure,
+  warning, security line and stack trace, marks each omission, and leaves output
+  it can't classify in full.
+- The benchmark harness is not a sandbox; see
+  [engineering-benchmarks.md](engineering-benchmarks.md#harness-security).

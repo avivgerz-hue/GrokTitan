@@ -1,26 +1,113 @@
 {
-  "schema_version": "1.0",
-  "note": "Selective loading for Titan Design. Pick one mode, add facets that apply. ECO loads only the mode's core files; BALANCED adds facet files; APEX also adds the mode's apex files.",
+  "schema_version": "1.1",
+  "note": "Selective loading for Titan Design. Pick one mode, add facets that apply. ECO loads only the mode's core files; BALANCED and APEX add facet files. A mode's deep files are on demand at every profile: read one when the decision it covers comes up.",
   "modes": {
-    "component-fix": {"when": "Fix or adjust an existing component, style bug or accessibility defect without changing the design direction.",
-                       "core": ["references/systems.md", "references/accessibility.md"], "apex": []},
-    "ui-feature": {"when": "Add or change a screen, section or flow inside an existing design system.",
-                    "core": ["references/systems.md", "references/composition.md", "references/responsive.md"], "apex": ["references/critique.md"]},
-    "new-surface": {"when": "Create a new site, app or major surface where no design system exists yet.",
-                     "core": ["references/art-direction.md", "references/composition.md", "references/typography.md", "references/color.md", "references/systems.md", "references/responsive.md", "references/critique.md"], "apex": ["references/accessibility.md"]},
-    "redesign": {"when": "Change the visual design of an existing interface while preserving its behavior.",
-                  "core": ["references/art-direction.md", "references/critique.md", "references/composition.md", "references/systems.md"], "apex": ["references/typography.md", "references/color.md", "references/responsive.md"]},
-    "density": {"when": "Improve information density, data display or dashboard layout.",
-                 "core": ["references/composition.md", "references/typography.md", "references/systems.md"], "apex": ["references/responsive.md", "references/critique.md"]},
-    "critique": {"when": "Review an existing interface, screenshot or artifact without implementing changes.",
-                  "core": ["references/critique.md"], "apex": ["references/accessibility.md"]}
+    "component-fix": {
+      "when": "Fix or adjust an existing component, style bug or accessibility defect without changing the design direction.",
+      "core": [
+        "references/systems.md",
+        "references/accessibility.md"
+      ],
+      "deep": []
+    },
+    "ui-feature": {
+      "when": "Add or change a screen, section or flow inside an existing design system.",
+      "core": [
+        "references/systems.md",
+        "references/composition.md",
+        "references/responsive.md"
+      ],
+      "deep": [
+        "references/critique.md"
+      ]
+    },
+    "new-surface": {
+      "when": "Create a new site, app or major surface where no design system exists yet.",
+      "core": [
+        "references/art-direction.md",
+        "references/composition.md",
+        "references/typography.md",
+        "references/color.md",
+        "references/systems.md"
+      ],
+      "deep": [
+        "references/responsive.md",
+        "references/critique.md",
+        "references/accessibility.md"
+      ]
+    },
+    "redesign": {
+      "when": "Change the visual design of an existing interface while preserving its behavior.",
+      "core": [
+        "references/art-direction.md",
+        "references/critique.md",
+        "references/composition.md",
+        "references/systems.md"
+      ],
+      "deep": [
+        "references/typography.md",
+        "references/color.md",
+        "references/responsive.md"
+      ]
+    },
+    "density": {
+      "when": "Improve information density, data display or dashboard layout.",
+      "core": [
+        "references/composition.md",
+        "references/typography.md",
+        "references/systems.md"
+      ],
+      "deep": [
+        "references/responsive.md",
+        "references/critique.md"
+      ]
+    },
+    "critique": {
+      "when": "Review an existing interface, screenshot or artifact without implementing changes.",
+      "core": [
+        "references/critique.md"
+      ],
+      "deep": [
+        "references/accessibility.md"
+      ]
+    }
   },
   "facets": {
-    "motion": {"when": "Animation, transitions or rich interaction states are in scope.", "add": ["references/interaction.md"]},
-    "imagery": {"when": "Photography, illustration, icons or other assets must be chosen or placed.", "add": ["references/imagery.md"]},
-    "flows": {"when": "Forms, checkout, onboarding, settings or other multi-step tasks.", "add": ["references/ux.md"]},
-    "dataviz": {"when": "Charts or color-encoded data.", "add": ["references/color.md"]},
-    "brand": {"when": "Brand expression or art direction must be decided or preserved.", "add": ["references/art-direction.md"]},
-    "accessibility": {"when": "Accessibility is an explicit requirement or the change touches forms, focus or contrast.", "add": ["references/accessibility.md"]}
+    "motion": {
+      "when": "Animation, transitions or rich interaction states are in scope.",
+      "add": [
+        "references/interaction.md"
+      ]
+    },
+    "imagery": {
+      "when": "Photography, illustration, icons or other assets must be chosen or placed.",
+      "add": [
+        "references/imagery.md"
+      ]
+    },
+    "flows": {
+      "when": "Forms, checkout, onboarding, settings or other multi-step tasks.",
+      "add": [
+        "references/ux.md"
+      ]
+    },
+    "dataviz": {
+      "when": "Charts or color-encoded data.",
+      "add": [
+        "references/color.md"
+      ]
+    },
+    "brand": {
+      "when": "Brand expression or art direction must be decided or preserved.",
+      "add": [
+        "references/art-direction.md"
+      ]
+    },
+    "accessibility": {
+      "when": "Accessibility is an explicit requirement or the change touches forms, focus or contrast.",
+      "add": [
+        "references/accessibility.md"
+      ]
+    }
   }
 }

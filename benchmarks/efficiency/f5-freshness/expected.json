@@ -1,0 +1,14 @@
+{
+ "_note": "stale indicators expected from memory.py stale --root project. The project is not a git repository, so V1's commit cannot be confirmed.",
+ "flagged": [
+  "F1",
+  "V1",
+  "O1",
+  "F2"
+ ],
+ "not_flagged": [
+  "D1",
+  "C1",
+  "O2"
+ ]
+}

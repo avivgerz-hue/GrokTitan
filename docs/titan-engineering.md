@@ -10,7 +10,7 @@ production readiness precisely.
 
 | Part | Kind | Status |
 |---|---|---|
-| `SKILL.md` (≈1,200 words): modes, facets, process sizes, implementation labels, debugging loop summary | Behavioural instruction | Implemented; effect on outcomes unmeasured |
+| `SKILL.md` (≈1,060 words): modes, facets, process sizes, implementation labels, debugging loop summary | Behavioural instruction | Implemented; effect on outcomes unmeasured |
 | `references/` (10 files, 390–670 words each) | Reference knowledge, loaded per mode | Implemented |
 | `data/reference-index.json` | Loading map (mode → files, facet → files) | Implemented; tests keep it in sync with `SKILL.md` |
 | `scripts/repo_inventory.py` | Deterministic software (standard library) | Implemented, tested |
@@ -20,17 +20,18 @@ production readiness precisely.
 
 ## Modes and loading
 
-One mode per task, plus facets that apply. ECO loads only the mode's core files,
-BALANCED adds facet files, APEX adds the mode's extras. A small fix loads no
-reference at all.
+One mode per task, plus facets that apply. ECO loads only the mode's core files;
+BALANCED and APEX add facet files. A mode's `deep` files are on demand at every
+profile (ADR-020): the agent reads one when the decision it covers comes up. A
+small fix loads no reference at all.
 
-| Mode | Core references | APEX adds |
+| Mode | Core references | Deep, on demand |
 |---|---|---|
 | small-fix | none | implementation |
-| feature | workflows, implementation | architecture |
+| feature | implementation | workflows, architecture |
 | bugfix | debugging | implementation |
 | refactor | refactoring | architecture |
-| new-app | applications, architecture, workflows | implementation, production |
+| new-app | applications, architecture | workflows, implementation, production |
 | app-redesign | workflows, refactoring | applications |
 | integration | integration | production |
 | performance | performance | workflows |

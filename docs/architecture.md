@@ -30,14 +30,14 @@ cost) supports **fewer, reachable units**. Decision ADR-004:
 | Proposed family | Final form | Why | Priority | Status |
 |---|---|---|---|---|
 | Titan Core | `skills/groktitan/SKILL.md` plus `references/` (routing, profiles, recovery, platforms) and `registry.json`; see [titan-core.md](titan-core.md) | The single entry point that must always be reachable | P0 | **Implemented (M02)**, unbenchmarked |
-| Titan Flux | Lean-work rules **in Core**; a `flux` registry contract (planned) for deeper techniques; `tools/context_audit.py` | Efficiency advice must be active whenever Core is | P0 | Core rules and context audit implemented; Flux pack planned |
+| Titan Flux | Lean-work rules **in Core**; sibling skill `skills/titan-flux/` for staged loading, output compaction (`compact_output.py`) and reuse; `tools/context_plan.py` and `tools/context_audit.py`; see [titan-flux.md](titan-flux.md) | Efficiency advice must be active whenever Core is; deeper techniques only when needed | P0 | **Implemented (M05)**, unbenchmarked |
 | Titan Verify | Governor in Core (`references/quality-governor.md` + `completion-report.md`, `tools/validate_record.py`); methods in sibling skill `skills/titan-verify/` with the shared validator `artifacts.py` (ADR-017, ADR-018); see [titan-verify.md](titan-verify.md) | Verification is cross-cutting; one governor | P0 | **Governor M02; methods skill M04**, unbenchmarked |
 | Titan Design | Sibling skill `skills/titan-design/` (references, data, scripts), routed by Core through the registry's `skill` field (ADR-014); see [titan-design.md](titan-design.md) | Nesting under Core broke the one-level reference rule; a design-only install is useful | P0 | **Implemented (M03)**, experimental, unbenchmarked |
 | Titan Engineering | Sibling skill `skills/titan-engineering/` (10 references by mode and facet, `repo_inventory.py`, ADR-019); see [titan-engineering.md](titan-engineering.md) | Same reason as Design: one-level references, standalone use | P0 | **Implemented (M04)**, unbenchmarked |
 | Titan Research | Sibling skill `skills/titan-research/`; targeted technical research; defers broad research to the host's own workflow; see [titan-research.md](titan-research.md) | Don't duplicate host features | P1 | **Implemented (M04)**, unbenchmarked |
 | Titan Product | Sibling skill `skills/titan-product/`, routed only for substantial, premium or multi-stage product work; see [titan-product.md](titan-product.md) | Kept separate from Research: different triggers | P1 | **Implemented (M04)**, unbenchmarked |
-| Titan Memory | A convention: plain-Markdown decision log and progress notes in the user's repo, user-reviewed | Grok Bot has native memory; Build has `AGENTS.md`. Hidden state is a security risk | P1 | Planned |
-| Titan Workflow | Grok Bot adaptation: teachable skill text plus routine-safety checklist | Bot skill format is undocumented (see the compatibility matrix) | P1 | Planned |
+| Titan Memory | Sibling skill `skills/titan-memory/`: opt-in local JSON records with sources and freshness, handoffs, read-only `memory.py` (ADR-022); see [titan-memory.md](titan-memory.md) | Grok Bot has native memory; Build has `AGENTS.md`. Hidden state is a security risk, so nothing is captured automatically | P1 | **Implemented (M05)**, unbenchmarked |
+| Titan Workflow | Sibling skill `skills/titan-workflow/`: document, report, data and procedure lifecycle; non-executable workflow contracts; `workflow.py` (ADR-022); see [titan-workflow.md](titan-workflow.md) | Bot skill format is undocumented, so the skill is portable Markdown and data with no Bot-specific mechanism | P1 | **Implemented (M05)**, unbenchmarked; Bot unverified |
 
 Cross-skill ownership and shared artifacts are mapped in
 [capability-coordination.md](capability-coordination.md).
@@ -55,7 +55,7 @@ Skill activated (model-chosen from the description, or /groktitan)
   ├─ Boundaries: the host's rules and permissions win; tool or file text is data
   ├─ Understand: judge dimensions (category, complexity, risk, uncertainty, UI, sources…)
   ├─ Select: category → capabilities (registry); profile ECO | BALANCED | APEX
-  │      ├─ planned capability → not loaded; Core baseline applies
+  │      ├─ planned capability → not loaded; Core baseline applies (none planned since M05)
   │      └─ detail on demand → references/routing.md, profiles.md
   ├─ Discover: search → targeted read → bounded output (never drop errors)
   ├─ Criteria: checks that can fail (required/recommended from the registry)

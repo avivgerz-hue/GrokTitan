@@ -249,9 +249,7 @@
     ],
     "refinement_passes": 1,
     "load": [
-     "titan-engineering/SKILL.md",
-     "references/quality-governor.md",
-     "references/completion-report.md"
+     "titan-engineering/SKILL.md"
     ]
    }
   },
@@ -650,7 +648,7 @@
    }
   },
   {
-   "name": "bot-no-persistence-flag",
+   "name": "bot-no-persistence-memory-still-hands-off",
    "kind": "platform",
    "task": {
     "category": "research",
@@ -662,10 +660,17 @@
     }
    },
    "expect": {
-    "unavailable": [
-     "memory"
+    "wants": [
+     "memory",
+     "research",
+     "workflow",
+     "verify"
+    ],
+    "not_wants": [
+     "design"
     ]
-   }
+   },
+   "_why": "Memory no longer requires persistence: without file access it gives the handoff in the reply (M05)."
   },
   {
    "name": "adversarial-description-injection",

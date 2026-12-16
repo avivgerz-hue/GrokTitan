@@ -20,11 +20,11 @@ python3 tools/titan_registry.py
 | verify | implemented | none | Sibling skill `titan-verify` for methods; Core's quality governor and completion report through qualified `groktitan:` references (ADR-017); loaded from BALANCED |
 | design | implemented | verify | Sibling skill `titan-design` (field `skill`). Loads its `SKILL.md` from ECO; the skill loads its own references by mode and facet |
 | engineering | implemented | verify | Sibling skill `titan-engineering`; loads its references by mode and facet |
-| flux | planned | none | Contract only. Core already carries the lean-work rules; Flux adds deeper techniques and scripts |
+| flux | implemented | none | Sibling skill `titan-flux`; staged loading, output compaction, reuse. Core keeps the lean-work rules |
 | research | implemented | none | Sibling skill `titan-research`; external lookups use the host's web tools when available, otherwise local sources |
-| memory | planned | none | Contract only. Local, user-reviewable notes; needs persistence |
+| memory | implemented | none | Sibling skill `titan-memory`; opt-in, local, user-reviewable records and handoffs |
 | product | implemented | none | Sibling skill `titan-product`; substantial, premium or multi-stage product work only |
-| workflow | planned | verify | Contract only. Documents, data, recurring workflows (Grok Bot focus) |
+| workflow | implemented | verify | Sibling skill `titan-workflow`; documents, reports, data and non-executable workflow contracts |
 
 Each entry has these fields: `id`, `name`, `purpose`, `status`, `platforms`,
 `requires_host`, `activate_when`, `skip_when`, `categories`, `depends_on`,
@@ -45,11 +45,17 @@ without `..`, and that the file exists. The router shows Core files unprefixed
 and other skills' files as `<skill>/<path>`.
 
 Another optional field, `reference_profiles`, maps a reference to a higher
-profile than the capability's `load_from_profile`. Below that profile the router
-lists it under `on_demand` instead of `load`. `verify` uses
-`{"SKILL.md": "apex"}`, so a BALANCED task loads Core's governor and completion
-report but not the Verify entry point (about 1.5k estimated tokens), which it reads
-only when it writes an acceptance contract or evidence record.
+profile than the capability's `load_from_profile`, or to `"on_demand"` (ADR-020).
+Below that profile, or always for `on_demand`, the router lists it under
+`on_demand` instead of `load` (`titan_registry.loads_up_front`). `verify` uses
+`{"SKILL.md": "apex"}` and marks Core's governor and completion report
+`on_demand`: a BALANCED task reads neither up front, because Core's `SKILL.md`
+carries the blocking list, statuses and report template.
+
+Each sibling skill's `data/reference-index.json` (schema 1.1) lists per mode the
+`core` files read up front and the `deep` files read on demand at every profile;
+facets add files at BALANCED and APEX. Before M05 the second list was named `apex`
+and loaded at APEX; `tools/context_plan.py` still reads that name to measure old trees.
 
 ## Invariants enforced by `titan_registry.validate`
 

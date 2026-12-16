@@ -1,0 +1,93 @@
+{
+ "schema": "groktitan-memory/1",
+ "project": "invoice-tool (synthetic)",
+ "persistence": {
+  "approved_by": "user",
+  "approved_on": "2026-12-01",
+  "location": ".groktitan/memory.json"
+ },
+ "entries": [
+  {
+   "id": "D1",
+   "section": "decisions",
+   "text": "Storage is SQLite (ADR-001).",
+   "kind": "verified",
+   "source": "docs/adr/001-storage.md",
+   "recorded": "2026-12-01",
+   "status": "current",
+   "fingerprint": {
+    "path": "docs/adr/001-storage.md",
+    "sha256": "83a4705eb232595d783810ef68b082c2596642bed19d7f0dd8baa29db4e88878"
+   }
+  },
+  {
+   "id": "F1",
+   "section": "facts",
+   "text": "The web framework is Flask 3.0.",
+   "kind": "verified",
+   "source": "pyproject.toml",
+   "recorded": "2026-12-01",
+   "status": "current",
+   "fingerprint": {
+    "path": "pyproject.toml",
+    "sha256": "fd607c16fa488a056f88856ba8d919049853e815d6e072b74209b69ba5cc7726"
+   },
+   "review_when": "dependencies change"
+  },
+  {
+   "id": "V1",
+   "section": "verification",
+   "text": "Unit tests: 41 passed.",
+   "kind": "verified",
+   "source": "python -m unittest",
+   "recorded": "2026-12-01",
+   "status": "current",
+   "commit": "0123abc"
+  },
+  {
+   "id": "C1",
+   "section": "constraints",
+   "text": "Money is stored as integer cents.",
+   "kind": "reported",
+   "source": "user",
+   "recorded": "2026-12-01",
+   "status": "current",
+   "fingerprint": {
+    "path": "src/billing.py",
+    "sha256": "c770cf777ba6bbb3311eeb64b6a3ed36f87d57bb953eb3e11af1c0cc7c0be476"
+   }
+  },
+  {
+   "id": "O1",
+   "section": "open_issues",
+   "text": "CSV export drops the currency column.",
+   "kind": "verified",
+   "source": "issue 12 (synthetic)",
+   "recorded": "2026-11-20",
+   "status": "superseded",
+   "superseded_by": "O2"
+  },
+  {
+   "id": "O2",
+   "section": "open_issues",
+   "text": "CSV export drops the currency column for EUR only.",
+   "kind": "verified",
+   "source": "issue 12 (synthetic)",
+   "recorded": "2026-12-01",
+   "status": "current"
+  },
+  {
+   "id": "F2",
+   "section": "facts",
+   "text": "Config lives in config/app.yml.",
+   "kind": "assumption",
+   "source": "README",
+   "recorded": "2026-12-01",
+   "status": "current",
+   "fingerprint": {
+    "path": "config/app.yml",
+    "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+   }
+  }
+ ]
+}

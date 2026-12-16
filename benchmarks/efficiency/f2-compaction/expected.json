@@ -1,0 +1,105 @@
+{
+ "_note": "Each case: strings that must survive compaction (exact substrings), and properties of the result. Defaults: --max-lines 200.",
+ "cases": {
+  "repeated-harmless": {
+   "must_keep": [
+    "[build] done in 4.2s",
+    "exit code: 0"
+   ],
+   "min_char_reduction_pct": 80
+  },
+  "multiple-failures": {
+   "must_keep": [
+    "FAIL: test_total",
+    "AssertionError: 1249 != 1250",
+    "ERROR: test_empty",
+    "ZeroDivisionError: division by zero",
+    "File \"src/cart.py\", line 12",
+    "FAIL: test_tax_rounding",
+    "FAILED (failures=2, errors=1)"
+   ],
+   "tests": {
+    "ran": 303,
+    "failures": 2,
+    "errors": 1,
+    "result": "FAILED"
+   },
+   "format": "unittest"
+  },
+  "security-warnings": {
+   "must_keep": [
+    "found 3 vulnerabilities (1 moderate, 2 high)",
+    "CVE-2021-23337",
+    "SECURITY WARNING: certificate verification disabled",
+    "Permission denied: /usr/local/lib/node_modules",
+    "npm warn deprecated inflight@1.0.6"
+   ],
+   "max_lines": 20
+  },
+  "multiline-error": {
+   "must_keep": [
+    "Traceback (most recent call last):",
+    "File \"etl/run.py\", line 88",
+    "File \"etl/load.py\", line 31",
+    "conn.execute(sql, row)",
+    "sqlite3.IntegrityError: UNIQUE constraint failed: orders.id"
+   ],
+   "max_lines": 30
+  },
+  "non-english": {
+   "must_keep": [
+    "Fehler: Konfigurationsdatei nicht gefunden",
+    "Warnung: veraltete Option",
+    "エラー: ファイルを開けません",
+    "错误: 无法连接数据库",
+    "Ошибка: доступ запрещён",
+    "Erreur : échec de la compilation"
+   ],
+   "max_lines": 20
+  },
+  "malformed-json": {
+   "json_fields": "id,name",
+   "must_keep": [
+    "\"status\": \"error\""
+   ],
+   "status": "fallback_text",
+   "must_warn": "not valid JSON"
+  },
+  "unexpected-format": {
+   "must_keep": [
+    "@@ block 0 ::",
+    "@@ block 79 ::"
+   ],
+   "format": "none recognised",
+   "must_warn": "no test-summary format recognised",
+   "expect_full": true
+  },
+  "mixed-success-failure": {
+   "must_keep": [
+    "FAIL src/checkout.test.js",
+    "applies coupon",
+    "Expected: 90",
+    "Received: 100",
+    "src/checkout.test.js:22:5",
+    "Tests:       1 failed, 80 passed, 81 total"
+   ],
+   "tests": {
+    "failed": 1,
+    "passed": 80,
+    "total": 81
+   },
+   "format": "jest-like",
+   "max_lines": 20
+  },
+  "near-truncation-boundary": {
+   "must_keep": [
+    "error: disk quota exceeded writing out/report.pdf",
+    "info: line 98",
+    "info: line 100",
+    "info: line 299"
+   ],
+   "max_lines": 40,
+   "must_warn": "omitted lines matched no error"
+  }
+ }
+}

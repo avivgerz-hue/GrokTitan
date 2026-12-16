@@ -28,25 +28,26 @@ python3 skills/titan-design/scripts/design.py refs --mode MODE --facets a,b --pr
 | ux | 373 |
 | critique | 746 |
 
-`SKILL.md` body: 1,098 words (about 1,840 estimated tokens), loaded whenever the skill activates.
+`SKILL.md` body: 1,083 words (about 1,820 estimated tokens), loaded whenever the skill activates.
 
 ## Loads by mode and profile
 
 These figures come from `design.py refs`, with facets `motion,flows` for BALANCED and
-APEX. Token figures are the tool's estimate, not provider counts.
+APEX. Token figures are the tool's estimate (characters / 4), not provider counts.
+Since M05 (ADR-020) APEX loads the same files as BALANCED: a mode's `deep` files
+are listed under `on_demand` at every profile and read only when their step comes.
 
-| Mode | ECO files (words) | BALANCED files | APEX files (est. tokens) |
+| Mode | ECO files (words) | BALANCED and APEX files (est. tokens) | Deep, on demand |
 |---|---|---|---|
-| component-fix | 2 (1,173) | 4 | 4 (~3,160) |
-| ui-feature | 3 (1,719) | 5 | 6 (~5,270) |
-| new-surface | 7 (4,142) | 9 | 10 (~8,870) |
-| redesign | 4 (2,708) | 6 | 9 (~7,980) |
-| density | 3 (1,754) | 5 | 7 (~6,010) |
-| critique | 1 (746) | 3 | 4 (~3,460) |
+| component-fix | 2 (1,173) | 4 (~3,160) | 0 |
+| ui-feature | 3 (1,719) | 5 (~4,030) | 1 |
+| new-surface | 5 (2,963) | 7 (~6,050) | 3 |
+| redesign | 4 (2,712) | 6 (~5,680) | 3 |
+| density | 3 (1,754) | 5 (~4,080) | 2 |
+| critique | 1 (750) | 3 (~2,570) | 1 |
 
-The reference files are loaded progressively: the agent opens each one at the
-workflow step that needs it. So these are upper bounds per task, not what is
-always loaded.
+The agent opens each file at the workflow step that needs it, so these are upper
+bounds for what is read up front, not what is always loaded.
 
 ## Data files
 

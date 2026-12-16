@@ -1,0 +1,1228 @@
+[
+  {
+    "id": "eco-small-correction",
+    "note": "planned context; est_tokens = characters/4, an estimate, not a tokenizer count or provider usage",
+    "profile": "eco",
+    "category": "small-fix",
+    "capabilities": {
+      "primary": [
+        "engineering"
+      ],
+      "supporting": [
+        "verify"
+      ],
+      "unavailable": [],
+      "excluded": []
+    },
+    "skills_installed": [
+      "groktitan",
+      "titan-design",
+      "titan-engineering",
+      "titan-flux",
+      "titan-memory",
+      "titan-product",
+      "titan-research",
+      "titan-verify",
+      "titan-workflow"
+    ],
+    "required": [
+      {
+        "file": "groktitan/SKILL.md",
+        "reason": "Core entry point (always loaded on activation)",
+        "est_tokens": 1986
+      }
+    ],
+    "deferred": [
+      {
+        "file": "groktitan/references/routing.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1655
+      },
+      {
+        "file": "groktitan/references/profiles.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1083
+      },
+      {
+        "file": "groktitan/references/recovery.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 740
+      },
+      {
+        "file": "groktitan/references/platforms.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 716
+      },
+      {
+        "file": "titan-engineering/SKILL.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1698
+      },
+      {
+        "file": "groktitan/references/quality-governor.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1110
+      },
+      {
+        "file": "groktitan/references/completion-report.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 790
+      },
+      {
+        "file": "titan-verify/SKILL.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1566
+      }
+    ],
+    "duplicates_removed": [],
+    "unavailable": [],
+    "largest": [
+      {
+        "file": "groktitan/SKILL.md",
+        "est_tokens": 1986
+      }
+    ],
+    "context": {
+      "discovery_L0": {
+        "chars": 4422,
+        "words": 686,
+        "est_tokens": 1106
+      },
+      "activation": {
+        "chars": 7942,
+        "words": 1192,
+        "est_tokens": 1986
+      },
+      "initial": {
+        "chars": 12364,
+        "words": 1878,
+        "est_tokens": 3092
+      },
+      "expanded": {
+        "chars": 49796,
+        "words": 7854,
+        "est_tokens": 12450
+      },
+      "unique_files_initial": 1,
+      "unique_files_expanded": 9
+    },
+    "notes": [
+      "engineering: mode 'small-fix' ignored; its entry point is not loaded up front at eco",
+      "verify: mode 'quick' ignored; its entry point is not loaded up front at eco"
+    ],
+    "advisories": []
+  },
+  {
+    "id": "eco-small-bugfix",
+    "note": "planned context; est_tokens = characters/4, an estimate, not a tokenizer count or provider usage",
+    "profile": "eco",
+    "category": "bugfix",
+    "capabilities": {
+      "primary": [
+        "engineering"
+      ],
+      "supporting": [
+        "verify"
+      ],
+      "unavailable": [],
+      "excluded": []
+    },
+    "skills_installed": [
+      "groktitan",
+      "titan-design",
+      "titan-engineering",
+      "titan-flux",
+      "titan-memory",
+      "titan-product",
+      "titan-research",
+      "titan-verify",
+      "titan-workflow"
+    ],
+    "required": [
+      {
+        "file": "groktitan/SKILL.md",
+        "reason": "Core entry point (always loaded on activation)",
+        "est_tokens": 1986
+      }
+    ],
+    "deferred": [
+      {
+        "file": "groktitan/references/routing.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1655
+      },
+      {
+        "file": "groktitan/references/profiles.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1083
+      },
+      {
+        "file": "groktitan/references/recovery.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 740
+      },
+      {
+        "file": "groktitan/references/platforms.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 716
+      },
+      {
+        "file": "titan-engineering/SKILL.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1698
+      },
+      {
+        "file": "groktitan/references/quality-governor.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1110
+      },
+      {
+        "file": "groktitan/references/completion-report.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 790
+      },
+      {
+        "file": "titan-verify/SKILL.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1566
+      }
+    ],
+    "duplicates_removed": [],
+    "unavailable": [],
+    "largest": [
+      {
+        "file": "groktitan/SKILL.md",
+        "est_tokens": 1986
+      }
+    ],
+    "context": {
+      "discovery_L0": {
+        "chars": 4422,
+        "words": 686,
+        "est_tokens": 1106
+      },
+      "activation": {
+        "chars": 7942,
+        "words": 1192,
+        "est_tokens": 1986
+      },
+      "initial": {
+        "chars": 12364,
+        "words": 1878,
+        "est_tokens": 3092
+      },
+      "expanded": {
+        "chars": 49796,
+        "words": 7854,
+        "est_tokens": 12450
+      },
+      "unique_files_initial": 1,
+      "unique_files_expanded": 9
+    },
+    "notes": [
+      "engineering: mode 'bugfix' ignored; its entry point is not loaded up front at eco",
+      "verify: mode 'bugfix' ignored; its entry point is not loaded up front at eco"
+    ],
+    "advisories": []
+  },
+  {
+    "id": "balanced-feature",
+    "note": "planned context; est_tokens = characters/4, an estimate, not a tokenizer count or provider usage",
+    "profile": "balanced",
+    "category": "feature",
+    "capabilities": {
+      "primary": [
+        "engineering"
+      ],
+      "supporting": [
+        "verify"
+      ],
+      "unavailable": [],
+      "excluded": []
+    },
+    "skills_installed": [
+      "groktitan",
+      "titan-design",
+      "titan-engineering",
+      "titan-flux",
+      "titan-memory",
+      "titan-product",
+      "titan-research",
+      "titan-verify",
+      "titan-workflow"
+    ],
+    "required": [
+      {
+        "file": "groktitan/SKILL.md",
+        "reason": "Core entry point (always loaded on activation)",
+        "est_tokens": 1986
+      },
+      {
+        "file": "titan-engineering/SKILL.md",
+        "reason": "route loads this entry point at balanced",
+        "est_tokens": 1698
+      },
+      {
+        "file": "titan-engineering/references/implementation.md",
+        "reason": "titan-engineering mode feature: core",
+        "est_tokens": 800
+      }
+    ],
+    "deferred": [
+      {
+        "file": "groktitan/references/routing.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1655
+      },
+      {
+        "file": "groktitan/references/profiles.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1083
+      },
+      {
+        "file": "groktitan/references/recovery.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 740
+      },
+      {
+        "file": "groktitan/references/platforms.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 716
+      },
+      {
+        "file": "groktitan/references/quality-governor.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1110
+      },
+      {
+        "file": "groktitan/references/completion-report.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 790
+      },
+      {
+        "file": "titan-verify/SKILL.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1566
+      },
+      {
+        "file": "titan-engineering/references/workflows.md",
+        "reason": "titan-engineering mode feature: deep",
+        "est_tokens": 938
+      },
+      {
+        "file": "titan-engineering/references/architecture.md",
+        "reason": "titan-engineering mode feature: deep",
+        "est_tokens": 880
+      }
+    ],
+    "duplicates_removed": [],
+    "unavailable": [],
+    "largest": [
+      {
+        "file": "groktitan/SKILL.md",
+        "est_tokens": 1986
+      },
+      {
+        "file": "titan-engineering/SKILL.md",
+        "est_tokens": 1698
+      },
+      {
+        "file": "titan-engineering/references/implementation.md",
+        "est_tokens": 800
+      }
+    ],
+    "context": {
+      "discovery_L0": {
+        "chars": 4422,
+        "words": 686,
+        "est_tokens": 1106
+      },
+      "activation": {
+        "chars": 17933,
+        "words": 2768,
+        "est_tokens": 4484
+      },
+      "initial": {
+        "chars": 22355,
+        "words": 3454,
+        "est_tokens": 5590
+      },
+      "expanded": {
+        "chars": 60268,
+        "words": 9463,
+        "est_tokens": 15068
+      },
+      "unique_files_initial": 3,
+      "unique_files_expanded": 12
+    },
+    "notes": [
+      "verify: mode 'feature' ignored; its entry point is not loaded up front at balanced"
+    ],
+    "advisories": []
+  },
+  {
+    "id": "balanced-bugfix",
+    "note": "planned context; est_tokens = characters/4, an estimate, not a tokenizer count or provider usage",
+    "profile": "balanced",
+    "category": "bugfix",
+    "capabilities": {
+      "primary": [
+        "engineering"
+      ],
+      "supporting": [
+        "verify"
+      ],
+      "unavailable": [],
+      "excluded": []
+    },
+    "skills_installed": [
+      "groktitan",
+      "titan-design",
+      "titan-engineering",
+      "titan-flux",
+      "titan-memory",
+      "titan-product",
+      "titan-research",
+      "titan-verify",
+      "titan-workflow"
+    ],
+    "required": [
+      {
+        "file": "groktitan/SKILL.md",
+        "reason": "Core entry point (always loaded on activation)",
+        "est_tokens": 1986
+      },
+      {
+        "file": "titan-engineering/SKILL.md",
+        "reason": "route loads this entry point at balanced",
+        "est_tokens": 1698
+      },
+      {
+        "file": "titan-engineering/references/debugging.md",
+        "reason": "titan-engineering mode bugfix: core",
+        "est_tokens": 1119
+      }
+    ],
+    "deferred": [
+      {
+        "file": "groktitan/references/routing.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1655
+      },
+      {
+        "file": "groktitan/references/profiles.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1083
+      },
+      {
+        "file": "groktitan/references/recovery.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 740
+      },
+      {
+        "file": "groktitan/references/platforms.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 716
+      },
+      {
+        "file": "groktitan/references/quality-governor.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1110
+      },
+      {
+        "file": "groktitan/references/completion-report.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 790
+      },
+      {
+        "file": "titan-verify/SKILL.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1566
+      },
+      {
+        "file": "titan-engineering/references/implementation.md",
+        "reason": "titan-engineering mode bugfix: deep",
+        "est_tokens": 800
+      }
+    ],
+    "duplicates_removed": [],
+    "unavailable": [],
+    "largest": [
+      {
+        "file": "groktitan/SKILL.md",
+        "est_tokens": 1986
+      },
+      {
+        "file": "titan-engineering/SKILL.md",
+        "est_tokens": 1698
+      },
+      {
+        "file": "titan-engineering/references/debugging.md",
+        "est_tokens": 1119
+      }
+    ],
+    "context": {
+      "discovery_L0": {
+        "chars": 4422,
+        "words": 686,
+        "est_tokens": 1106
+      },
+      "activation": {
+        "chars": 19210,
+        "words": 2918,
+        "est_tokens": 4803
+      },
+      "initial": {
+        "chars": 23632,
+        "words": 3604,
+        "est_tokens": 5909
+      },
+      "expanded": {
+        "chars": 57471,
+        "words": 9040,
+        "est_tokens": 14369
+      },
+      "unique_files_initial": 3,
+      "unique_files_expanded": 11
+    },
+    "notes": [
+      "verify: mode 'bugfix' ignored; its entry point is not loaded up front at balanced"
+    ],
+    "advisories": []
+  },
+  {
+    "id": "balanced-research",
+    "note": "planned context; est_tokens = characters/4, an estimate, not a tokenizer count or provider usage",
+    "profile": "balanced",
+    "category": "research",
+    "capabilities": {
+      "primary": [
+        "research"
+      ],
+      "supporting": [
+        "workflow",
+        "verify"
+      ],
+      "unavailable": [],
+      "excluded": []
+    },
+    "skills_installed": [
+      "groktitan",
+      "titan-design",
+      "titan-engineering",
+      "titan-flux",
+      "titan-memory",
+      "titan-product",
+      "titan-research",
+      "titan-verify",
+      "titan-workflow"
+    ],
+    "required": [
+      {
+        "file": "groktitan/SKILL.md",
+        "reason": "Core entry point (always loaded on activation)",
+        "est_tokens": 1986
+      },
+      {
+        "file": "titan-research/SKILL.md",
+        "reason": "route loads this entry point at balanced",
+        "est_tokens": 1266
+      },
+      {
+        "file": "titan-workflow/SKILL.md",
+        "reason": "route loads this entry point at balanced",
+        "est_tokens": 948
+      },
+      {
+        "file": "titan-research/references/sources.md",
+        "reason": "titan-research mode comparison: core",
+        "est_tokens": 671
+      },
+      {
+        "file": "titan-workflow/references/documents.md",
+        "reason": "titan-workflow mode report: core",
+        "est_tokens": 703
+      }
+    ],
+    "deferred": [
+      {
+        "file": "groktitan/references/routing.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1655
+      },
+      {
+        "file": "groktitan/references/profiles.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1083
+      },
+      {
+        "file": "groktitan/references/recovery.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 740
+      },
+      {
+        "file": "groktitan/references/platforms.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 716
+      },
+      {
+        "file": "groktitan/references/quality-governor.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1110
+      },
+      {
+        "file": "groktitan/references/completion-report.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 790
+      },
+      {
+        "file": "titan-verify/SKILL.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1566
+      },
+      {
+        "file": "titan-research/references/records.md",
+        "reason": "titan-research mode comparison: deep",
+        "est_tokens": 698
+      },
+      {
+        "file": "titan-workflow/references/data.md",
+        "reason": "titan-workflow mode report: deep",
+        "est_tokens": 583
+      }
+    ],
+    "duplicates_removed": [],
+    "unavailable": [],
+    "largest": [
+      {
+        "file": "groktitan/SKILL.md",
+        "est_tokens": 1986
+      },
+      {
+        "file": "titan-research/SKILL.md",
+        "est_tokens": 1266
+      },
+      {
+        "file": "titan-workflow/SKILL.md",
+        "est_tokens": 948
+      },
+      {
+        "file": "titan-workflow/references/documents.md",
+        "est_tokens": 703
+      },
+      {
+        "file": "titan-research/references/sources.md",
+        "est_tokens": 671
+      }
+    ],
+    "context": {
+      "discovery_L0": {
+        "chars": 4422,
+        "words": 686,
+        "est_tokens": 1106
+      },
+      "activation": {
+        "chars": 22296,
+        "words": 3512,
+        "est_tokens": 5574
+      },
+      "initial": {
+        "chars": 26718,
+        "words": 4198,
+        "est_tokens": 6680
+      },
+      "expanded": {
+        "chars": 62481,
+        "words": 9893,
+        "est_tokens": 15621
+      },
+      "unique_files_initial": 5,
+      "unique_files_expanded": 14
+    },
+    "notes": [
+      "verify: mode 'feature' ignored; its entry point is not loaded up front at balanced"
+    ],
+    "advisories": []
+  },
+  {
+    "id": "balanced-document",
+    "note": "planned context; est_tokens = characters/4, an estimate, not a tokenizer count or provider usage",
+    "profile": "balanced",
+    "category": "document",
+    "capabilities": {
+      "primary": [
+        "workflow"
+      ],
+      "supporting": [
+        "verify"
+      ],
+      "unavailable": [],
+      "excluded": []
+    },
+    "skills_installed": [
+      "groktitan",
+      "titan-design",
+      "titan-engineering",
+      "titan-flux",
+      "titan-memory",
+      "titan-product",
+      "titan-research",
+      "titan-verify",
+      "titan-workflow"
+    ],
+    "required": [
+      {
+        "file": "groktitan/SKILL.md",
+        "reason": "Core entry point (always loaded on activation)",
+        "est_tokens": 1986
+      },
+      {
+        "file": "titan-workflow/SKILL.md",
+        "reason": "route loads this entry point at balanced",
+        "est_tokens": 948
+      },
+      {
+        "file": "titan-workflow/references/documents.md",
+        "reason": "titan-workflow mode document: core",
+        "est_tokens": 703
+      }
+    ],
+    "deferred": [
+      {
+        "file": "groktitan/references/routing.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1655
+      },
+      {
+        "file": "groktitan/references/profiles.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1083
+      },
+      {
+        "file": "groktitan/references/recovery.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 740
+      },
+      {
+        "file": "groktitan/references/platforms.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 716
+      },
+      {
+        "file": "groktitan/references/quality-governor.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1110
+      },
+      {
+        "file": "groktitan/references/completion-report.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 790
+      },
+      {
+        "file": "titan-verify/SKILL.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1566
+      }
+    ],
+    "duplicates_removed": [],
+    "unavailable": [],
+    "largest": [
+      {
+        "file": "groktitan/SKILL.md",
+        "est_tokens": 1986
+      },
+      {
+        "file": "titan-workflow/SKILL.md",
+        "est_tokens": 948
+      },
+      {
+        "file": "titan-workflow/references/documents.md",
+        "est_tokens": 703
+      }
+    ],
+    "context": {
+      "discovery_L0": {
+        "chars": 4422,
+        "words": 686,
+        "est_tokens": 1106
+      },
+      "activation": {
+        "chars": 14548,
+        "words": 2270,
+        "est_tokens": 3637
+      },
+      "initial": {
+        "chars": 18970,
+        "words": 2956,
+        "est_tokens": 4743
+      },
+      "expanded": {
+        "chars": 49610,
+        "words": 7874,
+        "est_tokens": 12403
+      },
+      "unique_files_initial": 3,
+      "unique_files_expanded": 10
+    },
+    "notes": [
+      "verify: mode 'feature' ignored; its entry point is not loaded up front at balanced"
+    ],
+    "advisories": []
+  },
+  {
+    "id": "apex-premium-website",
+    "note": "planned context; est_tokens = characters/4, an estimate, not a tokenizer count or provider usage",
+    "profile": "apex",
+    "category": "ui-creation",
+    "capabilities": {
+      "primary": [
+        "design",
+        "engineering"
+      ],
+      "supporting": [
+        "verify",
+        "product"
+      ],
+      "unavailable": [],
+      "excluded": []
+    },
+    "skills_installed": [
+      "groktitan",
+      "titan-design",
+      "titan-engineering",
+      "titan-flux",
+      "titan-memory",
+      "titan-product",
+      "titan-research",
+      "titan-verify",
+      "titan-workflow"
+    ],
+    "required": [
+      {
+        "file": "groktitan/SKILL.md",
+        "reason": "Core entry point (always loaded on activation)",
+        "est_tokens": 1986
+      },
+      {
+        "file": "titan-design/SKILL.md",
+        "reason": "route loads this entry point at apex",
+        "est_tokens": 1823
+      },
+      {
+        "file": "titan-engineering/SKILL.md",
+        "reason": "route loads this entry point at apex",
+        "est_tokens": 1698
+      },
+      {
+        "file": "titan-verify/SKILL.md",
+        "reason": "route loads this entry point at apex",
+        "est_tokens": 1566
+      },
+      {
+        "file": "titan-product/SKILL.md",
+        "reason": "route loads this entry point at apex",
+        "est_tokens": 1155
+      },
+      {
+        "file": "titan-design/references/art-direction.md",
+        "reason": "titan-design mode new-surface: core",
+        "est_tokens": 1090
+      },
+      {
+        "file": "titan-design/references/composition.md",
+        "reason": "titan-design mode new-surface: core",
+        "est_tokens": 1072
+      },
+      {
+        "file": "titan-design/references/typography.md",
+        "reason": "titan-design mode new-surface: core",
+        "est_tokens": 742
+      },
+      {
+        "file": "titan-design/references/color.md",
+        "reason": "titan-design mode new-surface: core",
+        "est_tokens": 881
+      },
+      {
+        "file": "titan-design/references/systems.md",
+        "reason": "titan-design mode new-surface: core",
+        "est_tokens": 942
+      },
+      {
+        "file": "titan-engineering/references/implementation.md",
+        "reason": "titan-engineering mode feature: core",
+        "est_tokens": 800
+      },
+      {
+        "file": "titan-product/references/brief.md",
+        "reason": "titan-product mode new-product: core",
+        "est_tokens": 936
+      },
+      {
+        "file": "titan-product/references/journeys.md",
+        "reason": "titan-product mode new-product: core",
+        "est_tokens": 845
+      },
+      {
+        "file": "titan-verify/references/acceptance.md",
+        "reason": "titan-verify mode application: core",
+        "est_tokens": 940
+      }
+    ],
+    "deferred": [
+      {
+        "file": "groktitan/references/routing.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1655
+      },
+      {
+        "file": "groktitan/references/profiles.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1083
+      },
+      {
+        "file": "groktitan/references/recovery.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 740
+      },
+      {
+        "file": "groktitan/references/platforms.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 716
+      },
+      {
+        "file": "groktitan/references/quality-governor.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1110
+      },
+      {
+        "file": "groktitan/references/completion-report.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 790
+      },
+      {
+        "file": "titan-design/references/responsive.md",
+        "reason": "titan-design mode new-surface: deep",
+        "est_tokens": 691
+      },
+      {
+        "file": "titan-design/references/critique.md",
+        "reason": "titan-design mode new-surface: deep",
+        "est_tokens": 1249
+      },
+      {
+        "file": "titan-design/references/accessibility.md",
+        "reason": "titan-design mode new-surface: deep",
+        "est_tokens": 892
+      },
+      {
+        "file": "titan-engineering/references/workflows.md",
+        "reason": "titan-engineering mode feature: deep",
+        "est_tokens": 938
+      },
+      {
+        "file": "titan-engineering/references/architecture.md",
+        "reason": "titan-engineering mode feature: deep",
+        "est_tokens": 880
+      },
+      {
+        "file": "titan-verify/references/tests.md",
+        "reason": "titan-verify mode application: deep",
+        "est_tokens": 923
+      },
+      {
+        "file": "titan-verify/references/evidence.md",
+        "reason": "titan-verify mode application: deep",
+        "est_tokens": 1156
+      },
+      {
+        "file": "titan-verify/references/false-completion.md",
+        "reason": "titan-verify mode application: deep",
+        "est_tokens": 713
+      }
+    ],
+    "duplicates_removed": [],
+    "unavailable": [],
+    "largest": [
+      {
+        "file": "groktitan/SKILL.md",
+        "est_tokens": 1986
+      },
+      {
+        "file": "titan-design/SKILL.md",
+        "est_tokens": 1823
+      },
+      {
+        "file": "titan-engineering/SKILL.md",
+        "est_tokens": 1698
+      },
+      {
+        "file": "titan-verify/SKILL.md",
+        "est_tokens": 1566
+      },
+      {
+        "file": "titan-product/SKILL.md",
+        "est_tokens": 1155
+      }
+    ],
+    "context": {
+      "discovery_L0": {
+        "chars": 4422,
+        "words": 686,
+        "est_tokens": 1106
+      },
+      "activation": {
+        "chars": 65903,
+        "words": 10294,
+        "est_tokens": 16476
+      },
+      "initial": {
+        "chars": 70325,
+        "words": 10980,
+        "est_tokens": 17582
+      },
+      "expanded": {
+        "chars": 124466,
+        "words": 19502,
+        "est_tokens": 31118
+      },
+      "unique_files_initial": 14,
+      "unique_files_expanded": 28
+    },
+    "notes": [],
+    "advisories": []
+  },
+  {
+    "id": "apex-complete-app",
+    "note": "planned context; est_tokens = characters/4, an estimate, not a tokenizer count or provider usage",
+    "profile": "apex",
+    "category": "new-app",
+    "capabilities": {
+      "primary": [
+        "engineering"
+      ],
+      "supporting": [
+        "verify",
+        "design",
+        "product"
+      ],
+      "unavailable": [],
+      "excluded": []
+    },
+    "skills_installed": [
+      "groktitan",
+      "titan-design",
+      "titan-engineering",
+      "titan-flux",
+      "titan-memory",
+      "titan-product",
+      "titan-research",
+      "titan-verify",
+      "titan-workflow"
+    ],
+    "required": [
+      {
+        "file": "groktitan/SKILL.md",
+        "reason": "Core entry point (always loaded on activation)",
+        "est_tokens": 1986
+      },
+      {
+        "file": "titan-engineering/SKILL.md",
+        "reason": "route loads this entry point at apex",
+        "est_tokens": 1698
+      },
+      {
+        "file": "titan-verify/SKILL.md",
+        "reason": "route loads this entry point at apex",
+        "est_tokens": 1566
+      },
+      {
+        "file": "titan-design/SKILL.md",
+        "reason": "route loads this entry point at apex",
+        "est_tokens": 1823
+      },
+      {
+        "file": "titan-product/SKILL.md",
+        "reason": "route loads this entry point at apex",
+        "est_tokens": 1155
+      },
+      {
+        "file": "titan-design/references/art-direction.md",
+        "reason": "titan-design mode new-surface: core",
+        "est_tokens": 1090
+      },
+      {
+        "file": "titan-design/references/composition.md",
+        "reason": "titan-design mode new-surface: core",
+        "est_tokens": 1072
+      },
+      {
+        "file": "titan-design/references/typography.md",
+        "reason": "titan-design mode new-surface: core",
+        "est_tokens": 742
+      },
+      {
+        "file": "titan-design/references/color.md",
+        "reason": "titan-design mode new-surface: core",
+        "est_tokens": 881
+      },
+      {
+        "file": "titan-design/references/systems.md",
+        "reason": "titan-design mode new-surface: core",
+        "est_tokens": 942
+      },
+      {
+        "file": "titan-engineering/references/applications.md",
+        "reason": "titan-engineering mode new-app: core",
+        "est_tokens": 872
+      },
+      {
+        "file": "titan-engineering/references/architecture.md",
+        "reason": "titan-engineering mode new-app: core",
+        "est_tokens": 880
+      },
+      {
+        "file": "titan-product/references/brief.md",
+        "reason": "titan-product mode new-product: core",
+        "est_tokens": 936
+      },
+      {
+        "file": "titan-product/references/journeys.md",
+        "reason": "titan-product mode new-product: core",
+        "est_tokens": 845
+      },
+      {
+        "file": "titan-verify/references/acceptance.md",
+        "reason": "titan-verify mode application: core",
+        "est_tokens": 940
+      }
+    ],
+    "deferred": [
+      {
+        "file": "groktitan/references/routing.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1655
+      },
+      {
+        "file": "groktitan/references/profiles.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1083
+      },
+      {
+        "file": "groktitan/references/recovery.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 740
+      },
+      {
+        "file": "groktitan/references/platforms.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 716
+      },
+      {
+        "file": "groktitan/references/quality-governor.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 1110
+      },
+      {
+        "file": "groktitan/references/completion-report.md",
+        "reason": "route offers this on demand",
+        "est_tokens": 790
+      },
+      {
+        "file": "titan-design/references/responsive.md",
+        "reason": "titan-design mode new-surface: deep",
+        "est_tokens": 691
+      },
+      {
+        "file": "titan-design/references/critique.md",
+        "reason": "titan-design mode new-surface: deep",
+        "est_tokens": 1249
+      },
+      {
+        "file": "titan-design/references/accessibility.md",
+        "reason": "titan-design mode new-surface: deep",
+        "est_tokens": 892
+      },
+      {
+        "file": "titan-engineering/references/workflows.md",
+        "reason": "titan-engineering mode new-app: deep",
+        "est_tokens": 938
+      },
+      {
+        "file": "titan-engineering/references/implementation.md",
+        "reason": "titan-engineering mode new-app: deep",
+        "est_tokens": 800
+      },
+      {
+        "file": "titan-engineering/references/production.md",
+        "reason": "titan-engineering mode new-app: deep",
+        "est_tokens": 758
+      },
+      {
+        "file": "titan-verify/references/tests.md",
+        "reason": "titan-verify mode application: deep",
+        "est_tokens": 923
+      },
+      {
+        "file": "titan-verify/references/evidence.md",
+        "reason": "titan-verify mode application: deep",
+        "est_tokens": 1156
+      },
+      {
+        "file": "titan-verify/references/false-completion.md",
+        "reason": "titan-verify mode application: deep",
+        "est_tokens": 713
+      }
+    ],
+    "duplicates_removed": [],
+    "unavailable": [],
+    "largest": [
+      {
+        "file": "groktitan/SKILL.md",
+        "est_tokens": 1986
+      },
+      {
+        "file": "titan-design/SKILL.md",
+        "est_tokens": 1823
+      },
+      {
+        "file": "titan-engineering/SKILL.md",
+        "est_tokens": 1698
+      },
+      {
+        "file": "titan-verify/SKILL.md",
+        "est_tokens": 1566
+      },
+      {
+        "file": "titan-product/SKILL.md",
+        "est_tokens": 1155
+      }
+    ],
+    "context": {
+      "discovery_L0": {
+        "chars": 4422,
+        "words": 686,
+        "est_tokens": 1106
+      },
+      "activation": {
+        "chars": 69710,
+        "words": 10873,
+        "est_tokens": 17428
+      },
+      "initial": {
+        "chars": 74132,
+        "words": 11559,
+        "est_tokens": 18534
+      },
+      "expanded": {
+        "chars": 130985,
+        "words": 20550,
+        "est_tokens": 32748
+      },
+      "unique_files_initial": 15,
+      "unique_files_expanded": 30
+    },
+    "notes": [],
+    "advisories": []
+  }
+]

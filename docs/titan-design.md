@@ -22,7 +22,7 @@ skills/titan-design/
   SKILL.md              entry point (~1,100 words): modes, workflow, scripts
   references/           11 files, each 370–750 words, loaded by mode and facet
   data/
-    reference-index.json  modes → core/apex references; facets → additions
+    reference-index.json  modes → core/deep references; facets → additions
     archetypes.json       12 visual archetypes with failure modes and misfits
     anti-patterns.json    31 contextual anti-patterns (when fine, detect, alternatives)
     typography.json       10 type strategies with system stacks and scales
@@ -68,7 +68,7 @@ Each item is one of three kinds:
 
 | | ECO | BALANCED | APEX |
 |---|---|---|---|
-| References | mode core only | + facets | + mode extras |
+| References | mode core only | + facets | same as BALANCED; `deep` files on demand at every profile |
 | Direction | none | thesis + key decisions | full brief with acceptance criteria |
 | Refinement | targeted fix | one focused pass | up to two passes |
 

@@ -25,8 +25,10 @@ the behaviour; GrokTitan has not yet observed it.
 | `artifacts.py` (acceptance, evidence, ADR, debugging, research, product-brief validators) and `repo_inventory.py` | Implemented and unit-tested on Python 3.11–3.13; standard library, no network, no writes, no execution |
 | Titan Research external lookups | Depend on the host's own web tools and the user's permissions; GrokTitan makes no network calls. Without them, local sources only, reported as such |
 | Engineering benchmarks `eng-a` … `eng-h` | Fixtures and frozen acceptance suites built and self-checked; **not run against any agent** |
-| Flux / memory / workflow packs | Registry contracts only (planned) |
-| Installer | Planned (M06) |
+| Titan Flux, Memory and Workflow skills (`skills/titan-flux/`, `titan-memory/`, `titan-workflow/`) | Implemented (M05), unbenchmarked, not runtime-verified on Grok. Memory writes only with the user's agreement; on Grok Bot it does not use the Bot's own memory. Workflow on Grok Bot is unverified (no documented `SKILL.md` import) |
+| `compact_output.py`, `memory.py`, `workflow.py`, `tools/context_plan.py` | Implemented and unit-tested on Python 3.11–3.13; standard library, no network, no execution of what they read; only `memory.py` reads `.git` files, directly |
+| Context figures | Static estimates (characters / 4) of planned loading; no Grok tokenizer or provider usage data |
+| Installer | Planned (M07) |
 | Hooks | Not planned before P2. Formats differ between surfaces and Cloud Agents skip `sessionStart` |
 | Per-run token measurement | Available through the Grok Build SDK (documented); unavailable on Grok Bot |
 | Browser and screenshots (for visual checks) | Documented for Agents Window and Cloud Agents; unknown for the TUI; Bot browser documented, screenshots unknown. Without them, visual checks are reported unsupported, with a fallback. See [docs/platform-capabilities.md](docs/platform-capabilities.md) |

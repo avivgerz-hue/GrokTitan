@@ -62,4 +62,4 @@ asked for. The fields are: `status`, `category`, `profile`, `platform`,
 ## Refinement engine
 
 See [execution-profiles.md](execution-profiles.md#why-refinement-is-budgeted-not-looped).
-The stop conditions are in the skill reference, section 7.
+The stop conditions are in the skill reference, section 5.

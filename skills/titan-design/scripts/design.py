@@ -80,9 +80,13 @@ def select_refs(mode: str, facets: list[str], profile: str, index: dict | None =
     if profile in ("balanced", "apex"):
         for f in facets:
             refs += index["facets"][f]["add"]
-    if profile == "apex":
-        refs += index["modes"][mode]["apex"]
     return list(dict.fromkeys(refs))
+
+
+def deep_refs(mode: str, index: dict | None = None) -> list[str]:
+    """The mode's deep references: on demand at every profile, read when their decision comes up."""
+    index = index or load_json("reference-index.json")
+    return list(index["modes"][mode].get("deep", []))
 
 
 def match_by(items: list[dict], key: str, value: str | None) -> list[dict]:
@@ -134,14 +138,14 @@ def validate_data() -> list[str]:
             errs.append(f"typography {s.get('id')}: scale ratio or base size out of range")
     index = load_json("reference-index.json")
     for name, mode in index.get("modes", {}).items():
-        for ref in mode.get("core", []) + mode.get("apex", []):
+        for ref in mode.get("core", []) + mode.get("deep", []):
             if not (SKILL / ref).is_file():
                 errs.append(f"reference-index mode {name}: missing {ref}")
     for name, facet in index.get("facets", {}).items():
         for ref in facet.get("add", []):
             if not (SKILL / ref).is_file():
                 errs.append(f"reference-index facet {name}: missing {ref}")
-    listed = {r for m in index.get("modes", {}).values() for r in m["core"] + m["apex"]}
+    listed = {r for m in index.get("modes", {}).values() for r in m["core"] + m["deep"]}
     listed |= {r for f in index.get("facets", {}).values() for r in f["add"]}
     for p in sorted((SKILL / "references").glob("*.md")):
         if f"references/{p.name}" not in listed:
@@ -308,6 +312,7 @@ def run(args) -> int:
         refs = select_refs(args.mode, facets, args.profile)
         sizes = {r: words(SKILL / r) for r in refs}
         out = {"mode": args.mode, "facets": facets, "profile": args.profile, "load": refs,
+               "on_demand": [r for r in deep_refs(args.mode) if r not in refs],
                "words": sizes, "total_words": sum(sizes.values()),
                "est_tokens": round(sum(len((SKILL / r).read_text(encoding="utf-8")) for r in refs) / 4),
                "note": "est_tokens = characters/4, an estimate"}

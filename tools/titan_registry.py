@@ -54,9 +54,20 @@ OPTIONAL_CAP_FIELDS = {
 }
 
 
+ON_DEMAND = "on_demand"  # reference_profiles value: listed, never loaded up front (context level L3)
+
+
+def loads_up_front(cap: dict, ref: str, profile: str) -> bool:
+    """True when the route loads `ref` up front for this profile."""
+    minp = ref_min_profile(cap, ref)
+    return minp != ON_DEMAND and PROFILES.index(profile) >= PROFILES.index(minp)
+
+
 def ref_min_profile(cap: dict, ref: str) -> str:
-    """Lowest profile at which a reference is loaded up front."""
+    """Lowest profile at which a reference is loaded up front, or ON_DEMAND."""
     own = cap.get("reference_profiles", {}).get(ref)
+    if own == ON_DEMAND:
+        return ON_DEMAND
     base = cap.get("load_from_profile", "eco")
     if own in PROFILES and PROFILES.index(own) > PROFILES.index(base):
         return own
@@ -196,8 +207,10 @@ def validate(reg: dict, skill_dir: Path | None = None) -> list[str]:
             for ref, prof in rp.items():
                 if ref not in cap.get("references", []):
                     errors.append(f"{where}: reference_profiles names '{ref}', which is not in references")
+                if prof == ON_DEMAND:
+                    continue
                 if prof not in PROFILES:
-                    errors.append(f"{where}: reference_profiles['{ref}'] must be one of {PROFILES}")
+                    errors.append(f"{where}: reference_profiles['{ref}'] must be one of {PROFILES + (ON_DEMAND,)}")
                 elif cap.get("load_from_profile") in PROFILES and \
                         PROFILES.index(prof) <= PROFILES.index(cap["load_from_profile"]):
                     errors.append(f"{where}: reference_profiles['{ref}'] must be above load_from_profile")

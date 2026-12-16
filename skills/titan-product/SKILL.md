@@ -1,6 +1,6 @@
 ---
 name: titan-product
-description: Product thinking that makes software useful, not just functional. Use this skill whenever you build a new app or a substantial feature from a loose request, the scope or priorities are unclear, the user asks for something "complete", "polished" or "premium", or you need to check that an existing app's user journeys actually work end to end, even if the user never says "product". It turns a request into a compact brief with prioritized scope, maps the core journeys, finds dead ends and missing feedback, and keeps scope honest without inventing user research. Skip it for well-specified fixes, refactors and pure backend tasks.
+description: Product thinking that makes software useful, not just functional. Use it when you build a new app or substantial feature from a loose request, scope or priorities are unclear, the user wants something "complete" or "premium", or an app's user journeys need checking end to end. It writes a compact brief with prioritized scope, maps core journeys and finds dead ends without inventing user research. Skip it for well-specified fixes and backend tasks.
 license: MIT
 compatibility: Companion to the groktitan skill (Titan Core); works alone. Needs no tools beyond reading and writing; the optional validator needs Python 3.
 metadata:

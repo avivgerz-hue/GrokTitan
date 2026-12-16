@@ -58,22 +58,37 @@ engineering benchmark tasks with frozen, hash-checked acceptance suites
 Not done and carried forward: the Grok runtime smoke test (needs approval) and an
 agent-facing UI check beyond the M03 layout probe.
 
-## M05: Benchmark Phase 1 (needs approval of the request budget)
+## M05: Titan Flux, Memory and Workflow (done, local only)
 
-1. Fixtures exist for T2/T3 (eng-a, eng-b, eng-f), T4/T5 (design-a, design-d);
-   build T1 and T6 and the SDK harness (`benchmarks/`).
-2. A 2-run harness dry run, then 36 runs (6 tasks × 2 arms × 3 seeds).
-3. Publish results, including negative ones. Revise the skill based on observed
-   failures only.
-4. Decide ADR-004 (one router vs standalone skills) on the evidence.
+Done: three skills (`titan-flux`, `titan-memory`, `titan-workflow`) and their
+read-only tools (`compact_output.py`, `memory.py`, `workflow.py`); a deterministic
+context planner (`tools/context_plan.py`) with a committed before/after audit of
+eight routes; Progressive Disclosure 2.0 (ADR-020: `deep` references on demand,
+quality governor and completion report on demand); efficiency fixtures F1–F6. All
+nine registry capabilities are implemented. Static estimates only; planned
+initial context fell 29–38% on BALANCED feature, bug-fix and APEX routes, the
+BALANCED bug-fix and APEX targets were missed, and expanded context barely moved
+(`docs/context-efficiency-report.md`). Not runtime-verified on Grok; no agent
+benchmark run.
 
-## M06: P1 (after the release)
+Carried forward: the Grok runtime smoke test (needs approval) and the agent benchmark.
+
+## M06: Grok smoke test and Benchmark Phase 1 (needs approval of the request budget)
+
+1. Smallest smoke test: install the nine folders in a scratch repository, confirm
+   discovery without model spend if the host offers it, then **one** explicit
+   `/groktitan` BALANCED bug-fix session. Record which files the host read and
+   whether it read the on-demand files when their decision came up.
+2. Build T1 and T6 and the SDK harness; a 2-run dry run, then 6 tasks × 2 arms ×
+   3 seeds. Publish results, including negative ones.
+3. Decide ADR-004 (one router vs standalone skills) on the evidence.
+
+## M07: P1 (after the release)
 
 - Transparent installer (dry run, path listing, uninstall) for the TUI, Agents Window and Cloud
   Agents (`.cursor/skills`).
 - Grok Bot adaptation: verify how a Bot saves a provided skill; write Bot-safe
   workflow guidance (approvals, no-data and stale-data policy, idempotent retries).
-- Titan Memory convention; Titan Flux.
 - Documentation site / public demo using benchmark artifacts.
 
 ## P2: Future

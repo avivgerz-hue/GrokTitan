@@ -1,0 +1,12 @@
+{
+  "_note": "Advisory context thresholds for the representative routes (benchmarks/context/routes.json). Units: planned initial context in est. tokens (characters/4), including L0 discovery. 'target' values are the provisional M05 engineering targets: reported, never enforced. 'regression_tolerance' is enforced by tests/test_titan_flux.py against after-m05.json: a stable route may not grow by more than this fraction without regenerating after-m05.json and saying why in the commit. No universal ceiling is set: there is no runtime evidence for one.",
+  "regression_tolerance": 0.05,
+  "targets": {
+    "eco-small-correction": 3185,
+    "eco-small-bugfix": 3185,
+    "balanced-feature": 6000,
+    "balanced-bugfix": 5500,
+    "apex-premium-website": 14000,
+    "apex-complete-app": 14000
+  }
+}

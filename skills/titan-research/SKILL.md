@@ -1,6 +1,6 @@
 ---
 name: titan-research
-description: Targeted technical research that makes decisions accurate without wasted searching. Use this skill whenever you need to confirm how an unfamiliar library, API, SDK, CLI or platform actually behaves in a specific version, choose or vet a dependency, compare technical options, resolve conflicting documentation, or answer a technical question from external sources, even if the user only asks "can X do Y?". It goes to primary sources first, checks the version that applies, records what was verified versus assumed, and reports uncertainty honestly. Skip it when the answer is already in the repository or the conversation.
+description: Targeted technical research for accurate decisions. Use it whenever you must confirm how an unfamiliar library, API, SDK, CLI or platform behaves in a specific version, vet a dependency, compare technical options, resolve conflicting docs or answer from external sources, even if the user only asks "can X do Y?". It uses primary sources, checks versions and separates verified from assumed. Skip it when the answer is in the repository or conversation.
 license: MIT
 compatibility: Companion to the groktitan skill (Titan Core); works alone. External lookups need the host's web or documentation tools; without them it works from local sources (installed packages, lockfiles, vendored docs) and says so.
 metadata:

@@ -56,47 +56,20 @@ was not computed.
 - a recommended check that was skipped, with its reason;
 - pre-existing failures unrelated to the change (name them).
 
-## 5. Refinement: bounded and evidence-driven
+## 5. Refinement and stopping
 
-Two separate mechanisms.
+Fixing a failing required check is not refinement: follow
+`references/recovery.md` (two attempts on the same failure, then one materially
+different approach, then report), in every profile.
 
-**Fixing failures.** A required check failed. Fix it under the recovery policy
-(`references/recovery.md`): at most two attempts on the same failure, then one
-materially different approach, then report. This applies in every profile.
+A quality refinement pass (ECO 0, BALANCED 1, APEX up to 2) needs a **target**
+that a check, render or test found. On BALANCED, take the weakest dimension that
+has evidence. Re-run the check that found it.
 
-**Quality refinement passes.** These are optional improvements beyond the
-required checks:
+Stop when required checks pass and the pass budget is spent or nothing concrete
+remains; when the recovery limit is reached on a blocking failure (report it
+exactly); when you are blocked; or when a pass changed no check result.
 
-| Profile | Planned passes |
-|---|---|
-| ECO | 0 |
-| BALANCED | 1 focused pass, on the weakest dimension that has evidence |
-| APEX | up to 2; one more only for a concrete blocking issue found by a check |
-
-A pass needs a **target**: a specific defect from a check, a render or a test,
-not "it could be better". Re-run the check that found it. Stop early when a pass
-finds nothing concrete. Never re-run an identical check without a change in
-between.
-
-## 6. Completion statuses
-
-| Status | Meaning |
-|---|---|
-| `completed_verified` | All required checks passed; every acceptance criterion has evidence |
-| `completed_limited_verification` | Done, but one or more required checks could not run (named, with the reason) |
-| `partial` | Some deliverables done; others remain (listed) |
-| `blocked` | Cannot proceed without the user, a permission, a credential or a tool |
-| `failed` | Attempted; the result does not work, and recovery is exhausted |
-
-Pick the most honest status, not the most flattering. A failed required check
-is blocking (section 4). Report percentages and scores only when a tool
-measured them.
-
-## 7. Stop when any of these holds
-
-1. Required checks pass, and the refinement budget is spent or nothing concrete
-   remains.
-2. The recovery limit is reached on a blocking failure. Report it exactly.
-3. You are blocked by permissions, credentials, a missing tool or a user
-   decision.
-4. A pass produced no change in any check result.
+Statuses and the report template are in `SKILL.md` ("Complete"). Pick the most
+honest status, not the most flattering: anything in section 4's blocking list
+rules out `completed_*`.

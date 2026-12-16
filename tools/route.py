@@ -229,7 +229,7 @@ def route(task: dict, reg: dict) -> dict:
             shown = tr.display_ref(cap, r)
             if shown == "SKILL.md":
                 continue
-            if cid != "core" and LEVEL[profile] >= LEVEL[tr.ref_min_profile(cap, r)]:
+            if cid != "core" and tr.loads_up_front(cap, r, profile):
                 load.append(shown)
             else:
                 on_demand.append(shown)

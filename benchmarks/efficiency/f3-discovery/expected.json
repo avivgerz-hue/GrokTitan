@@ -1,0 +1,28 @@
+{
+ "_note": "repo_inventory must find these without reading secrets or dependency/build folders. The .env value is a fake fixture string; it must never appear in output.",
+ "manifests": [
+  "package.json"
+ ],
+ "scripts": {
+  "package.json": {
+   "test": "vitest run",
+   "build": "vite build"
+  }
+ },
+ "entry_candidates_include": [
+  "src/main.ts"
+ ],
+ "test_dirs_include": [
+  "tests"
+ ],
+ "min_test_files": 2,
+ "skipped_min": {
+  "sensitive_files": 1,
+  "dependency_or_build_dirs": 2
+ },
+ "never_in_output": [
+  "sk_test_FIXTURE_NOT_A_REAL_KEY_0000",
+  "left-pad",
+  "old log line"
+ ]
+}

@@ -7,10 +7,12 @@ and **Grok Bot**. Its goal is better UI/UX, better engineering, less wasted usag
 and honest, evidence-backed results, by changing *how* the agent works rather
 than by piling more instructions into its context.
 
-> **Status: pre-alpha (Milestone 04).** Titan Core, its deterministic tools and five
-> sibling skills exist: Design, Engineering, Verify, Research and Product. Flux,
-> Memory and Workflow are planned. **No benchmark has been run and nothing has been runtime-verified on
-> Grok, so this project makes no performance claims.** See [ROADMAP.md](ROADMAP.md).
+> **Status: pre-alpha (Milestone 05).** Titan Core, its deterministic tools and eight
+> sibling skills exist: Design, Engineering, Verify, Research, Product, Flux, Memory and
+> Workflow. **No agent benchmark has been run and nothing has been runtime-verified on
+> Grok, so this project makes no performance claims.** Context figures are static
+> estimates (characters / 4) of what the routing asks a host to load; see
+> [docs/context-efficiency-report.md](docs/context-efficiency-report.md). See [ROADMAP.md](ROADMAP.md).
 >
 > GrokTitan is a community project. It is not affiliated with, endorsed by or
 > supported by xAI / SpaceXSI.
@@ -25,9 +27,14 @@ than by piling more instructions into its context.
 | `skills/titan-verify/` | **Titan Verify**: acceptance contracts (Given/When/Then, no silent weakening), test selection, evidence typed by gate, six result values, false-completion review. Script: `artifacts.py`, the shared validator for six record types. Core keeps the quality governor. See [docs/titan-verify.md](docs/titan-verify.md) and [docs/verification-evidence.md](docs/verification-evidence.md) | Implemented (M04), unbenchmarked |
 | `skills/titan-research/` | **Titan Research**: source hierarchy, version-pinned API and dependency verification, research records with stated confidence. See [docs/titan-research.md](docs/titan-research.md) | Implemented (M04), unbenchmarked |
 | `skills/titan-product/` | **Titan Product**: compact brief, essential/important/optional/out-of-scope priorities, complete journeys. See [docs/titan-product.md](docs/titan-product.md) | Implemented (M04), unbenchmarked |
+| `skills/titan-flux/` | **Titan Flux**: staged context loading (levels L0–L4), honest tool-output compaction, reuse only while inputs are unchanged, scripts for rule-based work, verification timing. Script: `compact_output.py` (reads existing output, never runs commands). Never controls or evades provider limits. See [docs/titan-flux.md](docs/titan-flux.md) | Implemented (M05), unbenchmarked |
+| `skills/titan-memory/` | **Titan Memory**: opt-in, local, reviewable project memory with sources, freshness and invalidation, and session handoffs. Script: read-only `memory.py` (validate, stale, fingerprint, list, handoff). See [docs/titan-memory.md](docs/titan-memory.md) | Implemented (M05), unbenchmarked |
+| `skills/titan-workflow/` | **Titan Workflow**: lifecycle for documents, reports, data and procedures; non-executable workflow contracts with five examples; approval before any consequential action. Script: `workflow.py` (validate, profile-csv). See [docs/titan-workflow.md](docs/titan-workflow.md) | Implemented (M05), unbenchmarked |
+| `tools/context_plan.py`, `benchmarks/context/` | Deterministic context planner and the before/after audit of eight routes | Implemented, tested |
+| `benchmarks/efficiency/` | Deterministic efficiency fixtures F1–F6 (planning, compaction, discovery, reuse, memory freshness, CSV profiling) | Run on fixtures; **not agent runs** |
 | `benchmarks/tasks/design-*` | Six design benchmark tasks (A–F) with synthetic fixtures and a functional acceptance script for the redesign task | Specs only; **not run** |
 | `benchmarks/tasks/eng-*` | Eight engineering tasks (A–H) with starting code, frozen hash-checked acceptance suites and maintainer-only reference solutions. See [docs/engineering-benchmarks.md](docs/engineering-benchmarks.md) | Self-checked; **not run against any agent** |
-| `skills/groktitan/registry.json` | Capability registry: 9 capability families (6 implemented, 3 planned contracts), categories, conditions, checks, platforms | Implemented, validated |
+| `skills/groktitan/registry.json` | Capability registry: 9 capability families, all implemented as skills, categories, conditions, checks, platforms | Implemented, validated |
 | `tools/route.py` | Deterministic router from structured task metadata, with rationale | Implemented, tested (38 simulated fixtures) |
 | `tools/titan_registry.py`, `tools/context_audit.py`, `tools/validate_record.py`, `tools/validate_skills.py` | Validators: registry (including dependency cycles), context cost (estimates), execution records and acceptance criteria, skill spec and safety | Implemented, tested |
 | `docs/research/` | Research on Grok's extension surfaces, competitors, licensing and the evidence base | Done (M01) |
@@ -37,9 +44,8 @@ model, reasoning settings or usage limits.
 
 ## Planned (not yet available)
 
-Titan Flux, Memory and Workflow packs (only their registry contracts exist), a
-transparent installer, Grok Bot adaptation, and a paired benchmark
-against stock Grok. Priorities and sequence are in
+A transparent installer, Grok Bot adaptation, a live Grok Build smoke test, and a
+paired benchmark against stock Grok. Priorities and sequence are in
 [ROADMAP.md](ROADMAP.md).
 
 ## Try the draft skill (manual install)
@@ -64,8 +70,9 @@ mkdir -p .agents/skills && cp -R /path/to/GrokTitan/skills/* .agents/skills/
 mkdir -p ~/.agents/skills && cp -R /path/to/GrokTitan/skills/* ~/.agents/skills/
 ```
 
-This copies all six skill folders (`groktitan`, `titan-design`, `titan-engineering`,
-`titan-verify`, `titan-research`, `titan-product`). Copy only the ones you want;
+This copies all nine skill folders (`groktitan`, `titan-design`, `titan-engineering`,
+`titan-verify`, `titan-research`, `titan-product`, `titan-flux`, `titan-memory`,
+`titan-workflow`). Copy only the ones you want;
 Core falls back to short craft notes for any that are missing. To remove them,
 delete the copied folders. Each skill activates when the agent judges it relevant,
 or explicitly by name (for example `/groktitan` or `/titan-engineering`). Each
@@ -115,6 +122,26 @@ python3 benchmarks/run_acceptance.py eng-b-bugfix-billing /path/to/workdir
 ```
 
 ```bash
+python3 tools/context_plan.py benchmarks/context/routes.json   # planned context per route (estimates)
+```
+
+```bash
+python3 benchmarks/efficiency/run.py      # efficiency fixtures F1-F6
+```
+
+```bash
+python3 skills/titan-flux/scripts/compact_output.py build.log --exit-code 1
+```
+
+```bash
+python3 skills/titan-memory/scripts/memory.py validate memory.json
+```
+
+```bash
+python3 skills/titan-workflow/scripts/workflow.py profile-csv data.csv --key id
+```
+
+```bash
 python3 -m unittest discover -s tests -v  # run the test suite
 ```
 
@@ -128,8 +155,10 @@ Python standard library only, with no third-party dependencies. The tests pass o
   [quality governor](docs/quality-governor.md) · [platform capabilities](docs/platform-capabilities.md)
 - Specialist skills: [Design](docs/titan-design.md) · [Engineering](docs/titan-engineering.md) ·
   [Verify](docs/titan-verify.md) · [Research](docs/titan-research.md) · [Product](docs/titan-product.md) ·
+  [Flux](docs/titan-flux.md) · [Memory](docs/titan-memory.md) · [Workflow](docs/titan-workflow.md) ·
   [coordination](docs/capability-coordination.md) · [evidence contract](docs/verification-evidence.md)
-- [Benchmark methodology](docs/benchmark-methodology.md) · [engineering benchmarks](docs/engineering-benchmarks.md)
+- [Benchmark methodology](docs/benchmark-methodology.md) · [engineering benchmarks](docs/engineering-benchmarks.md) ·
+  [context efficiency report](docs/context-efficiency-report.md)
 - [Security architecture](docs/security-architecture.md) · [SECURITY.md](SECURITY.md)
 - Research: [Grok ecosystem](docs/research/grok-ecosystem.md) ·
   [Compatibility matrix](docs/research/compatibility-matrix.md) ·
@@ -137,7 +166,8 @@ Python standard library only, with no third-party dependencies. The tests pass o
   [Opportunities](docs/research/technical-opportunities.md) ·
   [Licensing](docs/research/licensing.md) ·
   [Evidence](docs/research/evidence-and-methodology.md) ·
-  [Engineering research](docs/research/engineering-research.md)
+  [Engineering research](docs/research/engineering-research.md) ·
+  [Context engineering](docs/research/context-engineering.md)
 
 ## License
 

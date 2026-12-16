@@ -20,6 +20,14 @@ of their text or code was copied. Papers and documentation (SWE-bench Verified,
 Nygard's ADR article, Hypothesis, the USENIX Security 2025 package-hallucination
 study) are cited for facts only.
 
+Titan Flux, Memory and Workflow (M05) add no third-party material. rtk
+(Apache-2.0 CLI with a BUSL component) and context-mode (ELv2) were studied for
+ideas only and are analysed in
+[docs/research/context-engineering.md](docs/research/context-engineering.md); none
+of their text or code was copied, and no ELv2 or BUSL material may be. Papers and
+posts cited there (Chroma's context-rot study, arXiv 2505.00019, LLMLingua) are cited
+for facts only.
+
 Projects studied for research (not copied) are listed with their licenses in
 [docs/research/licensing.md](docs/research/licensing.md). Specifications and documentation
 cited as factual sources:

@@ -10,9 +10,14 @@ instruction-following decay in IFScale arXiv:2507.11538; see
 |---|---|---|---|
 | L0 | `description` frontmatter | Always, by the host's skill list | ≤1024 chars (spec) |
 | L1 | `SKILL.md` body | On activation | soft 1,500 words (audit warning), hard 2,000 (validator) |
-| L2 | References a capability loads for the current profile (`load_from_profile`) | At routing time | ≤ about 1,200 words each (audit warning) |
-| L3 | Situational references (routing, profiles, recovery, platforms) | Only when the step needs them | same |
-| L4 | Scripts and tools | Executed, not read; only bounded output enters context | Output keeps errors in full |
+| L2 | Routed entry points and mode `core` files (+ facets above ECO) | At routing time | ≤ about 1,200 words each (audit warning) |
+| L3 | On demand: mode `deep` files, Core's situational references (routing, profiles, recovery, platforms, quality governor, completion report) | Only when the step needs them | same |
+| L4 | Scripts, logs, records | Executed, not read; only bounded output enters context | Output keeps errors in full |
+
+Progressive Disclosure 2.0 (ADR-020) moved depth out of preloading: `deep` files and
+`on_demand` references are listed but never loaded up front, at any profile.
+`tools/context_plan.py` measures the planned initial and expanded load per route;
+[context-efficiency-report.md](context-efficiency-report.md) has the M04 → M05 audit.
 
 ## Rules
 

@@ -56,11 +56,13 @@ class RegistryTests(unittest.TestCase):
 
     def test_implemented_set_matches_milestone(self):
         impl = {c["id"] for c in REG["capabilities"] if c["status"] in tr.LOADABLE}
-        self.assertEqual(impl, {"core", "verify", "design", "engineering", "research", "product"})
+        self.assertEqual(impl, {"core", "verify", "design", "engineering", "research", "product",
+                                "flux", "memory", "workflow"})
         skills = {cid: tr.capability_map(REG)[cid].get("skill") for cid in impl}
         self.assertEqual(skills, {"core": None, "verify": "titan-verify", "design": "titan-design",
                                   "engineering": "titan-engineering", "research": "titan-research",
-                                  "product": "titan-product"})
+                                  "product": "titan-product", "flux": "titan-flux", "memory": "titan-memory",
+                                  "workflow": "titan-workflow"})
 
     def test_sibling_skill_references_resolve_and_are_checked(self):
         errs = self._mutate(lambda r: tr.capability_map(r)["design"].__setitem__("skill", "titan-missing"))
@@ -100,8 +102,11 @@ class RegistryTests(unittest.TestCase):
         self.assertTrue(any("missing.md" in e for e in errs), errs)
 
     def test_planned_reference_that_exists_is_flagged(self):
-        errs = self._mutate(lambda r: tr.capability_map(r)["flux"]["planned_references"].append("references/routing.md"))
-        self.assertTrue(errs)
+        def f(reg):
+            cap = tr.capability_map(reg)["flux"]
+            cap.update(status="planned", references=[], planned_references=["references/context.md"])
+        errs = self._mutate(f)
+        self.assertTrue(any("planned reference" in e for e in errs), errs)
 
     def test_check_needing_tools_requires_fallback(self):
         errs = self._mutate(lambda r: r["checks"]["visual_render"].pop("fallback"))
@@ -394,10 +399,14 @@ class InstructionConsistencyTests(unittest.TestCase):
         text = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
         planned = [c["id"] for c in REG["capabilities"] if c["status"] == "planned"]
         flat = " ".join(text.split())
-        start = flat.index("Planned, not implemented")
-        para = flat[start: start + 200]
-        for cid in planned:
-            self.assertIn(cid, para)
+        if planned:
+            start = flat.index("Planned, not implemented")
+            para = flat[start: start + 200]
+            for cid in planned:
+                self.assertIn(cid, para)
+        else:
+            self.assertNotIn("Planned, not implemented", flat)
+            start = flat.index("## Profiles")
         available = flat[flat.index("Available now"): start]
         for cid in [c["id"] for c in REG["capabilities"] if c["status"] in tr.LOADABLE]:
             self.assertIn(cid if cid != "core" else "Core", available.replace("Verify", "verify").replace("Design", "design"))
@@ -434,7 +443,8 @@ class ContextAuditTests(unittest.TestCase):
 
     def test_eco_upfront_load_smaller_than_balanced(self):
         a = context_audit.audit(SKILL_DIR)
-        self.assertLess(a.profile_load_est_tokens["eco"], a.profile_load_est_tokens["balanced"])
+        # Since M05 Core's own references are all on demand (L3); routes are measured by tools/context_plan.py.
+        self.assertLessEqual(a.profile_load_est_tokens["eco"], a.profile_load_est_tokens["balanced"])
         self.assertIn("estimate", a.note)
 
     def _skill(self, d: Path, body: str, refs: dict[str, str] | None = None) -> Path:
@@ -492,6 +502,9 @@ class ContextAuditTests(unittest.TestCase):
             for c in reg["capabilities"]:
                 if c["status"] in tr.LOADABLE:
                     c["references"] = ["SKILL.md"]
+            flux = tr.capability_map(reg)["flux"]
+            flux.update(status="planned", references=[], planned_references=["references/flux.md"])
+            flux.pop("skill")
             (s / "registry.json").write_text(json.dumps(reg), encoding="utf-8")
             a = context_audit.audit(s)
             self.assertTrue(any("planned" in e for e in a.errors), a.errors)
@@ -635,7 +648,9 @@ class RecordTests(unittest.TestCase):
         self.assertTrue(any("not allowed" in e for e in self.errs(rec)))
 
     def test_planned_capability_cannot_be_claimed(self):
-        self.assertTrue(any("planned" in e for e in self.errs(good_record(capabilities=["core", "flux"]))))
+        reg = copy.deepcopy(REG)
+        tr.capability_map(reg)["flux"].update(status="planned", references=[])
+        self.assertTrue(any("planned" in e for e in vr.validate(good_record(capabilities=["core", "flux"]), reg)))
 
     def test_partial_needs_remaining_work(self):
         self.assertTrue(self.errs(good_record(status="partial")))

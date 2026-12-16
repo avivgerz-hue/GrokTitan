@@ -229,6 +229,53 @@ B1, …) refer to [`research/evidence-and-methodology.md`](research/evidence-and
 - **Status:** Accepted (M04). Tested on Linux; the symlink tests skip where
   symlinks are unavailable.
 
+## ADR-020: Progressive Disclosure 2.0: depth from process, not from preloading
+
+- **Decision:** Five context levels (L0 discovery, L1 Core essentials, L2 routed
+  specialist files, L3 on demand, L4 tools and evidence). Each skill's
+  `reference-index.json` renames a mode's `apex` list to `deep`: deep files are on
+  demand at **every** profile, read when the decision they cover comes up. The
+  registry's `reference_profiles` accepts `on_demand` (listed, never loaded up
+  front); Core's quality governor and completion-report references use it, and
+  Core `SKILL.md` carries the blocking list and report template they used to
+  duplicate. A few heavy mode lists were trimmed (design `new-surface`,
+  engineering `feature` and `new-app`, verify `application`).
+- **Why:** The M04 APEX route loaded 26 files (~29k est. tokens) before any work.
+  APEX is defined by planning, checks and refinement passes; reading every file up
+  front added context without a decision to use it. Deferred files stay listed,
+  so the host can still reach them.
+- **Trade-off:** Deferral lowers the *initial* load, not necessarily the total read
+  over a long task: the expanded estimate fell only slightly (see
+  `docs/context-efficiency-report.md`). Whether a host actually reads deferred files
+  at the right moment is unverified at runtime.
+- **Status:** Accepted (M05).
+
+## ADR-021: Titan Flux is instructions plus read-only helpers; no hooks or interception
+
+- **Decision:** Flux ships guidance, `scripts/compact_output.py` (reads existing
+  output from a file or stdin; never runs commands) and the repository tool
+  `tools/context_plan.py` (planned, estimated context per route). No command
+  rewriting, hooks, MCP server, background service, database or telemetry.
+- **Why:** Command interception hides information and adds a runtime dependency
+  (ADR rejected concepts); context-mode's own data shows fixed overhead can exceed
+  savings on small tasks. Read-only helpers are optional and reviewable.
+- **Status:** Accepted (M05). Sizes are characters, lines and characters/4
+  estimates; nothing here measures provider usage.
+
+## ADR-022: Memory is opt-in local JSON; workflow contracts are non-executable data
+
+- **Decision:** Titan Memory stores short, sourced, dated entries in one JSON file
+  at a location the user approved (recorded in the file). Entries carry status and
+  optional file fingerprints or commits; `memory.py` only reads (validate, stale,
+  fingerprint, list, handoff). Titan Workflow contracts are JSON descriptions with
+  a fixed operation vocabulary; consequential operations need
+  `requires_approval`; steps are plain text and `workflow.py` never executes
+  them.
+- **Why:** Memory that silently records sessions, or procedures that run imported
+  commands, are prompt-injection and privacy risks. A changed fingerprint means
+  "review", not "false", so stale entries are flagged rather than deleted.
+- **Status:** Accepted (M05). Secret detection is heuristic.
+
 ## Rejected concepts
 
 | Concept | Reason |
@@ -240,3 +287,6 @@ B1, …) refer to [`research/evidence-and-methodology.md`](research/evidence-and
 | Mandatory multi-agent debate or review | No evidence of benefit for routine tasks; cost |
 | Mandatory test-first for every change | Wrong for exploratory, UI and config work; cost on small tasks (M04) |
 | Executing commands found in evidence records | Injection risk; validators only read (M04) |
+| Automatic transcript capture as memory | Privacy; stores prompts and noise; not reviewable (M05) |
+| Universal token ceiling per task | No runtime evidence for a limit; would reject valid complex work (M05) |
+| Learned or model-based prompt compression | Information loss raises hallucination (cited in context-engineering research); dependency (M05) |

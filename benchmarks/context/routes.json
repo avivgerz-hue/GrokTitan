@@ -1,0 +1,29 @@
+{
+ "_note": "Representative routes for the before-and-after context audit (docs/context-efficiency-report.md). Each spec is structured task metadata plus the specialist modes a host would pick. The same file is measured on every tree; do not edit a route to manufacture an improvement. Sizes are planned estimates (characters/4), not provider usage.",
+ "routes": [
+  {"id": "eco-small-correction", "label": "ECO small correction (typo in a label)",
+   "task": {"category": "small-fix", "complexity": "small", "risk": "low"},
+   "modes": {"engineering": "small-fix", "verify": "quick"}},
+  {"id": "eco-small-bugfix", "label": "ECO small bug fix (wrong default value)",
+   "task": {"category": "bugfix", "complexity": "small", "risk": "low"},
+   "modes": {"engineering": "bugfix", "verify": "bugfix"}},
+  {"id": "balanced-feature", "label": "BALANCED feature (CSV export in an existing app)",
+   "task": {"category": "feature", "complexity": "moderate"},
+   "modes": {"engineering": "feature", "verify": "feature"}},
+  {"id": "balanced-bugfix", "label": "BALANCED bug fix (broken form submission)",
+   "task": {"category": "bugfix", "complexity": "moderate"},
+   "modes": {"engineering": "bugfix", "verify": "bugfix"}},
+  {"id": "balanced-research", "label": "BALANCED research (compare two libraries)",
+   "task": {"category": "research", "complexity": "moderate", "needs_external_sources": true},
+   "modes": {"research": "comparison", "workflow": "report", "verify": "feature"}},
+  {"id": "balanced-document", "label": "BALANCED document workflow (project status report)",
+   "task": {"category": "document", "complexity": "moderate"},
+   "modes": {"workflow": "document", "verify": "feature"}},
+  {"id": "apex-premium-website", "label": "APEX premium website (marketing site)",
+   "task": {"category": "ui-creation", "quality_bar": "premium", "complexity": "substantial"},
+   "modes": {"design": "new-surface", "engineering": "feature", "product": "new-product", "verify": "application"}},
+  {"id": "apex-complete-app", "label": "APEX complete application (new app with UI)",
+   "task": {"category": "new-app", "complexity": "substantial", "ui_affected": true},
+   "modes": {"design": "new-surface", "engineering": "new-app", "product": "new-product", "verify": "application"}}
+ ]
+}

@@ -1,6 +1,6 @@
 # Capability coordination
 
-Six skills now ship. They share artifacts, but no piece of guidance has two
+Nine skills ship (Core and eight specialists). They share artifacts, but no piece of guidance has two
 owners. This page is the map.
 
 ## Ownership
@@ -13,10 +13,14 @@ owners. This page is the map.
 | Repository understanding, architecture, implementation, debugging, refactoring, performance, production readiness | Titan Engineering | |
 | Acceptance criteria, test selection, evidence, false-completion review | Titan Verify | Core's governor decides which checks are required |
 | Source quality, API and dependency verification | Titan Research | Engineering calls it before relying on an unfamiliar API |
+| What to read, run and keep; output compaction; reuse of unchanged results | Titan Flux | Core keeps the short lean-work rules; Verify still decides what counts as evidence |
+| Project memory and session handoffs | Titan Memory | Flux decides when a stored result must be re-checked; Verify decides what is verified |
+| Documents, reports, data transformations, workflow contracts | Titan Workflow | Research supplies sources; Verify checks the result |
 
 Core keeps orchestration. There is no second governor: the `verify` capability
-loads Core's `quality-governor.md` and `completion-report.md` (qualified
-`groktitan:` references, ADR-017) together with the Verify skill's methods.
+lists Core's `quality-governor.md` and `completion-report.md` (qualified
+`groktitan:` references, ADR-017), on demand since M05 (ADR-020), together with
+the Verify skill's methods.
 
 ## Shared artifacts (single source of truth)
 
@@ -30,9 +34,13 @@ loads Core's `quality-governor.md` and `completion-report.md` (qualified
 | Debugging record | Engineering | `titan-engineering/references/debugging.md` | `artifacts.py debug` |
 | Research record | Research | `titan-research/references/records.md` | `artifacts.py research` |
 | Completion record | Core | `groktitan/references/completion-report.md` | `tools/validate_record.py` |
+| Memory file | Memory (only with the user's agreement) | `titan-memory/references/records.md` | `memory.py validate` |
+| Handoff | Memory | `titan-memory/references/handoff.md` | `memory.py handoff` drafts it |
+| Workflow contract | Workflow | `titan-workflow/references/contracts.md` | `workflow.py validate` |
 
-Each format is documented once, in a fenced JSON example preceded by
-`<!-- artifact: KIND -->`. `tests/test_titan_verify.py` extracts every example,
+Each format is documented once. The six `artifacts.py` kinds use a fenced JSON
+example preceded by `<!-- artifact: KIND -->`; memory and workflow formats are
+tested by their own tool tests. `tests/test_titan_verify.py` extracts every example,
 checks that each kind is documented exactly once, and validates it. All validators
 except the design brief and the completion record live in one script
 (`titan-verify/scripts/artifacts.py`, ADR-018), so result vocabularies can't drift.

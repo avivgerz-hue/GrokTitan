@@ -1,6 +1,6 @@
 ---
 name: titan-design
-description: Art direction, UI/UX design and evidence-based visual review for websites, apps and interfaces. Use this skill whenever you create, redesign, restyle or critique a web page, app screen, component, dashboard, storefront, portfolio or design system, or fix a visual, layout, responsive or accessibility defect in a UI, even if the user does not ask for "design". It sets a concrete visual direction from the brief, loads only the design knowledge the task needs, builds on the project's existing system, inspects rendered results when tools allow, and refines against specific, evidenced issues. Skip it for backend-only, data or text tasks with no interface.
+description: Art direction, UI/UX design and evidence-based visual review. Use it whenever you create, redesign, restyle or critique a web page, app screen, component, dashboard or design system, or fix a visual, layout, responsive or accessibility defect, even if the user doesn't say "design". It sets a concrete direction from the brief, builds on the project's system and refines against rendered evidence. Skip it for work with no interface.
 license: MIT
 compatibility: Companion to the groktitan skill (Titan Core); works alone. Written for Grok Build; other Agent Skills clients untested. Optional scripts need Python 3; browser diagnostics need Node with Playwright.
 metadata:
@@ -17,11 +17,10 @@ project's own system, and checked against rendered evidence. It does not impose
 one house style, and good-looking screenshots don't count as done if the
 software doesn't work.
 
-If the `groktitan` skill (Titan Core) is active, its boundaries, profiles
-(ECO / BALANCED / APEX), required checks and completion statuses apply. This
-skill adds the design layer. Without Core, use BALANCED behaviour and report
-honestly what you verified. If Titan Product wrote a product brief, take the
-audience, purpose and journeys from it instead of restating them.
+If Titan Core (`groktitan`) is active, its boundaries, profiles, checks and
+statuses apply; without it, use BALANCED behaviour and report honestly what you
+verified. If Titan Product wrote a brief, take audience, purpose and journeys
+from it instead of restating them.
 
 ## Boundaries
 
@@ -46,7 +45,7 @@ progressively: open a reference when you reach the step that needs it.
 |---|---|---|
 | `component-fix` | fix or adjust an existing component, style or a11y defect | systems, accessibility |
 | `ui-feature` | add or change a screen or flow inside an existing system | systems, composition, responsive |
-| `new-surface` | new site, app or major surface without a system | art-direction, composition, typography, color, systems, responsive, critique |
+| `new-surface` | new site, app or major surface without a system | art-direction, composition, typography, color, systems |
 | `redesign` | new look for an existing interface, same behaviour | art-direction, critique, composition, systems |
 | `density` | information density, dashboards, data display | composition, typography, systems |
 | `critique` | review an interface or artifact without changing it | critique |
@@ -63,8 +62,11 @@ progressively: open a reference when you reach the step that needs it.
 All files are in `references/` (for example `references/systems.md`).
 
 - **ECO:** core references only, and often just one section.
-- **BALANCED:** core references plus facets.
-- **APEX:** everything above, plus the mode's extras in `data/reference-index.json`.
+- **BALANCED and APEX:** core references plus facets.
+- **Deep, at any profile:** the mode's `deep` files in `data/reference-index.json`
+  (for `new-surface`: responsive, critique, accessibility). Open each when you
+  reach its step (breakpoints, the critique pass, the accessibility check), not
+  before.
 
 `python3 scripts/design.py refs --mode MODE --facets a,b --profile P` prints the
 exact list and its size. A button alignment fix never loads art direction or the
@@ -120,30 +122,21 @@ Core's `visual_render` check is then `unsupported`.
 
 ## 6. Critique and refine
 
-Use `references/critique.md`:
-1. Inspect in priority order: function, accessibility, responsive, hierarchy,
-   coherence with the brief, type and spacing, consistency, content, polish.
-2. Write issues with location, evidence, impact, severity, correction and
-   verification.
-3. Fix `blocking` issues first.
-4. Spend refinement passes on `high` issues: ECO 0, BALANCED 1, APEX up to 2.
-5. Re-render the same viewports to confirm each fix.
-6. Finish once the acceptance criteria hold and nothing blocking or high is
-   left, or once the budget is used up. Report any blocking issue that is left
-   as unresolved; the task is then not complete.
+Read `references/critique.md` when you reach this pass. Inspect function,
+accessibility, responsive behaviour and hierarchy first, polish last. Write each
+issue with location, evidence, severity and the fix; fix `blocking` issues
+first and spend Core's refinement passes on `high` ones. Re-render the same
+viewports to confirm each fix and re-inspect only what changed. Stop when the
+criteria hold and nothing blocking or high is left, or the budget is spent; a
+blocking issue left unresolved means the task is not complete.
 
 ## 7. Verify and report
 
-Run the project's build and tests. Check the primary journey works, contrast
-for every role pair you defined, and the viewports you committed to. Report:
-- the mode and direction (thesis);
-- references used;
-- viewports and tools used for inspection;
-- issues fixed and remaining by severity;
-- checks with real results;
-- what wasn't verified (screen reader, browsers not tested, missing assets).
-
-Use Titan Core's completion statuses when Core is active.
+Run the project's build and tests. Check the primary journey, contrast for every
+role pair you defined, and the committed viewports. Report the mode and thesis,
+references used, viewports and tools, issues fixed and remaining by severity,
+checks with real results, and what wasn't verified (screen readers, untested
+browsers, missing assets).
 
 ## Scripts
 
