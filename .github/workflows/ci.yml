@@ -60,3 +60,5 @@ jobs:
           python tools/release.py check
           python tools/release.py rehearse
           python tools/website_data.py --check
+      - name: Website builds from canonical data and passes its static checks (built in a temporary folder; nothing is published)
+        run: python tools/titan_site.py check

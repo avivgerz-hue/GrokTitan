@@ -7,9 +7,10 @@ Format: grouped by Added, Changed, Fixed, Security, Compatibility and Known limi
 ### Added
 - `tools/release.py`: `plan`, `check`, `build`, `verify`, `rehearse`. Deterministic zips for all five distributions, `SHA256SUMS` and `release-manifest.json` (source revision, sizes, checksums, "unsigned", platform and validation status).
 - Start-here guide, configuration reference, FAQ, usage examples, release process, release readiness, provenance and skill-authoring docs; rewritten quickstarts for each Grok surface.
-- `distribution/guide.json` (one source for distribution choice and profile text) and `tools/website_data.py`, which generates `docs/website-data.json` for a future website.
+- `distribution/guide.json` (one source for distribution choice and profile text) and `tools/website_data.py`, which generates `docs/website-data.json` for the website.
 - Issue and pull-request templates; `CHANGELOG.md`; draft release notes.
 - `tools/clean_clone.py` runs the release check and a two-build reproducibility rehearsal.
+- Public website (Milestone 13, not deployed): `tools/titan_site.py build|check` generates a static site from canonical sources (home, capabilities, playground with routing, contrast and pattern labs, context lab, install centre with a command builder, evidence centre, releases, security, contribute, 52 documentation pages with local search). Brand assets in `website/src/brand/`; `docs/website.md`, `docs/website-deployment.md`, `docs/brand-guidelines.md`, `docs/launch-checklist.md`; local launch drafts in `docs/launch/` (nothing posted or submitted). `tools/clean_clone.py` and the CI workflow run `titan_site.py check`.
 
 ### Changed
 - One canonical semantic version (`distribution/connect.json`), replacing the stale `0.6.0-draft`. Pre-release identifiers now order correctly (`preview.2` is newer than `preview.1`).
@@ -25,6 +26,7 @@ Format: grouped by Added, Changed, Fixed, Security, Compatibility and Known limi
 ### Security
 - Installer refuses to treat a file whose name differs only by letter case as free to create (it would collide on macOS and Windows); package validation rejects names Windows cannot create.
 - All Milestone 11 protections are unchanged.
+- The website has a Content Security Policy with `connect-src 'none'` on every page, no inline scripts, and a static check that rejects network APIs, external resources, unsafe links and private-looking text. The site generator opens no socket.
 
 ### Compatibility
 - Still **Linux only** for actual testing (Python 3.11, 3.12, 3.13). Windows and macOS are untested. Live Grok behaviour is unverified for every surface.

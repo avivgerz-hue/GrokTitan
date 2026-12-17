@@ -454,3 +454,10 @@ B1, …) refer to [`research/evidence-and-methodology.md`](research/evidence-and
 - **Decision:** Entry points per audience link to short pages (start here, one page per surface, configuration, FAQ, troubleshooting); detail stays in architecture pages. Distribution and profile text lives once in `distribution/guide.json`; the website data is generated from canonical sources and a test fails when it is stale. Documented commands are checked against the scripts and options that exist.
 - **Why:** Documentation that describes commands that do not exist, or a website that retypes numbers, drifts from the truth.
 - **Status:** Accepted (M12).
+
+## ADR-050: A generated static website with no runtime, no network and no copied figures
+
+- **Decision:** `tools/titan_site.py` (standard library) builds a static site from canonical sources at build time: website data, registry, guide, claims, register, catalog, compatibility data, curated Markdown, and in-process runs of `route.py`, `context_plan.py`, `patterns.py` and an in-memory release build. Demos are either real in the browser (contrast, a port of `contrast.py` with parity checks on every load and in tests) or precomputed and labelled. Every page carries a CSP with `connect-src 'none'`; scripts build DOM with `textContent`; a static check rejects network APIs, external resources, unsafe links and private-looking text. The tool opens no socket (preview with the standard library's `http.server`), writes only into its own output folder and invents no domain: canonical links and a sitemap appear only when `website/site.json` names a real address.
+- **Alternatives:** A JavaScript framework or static-site generator (dependencies, supply chain, a second toolchain); hand-written pages (numbers drift); live demos calling the Python tools (a server, a network surface).
+- **Why:** The website's job is to show the evidence as plainly as the repository does. Generating it from the same records, with the same checks in CI and in the fresh-clone run, keeps it from saying more than the repository can support.
+- **Status:** Accepted (M13). Not deployed (IR-35).

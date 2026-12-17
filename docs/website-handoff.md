@@ -1,6 +1,6 @@
 # Website handoff (for Milestone 13)
 
-Milestone 13 builds the public website. This page tells that work where the truthful content lives. **No website is built here, nothing is published or deployed.**
+Milestone 13 builds the public website. This page tells that work where the truthful content lives. The site now exists as `tools/titan_site.py` ([website.md](website.md)); it is **not deployed**. The rules below still apply to every change.
 
 ## Data
 

@@ -899,7 +899,7 @@
       ],
       "version": "0.12.0-preview.1",
       "limitations": [
-        "Context figures are estimates (characters / 4), not provider usage. No website exists yet."
+        "Context figures are estimates (characters / 4), not provider usage. The website built from it is not deployed."
       ],
       "measurement_method": "`python3 tools/website_data.py --check`; a test regenerates the data and compares it with the committed file."
     },
@@ -916,6 +916,82 @@
       "version": "0.12.0-preview.1",
       "limitations": [
         "Only Linux has run the tests; only static name checks exist for other systems (IR-31)."
+      ]
+    },
+    {
+      "id": "website-generated-from-canonical-sources",
+      "claim": "Every figure on the GrokTitan website is computed at build time from repository sources (registry, guide, claims, register, catalog, compatibility data, route.py, context_plan.py, an in-memory release build); the build refuses stale website data.",
+      "evidence_category": [
+        "A",
+        "B"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "tools/titan_site.py",
+        "tools/site_pages.py",
+        "docs/website.md",
+        "tests/test_titan_launch.py"
+      ],
+      "version": "0.12.0-preview.1",
+      "limitations": [
+        "Prose on the pages is written in the templates and can still be wrong; tests compare samples of the routing and pattern data, not every cell.",
+        "The site is built locally and not deployed."
+      ],
+      "measurement_method": "`python3 tools/titan_site.py check`; tests compare stored routing and pattern results with route.py and patterns.py, and release artifacts with a fresh release build."
+    },
+    {
+      "id": "website-no-external-requests",
+      "claim": "The website loads no third-party resources and its scripts make no network requests: a Content Security Policy with connect-src 'none' is in every page and the static check rejects network APIs, external scripts, remote CSS and links outside the repository.",
+      "evidence_category": [
+        "A",
+        "B"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "tools/titan_site.py",
+        "tests/test_titan_launch.py",
+        "docs/website.md"
+      ],
+      "version": "0.12.0-preview.1",
+      "limitations": [
+        "The CSP is a meta tag; enforcement depends on the visitor's browser and cannot stop a host from altering files.",
+        "Request capture was done once in a local Chromium (Playwright), not in other browsers and not in CI."
+      ],
+      "measurement_method": "`python3 tools/titan_site.py check` and tests/test_titan_launch.py (CSP present on every page, no inline scripts or handlers)."
+    },
+    {
+      "id": "website-contrast-port-parity",
+      "claim": "The website's contrast calculator (website/src/contrast.js) gives the same ratios and pass/fail results as skills/titan-design/scripts/contrast.py on the tested colour pairs.",
+      "evidence_category": [
+        "B"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "website/src/contrast.js",
+        "website/tests/contrast_parity.mjs",
+        "tests/test_titan_launch.py"
+      ],
+      "version": "0.12.0-preview.1",
+      "limitations": [
+        "22 pairs in tests (node) and 12 pairs checked on every page load; hex and keywords only, rgb() is not supported in the browser port.",
+        "The test is skipped when node is not installed."
+      ],
+      "measurement_method": "tests/test_titan_launch.py runs website/tests/contrast_parity.mjs through benchmarks/harness/procs.py against values computed by contrast.py."
+    },
+    {
+      "id": "website-deployed",
+      "claim": "The GrokTitan website is published at a public address.",
+      "evidence_category": [
+        "A"
+      ],
+      "status": "REJECTED",
+      "artifacts": [
+        "docs/website-deployment.md",
+        "website/site.json"
+      ],
+      "version": "0.12.0-preview.1",
+      "limitations": [
+        "No deployment, host or domain exists; website/site.json base_url is empty. Recorded as rejected so it is not claimed before a deployment is recorded."
       ]
     }
   ]

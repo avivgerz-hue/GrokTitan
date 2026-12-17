@@ -70,6 +70,12 @@ An internal review (not an independent audit) is in [docs/security-audit.md](doc
 - Package checksums and the benchmark lock detect edits. Neither authenticates a publisher or resists someone who can edit both. There is no signing.
 - `python3 tools/clean_clone.py` verifies committed source in a fresh local clone. Remote CI has not produced a result for this repository (see the audit).
 
+## Website (M13)
+
+- The site is static. Every page carries a Content Security Policy that allows only the site's own scripts, styles and images and blocks all connections (`connect-src 'none'`), forms and plugins. There is no analytics, cookie, local storage, remote font or third-party script.
+- Scripts build the page with `createElement` and `textContent`; Markdown is rendered with all HTML escaped and `javascript:` and `data:` links dropped. `python3 tools/titan_site.py check` rejects network APIs, `eval`, `innerHTML`, external resources, links outside the repository and private-looking text (home folders, tokens, keys, email addresses).
+- `titan_site.py` opens no socket and writes only into an output folder it created. The CSP is a meta tag, so it depends on the visitor's browser and cannot protect against a host that alters the files.
+
 ## Supported versions
 
 Technical preview: only the latest commit on the default branch is supported.

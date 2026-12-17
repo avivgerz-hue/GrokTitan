@@ -29,7 +29,7 @@ Current numbers come from the commands below, not from this table.
 
 ## What this milestone changed (see the [changelog](../CHANGELOG.md))
 
-One canonical semver version; reproducible release zips with a manifest and checksums, and a verifier; `release.py` gates; clearer installer previews, conflict explanations and `--json`; a doctor that states impact and next step; case-collision and Windows-name checks; start-here, configuration, FAQ, examples, provenance and contributor docs; generated website data.
+One canonical semver version; reproducible release zips with a manifest and checksums, and a verifier; `release.py` gates; clearer installer previews, conflict explanations and `--json`; a doctor that states impact and next step; case-collision and Windows-name checks; start-here, configuration, FAQ, examples, provenance and contributor docs; generated website data. Milestone 13 added the static website (`tools/titan_site.py`, built and checked locally, **not deployed**: IR-35) and a [launch checklist](launch-checklist.md).
 
 ## Gates
 
@@ -67,7 +67,8 @@ A local clean-clone run is not a remote CI run, and nothing here claims otherwis
 | Heuristic secret detection | security audit |
 | No candidate-code sandbox | security audit, community evaluation, FAQ |
 | Filesystem race windows remain; the installer is not a transaction | security audit |
-| APEX routes exceed advisory context targets (IR-03) | improvement register |
+| APEX routes exceed advisory context targets (IR-03) | improvement register, website context lab |
+| Website not deployed; browser checks done once by hand | [website.md](website.md), IR-35, IR-36 |
 
 Judgement: these limits are acceptable for a **technical preview** that says so, and are the reason it is not labelled beta, release candidate or stable.
 

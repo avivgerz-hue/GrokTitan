@@ -1,0 +1,4 @@
+{
+  "_note": "Site settings for tools/site.py. base_url stays empty until a real deployment location exists: an empty value means no canonical URL, no absolute Open Graph URLs and no sitemap. Do not point it at a domain you do not control.",
+  "base_url": ""
+}

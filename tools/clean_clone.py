@@ -45,6 +45,7 @@ STEPS: dict[str, tuple[list[str], int]] = {
     "comprehensive": (["tools/titan_eval.py", "suite", "comprehensive"], 600),
     "release-check": (["tools/release.py", "check"], 300),
     "release-rehearsal": (["tools/release.py", "rehearse"], 300),
+    "website": (["tools/titan_site.py", "check"], 300),
 }
 
 

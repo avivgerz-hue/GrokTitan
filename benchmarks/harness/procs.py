@@ -135,6 +135,25 @@ def timed_tool(argv: list[str], root: Path) -> Outcome:
     return run_fixed([sys.executable, "-I", *argv], root, 300)
 
 
+CONTRAST_PARITY = ROOT / "website" / "tests" / "contrast_parity.mjs"
+
+
+def node_contrast_parity(fixtures: Path) -> tuple[int, str] | None:
+    """Run the website's contrast parity check (a fixed repository script) on a fixtures file.
+
+    Same return convention as node_probe: None when node is missing, (-1, "") on timeout.
+    """
+    node = shutil.which("node")
+    if not node:
+        return None
+    o = run_fixed([node, str(CONTRAST_PARITY), str(fixtures)], ROOT, 60)
+    if o.status == "timeout":
+        return -1, ""
+    if o.status in ("missing", "error"):
+        return None
+    return o.returncode, o.stdout
+
+
 INTERACTION_PROBE = ROOT / "skills" / "titan-design" / "scripts" / "interaction_probe.mjs"
 
 

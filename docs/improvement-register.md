@@ -2,7 +2,7 @@
 
 Improvement register for Milestone 08 planning. Types are kept apart on purpose: a local-defect has evidence from a local test or measurement; an architecture-opportunity is a limit or idea with no observed live weakness; a hypothesis-needs-live-validation cannot be settled without authorised live runs. Edit this JSON, then run `python3 tools/titan_eval.py register --write`.
 
-## Local defect (11)
+## Local defect (12)
 
 ### IR-01 Mutation tests assert only that some error occurred (P1, partly-fixed)
 
@@ -158,7 +158,21 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 - **Dependencies:** none
 - **Remaining uncertainty:** Wording is judged by reading, not measured with users.
 
-## Architecture opportunity (9)
+### IR-36 Browser-level website checks are not automated (P2, open)
+
+- **Problem or need:** Overflow at five widths, console errors, external-request capture and the keyboard and no-JavaScript journeys were run once with Playwright in a local Chromium; CI and tests/ run only the static check and the node contrast parity.
+- **Evidence:** docs/website.md (Accessibility and layout checks done); tests/test_titan_launch.py has no browser test. (`docs/website.md`)
+- **Capability:** Website
+- **Proposal:** Add an optional local browser check script started through benchmarks/harness/procs.py, skipped without Playwright, covering widths, requests and the journeys.
+- **Expected benefit:** Layout and interaction regressions are caught, not only markup ones.
+- **Complexity:** medium
+- **Context overhead:** none
+- **Security:** none
+- **Verification:** A deliberate overflow or a broken script fails the check.
+- **Dependencies:** none
+- **Remaining uncertainty:** Playwright is optional and absent from CI.
+
+## Architecture opportunity (10)
 
 ### IR-05 Evidence records have no code-version field (P1, partly-fixed)
 
@@ -286,7 +300,21 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 - **Dependencies:** none
 - **Remaining uncertainty:** May be unnecessary for strong hosts.
 
-## Hypothesis needs live validation (14)
+### IR-37 Website fonts are not bundled (P2, open)
+
+- **Problem or need:** The design uses Inter and JetBrains Mono when installed and falls back to system fonts, so the site looks different on machines without them; the screenshots and social preview were made where they are installed.
+- **Evidence:** docs/brand-guidelines.md (Type); website/src/styles.css font stacks. (`docs/brand-guidelines.md`)
+- **Capability:** Website
+- **Proposal:** Either bundle the fonts after recording their licences in THIRD_PARTY_NOTICES.md, or tune the fallback stacks and check them in screenshots.
+- **Expected benefit:** Consistent typography.
+- **Complexity:** low
+- **Context overhead:** none
+- **Security:** none
+- **Verification:** Screenshots with and without the fonts installed.
+- **Dependencies:** none
+- **Remaining uncertainty:** Licence review needed before bundling; adds bytes.
+
+## Hypothesis needs live validation (15)
 
 ### IR-10 Live behaviour of selective loading is unobserved (P0, open)
 
@@ -483,3 +511,17 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 - **Verification:** Check the repository's Security tab.
 - **Dependencies:** none
 - **Remaining uncertainty:** Owner action.
+
+### IR-35 The website is built but not deployed (P2, open)
+
+- **Problem or need:** tools/titan_site.py builds and checks the site locally; no host, domain or base_url exists, so nobody outside a checkout can read it.
+- **Evidence:** website/site.json base_url is empty; docs/website-deployment.md lists unverified zero-cost options; claim website-deployed is REJECTED. (`docs/website-deployment.md`)
+- **Capability:** Website
+- **Proposal:** An owner chooses a free host (for example GitHub Pages from a branch), sets base_url, deploys a committed build and records it in docs/release-readiness.md.
+- **Expected benefit:** A public, readable entry point with the evidence pages.
+- **Complexity:** low
+- **Context overhead:** none
+- **Security:** none
+- **Verification:** The recorded address serves the build of a recorded revision; titan_site.py check passes on that revision.
+- **Dependencies:** none
+- **Remaining uncertainty:** Owner action and account settings; Pages availability for this account is unverified.

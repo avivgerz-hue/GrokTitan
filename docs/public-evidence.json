@@ -49,8 +49,8 @@
  "claims": {
   "by_status": {
    "DOCUMENTED": 2,
-   "REJECTED": 3,
-   "SUPPORTED": 35,
+   "REJECTED": 4,
+   "SUPPORTED": 38,
    "UNVERIFIED": 13
   },
   "items": [
@@ -662,7 +662,7 @@
     ],
     "id": "website-data-generated-from-sources",
     "limitations": [
-     "Context figures are estimates (characters / 4), not provider usage. No website exists yet."
+     "Context figures are estimates (characters / 4), not provider usage. The website built from it is not deployed."
     ],
     "status": "SUPPORTED"
    },
@@ -676,9 +676,58 @@
      "Only Linux has run the tests; only static name checks exist for other systems (IR-31)."
     ],
     "status": "UNVERIFIED"
+   },
+   {
+    "claim": "Every figure on the GrokTitan website is computed at build time from repository sources (registry, guide, claims, register, catalog, compatibility data, route.py, context_plan.py, an in-memory release build); the build refuses stale website data.",
+    "evidence_category": [
+     "A",
+     "B"
+    ],
+    "id": "website-generated-from-canonical-sources",
+    "limitations": [
+     "Prose on the pages is written in the templates and can still be wrong; tests compare samples of the routing and pattern data, not every cell.",
+     "The site is built locally and not deployed."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "The website loads no third-party resources and its scripts make no network requests: a Content Security Policy with connect-src 'none' is in every page and the static check rejects network APIs, external scripts, remote CSS and links outside the repository.",
+    "evidence_category": [
+     "A",
+     "B"
+    ],
+    "id": "website-no-external-requests",
+    "limitations": [
+     "The CSP is a meta tag; enforcement depends on the visitor's browser and cannot stop a host from altering files.",
+     "Request capture was done once in a local Chromium (Playwright), not in other browsers and not in CI."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "The website's contrast calculator (website/src/contrast.js) gives the same ratios and pass/fail results as skills/titan-design/scripts/contrast.py on the tested colour pairs.",
+    "evidence_category": [
+     "B"
+    ],
+    "id": "website-contrast-port-parity",
+    "limitations": [
+     "22 pairs in tests (node) and 12 pairs checked on every page load; hex and keywords only, rgb() is not supported in the browser port.",
+     "The test is skipped when node is not installed."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "The GrokTitan website is published at a public address.",
+    "evidence_category": [
+     "A"
+    ],
+    "id": "website-deployed",
+    "limitations": [
+     "No deployment, host or domain exists; website/site.json base_url is empty. Recorded as rejected so it is not claimed before a deployment is recorded."
+    ],
+    "status": "REJECTED"
    }
   ],
-  "total": 53
+  "total": 57
  },
  "compatibility": {
   "cell_status_counts": {

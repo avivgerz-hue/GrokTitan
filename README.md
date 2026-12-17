@@ -144,7 +144,8 @@ Python standard library only, with no third-party dependencies. The tests pass o
 ## Documentation
 
 - Start: [getting started](docs/getting-started.md) · [configuration](docs/configuration.md) · [examples](docs/examples.md) · [FAQ](docs/faq.md) · [troubleshooting](docs/installation/troubleshooting.md)
-- Release: [release process](docs/release-process.md) · [release readiness](docs/release-readiness.md) · [provenance](docs/provenance.md) · [release notes (draft)](docs/release-notes-0.12.0-preview.1.md) · [website handoff](docs/website-handoff.md)
+- Release: [release process](docs/release-process.md) · [release readiness](docs/release-readiness.md) · [provenance](docs/provenance.md) · [release notes (draft)](docs/release-notes-0.12.0-preview.1.md) · [launch checklist](docs/launch-checklist.md)
+- Website (built locally, not deployed): [how it is built](docs/website.md) · [deployment](docs/website-deployment.md) · [brand](docs/brand-guidelines.md) · [website handoff](docs/website-handoff.md)
 - [Architecture](docs/architecture.md) · [Decisions](docs/architecture-decisions.md)
 - Titan Core: [overview](docs/titan-core.md) · [profiles](docs/execution-profiles.md) ·
   [registry and routing](docs/capability-registry.md) · [context policy](docs/context-policy.md) ·
