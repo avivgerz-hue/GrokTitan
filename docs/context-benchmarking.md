@@ -8,6 +8,10 @@
 
 After changing any SKILL.md, reference or index: regenerate `benchmarks/context/after-m05.json` and `benchmarks/results/efficiency-m05-fixtures.json` and state why context grew (AGENTS.md).
 
+## Milestone 09: measurement 3.0
+
+`context_plan.py` reports, per route, `attribution`: unique files, chars, bytes, words and est. tokens for required and deferred files, a per-capability breakdown, de-duplicated requests and phase footprints (`first_phase`, per-phase required and conditional tokens, cumulative required). Shared-artifact and provider context are `null` (unmeasured). The "initial" figure keeps its M05 meaning (everything the route requires) so it stays comparable with `baseline-m08.json`; the first-phase figure says when files are needed, not that anything is unloaded. Results and the IR-03 diagnosis: `docs/unification-report.md`.
+
 ## Milestone 08 change
 
 Planned initial context (estimated tokens), before (`benchmarks/context/before-m08.json`, the M05 values) and after:

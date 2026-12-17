@@ -1,0 +1,217 @@
+{
+ "area": "evidence-freshness",
+ "note": "Freshness manifests (structure). Staleness against a real tree is tested in tests/test_titan_unification.py. Synthetic cases (category C).",
+ "base": {
+  "kind": "evidence-freshness",
+  "recorded_at": "2026-12-17",
+  "commit": "abc1234",
+  "acceptance_version": "v1",
+  "entries": [
+   {
+    "id": "E1",
+    "criterion": "AC1",
+    "method": "pytest tests/test_tasks.py",
+    "status": "passed",
+    "scope": "task list journey",
+    "inputs": [
+     {
+      "path": "src/tasks.py",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     }
+    ]
+   },
+   {
+    "id": "E2",
+    "criterion": "AC2",
+    "method": "manual render at 390px",
+    "status": "passed",
+    "inputs": [
+     {
+      "path": "web/index.html",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     }
+    ],
+    "superseded_by": "E3"
+   },
+   {
+    "id": "E3",
+    "criterion": "AC2",
+    "method": "playwright screenshot",
+    "status": "passed",
+    "inputs": [
+     {
+      "path": "web/index.html",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     }
+    ]
+   }
+  ]
+ },
+ "cases": [
+  {
+   "name": "valid-manifest",
+   "expect": "valid"
+  },
+  {
+   "name": "wrong-kind",
+   "expect": "invalid",
+   "contains": [
+    "kind must be"
+   ],
+   "patch": {
+    "kind": "evidence"
+   }
+  },
+  {
+   "name": "bad-sha",
+   "expect": "invalid",
+   "contains": [
+    "64-hex"
+   ],
+   "patch": {
+    "entries": [
+     {
+      "id": "E1",
+      "criterion": "AC1",
+      "status": "passed",
+      "method": "m",
+      "inputs": [
+       {
+        "path": "a.py",
+        "sha256": "xyz"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "absolute-input-path",
+   "expect": "invalid",
+   "contains": [
+    "relative"
+   ],
+   "patch": {
+    "entries": [
+     {
+      "id": "E1",
+      "criterion": "AC1",
+      "status": "passed",
+      "method": "m",
+      "inputs": [
+       {
+        "path": "/etc/passwd",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "parent-traversal",
+   "expect": "invalid",
+   "contains": [
+    "inside the project"
+   ],
+   "patch": {
+    "entries": [
+     {
+      "id": "E1",
+      "criterion": "AC1",
+      "status": "passed",
+      "method": "m",
+      "inputs": [
+       {
+        "path": "../x.py",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "superseded-by-unknown-entry",
+   "expect": "invalid",
+   "contains": [
+    "superseded_by must name another entry"
+   ],
+   "patch": {
+    "entries": [
+     {
+      "id": "E1",
+      "criterion": "AC1",
+      "status": "passed",
+      "method": "m",
+      "superseded_by": "E9"
+     }
+    ]
+   }
+  },
+  {
+   "name": "duplicate-id",
+   "expect": "invalid",
+   "contains": [
+    "duplicate id"
+   ],
+   "patch": {
+    "entries": [
+     {
+      "id": "E1",
+      "criterion": "AC1",
+      "status": "passed",
+      "method": "m"
+     },
+     {
+      "id": "E1",
+      "criterion": "AC2",
+      "status": "passed",
+      "method": "m"
+     }
+    ]
+   }
+  },
+  {
+   "name": "unknown-field",
+   "expect": "invalid",
+   "contains": [
+    "unknown fields"
+   ],
+   "patch": {
+    "verdict": "fresh"
+   }
+  },
+  {
+   "name": "empty-entries",
+   "expect": "invalid",
+   "contains": [
+    "non-empty list"
+   ],
+   "patch": {
+    "entries": []
+   }
+  },
+  {
+   "name": "fingerprint-match-is-not-correctness",
+   "expect": "valid",
+   "known_gap": "Matching fingerprints say inputs are unchanged, not that the earlier check was meaningful or that environment and dependencies are unchanged.",
+   "patch": {
+    "entries": [
+     {
+      "id": "E1",
+      "criterion": "AC1",
+      "status": "passed",
+      "method": "echo ok",
+      "inputs": [
+       {
+        "path": "src/tasks.py",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

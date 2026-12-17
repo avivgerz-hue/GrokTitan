@@ -23,6 +23,7 @@ The source of truth for design decisions is `docs/architecture.md` and
 - Advanced (M08): `python3 skills/titan-engineering/scripts/repo_map.py ROOT [--impact PATH...]`, `python3 skills/titan-engineering/scripts/patterns.py select --tag T|check`,
   `python3 skills/titan-design/scripts/static_check.py DIR`, `python3 tools/route.py task.json --phases`, and `artifacts.py` kinds `task-plan|requirements|handoff|strategy-change|state-model`
   (see `docs/advanced-intelligence.md`). Keep these local, bounded and free of execution; static results must say they are heuristics.
+- Unification (M09): `skills/titan-verify/scripts/freshness.py record|check`, `consistency.py --plan --requirements --evidence --handoff`, `python3 tools/ref_graph.py`, `python3 tools/titan_eval.py routing`. Compare context with `benchmarks/context/baseline-m08.json`; never edit `routes.json` to show an improvement.
 - Context: `python3 tools/context_plan.py benchmarks/context/routes.json`. After changing any
   SKILL.md, reference or index, regenerate `benchmarks/context/after-m05.json` (`--json`) and
   `benchmarks/results/efficiency-m05-fixtures.json` and say why if context grew.

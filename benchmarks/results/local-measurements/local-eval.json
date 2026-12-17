@@ -147,9 +147,10 @@
     "titan-verify/SKILL.md"
    ],
    "duplicates_removed": 0,
-   "expanded_est_tokens": 14181,
+   "expanded_est_tokens": 14187,
+   "expanded_est_tokens_now": 14187,
    "file_est_tokens": {
-    "groktitan/SKILL.md": 2013,
+    "groktitan/SKILL.md": 2000,
     "groktitan/references/completion-report.md": 790,
     "groktitan/references/platforms.md": 716,
     "groktitan/references/profiles.md": 1083,
@@ -158,22 +159,26 @@
     "groktitan/references/routing.md": 1655,
     "groktitan/references/strategy.md": 1586,
     "titan-engineering/SKILL.md": 1765,
-    "titan-verify/SKILL.md": 1617
+    "titan-verify/SKILL.md": 1636
    },
-   "hypothetical_eager_est_tokens": 27628,
-   "initial_chars": 12475,
-   "initial_est_tokens": 3119,
-   "initial_words": 1892,
+   "first_phase": null,
+   "first_phase_est_tokens": 3106,
+   "hypothetical_eager_est_tokens": 28091,
+   "initial_chars": 12423,
+   "initial_est_tokens": 3106,
+   "initial_words": 1891,
    "largest": [
     {
-     "est_tokens": 2013,
+     "est_tokens": 2000,
      "file": "groktitan/SKILL.md"
     }
    ],
    "m04_baseline_initial_est_tokens": 3185,
+   "m08_baseline_expanded_est_tokens": 14181,
+   "m08_baseline_initial_est_tokens": 3119,
    "profile": "eco",
    "recorded_file_est_tokens": {
-    "groktitan/SKILL.md": 2013,
+    "groktitan/SKILL.md": 2000,
     "groktitan/references/completion-report.md": 790,
     "groktitan/references/platforms.md": 716,
     "groktitan/references/profiles.md": 1083,
@@ -182,9 +187,9 @@
     "groktitan/references/routing.md": 1655,
     "groktitan/references/strategy.md": 1586,
     "titan-engineering/SKILL.md": 1765,
-    "titan-verify/SKILL.md": 1617
+    "titan-verify/SKILL.md": 1636
    },
-   "recorded_m05_initial_est_tokens": 3119,
+   "recorded_m05_initial_est_tokens": 3106,
    "regression_tolerance": 0.05,
    "required_files": [
     "groktitan/SKILL.md"
@@ -211,9 +216,10 @@
     "titan-verify/SKILL.md"
    ],
    "duplicates_removed": 0,
-   "expanded_est_tokens": 14181,
+   "expanded_est_tokens": 14187,
+   "expanded_est_tokens_now": 14187,
    "file_est_tokens": {
-    "groktitan/SKILL.md": 2013,
+    "groktitan/SKILL.md": 2000,
     "groktitan/references/completion-report.md": 790,
     "groktitan/references/platforms.md": 716,
     "groktitan/references/profiles.md": 1083,
@@ -222,22 +228,26 @@
     "groktitan/references/routing.md": 1655,
     "groktitan/references/strategy.md": 1586,
     "titan-engineering/SKILL.md": 1765,
-    "titan-verify/SKILL.md": 1617
+    "titan-verify/SKILL.md": 1636
    },
-   "hypothetical_eager_est_tokens": 27628,
-   "initial_chars": 12475,
-   "initial_est_tokens": 3119,
-   "initial_words": 1892,
+   "first_phase": null,
+   "first_phase_est_tokens": 3106,
+   "hypothetical_eager_est_tokens": 28091,
+   "initial_chars": 12423,
+   "initial_est_tokens": 3106,
+   "initial_words": 1891,
    "largest": [
     {
-     "est_tokens": 2013,
+     "est_tokens": 2000,
      "file": "groktitan/SKILL.md"
     }
    ],
    "m04_baseline_initial_est_tokens": 3185,
+   "m08_baseline_expanded_est_tokens": 14181,
+   "m08_baseline_initial_est_tokens": 3119,
    "profile": "eco",
    "recorded_file_est_tokens": {
-    "groktitan/SKILL.md": 2013,
+    "groktitan/SKILL.md": 2000,
     "groktitan/references/completion-report.md": 790,
     "groktitan/references/platforms.md": 716,
     "groktitan/references/profiles.md": 1083,
@@ -246,9 +256,9 @@
     "groktitan/references/routing.md": 1655,
     "groktitan/references/strategy.md": 1586,
     "titan-engineering/SKILL.md": 1765,
-    "titan-verify/SKILL.md": 1617
+    "titan-verify/SKILL.md": 1636
    },
-   "recorded_m05_initial_est_tokens": 3119,
+   "recorded_m05_initial_est_tokens": 3106,
    "regression_tolerance": 0.05,
    "required_files": [
     "groktitan/SKILL.md"
@@ -277,9 +287,10 @@
     "titan-engineering/references/reliability.md"
    ],
    "duplicates_removed": 0,
-   "expanded_est_tokens": 17970,
+   "expanded_est_tokens": 17976,
+   "expanded_est_tokens_now": 17976,
    "file_est_tokens": {
-    "groktitan/SKILL.md": 2013,
+    "groktitan/SKILL.md": 2000,
     "groktitan/references/completion-report.md": 790,
     "groktitan/references/platforms.md": 716,
     "groktitan/references/profiles.md": 1083,
@@ -292,15 +303,17 @@
     "titan-engineering/references/implementation.md": 800,
     "titan-engineering/references/reliability.md": 1171,
     "titan-engineering/references/workflows.md": 938,
-    "titan-verify/SKILL.md": 1617
+    "titan-verify/SKILL.md": 1636
    },
-   "hypothetical_eager_est_tokens": 27628,
-   "initial_chars": 22733,
-   "initial_est_tokens": 5684,
-   "initial_words": 3500,
+   "first_phase": "implementation",
+   "first_phase_est_tokens": 5671,
+   "hypothetical_eager_est_tokens": 28091,
+   "initial_chars": 22681,
+   "initial_est_tokens": 5671,
+   "initial_words": 3499,
    "largest": [
     {
-     "est_tokens": 2013,
+     "est_tokens": 2000,
      "file": "groktitan/SKILL.md"
     },
     {
@@ -313,9 +326,11 @@
     }
    ],
    "m04_baseline_initial_est_tokens": 8974,
+   "m08_baseline_expanded_est_tokens": 17970,
+   "m08_baseline_initial_est_tokens": 5684,
    "profile": "balanced",
    "recorded_file_est_tokens": {
-    "groktitan/SKILL.md": 2013,
+    "groktitan/SKILL.md": 2000,
     "groktitan/references/completion-report.md": 790,
     "groktitan/references/platforms.md": 716,
     "groktitan/references/profiles.md": 1083,
@@ -328,9 +343,9 @@
     "titan-engineering/references/implementation.md": 800,
     "titan-engineering/references/reliability.md": 1171,
     "titan-engineering/references/workflows.md": 938,
-    "titan-verify/SKILL.md": 1617
+    "titan-verify/SKILL.md": 1636
    },
-   "recorded_m05_initial_est_tokens": 5684,
+   "recorded_m05_initial_est_tokens": 5671,
    "regression_tolerance": 0.05,
    "required_files": [
     "groktitan/SKILL.md",
@@ -360,9 +375,10 @@
     "titan-engineering/references/reliability.md"
    ],
    "duplicates_removed": 0,
-   "expanded_est_tokens": 17271,
+   "expanded_est_tokens": 17277,
+   "expanded_est_tokens_now": 17277,
    "file_est_tokens": {
-    "groktitan/SKILL.md": 2013,
+    "groktitan/SKILL.md": 2000,
     "groktitan/references/completion-report.md": 790,
     "groktitan/references/platforms.md": 716,
     "groktitan/references/profiles.md": 1083,
@@ -374,15 +390,17 @@
     "titan-engineering/references/debugging.md": 1119,
     "titan-engineering/references/implementation.md": 800,
     "titan-engineering/references/reliability.md": 1171,
-    "titan-verify/SKILL.md": 1617
+    "titan-verify/SKILL.md": 1636
    },
-   "hypothetical_eager_est_tokens": 27628,
-   "initial_chars": 24010,
-   "initial_est_tokens": 6003,
-   "initial_words": 3650,
+   "first_phase": "implementation",
+   "first_phase_est_tokens": 5990,
+   "hypothetical_eager_est_tokens": 28091,
+   "initial_chars": 23958,
+   "initial_est_tokens": 5990,
+   "initial_words": 3649,
    "largest": [
     {
-     "est_tokens": 2013,
+     "est_tokens": 2000,
      "file": "groktitan/SKILL.md"
     },
     {
@@ -395,9 +413,11 @@
     }
    ],
    "m04_baseline_initial_est_tokens": 8355,
+   "m08_baseline_expanded_est_tokens": 17271,
+   "m08_baseline_initial_est_tokens": 6003,
    "profile": "balanced",
    "recorded_file_est_tokens": {
-    "groktitan/SKILL.md": 2013,
+    "groktitan/SKILL.md": 2000,
     "groktitan/references/completion-report.md": 790,
     "groktitan/references/platforms.md": 716,
     "groktitan/references/profiles.md": 1083,
@@ -409,9 +429,9 @@
     "titan-engineering/references/debugging.md": 1119,
     "titan-engineering/references/implementation.md": 800,
     "titan-engineering/references/reliability.md": 1171,
-    "titan-verify/SKILL.md": 1617
+    "titan-verify/SKILL.md": 1636
    },
-   "recorded_m05_initial_est_tokens": 6003,
+   "recorded_m05_initial_est_tokens": 5990,
    "regression_tolerance": 0.05,
    "required_files": [
     "groktitan/SKILL.md",
@@ -441,9 +461,10 @@
     "titan-workflow/references/data.md"
    ],
    "duplicates_removed": 0,
-   "expanded_est_tokens": 17285,
+   "expanded_est_tokens": 17291,
+   "expanded_est_tokens_now": 17291,
    "file_est_tokens": {
-    "groktitan/SKILL.md": 2013,
+    "groktitan/SKILL.md": 2000,
     "groktitan/references/completion-report.md": 790,
     "groktitan/references/platforms.md": 716,
     "groktitan/references/profiles.md": 1083,
@@ -454,18 +475,20 @@
     "titan-research/SKILL.md": 1266,
     "titan-research/references/records.md": 698,
     "titan-research/references/sources.md": 671,
-    "titan-verify/SKILL.md": 1617,
+    "titan-verify/SKILL.md": 1636,
     "titan-workflow/SKILL.md": 948,
     "titan-workflow/references/data.md": 583,
     "titan-workflow/references/documents.md": 703
    },
-   "hypothetical_eager_est_tokens": 22849,
-   "initial_chars": 26829,
-   "initial_est_tokens": 6707,
-   "initial_words": 4212,
+   "first_phase": "discovery",
+   "first_phase_est_tokens": 5043,
+   "hypothetical_eager_est_tokens": 23312,
+   "initial_chars": 26777,
+   "initial_est_tokens": 6694,
+   "initial_words": 4211,
    "largest": [
     {
-     "est_tokens": 2013,
+     "est_tokens": 2000,
      "file": "groktitan/SKILL.md"
     },
     {
@@ -478,9 +501,11 @@
     }
    ],
    "m04_baseline_initial_est_tokens": 7267,
+   "m08_baseline_expanded_est_tokens": 17285,
+   "m08_baseline_initial_est_tokens": 6707,
    "profile": "balanced",
    "recorded_file_est_tokens": {
-    "groktitan/SKILL.md": 2013,
+    "groktitan/SKILL.md": 2000,
     "groktitan/references/completion-report.md": 790,
     "groktitan/references/platforms.md": 716,
     "groktitan/references/profiles.md": 1083,
@@ -491,12 +516,12 @@
     "titan-research/SKILL.md": 1266,
     "titan-research/references/records.md": 698,
     "titan-research/references/sources.md": 671,
-    "titan-verify/SKILL.md": 1617,
+    "titan-verify/SKILL.md": 1636,
     "titan-workflow/SKILL.md": 948,
     "titan-workflow/references/data.md": 583,
     "titan-workflow/references/documents.md": 703
    },
-   "recorded_m05_initial_est_tokens": 6707,
+   "recorded_m05_initial_est_tokens": 6694,
    "regression_tolerance": 0.05,
    "required_files": [
     "groktitan/SKILL.md",
@@ -527,9 +552,10 @@
     "titan-verify/SKILL.md"
    ],
    "duplicates_removed": 0,
-   "expanded_est_tokens": 14067,
+   "expanded_est_tokens": 14073,
+   "expanded_est_tokens_now": 14073,
    "file_est_tokens": {
-    "groktitan/SKILL.md": 2013,
+    "groktitan/SKILL.md": 2000,
     "groktitan/references/completion-report.md": 790,
     "groktitan/references/platforms.md": 716,
     "groktitan/references/profiles.md": 1083,
@@ -537,17 +563,19 @@
     "groktitan/references/recovery.md": 740,
     "groktitan/references/routing.md": 1655,
     "groktitan/references/strategy.md": 1586,
-    "titan-verify/SKILL.md": 1617,
+    "titan-verify/SKILL.md": 1636,
     "titan-workflow/SKILL.md": 948,
     "titan-workflow/references/documents.md": 703
    },
-   "hypothetical_eager_est_tokens": 19501,
-   "initial_chars": 19081,
-   "initial_est_tokens": 4770,
-   "initial_words": 2970,
+   "first_phase": "implementation",
+   "first_phase_est_tokens": 4757,
+   "hypothetical_eager_est_tokens": 19964,
+   "initial_chars": 19029,
+   "initial_est_tokens": 4757,
+   "initial_words": 2969,
    "largest": [
     {
-     "est_tokens": 2013,
+     "est_tokens": 2000,
      "file": "groktitan/SKILL.md"
     },
     {
@@ -560,9 +588,11 @@
     }
    ],
    "m04_baseline_initial_est_tokens": 5330,
+   "m08_baseline_expanded_est_tokens": 14067,
+   "m08_baseline_initial_est_tokens": 4770,
    "profile": "balanced",
    "recorded_file_est_tokens": {
-    "groktitan/SKILL.md": 2013,
+    "groktitan/SKILL.md": 2000,
     "groktitan/references/completion-report.md": 790,
     "groktitan/references/platforms.md": 716,
     "groktitan/references/profiles.md": 1083,
@@ -570,11 +600,11 @@
     "groktitan/references/recovery.md": 740,
     "groktitan/references/routing.md": 1655,
     "groktitan/references/strategy.md": 1586,
-    "titan-verify/SKILL.md": 1617,
+    "titan-verify/SKILL.md": 1636,
     "titan-workflow/SKILL.md": 948,
     "titan-workflow/references/documents.md": 703
    },
-   "recorded_m05_initial_est_tokens": 4770,
+   "recorded_m05_initial_est_tokens": 4757,
    "regression_tolerance": 0.05,
    "required_files": [
     "groktitan/SKILL.md",
@@ -612,9 +642,10 @@
     "titan-verify/references/traceability.md"
    ],
    "duplicates_removed": 0,
-   "expanded_est_tokens": 35348,
+   "expanded_est_tokens": 35811,
+   "expanded_est_tokens_now": 35811,
    "file_est_tokens": {
-    "groktitan/SKILL.md": 2013,
+    "groktitan/SKILL.md": 2000,
     "groktitan/references/completion-report.md": 790,
     "groktitan/references/platforms.md": 716,
     "groktitan/references/profiles.md": 1083,
@@ -640,20 +671,22 @@
     "titan-product/SKILL.md": 1155,
     "titan-product/references/brief.md": 936,
     "titan-product/references/journeys.md": 845,
-    "titan-verify/SKILL.md": 1617,
+    "titan-verify/SKILL.md": 1636,
     "titan-verify/references/acceptance.md": 940,
     "titan-verify/references/evidence.md": 1156,
     "titan-verify/references/false-completion.md": 713,
     "titan-verify/references/tests.md": 923,
-    "titan-verify/references/traceability.md": 351
+    "titan-verify/references/traceability.md": 808
    },
-   "hypothetical_eager_est_tokens": 42859,
-   "initial_chars": 71006,
-   "initial_est_tokens": 17752,
-   "initial_words": 11052,
+   "first_phase": "discovery",
+   "first_phase_est_tokens": 6042,
+   "hypothetical_eager_est_tokens": 43322,
+   "initial_chars": 71029,
+   "initial_est_tokens": 17758,
+   "initial_words": 11058,
    "largest": [
     {
-     "est_tokens": 2013,
+     "est_tokens": 2000,
      "file": "groktitan/SKILL.md"
     },
     {
@@ -666,9 +699,11 @@
     }
    ],
    "m04_baseline_initial_est_tokens": 27496,
+   "m08_baseline_expanded_est_tokens": 35348,
+   "m08_baseline_initial_est_tokens": 17752,
    "profile": "apex",
    "recorded_file_est_tokens": {
-    "groktitan/SKILL.md": 2013,
+    "groktitan/SKILL.md": 2000,
     "groktitan/references/completion-report.md": 790,
     "groktitan/references/platforms.md": 716,
     "groktitan/references/profiles.md": 1083,
@@ -694,14 +729,14 @@
     "titan-product/SKILL.md": 1155,
     "titan-product/references/brief.md": 936,
     "titan-product/references/journeys.md": 845,
-    "titan-verify/SKILL.md": 1617,
+    "titan-verify/SKILL.md": 1636,
     "titan-verify/references/acceptance.md": 940,
     "titan-verify/references/evidence.md": 1156,
     "titan-verify/references/false-completion.md": 713,
     "titan-verify/references/tests.md": 923,
-    "titan-verify/references/traceability.md": 351
+    "titan-verify/references/traceability.md": 808
    },
-   "recorded_m05_initial_est_tokens": 17752,
+   "recorded_m05_initial_est_tokens": 17758,
    "regression_tolerance": 0.05,
    "required_files": [
     "groktitan/SKILL.md",
@@ -753,9 +788,10 @@
     "titan-verify/references/traceability.md"
    ],
    "duplicates_removed": 0,
-   "expanded_est_tokens": 36978,
+   "expanded_est_tokens": 37441,
+   "expanded_est_tokens_now": 37441,
    "file_est_tokens": {
-    "groktitan/SKILL.md": 2013,
+    "groktitan/SKILL.md": 2000,
     "groktitan/references/completion-report.md": 790,
     "groktitan/references/platforms.md": 716,
     "groktitan/references/profiles.md": 1083,
@@ -783,20 +819,22 @@
     "titan-product/SKILL.md": 1155,
     "titan-product/references/brief.md": 936,
     "titan-product/references/journeys.md": 845,
-    "titan-verify/SKILL.md": 1617,
+    "titan-verify/SKILL.md": 1636,
     "titan-verify/references/acceptance.md": 940,
     "titan-verify/references/evidence.md": 1156,
     "titan-verify/references/false-completion.md": 713,
     "titan-verify/references/tests.md": 923,
-    "titan-verify/references/traceability.md": 351
+    "titan-verify/references/traceability.md": 808
    },
-   "hypothetical_eager_est_tokens": 42859,
-   "initial_chars": 74813,
-   "initial_est_tokens": 18704,
-   "initial_words": 11631,
+   "first_phase": "discovery",
+   "first_phase_est_tokens": 6042,
+   "hypothetical_eager_est_tokens": 43322,
+   "initial_chars": 74836,
+   "initial_est_tokens": 18710,
+   "initial_words": 11637,
    "largest": [
     {
-     "est_tokens": 2013,
+     "est_tokens": 2000,
      "file": "groktitan/SKILL.md"
     },
     {
@@ -809,9 +847,11 @@
     }
    ],
    "m04_baseline_initial_est_tokens": 29126,
+   "m08_baseline_expanded_est_tokens": 36978,
+   "m08_baseline_initial_est_tokens": 18704,
    "profile": "apex",
    "recorded_file_est_tokens": {
-    "groktitan/SKILL.md": 2013,
+    "groktitan/SKILL.md": 2000,
     "groktitan/references/completion-report.md": 790,
     "groktitan/references/platforms.md": 716,
     "groktitan/references/profiles.md": 1083,
@@ -839,14 +879,14 @@
     "titan-product/SKILL.md": 1155,
     "titan-product/references/brief.md": 936,
     "titan-product/references/journeys.md": 845,
-    "titan-verify/SKILL.md": 1617,
+    "titan-verify/SKILL.md": 1636,
     "titan-verify/references/acceptance.md": 940,
     "titan-verify/references/evidence.md": 1156,
     "titan-verify/references/false-completion.md": 713,
     "titan-verify/references/tests.md": 923,
-    "titan-verify/references/traceability.md": 351
+    "titan-verify/references/traceability.md": 808
    },
-   "recorded_m05_initial_est_tokens": 18704,
+   "recorded_m05_initial_est_tokens": 18710,
    "regression_tolerance": 0.05,
    "required_files": [
     "groktitan/SKILL.md",
@@ -1035,10 +1075,10 @@
     "references": 7,
     "scripts": 0,
     "skill": "groktitan",
-    "skill_md_bytes": 8914,
-    "skill_md_chars": 8874,
-    "skill_md_est_tokens": 2218,
-    "skill_md_words": 1325
+    "skill_md_bytes": 8862,
+    "skill_md_chars": 8822,
+    "skill_md_est_tokens": 2206,
+    "skill_md_words": 1324
    },
    {
     "reference_chars": 41792,
@@ -1101,14 +1141,14 @@
     "skill_md_words": 936
    },
    {
-    "reference_chars": 16328,
+    "reference_chars": 18155,
     "references": 5,
-    "scripts": 2,
+    "scripts": 4,
     "skill": "titan-verify",
-    "skill_md_bytes": 7228,
-    "skill_md_chars": 7228,
-    "skill_md_est_tokens": 1807,
-    "skill_md_words": 1126
+    "skill_md_bytes": 7303,
+    "skill_md_chars": 7303,
+    "skill_md_est_tokens": 1826,
+    "skill_md_words": 1133
    },
    {
     "reference_chars": 8216,
@@ -1121,7 +1161,7 @@
     "skill_md_words": 743
    }
   ],
-  "test_modules": 13
+  "test_modules": 14
  },
  "live_model_requests": 0,
  "monetary_cost_usd": 0,
@@ -1130,8 +1170,8 @@
   "agent-plugin": {
    "build1_exit": 0,
    "build2_exit": 0,
-   "bytes": 581029,
-   "files": 92,
+   "bytes": 601869,
+   "files": 94,
    "reproducible": true,
    "validate1_exit": 0,
    "validate2_exit": 0
@@ -1139,7 +1179,7 @@
   "bot-kit": {
    "build1_exit": 0,
    "build2_exit": 0,
-   "bytes": 18668,
+   "bytes": 18977,
    "files": 11,
    "reproducible": true,
    "validate1_exit": 0,
@@ -1148,8 +1188,8 @@
   "marketplace": {
    "build1_exit": 0,
    "build2_exit": 0,
-   "bytes": 586859,
-   "files": 98,
+   "bytes": 607719,
+   "files": 100,
    "reproducible": true,
    "validate1_exit": 0,
    "validate2_exit": 0
@@ -1157,8 +1197,8 @@
   "native-plugin": {
    "build1_exit": 0,
    "build2_exit": 0,
-   "bytes": 583600,
-   "files": 96,
+   "bytes": 604440,
+   "files": 98,
    "reproducible": true,
    "validate1_exit": 0,
    "validate2_exit": 0
@@ -1166,20 +1206,30 @@
   "skills": {
    "build1_exit": 0,
    "build2_exit": 0,
-   "bytes": 579279,
-   "files": 90,
+   "bytes": 600119,
+   "files": 92,
    "reproducible": true,
    "validate1_exit": 0,
    "validate2_exit": 0
   }
  },
  "scenarios": {
-  "cases": 138,
+  "cases": 154,
   "known_gaps": [
+   {
+    "area": "evidence-freshness",
+    "case": "fingerprint-match-is-not-correctness",
+    "gap": "Matching fingerprints say inputs are unchanged, not that the earlier check was meaningful or that environment and dependencies are unchanged."
+   },
    {
     "area": "handoff",
     "case": "handoff-cannot-prove-facts-are-true",
     "gap": "The validator checks shape and ownership, not whether an established decision is actually correct."
+   },
+   {
+    "area": "handoff",
+    "case": "delta-cannot-prove-base-exists",
+    "gap": "The base artifact is named, not resolved; a delta can point at something that no longer exists."
    },
    {
     "area": "memory",
@@ -1213,13 +1263,8 @@
    },
    {
     "area": "research",
-    "case": "different-versions-of-one-dependency-across-claims",
-    "gap": "Two claims may state different versions of the same dependency; the validator does not compare claims with each other."
-   },
-   {
-    "area": "research",
-    "case": "contradictory-source-metadata-between-claims",
-    "gap": "The same source cited with different checked dates or versions is not cross-checked."
+    "case": "contradictory-claims-from-different-sources",
+    "gap": "Two claims from different sources can contradict each other in meaning ('requires 18' and 'requires 20'); only same-source version and date conflicts are detected."
    },
    {
     "area": "state-model",
@@ -1234,7 +1279,7 @@
    {
     "area": "evidence",
     "case": "stale-results-from-an-earlier-code-version",
-    "gap": "The evidence format records no code version or timestamp, so a pass recorded before later changes cannot be detected as outdated."
+    "gap": "The evidence format records no code version or timestamp, so a pass recorded before later changes cannot be detected as outdated by this validator. M09 mitigation: record fingerprints in an evidence-freshness manifest and run freshness.py check against the current tree."
    },
    {
     "area": "evidence",
@@ -1265,11 +1310,17 @@
     "ok": 21,
     "rejected_as_expected": 16
    },
-   "handoff": {
-    "cases": 11,
+   "evidence-freshness": {
+    "cases": 10,
     "known_gaps": 1,
-    "ok": 11,
-    "rejected_as_expected": 9
+    "ok": 10,
+    "rejected_as_expected": 8
+   },
+   "handoff": {
+    "cases": 16,
+    "known_gaps": 2,
+    "ok": 16,
+    "rejected_as_expected": 12
    },
    "memory": {
     "cases": 13,
@@ -1290,10 +1341,10 @@
     "rejected_as_expected": 8
    },
    "research": {
-    "cases": 13,
-    "known_gaps": 2,
-    "ok": 13,
-    "rejected_as_expected": 7
+    "cases": 14,
+    "known_gaps": 1,
+    "ok": 14,
+    "rejected_as_expected": 9
    },
    "state-model": {
     "cases": 12,
@@ -1328,7 +1379,7 @@
    "available": true,
    "ok": true,
    "python": "python3.11",
-   "ran": 539,
+   "ran": 574,
    "tail": "OK",
    "version": "3.11.18"
   },
@@ -1336,7 +1387,7 @@
    "available": true,
    "ok": true,
    "python": "python3.12",
-   "ran": 539,
+   "ran": 574,
    "tail": "OK",
    "version": "3.12.3"
   },
@@ -1344,7 +1395,7 @@
    "available": true,
    "ok": true,
    "python": "python3.13",
-   "ran": 539,
+   "ran": 574,
    "tail": "OK",
    "version": "3.13.18"
   }

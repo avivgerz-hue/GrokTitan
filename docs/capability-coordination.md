@@ -36,6 +36,8 @@ the Verify skill's methods.
 | Completion record | Core | `groktitan/references/completion-report.md` | `tools/validate_record.py` |
 | Memory file | Memory (only with the user's agreement) | `titan-memory/references/records.md` | `memory.py validate` |
 | Handoff | Memory | `titan-memory/references/handoff.md` | `memory.py handoff` drafts it |
+| Task plan, requirements, hand-off, strategy change, state model (M08) | Core / Verify / Engineering by topic | `titan-verify/references/traceability.md` | `artifacts.py` kinds |
+| Evidence-freshness manifest (M09) | Verify | `titan-verify/references/traceability.md` | `artifacts.py evidence-freshness`, `freshness.py check` |
 | Workflow contract | Workflow | `titan-workflow/references/contracts.md` | `workflow.py validate` |
 
 Each format is documented once. The six `artifacts.py` kinds use a fenced JSON

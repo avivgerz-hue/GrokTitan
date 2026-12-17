@@ -20,17 +20,17 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 
 ### IR-03 APEX routes exceed their advisory context targets (P1, open)
 
-- **Problem or need:** apex-premium-website plans 17,582 and apex-complete-app 18,534 estimated tokens initially against advisory targets of 14,000. The targets are reported, never enforced.
-- **Evidence:** tools/titan_eval.py context shows planned vs advisory target for each route. (`docs/local-evaluation-report.md`)
+- **Problem or need:** apex-premium-website plans 17,758 and apex-complete-app 18,710 estimated tokens initially (all files the route requires across phases) against advisory targets of 14,000. The targets are reported, never enforced.
+- **Evidence:** M09 diagnosis (docs/unification-report.md): 5 entry points are about 8,400 tokens and 9 mode references about 8,200; the largest single contributors are the Design core references (4,727 together) and entry points. Nothing found is redundant: exact and near duplication between files is at most 4.6 percent of shingles, and the heaviest overlap is an intentional self-contained example. The all-required footprint did not shrink (+6 and +6 tokens versus M08). The planner now also reports a first-phase footprint (6,042 for both APEX routes), which says when files are needed, not that anything is unloaded. (`docs/local-evaluation-report.md`)
 - **Capability:** Core, context planner
-- **Proposal:** Either justify the targets as aspirational or reduce APEX initial loading by deferring more references; decide after live evidence on whether APEX quality needs them.
+- **Proposal:** Keep the targets aspirational until live evidence shows whether APEX quality needs the full set; if it does not, demote Design core references (for example systems) to conditional retrieval and re-measure.
 - **Expected benefit:** Smaller APEX footprint if quality does not suffer.
 - **Complexity:** medium
 - **Context overhead:** reduces
 - **Security:** none
 - **Verification:** Re-run `titan_eval.py context`; quality needs live comparison.
 - **Dependencies:** M08 design of selective loading
-- **Remaining uncertainty:** Whether the extra context improves results is unmeasured (hypothesis).
+- **Remaining uncertainty:** Cutting required Design or Verify guidance would risk quality in a way only live comparison can measure; phase-gated reading is a convention hosts may ignore.
 
 ### IR-02 Tautological assertion in the engineering harness test (P2, fixed)
 
@@ -62,10 +62,10 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 
 ## Architecture opportunity (9)
 
-### IR-05 Evidence records have no code-version field (P1, open)
+### IR-05 Evidence records have no code-version field (P1, partly-fixed)
 
 - **Problem or need:** A verification pass recorded before later changes cannot be detected as outdated (scenario: stale-results-from-an-earlier-code-version).
-- **Evidence:** Known gap recorded in the scenario suite. (`benchmarks/suites/scenarios/verify-evidence.json`)
+- **Evidence:** Known gap recorded in the scenario suite. M09 added evidence-freshness manifests and freshness.py (fingerprints, commit and contract version); the evidence record itself is unchanged and the manifest is optional. (`tests/test_titan_unification.py`)
 - **Capability:** Verify
 - **Proposal:** Add an optional commit or fingerprint per evidence item and a staleness check, as Memory already does for verification entries.
 - **Expected benefit:** Detects stale verification evidence.
@@ -76,10 +76,10 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 - **Dependencies:** Titan Memory fingerprint code
 - **Remaining uncertainty:** Whether agents will fill the field in is a live question.
 
-### IR-06 Research validator cannot compare claims with each other (P2, open)
+### IR-06 Research validator cannot compare claims with each other (P2, partly-fixed)
 
 - **Problem or need:** Different versions of the same dependency, or one source cited with different dates, are not flagged across claims.
-- **Evidence:** Two documented gaps in the research scenarios. (`benchmarks/suites/scenarios/research-scenarios.json`)
+- **Evidence:** Two documented gaps in the research scenarios. M09 added same-source checks (one source cannot carry two versions or two read-dates in one record); contradictions between different sources still need reading. (`benchmarks/suites/scenarios/research-scenarios.json`)
 - **Capability:** Research
 - **Proposal:** Add optional `subject` to claims and a cross-claim consistency check.
 - **Expected benefit:** Surfaces contradictory findings automatically.
@@ -135,7 +135,7 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 ### IR-12 Better repository intelligence for large projects (P2, partly-fixed)
 
 - **Problem or need:** Titan Engineering's inventory lists manifests and tests but offers no dependency or symbol map. Whether agents are held back by this is unknown.
-- **Evidence:** M08 added skills/titan-engineering/scripts/repo_map.py (import graph, test links, change impact) with fixture tests; Python is analysed with the ast module, JS/TS only approximately. (`tests/test_titan_intelligence.py`)
+- **Evidence:** M08 added skills/titan-engineering/scripts/repo_map.py (import graph, test links, change impact) with fixture tests; Python is analysed with the ast module, JS/TS only approximately. M09 review: repo_inventory (what exists), repo_map (observed relationships) and --impact (what may be affected) overlap little; no change was needed. Measured: repo_map takes about 0.9 s on this 400-file repository, so no optimisation was justified. (`tests/test_titan_intelligence.py`)
 - **Capability:** Engineering
 - **Proposal:** Evaluate a compact import graph for supported languages as an optional helper.
 - **Expected benefit:** Faster, cheaper orientation in unfamiliar repositories (hypothesis).
@@ -149,7 +149,7 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 ### IR-13 Reduce duplicated procedure text across skills (P2, open)
 
 - **Problem or need:** Completion honesty, evidence statuses and security notes recur in several skills.
-- **Evidence:** context_audit.py reports 0 errors and 0 warnings.
+- **Evidence:** context_audit.py reports 0 errors and 0 warnings. M09 audit: exact or near duplication between SKILL.md and references is low (at most about 4.6 percent of 7-word shingles between any two files); the largest overlap, a JSON example shared by acceptance.md and evidence.md, is intentional so each record stands alone.
 - **Capability:** All skills
 - **Proposal:** Run the context audit's duplicate detector across all references after each milestone and move duplicates to one reference.
 - **Expected benefit:** Less instruction duplication.
@@ -188,7 +188,7 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 - **Dependencies:** none
 - **Remaining uncertainty:** May be unnecessary for strong hosts.
 
-## Hypothesis needs live validation (5)
+## Hypothesis needs live validation (7)
 
 ### IR-10 Live behaviour of selective loading is unobserved (P0, open)
 
@@ -246,6 +246,20 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 - **Dependencies:** live access
 - **Remaining uncertainty:** Records could cost more tokens than the rework they prevent; effect size unknown.
 
+### IR-19 Phase-gated reading may not change what hosts load (P1, open)
+
+- **Problem or need:** The planner reports a first-phase footprint and Core tells the agent to read a phase's files when it enters that phase. Hosts keep earlier text in context, and may read more or less than planned.
+- **Evidence:** M09 planner output (first phase 6,042 versus 17,758 all-required for apex-premium-website). Planned estimates only; no host observation.
+- **Capability:** Core, Flux
+- **Proposal:** Observe live which files a host reads per phase and whether quality changes.
+- **Expected benefit:** Smaller early context on staged tasks (hypothesis).
+- **Complexity:** small
+- **Context overhead:** none
+- **Security:** none
+- **Verification:** Live runs imported as E evidence.
+- **Dependencies:** live access
+- **Remaining uncertainty:** Provider context is unmeasured; a host may ignore the phase guidance.
+
 ### IR-16 Deterministic strategy suggestion may or may not match what hosts do (P2, open)
 
 - **Problem or need:** route.py now suggests a strategy and phases from structured metadata; whether hosts follow or benefit from it is untested.
@@ -259,3 +273,17 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 - **Verification:** Live observation.
 - **Dependencies:** live access
 - **Remaining uncertainty:** The mapping rules are judgments, not measured optima.
+
+### IR-20 Evidence freshness depends on agents recording fingerprints (P2, open)
+
+- **Problem or need:** freshness.py can only judge entries that list input fingerprints; an agent that omits them gets unknown_freshness.
+- **Evidence:** tests/test_titan_unification.py covers the classes; no live use exists. (`tests/test_titan_unification.py`)
+- **Capability:** Verify, Flux, Memory
+- **Proposal:** Observe whether agents record and use manifests; consider generating the manifest from a test run if they do not.
+- **Expected benefit:** Fewer repeated checks without trusting stale ones (hypothesis).
+- **Complexity:** small
+- **Context overhead:** deep reference only
+- **Security:** reads files inside the project root
+- **Verification:** Live paired tasks.
+- **Dependencies:** live access
+- **Remaining uncertainty:** Overhead of writing manifests may exceed the checks it saves.

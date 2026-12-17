@@ -207,6 +207,75 @@
      }
     ]
    }
+  },
+  {
+   "name": "valid-delta-handoff",
+   "expect": "valid",
+   "patch": {
+    "status": "in_progress",
+    "delta": {
+     "base": "handoff-2026-12-16 in docs/handoffs/1.json",
+     "changed": [
+      "R3 added: export to CSV"
+     ],
+     "still_valid": [
+      "D1",
+      "brief"
+     ],
+     "stale_evidence": [
+      "E1"
+     ]
+    }
+   }
+  },
+  {
+   "name": "delta-without-base",
+   "expect": "invalid",
+   "contains": [
+    "delta: missing"
+   ],
+   "patch": {
+    "delta": {
+     "changed": [
+      "R3 added"
+     ]
+    }
+   }
+  },
+  {
+   "name": "empty-delta",
+   "expect": "invalid",
+   "contains": [
+    "must say what changed"
+   ],
+   "patch": {
+    "delta": {
+     "base": "h1"
+    }
+   }
+  },
+  {
+   "name": "unknown-handoff-status",
+   "expect": "invalid",
+   "contains": [
+    "status must be one of"
+   ],
+   "patch": {
+    "status": "done"
+   }
+  },
+  {
+   "name": "delta-cannot-prove-base-exists",
+   "expect": "valid",
+   "known_gap": "The base artifact is named, not resolved; a delta can point at something that no longer exists.",
+   "patch": {
+    "delta": {
+     "base": "missing-artifact",
+     "changed": [
+      "scope reduced"
+     ]
+    }
+   }
   }
  ]
 }

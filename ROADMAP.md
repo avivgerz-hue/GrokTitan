@@ -107,9 +107,18 @@ IR-15 to IR-18). See `docs/advanced-intelligence.md`.
    3 seeds. Publish results, including negative ones.
 3. Decide ADR-004 (one router vs standalone skills) on the evidence.
 
-## M09: Deep optimization and cross-capability intelligence (planned)
+## M09: Unification (done, local)
 
-Not started. Candidates are tracked in `docs/improvement-register.md`.
+Context measurement 3.0 (per-capability and per-phase attribution), the frozen M08 baseline, evidence
+freshness, record consistency, delta hand-offs, shared identifier rule, same-source research checks, a
+reference graph and nine cross-capability routing scenarios (`docs/unification-report.md`). The IR-03
+diagnosis found no avoidable duplication: the APEX all-required footprint is unchanged (about 17.8k and
+18.7k est. tokens) and stays above its advisory target; a first-phase footprint (about 6k) is reported.
+Zero spend and zero live requests; live effects are unverified (IR-19, IR-20).
+
+## M10: Comprehensive evaluation (planned)
+
+Not started. Needs the request-budget decision above before any live run.
 
 ## P1 (after the release)
 

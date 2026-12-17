@@ -145,7 +145,7 @@ makes no network calls and never runs commands found in a file.
 | `python3 scripts/artifacts.py acceptance FILE` | an acceptance contract (before building) |
 | `python3 scripts/artifacts.py evidence FILE [--baseline OLD]` | evidence against the contract; status consistency; criteria removed or weakened since OLD |
 | `python3 scripts/artifacts.py adr\|debug\|research\|product-brief FILE` | the other shared records (formats live in their skills) |
-| `python3 scripts/artifacts.py requirements\|task-plan\|handoff\|strategy-change\|state-model FILE` | traceability, plans, hand-offs, changes of approach, state models (`references/traceability.md`) |
+| `python3 scripts/artifacts.py requirements\|task-plan\|handoff\|strategy-change\|state-model FILE` | traceability, plans, hand-offs, changes of approach, state models, evidence reuse (`freshness.py`) and record consistency (`consistency.py`) (`references/traceability.md`) |
 
 The script checks structure and consistency only. A valid file is not proof
 that the evidence is genuine.

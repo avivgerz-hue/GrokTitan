@@ -427,6 +427,135 @@
       "limitations": [
         "No live or comparative run has been performed."
       ]
+    },
+    {
+      "id": "phase-aware-footprint-reporting",
+      "claim": "GrokTitan's context planner reports, per route, initial, expanded and first-phase footprints with per-capability attribution and de-duplicated files.",
+      "evidence_category": [
+        "B",
+        "C"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "tools/context_plan.py",
+        "tests/test_titan_unification.py",
+        "docs/unification-report.md"
+      ],
+      "version": "0.9.0-draft",
+      "limitations": [
+        "Estimates are characters/4, not tokenizer or provider usage.",
+        "The first-phase figure says when files are needed; hosts do not unload earlier phases."
+      ],
+      "measurement_method": "python3 tools/titan_eval.py context; python3 -m unittest tests.test_titan_unification.ContextMeasurement3"
+    },
+    {
+      "id": "first-phase-footprint-smaller",
+      "claim": "On the two APEX benchmark routes the planned first-phase footprint is 6,042 est. tokens against 17,758 and 18,710 for all required files; the all-required footprint did not shrink versus M08.",
+      "evidence_category": [
+        "B",
+        "C"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "benchmarks/context/after-m05.json",
+        "benchmarks/context/baseline-m08.json",
+        "docs/unification-report.md"
+      ],
+      "version": "0.9.0-draft",
+      "limitations": [
+        "Planned estimate only; not provider context, token or subscription savings.",
+        "Depends on a host following phase-wise reading."
+      ],
+      "measurement_method": "python3 tools/titan_eval.py context"
+    },
+    {
+      "id": "evidence-freshness-classification",
+      "claim": "GrokTitan classifies recorded verification results as current, potentially stale, superseded, unsupported or of unknown freshness by comparing sha256 fingerprints, commit and contract version.",
+      "evidence_category": [
+        "B",
+        "C"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "skills/titan-verify/scripts/freshness.py",
+        "tests/test_titan_unification.py",
+        "benchmarks/suites/scenarios/freshness-scenarios.json"
+      ],
+      "version": "0.9.0-draft",
+      "limitations": [
+        "A changed fingerprint means review, not wrongness; an unchanged one does not prove the result still holds.",
+        "Entries without fingerprints are unknown_freshness."
+      ],
+      "measurement_method": "python3 -m unittest tests.test_titan_unification.Freshness"
+    },
+    {
+      "id": "record-consistency-check",
+      "claim": "GrokTitan reports contradictions between task plans, requirements, evidence and hand-offs.",
+      "evidence_category": [
+        "B",
+        "C"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "skills/titan-verify/scripts/consistency.py",
+        "tests/test_titan_unification.py"
+      ],
+      "version": "0.9.0-draft",
+      "limitations": [
+        "Agreeing records do not prove the work is correct."
+      ],
+      "measurement_method": "python3 -m unittest tests.test_titan_unification.Consistency"
+    },
+    {
+      "id": "reference-graph-integrity",
+      "claim": "GrokTitan checks that skill references and index entries resolve, and reports orphans and cross-skill mentions.",
+      "evidence_category": [
+        "B",
+        "C"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "tools/ref_graph.py",
+        "tests/test_titan_unification.py"
+      ],
+      "version": "0.9.0-draft",
+      "limitations": [
+        "Structure only; not what a host loads."
+      ],
+      "measurement_method": "python3 tools/ref_graph.py"
+    },
+    {
+      "id": "cross-capability-routing-scenarios",
+      "claim": "Nine synthetic cross-capability scenarios hold for the deterministic router and planner.",
+      "evidence_category": [
+        "B",
+        "C"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "benchmarks/suites/routing/cross-capability.json",
+        "benchmarks/harness/routing_scenarios.py"
+      ],
+      "version": "0.9.0-draft",
+      "limitations": [
+        "Structured metadata only; says nothing about host or model behaviour."
+      ],
+      "measurement_method": "python3 tools/titan_eval.py routing"
+    },
+    {
+      "id": "phase-gating-changes-host-loading",
+      "claim": "Phase-gated reading changes what a host loads or what it costs.",
+      "evidence_category": [
+        "E"
+      ],
+      "status": "UNVERIFIED",
+      "artifacts": [
+        "docs/improvement-register.md"
+      ],
+      "version": "0.9.0-draft",
+      "limitations": [
+        "No host observation exists (IR-19)."
+      ]
     }
   ]
 }

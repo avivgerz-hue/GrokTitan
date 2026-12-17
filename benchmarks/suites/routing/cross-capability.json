@@ -1,0 +1,229 @@
+{
+ "_note": "Cross-capability routing scenarios (category C, synthetic). They check the deterministic router and planner on structured metadata only; they say nothing about how a host or model behaves. Scenario F (conflicting specialist advice) is covered by the handoff ownership scenarios.",
+ "scenarios": [
+  {
+   "id": "A-small-bugfix",
+   "note": "minimal context",
+   "task": {
+    "category": "bugfix",
+    "complexity": "small",
+    "risk": "low"
+   },
+   "modes": {
+    "engineering": "bugfix",
+    "verify": "bugfix"
+   },
+   "expect": {
+    "profile": "eco",
+    "strategy": "debug",
+    "planning_artifact": "none",
+    "exclude": [
+     "design",
+     "product",
+     "research",
+     "memory",
+     "flux"
+    ],
+    "max_initial": 3200,
+    "max_phases": 1
+   }
+  },
+  {
+   "id": "B-premium-website",
+   "note": "multi-phase, design led",
+   "task": {
+    "category": "ui-creation",
+    "quality_bar": "premium",
+    "complexity": "substantial"
+   },
+   "modes": {
+    "design": "new-surface",
+    "engineering": "feature",
+    "product": "new-product",
+    "verify": "application"
+   },
+   "expect": {
+    "profile": "apex",
+    "strategy": "staged",
+    "planning_artifact": "task-plan",
+    "include": [
+     "design",
+     "engineering",
+     "verify",
+     "product"
+    ],
+    "exclude": [
+     "research",
+     "memory"
+    ],
+    "first_phase": "discovery",
+    "first_phase_below_initial": true
+   }
+  },
+  {
+   "id": "C-app-with-integration",
+   "note": "external sources activate research",
+   "task": {
+    "category": "new-app",
+    "complexity": "substantial",
+    "ui_affected": true,
+    "needs_external_sources": true
+   },
+   "modes": {
+    "design": "new-surface",
+    "engineering": "new-app",
+    "product": "new-product",
+    "verify": "application",
+    "research": "api-verification"
+   },
+   "expect": {
+    "profile": "apex",
+    "strategy": "staged",
+    "include": [
+     "engineering",
+     "research",
+     "design",
+     "product",
+     "verify"
+    ]
+   }
+  },
+  {
+   "id": "D-redesign-preserving-function",
+   "note": "keep behaviour",
+   "task": {
+    "category": "visual-redesign",
+    "complexity": "moderate",
+    "ui_affected": true
+   },
+   "modes": {
+    "design": "redesign",
+    "engineering": "app-redesign",
+    "verify": "feature"
+   },
+   "expect": {
+    "profile": "balanced",
+    "include": [
+     "design",
+     "engineering",
+     "verify"
+    ],
+    "exclude": [
+     "product",
+     "research"
+    ],
+    "also_includes": "incremental"
+   }
+  },
+  {
+   "id": "E-resumed-project",
+   "note": "memory only when continuity is wanted",
+   "task": {
+    "category": "feature",
+    "complexity": "moderate",
+    "multi_session": true
+   },
+   "modes": {
+    "engineering": "feature",
+    "verify": "feature"
+   },
+   "expect": {
+    "profile": "balanced",
+    "include": [
+     "engineering",
+     "verify",
+     "memory"
+    ],
+    "exclude": [
+     "design",
+     "product"
+    ]
+   }
+  },
+  {
+   "id": "G-document-with-sources",
+   "note": "design must not activate for formatting",
+   "task": {
+    "category": "document",
+    "complexity": "moderate",
+    "needs_external_sources": true
+   },
+   "modes": {
+    "workflow": "document",
+    "research": "comparison",
+    "verify": "feature"
+   },
+   "expect": {
+    "profile": "balanced",
+    "include": [
+     "workflow",
+     "research"
+    ],
+    "exclude": [
+     "design",
+     "product",
+     "engineering"
+    ]
+   }
+  },
+  {
+   "id": "H-missing-host-tools",
+   "note": "unavailable host capability is reported, not assumed",
+   "task": {
+    "category": "feature",
+    "complexity": "substantial",
+    "host_capabilities": {
+     "subagents": "unavailable"
+    }
+   },
+   "modes": {
+    "engineering": "feature",
+    "verify": "application"
+   },
+   "expect": {
+    "profile": "apex",
+    "include": [
+     "engineering",
+     "verify"
+    ]
+   }
+  },
+  {
+   "id": "I-simplified-after-discovery",
+   "note": "a task that turns out small stays ECO",
+   "task": {
+    "category": "feature",
+    "complexity": "small",
+    "uncertainty": "low"
+   },
+   "modes": {
+    "engineering": "small-fix"
+   },
+   "expect": {
+    "profile": "eco",
+    "strategy": "direct",
+    "planning_artifact": "none",
+    "max_initial": 3200
+   }
+  },
+  {
+   "id": "J-deeper-after-failure",
+   "note": "high risk plus high uncertainty",
+   "task": {
+    "category": "bugfix",
+    "complexity": "moderate",
+    "risk": "high",
+    "uncertainty": "high"
+   },
+   "modes": {
+    "engineering": "bugfix",
+    "verify": "bugfix"
+   },
+   "expect": {
+    "strategy": "debug",
+    "also_includes": "discover",
+    "independent_verification": true
+   }
+  }
+ ]
+}

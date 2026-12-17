@@ -41,7 +41,7 @@ def _validator(area: str):
     import memory
     import workflow
     if area in ("evidence", "acceptance", "research", "product-brief", "adr", "debug", "task-plan", "requirements",
-                "handoff", "strategy-change", "state-model"):
+                "handoff", "strategy-change", "state-model", "evidence-freshness"):
         return lambda doc, baseline=None: (artifacts.validate(area, doc, baseline), [])
     if area == "memory":
         return lambda doc, baseline=None: memory.validate(doc, dt.date(2026, 12, 16))

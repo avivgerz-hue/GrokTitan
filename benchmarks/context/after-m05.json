@@ -29,7 +29,7 @@
       {
         "file": "groktitan/SKILL.md",
         "reason": "Core entry point (always loaded on activation)",
-        "est_tokens": 2013
+        "est_tokens": 2000
       }
     ],
     "deferred": [
@@ -76,7 +76,7 @@
       {
         "file": "titan-verify/SKILL.md",
         "reason": "route offers this on demand",
-        "est_tokens": 1617
+        "est_tokens": 1636
       }
     ],
     "duplicates_removed": [],
@@ -84,32 +84,133 @@
     "largest": [
       {
         "file": "groktitan/SKILL.md",
-        "est_tokens": 2013
+        "est_tokens": 2000
       }
     ],
     "context": {
       "discovery_L0": {
         "chars": 4422,
+        "bytes": 4422,
         "words": 686,
         "est_tokens": 1106
       },
       "activation": {
-        "chars": 8053,
-        "words": 1206,
-        "est_tokens": 2013
+        "chars": 8001,
+        "bytes": 8041,
+        "words": 1205,
+        "est_tokens": 2000
       },
       "initial": {
-        "chars": 12475,
-        "words": 1892,
-        "est_tokens": 3119
+        "chars": 12423,
+        "bytes": 12463,
+        "words": 1891,
+        "est_tokens": 3106
       },
       "expanded": {
-        "chars": 56718,
-        "words": 8844,
-        "est_tokens": 14181
+        "chars": 56741,
+        "bytes": 56845,
+        "words": 8850,
+        "est_tokens": 14187
       },
       "unique_files_initial": 1,
       "unique_files_expanded": 10
+    },
+    "attribution": {
+      "initial": {
+        "unique_files": 1,
+        "chars": 8001,
+        "bytes": 8041,
+        "words": 1205,
+        "est_tokens": 2000,
+        "by_capability": {
+          "core": {
+            "files": 1,
+            "est_tokens": 2000,
+            "words": 1205,
+            "chars": 8001,
+            "bytes": 8041
+          }
+        },
+        "largest": [
+          {
+            "file": "groktitan/SKILL.md",
+            "est_tokens": 2000
+          }
+        ]
+      },
+      "deferred": {
+        "unique_files": 9,
+        "chars": 44318,
+        "bytes": 44382,
+        "words": 6959,
+        "est_tokens": 11081,
+        "by_capability": {
+          "core": {
+            "files": 7,
+            "est_tokens": 7680,
+            "words": 4847,
+            "chars": 30717,
+            "bytes": 30731
+          },
+          "engineering": {
+            "files": 1,
+            "est_tokens": 1765,
+            "words": 1090,
+            "chars": 7059,
+            "bytes": 7109
+          },
+          "verify": {
+            "files": 1,
+            "est_tokens": 1636,
+            "words": 1022,
+            "chars": 6542,
+            "bytes": 6542
+          }
+        },
+        "largest": [
+          {
+            "file": "titan-engineering/SKILL.md",
+            "est_tokens": 1765
+          },
+          {
+            "file": "groktitan/references/routing.md",
+            "est_tokens": 1655
+          },
+          {
+            "file": "titan-verify/SKILL.md",
+            "est_tokens": 1636
+          }
+        ]
+      },
+      "phases": {
+        "phases": [
+          {
+            "phase": "implementation",
+            "required": [],
+            "required_est_tokens": 0,
+            "conditional_est_tokens": 1765,
+            "cumulative_required_est_tokens": 2000
+          },
+          {
+            "phase": "verification",
+            "required": [],
+            "required_est_tokens": 0,
+            "conditional_est_tokens": 1636,
+            "cumulative_required_est_tokens": 2000
+          }
+        ],
+        "core_est_tokens": 2000,
+        "first_phase": null,
+        "first_phase_initial_est_tokens": 3106,
+        "note": "Framework planning only. Hosts do not unload earlier phases; the cumulative total is the real footprint."
+      },
+      "repeated_load_exposure": {
+        "duplicate_requests_removed": 0,
+        "est_tokens_not_loaded_twice": 0
+      },
+      "shared_artifact_footprint": null,
+      "provider_context": null,
+      "unmeasured": "shared artifacts depend on the task; provider context is host-managed and not measured here"
     },
     "notes": [
       "engineering: mode 'small-fix' ignored; its entry point is not loaded up front at eco",
@@ -147,7 +248,7 @@
       {
         "file": "groktitan/SKILL.md",
         "reason": "Core entry point (always loaded on activation)",
-        "est_tokens": 2013
+        "est_tokens": 2000
       }
     ],
     "deferred": [
@@ -194,7 +295,7 @@
       {
         "file": "titan-verify/SKILL.md",
         "reason": "route offers this on demand",
-        "est_tokens": 1617
+        "est_tokens": 1636
       }
     ],
     "duplicates_removed": [],
@@ -202,32 +303,133 @@
     "largest": [
       {
         "file": "groktitan/SKILL.md",
-        "est_tokens": 2013
+        "est_tokens": 2000
       }
     ],
     "context": {
       "discovery_L0": {
         "chars": 4422,
+        "bytes": 4422,
         "words": 686,
         "est_tokens": 1106
       },
       "activation": {
-        "chars": 8053,
-        "words": 1206,
-        "est_tokens": 2013
+        "chars": 8001,
+        "bytes": 8041,
+        "words": 1205,
+        "est_tokens": 2000
       },
       "initial": {
-        "chars": 12475,
-        "words": 1892,
-        "est_tokens": 3119
+        "chars": 12423,
+        "bytes": 12463,
+        "words": 1891,
+        "est_tokens": 3106
       },
       "expanded": {
-        "chars": 56718,
-        "words": 8844,
-        "est_tokens": 14181
+        "chars": 56741,
+        "bytes": 56845,
+        "words": 8850,
+        "est_tokens": 14187
       },
       "unique_files_initial": 1,
       "unique_files_expanded": 10
+    },
+    "attribution": {
+      "initial": {
+        "unique_files": 1,
+        "chars": 8001,
+        "bytes": 8041,
+        "words": 1205,
+        "est_tokens": 2000,
+        "by_capability": {
+          "core": {
+            "files": 1,
+            "est_tokens": 2000,
+            "words": 1205,
+            "chars": 8001,
+            "bytes": 8041
+          }
+        },
+        "largest": [
+          {
+            "file": "groktitan/SKILL.md",
+            "est_tokens": 2000
+          }
+        ]
+      },
+      "deferred": {
+        "unique_files": 9,
+        "chars": 44318,
+        "bytes": 44382,
+        "words": 6959,
+        "est_tokens": 11081,
+        "by_capability": {
+          "core": {
+            "files": 7,
+            "est_tokens": 7680,
+            "words": 4847,
+            "chars": 30717,
+            "bytes": 30731
+          },
+          "engineering": {
+            "files": 1,
+            "est_tokens": 1765,
+            "words": 1090,
+            "chars": 7059,
+            "bytes": 7109
+          },
+          "verify": {
+            "files": 1,
+            "est_tokens": 1636,
+            "words": 1022,
+            "chars": 6542,
+            "bytes": 6542
+          }
+        },
+        "largest": [
+          {
+            "file": "titan-engineering/SKILL.md",
+            "est_tokens": 1765
+          },
+          {
+            "file": "groktitan/references/routing.md",
+            "est_tokens": 1655
+          },
+          {
+            "file": "titan-verify/SKILL.md",
+            "est_tokens": 1636
+          }
+        ]
+      },
+      "phases": {
+        "phases": [
+          {
+            "phase": "implementation",
+            "required": [],
+            "required_est_tokens": 0,
+            "conditional_est_tokens": 1765,
+            "cumulative_required_est_tokens": 2000
+          },
+          {
+            "phase": "verification",
+            "required": [],
+            "required_est_tokens": 0,
+            "conditional_est_tokens": 1636,
+            "cumulative_required_est_tokens": 2000
+          }
+        ],
+        "core_est_tokens": 2000,
+        "first_phase": null,
+        "first_phase_initial_est_tokens": 3106,
+        "note": "Framework planning only. Hosts do not unload earlier phases; the cumulative total is the real footprint."
+      },
+      "repeated_load_exposure": {
+        "duplicate_requests_removed": 0,
+        "est_tokens_not_loaded_twice": 0
+      },
+      "shared_artifact_footprint": null,
+      "provider_context": null,
+      "unmeasured": "shared artifacts depend on the task; provider context is host-managed and not measured here"
     },
     "notes": [
       "engineering: mode 'bugfix' ignored; its entry point is not loaded up front at eco",
@@ -265,7 +467,7 @@
       {
         "file": "groktitan/SKILL.md",
         "reason": "Core entry point (always loaded on activation)",
-        "est_tokens": 2013
+        "est_tokens": 2000
       },
       {
         "file": "titan-engineering/SKILL.md",
@@ -317,7 +519,7 @@
       {
         "file": "titan-verify/SKILL.md",
         "reason": "route offers this on demand",
-        "est_tokens": 1617
+        "est_tokens": 1636
       },
       {
         "file": "titan-engineering/references/workflows.md",
@@ -340,7 +542,7 @@
     "largest": [
       {
         "file": "groktitan/SKILL.md",
-        "est_tokens": 2013
+        "est_tokens": 2000
       },
       {
         "file": "titan-engineering/SKILL.md",
@@ -354,26 +556,145 @@
     "context": {
       "discovery_L0": {
         "chars": 4422,
+        "bytes": 4422,
         "words": 686,
         "est_tokens": 1106
       },
       "activation": {
-        "chars": 18311,
-        "words": 2814,
-        "est_tokens": 4578
+        "chars": 18259,
+        "bytes": 18349,
+        "words": 2813,
+        "est_tokens": 4565
       },
       "initial": {
-        "chars": 22733,
-        "words": 3500,
-        "est_tokens": 5684
+        "chars": 22681,
+        "bytes": 22771,
+        "words": 3499,
+        "est_tokens": 5671
       },
       "expanded": {
-        "chars": 71875,
-        "words": 11222,
-        "est_tokens": 17970
+        "chars": 71898,
+        "bytes": 72024,
+        "words": 11228,
+        "est_tokens": 17976
       },
       "unique_files_initial": 3,
       "unique_files_expanded": 14
+    },
+    "attribution": {
+      "initial": {
+        "unique_files": 3,
+        "chars": 18259,
+        "bytes": 18349,
+        "words": 2813,
+        "est_tokens": 4565,
+        "by_capability": {
+          "core": {
+            "files": 1,
+            "est_tokens": 2000,
+            "words": 1205,
+            "chars": 8001,
+            "bytes": 8041
+          },
+          "engineering": {
+            "files": 2,
+            "est_tokens": 2565,
+            "words": 1608,
+            "chars": 10258,
+            "bytes": 10308
+          }
+        },
+        "largest": [
+          {
+            "file": "groktitan/SKILL.md",
+            "est_tokens": 2000
+          },
+          {
+            "file": "titan-engineering/SKILL.md",
+            "est_tokens": 1765
+          },
+          {
+            "file": "titan-engineering/references/implementation.md",
+            "est_tokens": 800
+          }
+        ]
+      },
+      "deferred": {
+        "unique_files": 11,
+        "chars": 49217,
+        "bytes": 49253,
+        "words": 7729,
+        "est_tokens": 12305,
+        "by_capability": {
+          "core": {
+            "files": 7,
+            "est_tokens": 7680,
+            "words": 4847,
+            "chars": 30717,
+            "bytes": 30731
+          },
+          "engineering": {
+            "files": 3,
+            "est_tokens": 2989,
+            "words": 1860,
+            "chars": 11958,
+            "bytes": 11980
+          },
+          "verify": {
+            "files": 1,
+            "est_tokens": 1636,
+            "words": 1022,
+            "chars": 6542,
+            "bytes": 6542
+          }
+        },
+        "largest": [
+          {
+            "file": "groktitan/references/routing.md",
+            "est_tokens": 1655
+          },
+          {
+            "file": "titan-verify/SKILL.md",
+            "est_tokens": 1636
+          },
+          {
+            "file": "groktitan/references/strategy.md",
+            "est_tokens": 1586
+          }
+        ]
+      },
+      "phases": {
+        "phases": [
+          {
+            "phase": "implementation",
+            "required": [
+              "titan-engineering/SKILL.md",
+              "titan-engineering/references/implementation.md"
+            ],
+            "required_est_tokens": 2565,
+            "conditional_est_tokens": 2989,
+            "cumulative_required_est_tokens": 4565
+          },
+          {
+            "phase": "verification",
+            "required": [],
+            "required_est_tokens": 0,
+            "conditional_est_tokens": 1636,
+            "cumulative_required_est_tokens": 4565
+          }
+        ],
+        "core_est_tokens": 2000,
+        "first_phase": "implementation",
+        "first_phase_initial_est_tokens": 5671,
+        "note": "Framework planning only. Hosts do not unload earlier phases; the cumulative total is the real footprint."
+      },
+      "repeated_load_exposure": {
+        "duplicate_requests_removed": 0,
+        "est_tokens_not_loaded_twice": 0
+      },
+      "shared_artifact_footprint": null,
+      "provider_context": null,
+      "unmeasured": "shared artifacts depend on the task; provider context is host-managed and not measured here"
     },
     "notes": [
       "verify: mode 'feature' ignored; its entry point is not loaded up front at balanced"
@@ -410,7 +731,7 @@
       {
         "file": "groktitan/SKILL.md",
         "reason": "Core entry point (always loaded on activation)",
-        "est_tokens": 2013
+        "est_tokens": 2000
       },
       {
         "file": "titan-engineering/SKILL.md",
@@ -462,7 +783,7 @@
       {
         "file": "titan-verify/SKILL.md",
         "reason": "route offers this on demand",
-        "est_tokens": 1617
+        "est_tokens": 1636
       },
       {
         "file": "titan-engineering/references/implementation.md",
@@ -480,7 +801,7 @@
     "largest": [
       {
         "file": "groktitan/SKILL.md",
-        "est_tokens": 2013
+        "est_tokens": 2000
       },
       {
         "file": "titan-engineering/SKILL.md",
@@ -494,26 +815,145 @@
     "context": {
       "discovery_L0": {
         "chars": 4422,
+        "bytes": 4422,
         "words": 686,
         "est_tokens": 1106
       },
       "activation": {
-        "chars": 19588,
-        "words": 2964,
-        "est_tokens": 4897
+        "chars": 19536,
+        "bytes": 19626,
+        "words": 2963,
+        "est_tokens": 4884
       },
       "initial": {
-        "chars": 24010,
-        "words": 3650,
-        "est_tokens": 6003
+        "chars": 23958,
+        "bytes": 24048,
+        "words": 3649,
+        "est_tokens": 5990
       },
       "expanded": {
-        "chars": 69078,
-        "words": 10799,
-        "est_tokens": 17271
+        "chars": 69101,
+        "bytes": 69205,
+        "words": 10805,
+        "est_tokens": 17277
       },
       "unique_files_initial": 3,
       "unique_files_expanded": 13
+    },
+    "attribution": {
+      "initial": {
+        "unique_files": 3,
+        "chars": 19536,
+        "bytes": 19626,
+        "words": 2963,
+        "est_tokens": 4884,
+        "by_capability": {
+          "core": {
+            "files": 1,
+            "est_tokens": 2000,
+            "words": 1205,
+            "chars": 8001,
+            "bytes": 8041
+          },
+          "engineering": {
+            "files": 2,
+            "est_tokens": 2884,
+            "words": 1758,
+            "chars": 11535,
+            "bytes": 11585
+          }
+        },
+        "largest": [
+          {
+            "file": "groktitan/SKILL.md",
+            "est_tokens": 2000
+          },
+          {
+            "file": "titan-engineering/SKILL.md",
+            "est_tokens": 1765
+          },
+          {
+            "file": "titan-engineering/references/debugging.md",
+            "est_tokens": 1119
+          }
+        ]
+      },
+      "deferred": {
+        "unique_files": 10,
+        "chars": 45143,
+        "bytes": 45157,
+        "words": 7156,
+        "est_tokens": 11287,
+        "by_capability": {
+          "core": {
+            "files": 7,
+            "est_tokens": 7680,
+            "words": 4847,
+            "chars": 30717,
+            "bytes": 30731
+          },
+          "engineering": {
+            "files": 2,
+            "est_tokens": 1971,
+            "words": 1287,
+            "chars": 7884,
+            "bytes": 7884
+          },
+          "verify": {
+            "files": 1,
+            "est_tokens": 1636,
+            "words": 1022,
+            "chars": 6542,
+            "bytes": 6542
+          }
+        },
+        "largest": [
+          {
+            "file": "groktitan/references/routing.md",
+            "est_tokens": 1655
+          },
+          {
+            "file": "titan-verify/SKILL.md",
+            "est_tokens": 1636
+          },
+          {
+            "file": "groktitan/references/strategy.md",
+            "est_tokens": 1586
+          }
+        ]
+      },
+      "phases": {
+        "phases": [
+          {
+            "phase": "implementation",
+            "required": [
+              "titan-engineering/SKILL.md",
+              "titan-engineering/references/debugging.md"
+            ],
+            "required_est_tokens": 2884,
+            "conditional_est_tokens": 1971,
+            "cumulative_required_est_tokens": 4884
+          },
+          {
+            "phase": "verification",
+            "required": [],
+            "required_est_tokens": 0,
+            "conditional_est_tokens": 1636,
+            "cumulative_required_est_tokens": 4884
+          }
+        ],
+        "core_est_tokens": 2000,
+        "first_phase": "implementation",
+        "first_phase_initial_est_tokens": 5990,
+        "note": "Framework planning only. Hosts do not unload earlier phases; the cumulative total is the real footprint."
+      },
+      "repeated_load_exposure": {
+        "duplicate_requests_removed": 0,
+        "est_tokens_not_loaded_twice": 0
+      },
+      "shared_artifact_footprint": null,
+      "provider_context": null,
+      "unmeasured": "shared artifacts depend on the task; provider context is host-managed and not measured here"
     },
     "notes": [
       "verify: mode 'bugfix' ignored; its entry point is not loaded up front at balanced"
@@ -551,7 +991,7 @@
       {
         "file": "groktitan/SKILL.md",
         "reason": "Core entry point (always loaded on activation)",
-        "est_tokens": 2013
+        "est_tokens": 2000
       },
       {
         "file": "titan-research/SKILL.md",
@@ -613,7 +1053,7 @@
       {
         "file": "titan-verify/SKILL.md",
         "reason": "route offers this on demand",
-        "est_tokens": 1617
+        "est_tokens": 1636
       },
       {
         "file": "titan-research/references/records.md",
@@ -631,7 +1071,7 @@
     "largest": [
       {
         "file": "groktitan/SKILL.md",
-        "est_tokens": 2013
+        "est_tokens": 2000
       },
       {
         "file": "titan-research/SKILL.md",
@@ -653,26 +1093,169 @@
     "context": {
       "discovery_L0": {
         "chars": 4422,
+        "bytes": 4422,
         "words": 686,
         "est_tokens": 1106
       },
       "activation": {
-        "chars": 22407,
-        "words": 3526,
-        "est_tokens": 5601
+        "chars": 22355,
+        "bytes": 22413,
+        "words": 3525,
+        "est_tokens": 5588
       },
       "initial": {
-        "chars": 26829,
-        "words": 4212,
-        "est_tokens": 6707
+        "chars": 26777,
+        "bytes": 26835,
+        "words": 4211,
+        "est_tokens": 6694
       },
       "expanded": {
-        "chars": 69136,
-        "words": 10851,
-        "est_tokens": 17285
+        "chars": 69159,
+        "bytes": 69231,
+        "words": 10857,
+        "est_tokens": 17291
       },
       "unique_files_initial": 5,
       "unique_files_expanded": 15
+    },
+    "attribution": {
+      "initial": {
+        "unique_files": 5,
+        "chars": 22355,
+        "bytes": 22413,
+        "words": 3525,
+        "est_tokens": 5588,
+        "by_capability": {
+          "core": {
+            "files": 1,
+            "est_tokens": 2000,
+            "words": 1205,
+            "chars": 8001,
+            "bytes": 8041
+          },
+          "research": {
+            "files": 2,
+            "est_tokens": 1937,
+            "words": 1242,
+            "chars": 7748,
+            "bytes": 7748
+          },
+          "workflow": {
+            "files": 2,
+            "est_tokens": 1651,
+            "words": 1078,
+            "chars": 6606,
+            "bytes": 6624
+          }
+        },
+        "largest": [
+          {
+            "file": "groktitan/SKILL.md",
+            "est_tokens": 2000
+          },
+          {
+            "file": "titan-research/SKILL.md",
+            "est_tokens": 1266
+          },
+          {
+            "file": "titan-workflow/SKILL.md",
+            "est_tokens": 948
+          }
+        ]
+      },
+      "deferred": {
+        "unique_files": 10,
+        "chars": 42382,
+        "bytes": 42396,
+        "words": 6646,
+        "est_tokens": 10597,
+        "by_capability": {
+          "core": {
+            "files": 7,
+            "est_tokens": 7680,
+            "words": 4847,
+            "chars": 30717,
+            "bytes": 30731
+          },
+          "research": {
+            "files": 1,
+            "est_tokens": 698,
+            "words": 371,
+            "chars": 2790,
+            "bytes": 2790
+          },
+          "verify": {
+            "files": 1,
+            "est_tokens": 1636,
+            "words": 1022,
+            "chars": 6542,
+            "bytes": 6542
+          },
+          "workflow": {
+            "files": 1,
+            "est_tokens": 583,
+            "words": 406,
+            "chars": 2333,
+            "bytes": 2333
+          }
+        },
+        "largest": [
+          {
+            "file": "groktitan/references/routing.md",
+            "est_tokens": 1655
+          },
+          {
+            "file": "titan-verify/SKILL.md",
+            "est_tokens": 1636
+          },
+          {
+            "file": "groktitan/references/strategy.md",
+            "est_tokens": 1586
+          }
+        ]
+      },
+      "phases": {
+        "phases": [
+          {
+            "phase": "discovery",
+            "required": [
+              "titan-research/SKILL.md",
+              "titan-research/references/sources.md"
+            ],
+            "required_est_tokens": 1937,
+            "conditional_est_tokens": 698,
+            "cumulative_required_est_tokens": 3937
+          },
+          {
+            "phase": "implementation",
+            "required": [
+              "titan-workflow/SKILL.md",
+              "titan-workflow/references/documents.md"
+            ],
+            "required_est_tokens": 1651,
+            "conditional_est_tokens": 583,
+            "cumulative_required_est_tokens": 5588
+          },
+          {
+            "phase": "verification",
+            "required": [],
+            "required_est_tokens": 0,
+            "conditional_est_tokens": 1636,
+            "cumulative_required_est_tokens": 5588
+          }
+        ],
+        "core_est_tokens": 2000,
+        "first_phase": "discovery",
+        "first_phase_initial_est_tokens": 5043,
+        "note": "Framework planning only. Hosts do not unload earlier phases; the cumulative total is the real footprint."
+      },
+      "repeated_load_exposure": {
+        "duplicate_requests_removed": 0,
+        "est_tokens_not_loaded_twice": 0
+      },
+      "shared_artifact_footprint": null,
+      "provider_context": null,
+      "unmeasured": "shared artifacts depend on the task; provider context is host-managed and not measured here"
     },
     "notes": [
       "verify: mode 'feature' ignored; its entry point is not loaded up front at balanced"
@@ -709,7 +1292,7 @@
       {
         "file": "groktitan/SKILL.md",
         "reason": "Core entry point (always loaded on activation)",
-        "est_tokens": 2013
+        "est_tokens": 2000
       },
       {
         "file": "titan-workflow/SKILL.md",
@@ -761,7 +1344,7 @@
       {
         "file": "titan-verify/SKILL.md",
         "reason": "route offers this on demand",
-        "est_tokens": 1617
+        "est_tokens": 1636
       }
     ],
     "duplicates_removed": [],
@@ -769,7 +1352,7 @@
     "largest": [
       {
         "file": "groktitan/SKILL.md",
-        "est_tokens": 2013
+        "est_tokens": 2000
       },
       {
         "file": "titan-workflow/SKILL.md",
@@ -783,26 +1366,138 @@
     "context": {
       "discovery_L0": {
         "chars": 4422,
+        "bytes": 4422,
         "words": 686,
         "est_tokens": 1106
       },
       "activation": {
-        "chars": 14659,
-        "words": 2284,
-        "est_tokens": 3664
+        "chars": 14607,
+        "bytes": 14665,
+        "words": 2283,
+        "est_tokens": 3651
       },
       "initial": {
-        "chars": 19081,
-        "words": 2970,
-        "est_tokens": 4770
+        "chars": 19029,
+        "bytes": 19087,
+        "words": 2969,
+        "est_tokens": 4757
       },
       "expanded": {
-        "chars": 56265,
-        "words": 8832,
-        "est_tokens": 14067
+        "chars": 56288,
+        "bytes": 56360,
+        "words": 8838,
+        "est_tokens": 14073
       },
       "unique_files_initial": 3,
       "unique_files_expanded": 11
+    },
+    "attribution": {
+      "initial": {
+        "unique_files": 3,
+        "chars": 14607,
+        "bytes": 14665,
+        "words": 2283,
+        "est_tokens": 3651,
+        "by_capability": {
+          "core": {
+            "files": 1,
+            "est_tokens": 2000,
+            "words": 1205,
+            "chars": 8001,
+            "bytes": 8041
+          },
+          "workflow": {
+            "files": 2,
+            "est_tokens": 1651,
+            "words": 1078,
+            "chars": 6606,
+            "bytes": 6624
+          }
+        },
+        "largest": [
+          {
+            "file": "groktitan/SKILL.md",
+            "est_tokens": 2000
+          },
+          {
+            "file": "titan-workflow/SKILL.md",
+            "est_tokens": 948
+          },
+          {
+            "file": "titan-workflow/references/documents.md",
+            "est_tokens": 703
+          }
+        ]
+      },
+      "deferred": {
+        "unique_files": 8,
+        "chars": 37259,
+        "bytes": 37273,
+        "words": 5869,
+        "est_tokens": 9316,
+        "by_capability": {
+          "core": {
+            "files": 7,
+            "est_tokens": 7680,
+            "words": 4847,
+            "chars": 30717,
+            "bytes": 30731
+          },
+          "verify": {
+            "files": 1,
+            "est_tokens": 1636,
+            "words": 1022,
+            "chars": 6542,
+            "bytes": 6542
+          }
+        },
+        "largest": [
+          {
+            "file": "groktitan/references/routing.md",
+            "est_tokens": 1655
+          },
+          {
+            "file": "titan-verify/SKILL.md",
+            "est_tokens": 1636
+          },
+          {
+            "file": "groktitan/references/strategy.md",
+            "est_tokens": 1586
+          }
+        ]
+      },
+      "phases": {
+        "phases": [
+          {
+            "phase": "implementation",
+            "required": [
+              "titan-workflow/SKILL.md",
+              "titan-workflow/references/documents.md"
+            ],
+            "required_est_tokens": 1651,
+            "conditional_est_tokens": 0,
+            "cumulative_required_est_tokens": 3651
+          },
+          {
+            "phase": "verification",
+            "required": [],
+            "required_est_tokens": 0,
+            "conditional_est_tokens": 1636,
+            "cumulative_required_est_tokens": 3651
+          }
+        ],
+        "core_est_tokens": 2000,
+        "first_phase": "implementation",
+        "first_phase_initial_est_tokens": 4757,
+        "note": "Framework planning only. Hosts do not unload earlier phases; the cumulative total is the real footprint."
+      },
+      "repeated_load_exposure": {
+        "duplicate_requests_removed": 0,
+        "est_tokens_not_loaded_twice": 0
+      },
+      "shared_artifact_footprint": null,
+      "provider_context": null,
+      "unmeasured": "shared artifacts depend on the task; provider context is host-managed and not measured here"
     },
     "notes": [
       "verify: mode 'feature' ignored; its entry point is not loaded up front at balanced"
@@ -841,7 +1536,7 @@
       {
         "file": "groktitan/SKILL.md",
         "reason": "Core entry point (always loaded on activation)",
-        "est_tokens": 2013
+        "est_tokens": 2000
       },
       {
         "file": "titan-design/SKILL.md",
@@ -856,7 +1551,7 @@
       {
         "file": "titan-verify/SKILL.md",
         "reason": "route loads this entry point at apex",
-        "est_tokens": 1617
+        "est_tokens": 1636
       },
       {
         "file": "titan-product/SKILL.md",
@@ -998,7 +1693,7 @@
       {
         "file": "titan-verify/references/traceability.md",
         "reason": "titan-verify mode application: deep",
-        "est_tokens": 351
+        "est_tokens": 808
       }
     ],
     "duplicates_removed": [],
@@ -1006,7 +1701,7 @@
     "largest": [
       {
         "file": "groktitan/SKILL.md",
-        "est_tokens": 2013
+        "est_tokens": 2000
       },
       {
         "file": "titan-design/SKILL.md",
@@ -1018,7 +1713,7 @@
       },
       {
         "file": "titan-verify/SKILL.md",
-        "est_tokens": 1617
+        "est_tokens": 1636
       },
       {
         "file": "titan-product/SKILL.md",
@@ -1028,26 +1723,201 @@
     "context": {
       "discovery_L0": {
         "chars": 4422,
+        "bytes": 4422,
         "words": 686,
         "est_tokens": 1106
       },
       "activation": {
-        "chars": 66584,
-        "words": 10366,
-        "est_tokens": 16646
+        "chars": 66607,
+        "bytes": 66765,
+        "words": 10372,
+        "est_tokens": 16652
       },
       "initial": {
-        "chars": 71006,
-        "words": 11052,
-        "est_tokens": 17752
+        "chars": 71029,
+        "bytes": 71187,
+        "words": 11058,
+        "est_tokens": 17758
       },
       "expanded": {
-        "chars": 141387,
-        "words": 22071,
-        "est_tokens": 35348
+        "chars": 143237,
+        "bytes": 143438,
+        "words": 22334,
+        "est_tokens": 35811
       },
       "unique_files_initial": 14,
       "unique_files_expanded": 32
+    },
+    "attribution": {
+      "initial": {
+        "unique_files": 14,
+        "chars": 66607,
+        "bytes": 66765,
+        "words": 10372,
+        "est_tokens": 16652,
+        "by_capability": {
+          "core": {
+            "files": 1,
+            "est_tokens": 2000,
+            "words": 1205,
+            "chars": 8001,
+            "bytes": 8041
+          },
+          "design": {
+            "files": 6,
+            "est_tokens": 6575,
+            "words": 4056,
+            "chars": 26301,
+            "bytes": 26363
+          },
+          "engineering": {
+            "files": 2,
+            "est_tokens": 2565,
+            "words": 1608,
+            "chars": 10258,
+            "bytes": 10308
+          },
+          "product": {
+            "files": 3,
+            "est_tokens": 2936,
+            "words": 1915,
+            "chars": 11745,
+            "bytes": 11751
+          },
+          "verify": {
+            "files": 2,
+            "est_tokens": 2576,
+            "words": 1588,
+            "chars": 10302,
+            "bytes": 10302
+          }
+        },
+        "largest": [
+          {
+            "file": "groktitan/SKILL.md",
+            "est_tokens": 2000
+          },
+          {
+            "file": "titan-design/SKILL.md",
+            "est_tokens": 1848
+          },
+          {
+            "file": "titan-engineering/SKILL.md",
+            "est_tokens": 1765
+          }
+        ]
+      },
+      "deferred": {
+        "unique_files": 18,
+        "chars": 72208,
+        "bytes": 72251,
+        "words": 11276,
+        "est_tokens": 18053,
+        "by_capability": {
+          "core": {
+            "files": 7,
+            "est_tokens": 7680,
+            "words": 4847,
+            "chars": 30717,
+            "bytes": 30731
+          },
+          "design": {
+            "files": 4,
+            "est_tokens": 3784,
+            "words": 2349,
+            "chars": 15138,
+            "bytes": 15145
+          },
+          "engineering": {
+            "files": 3,
+            "est_tokens": 2989,
+            "words": 1860,
+            "chars": 11958,
+            "bytes": 11980
+          },
+          "verify": {
+            "files": 4,
+            "est_tokens": 3600,
+            "words": 2220,
+            "chars": 14395,
+            "bytes": 14395
+          }
+        },
+        "largest": [
+          {
+            "file": "groktitan/references/routing.md",
+            "est_tokens": 1655
+          },
+          {
+            "file": "groktitan/references/strategy.md",
+            "est_tokens": 1586
+          },
+          {
+            "file": "titan-design/references/critique.md",
+            "est_tokens": 1249
+          }
+        ]
+      },
+      "phases": {
+        "phases": [
+          {
+            "phase": "discovery",
+            "required": [
+              "titan-product/SKILL.md",
+              "titan-product/references/brief.md",
+              "titan-product/references/journeys.md"
+            ],
+            "required_est_tokens": 2936,
+            "conditional_est_tokens": 0,
+            "cumulative_required_est_tokens": 4936
+          },
+          {
+            "phase": "design",
+            "required": [
+              "titan-design/SKILL.md",
+              "titan-design/references/art-direction.md",
+              "titan-design/references/composition.md",
+              "titan-design/references/typography.md",
+              "titan-design/references/color.md",
+              "titan-design/references/systems.md"
+            ],
+            "required_est_tokens": 6575,
+            "conditional_est_tokens": 3784,
+            "cumulative_required_est_tokens": 11511
+          },
+          {
+            "phase": "implementation",
+            "required": [
+              "titan-engineering/SKILL.md",
+              "titan-engineering/references/implementation.md"
+            ],
+            "required_est_tokens": 2565,
+            "conditional_est_tokens": 2989,
+            "cumulative_required_est_tokens": 14076
+          },
+          {
+            "phase": "verification",
+            "required": [
+              "titan-verify/SKILL.md",
+              "titan-verify/references/acceptance.md"
+            ],
+            "required_est_tokens": 2576,
+            "conditional_est_tokens": 3600,
+            "cumulative_required_est_tokens": 16652
+          }
+        ],
+        "core_est_tokens": 2000,
+        "first_phase": "discovery",
+        "first_phase_initial_est_tokens": 6042,
+        "note": "Framework planning only. Hosts do not unload earlier phases; the cumulative total is the real footprint."
+      },
+      "repeated_load_exposure": {
+        "duplicate_requests_removed": 0,
+        "est_tokens_not_loaded_twice": 0
+      },
+      "shared_artifact_footprint": null,
+      "provider_context": null,
+      "unmeasured": "shared artifacts depend on the task; provider context is host-managed and not measured here"
     },
     "notes": [],
     "advisories": []
@@ -1084,7 +1954,7 @@
       {
         "file": "groktitan/SKILL.md",
         "reason": "Core entry point (always loaded on activation)",
-        "est_tokens": 2013
+        "est_tokens": 2000
       },
       {
         "file": "titan-engineering/SKILL.md",
@@ -1094,7 +1964,7 @@
       {
         "file": "titan-verify/SKILL.md",
         "reason": "route loads this entry point at apex",
-        "est_tokens": 1617
+        "est_tokens": 1636
       },
       {
         "file": "titan-design/SKILL.md",
@@ -1251,7 +2121,7 @@
       {
         "file": "titan-verify/references/traceability.md",
         "reason": "titan-verify mode application: deep",
-        "est_tokens": 351
+        "est_tokens": 808
       }
     ],
     "duplicates_removed": [],
@@ -1259,7 +2129,7 @@
     "largest": [
       {
         "file": "groktitan/SKILL.md",
-        "est_tokens": 2013
+        "est_tokens": 2000
       },
       {
         "file": "titan-design/SKILL.md",
@@ -1271,7 +2141,7 @@
       },
       {
         "file": "titan-verify/SKILL.md",
-        "est_tokens": 1617
+        "est_tokens": 1636
       },
       {
         "file": "titan-product/SKILL.md",
@@ -1281,26 +2151,202 @@
     "context": {
       "discovery_L0": {
         "chars": 4422,
+        "bytes": 4422,
         "words": 686,
         "est_tokens": 1106
       },
       "activation": {
-        "chars": 70391,
-        "words": 10945,
-        "est_tokens": 17598
+        "chars": 70414,
+        "bytes": 70590,
+        "words": 10951,
+        "est_tokens": 17604
       },
       "initial": {
-        "chars": 74813,
-        "words": 11631,
-        "est_tokens": 18704
+        "chars": 74836,
+        "bytes": 75012,
+        "words": 11637,
+        "est_tokens": 18710
       },
       "expanded": {
-        "chars": 147906,
-        "words": 23119,
-        "est_tokens": 36978
+        "chars": 149756,
+        "bytes": 149975,
+        "words": 23382,
+        "est_tokens": 37441
       },
       "unique_files_initial": 15,
       "unique_files_expanded": 34
+    },
+    "attribution": {
+      "initial": {
+        "unique_files": 15,
+        "chars": 70414,
+        "bytes": 70590,
+        "words": 10951,
+        "est_tokens": 17604,
+        "by_capability": {
+          "core": {
+            "files": 1,
+            "est_tokens": 2000,
+            "words": 1205,
+            "chars": 8001,
+            "bytes": 8041
+          },
+          "design": {
+            "files": 6,
+            "est_tokens": 6575,
+            "words": 4056,
+            "chars": 26301,
+            "bytes": 26363
+          },
+          "engineering": {
+            "files": 3,
+            "est_tokens": 3517,
+            "words": 2187,
+            "chars": 14065,
+            "bytes": 14133
+          },
+          "product": {
+            "files": 3,
+            "est_tokens": 2936,
+            "words": 1915,
+            "chars": 11745,
+            "bytes": 11751
+          },
+          "verify": {
+            "files": 2,
+            "est_tokens": 2576,
+            "words": 1588,
+            "chars": 10302,
+            "bytes": 10302
+          }
+        },
+        "largest": [
+          {
+            "file": "groktitan/SKILL.md",
+            "est_tokens": 2000
+          },
+          {
+            "file": "titan-design/SKILL.md",
+            "est_tokens": 1848
+          },
+          {
+            "file": "titan-engineering/SKILL.md",
+            "est_tokens": 1765
+          }
+        ]
+      },
+      "deferred": {
+        "unique_files": 19,
+        "chars": 74920,
+        "bytes": 74963,
+        "words": 11745,
+        "est_tokens": 18731,
+        "by_capability": {
+          "core": {
+            "files": 7,
+            "est_tokens": 7680,
+            "words": 4847,
+            "chars": 30717,
+            "bytes": 30731
+          },
+          "design": {
+            "files": 4,
+            "est_tokens": 3784,
+            "words": 2349,
+            "chars": 15138,
+            "bytes": 15145
+          },
+          "engineering": {
+            "files": 4,
+            "est_tokens": 3667,
+            "words": 2329,
+            "chars": 14670,
+            "bytes": 14692
+          },
+          "verify": {
+            "files": 4,
+            "est_tokens": 3600,
+            "words": 2220,
+            "chars": 14395,
+            "bytes": 14395
+          }
+        },
+        "largest": [
+          {
+            "file": "groktitan/references/routing.md",
+            "est_tokens": 1655
+          },
+          {
+            "file": "groktitan/references/strategy.md",
+            "est_tokens": 1586
+          },
+          {
+            "file": "titan-design/references/critique.md",
+            "est_tokens": 1249
+          }
+        ]
+      },
+      "phases": {
+        "phases": [
+          {
+            "phase": "discovery",
+            "required": [
+              "titan-product/SKILL.md",
+              "titan-product/references/brief.md",
+              "titan-product/references/journeys.md"
+            ],
+            "required_est_tokens": 2936,
+            "conditional_est_tokens": 0,
+            "cumulative_required_est_tokens": 4936
+          },
+          {
+            "phase": "design",
+            "required": [
+              "titan-design/SKILL.md",
+              "titan-design/references/art-direction.md",
+              "titan-design/references/composition.md",
+              "titan-design/references/typography.md",
+              "titan-design/references/color.md",
+              "titan-design/references/systems.md"
+            ],
+            "required_est_tokens": 6575,
+            "conditional_est_tokens": 3784,
+            "cumulative_required_est_tokens": 11511
+          },
+          {
+            "phase": "implementation",
+            "required": [
+              "titan-engineering/SKILL.md",
+              "titan-engineering/references/applications.md",
+              "titan-engineering/references/architecture.md"
+            ],
+            "required_est_tokens": 3517,
+            "conditional_est_tokens": 3667,
+            "cumulative_required_est_tokens": 15028
+          },
+          {
+            "phase": "verification",
+            "required": [
+              "titan-verify/SKILL.md",
+              "titan-verify/references/acceptance.md"
+            ],
+            "required_est_tokens": 2576,
+            "conditional_est_tokens": 3600,
+            "cumulative_required_est_tokens": 17604
+          }
+        ],
+        "core_est_tokens": 2000,
+        "first_phase": "discovery",
+        "first_phase_initial_est_tokens": 6042,
+        "note": "Framework planning only. Hosts do not unload earlier phases; the cumulative total is the real footprint."
+      },
+      "repeated_load_exposure": {
+        "duplicate_requests_removed": 0,
+        "est_tokens_not_loaded_twice": 0
+      },
+      "shared_artifact_footprint": null,
+      "provider_context": null,
+      "unmeasured": "shared artifacts depend on the task; provider context is host-managed and not measured here"
     },
     "notes": [],
     "advisories": []

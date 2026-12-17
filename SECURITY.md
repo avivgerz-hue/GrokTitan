@@ -55,6 +55,11 @@ Details: [docs/security-architecture.md](docs/security-architecture.md).
 - Records (plans, hand-offs, strategy changes) are validated for secrets and size; a hand-off is a bounded summary, never a transcript. A strategy-change record that proposes working around a permission or limit is rejected.
 - Static results are heuristics: "no findings" or "no dependents found" is not proof.
 
+## Unification tools (M09)
+
+- `freshness.py` hashes files inside a project root you name (no symlinks, nothing outside the root, 2 MiB cap) and never runs them; `consistency.py` and `ref_graph.py` only read JSON and Markdown. None makes network calls or reads credentials.
+- A fingerprint match is not proof a result still holds, and agreeing records are not proof the work is correct.
+
 ## Supported versions
 
 Pre-alpha: only the latest commit on the default branch is supported.

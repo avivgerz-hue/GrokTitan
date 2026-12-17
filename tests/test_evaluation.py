@@ -561,7 +561,8 @@ class Scenarios(unittest.TestCase):
     def test_every_area_has_rejections_with_specific_messages(self):
         by_area = scenarios.summarize(scenarios.run_all())
         self.assertEqual(set(by_area), {"evidence", "acceptance", "research", "product-brief", "memory", "workflow",
-                                    "task-plan", "requirements", "handoff", "strategy-change", "state-model"})
+                                    "task-plan", "requirements", "handoff", "strategy-change", "state-model",
+                                    "evidence-freshness"})
         for area, s in by_area.items():
             self.assertGreaterEqual(s["rejected_as_expected"], 5, area)
         for spec in scenarios.load_files():

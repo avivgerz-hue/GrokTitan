@@ -1,0 +1,55 @@
+{
+ "method": "5 runs each, python3 -I, wall clock, this container; includes interpreter start-up",
+ "python": "3.13.18",
+ "results": {
+  "context_plan (8 routes)": {
+   "median_s": 0.113,
+   "min_s": 0.091,
+   "max_s": 0.134,
+   "rc": 0,
+   "stdout_bytes": 63379
+  },
+  "repo_map (this repo)": {
+   "median_s": 0.856,
+   "min_s": 0.76,
+   "max_s": 0.939,
+   "rc": 0,
+   "stdout_bytes": 23068
+  },
+  "repo_inventory (this repo)": {
+   "median_s": 0.104,
+   "min_s": 0.097,
+   "max_s": 0.122,
+   "rc": 0,
+   "stdout_bytes": 2257
+  },
+  "ref_graph": {
+   "median_s": 0.056,
+   "min_s": 0.047,
+   "max_s": 0.064,
+   "rc": 0,
+   "stdout_bytes": 137
+  },
+  "validate_skills --strict-spec": {
+   "median_s": 0.16,
+   "min_s": 0.145,
+   "max_s": 0.203,
+   "rc": 0,
+   "stdout_bytes": 1111
+  },
+  "patterns select": {
+   "median_s": 0.051,
+   "min_s": 0.039,
+   "max_s": 0.051,
+   "rc": 0,
+   "stdout_bytes": 2541
+  },
+  "titan_eval scenarios": {
+   "median_s": 0.119,
+   "min_s": 0.108,
+   "max_s": 0.124,
+   "rc": 0,
+   "stdout_bytes": 603
+  }
+ }
+}

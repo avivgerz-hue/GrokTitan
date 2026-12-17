@@ -358,3 +358,21 @@ B1, …) refer to [`research/evidence-and-methodology.md`](research/evidence-and
 - **Decision:** The repository map uses `ast` for Python and approximate regex for JS/TS; heuristic links are labelled as guesses and results say that absence of dependents is not proof. Design static checks mark findings objective or candidate.
 - **Why:** Over-confident impact or accessibility output would be worse than none.
 - **Status:** Accepted (M08).
+
+## ADR-034: Phase footprints describe timing, not unloading
+
+- **Decision:** The context planner keeps the all-required footprint as the comparable "initial" figure and adds a first-phase footprint and per-capability attribution. The M08 measurements are frozen in `benchmarks/context/baseline-m08.json`.
+- **Why:** Hosts keep earlier text in context, so a phase view cannot honestly be reported as a saving. Keeping the old definition prevents moving the goalposts (IR-03).
+- **Status:** Accepted (M09).
+
+## ADR-035: Evidence reuse is fingerprint-based and advisory
+
+- **Decision:** An optional `evidence-freshness` manifest records input hashes, commit and contract version; `freshness.py` classifies each result and never edits the original record. Missing fingerprints mean unknown freshness.
+- **Why:** Re-running unchanged checks wastes effort, while trusting an old pass after a change is worse. A database or dependency tracker would be disproportionate.
+- **Status:** Accepted (M09).
+
+## ADR-036: One identifier rule, separate status vocabularies
+
+- **Decision:** `artifacts.ID_RE` serves every record kind that references another; statuses stay per kind.
+- **Why:** References must resolve across records; statuses describe different things and merging them would blur meaning.
+- **Status:** Accepted (M09).

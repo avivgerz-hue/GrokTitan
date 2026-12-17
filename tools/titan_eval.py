@@ -44,6 +44,7 @@ import importer  # noqa: E402
 import integrity  # noqa: E402
 import local_eval  # noqa: E402
 import reporting  # noqa: E402
+import routing_scenarios  # noqa: E402
 import scenarios  # noqa: E402
 
 RESULTS = ROOT / "benchmarks" / "results"
@@ -118,13 +119,23 @@ def cmd_scenarios(a) -> int:
     return 1 if bad else 0
 
 
+def cmd_routing(a) -> int:
+    res = routing_scenarios.run()
+    for r in res:
+        print(f"{'ok  ' if r['ok'] else 'FAIL'} {r['id']}: initial ~{r['initial']}, first phase ~{r['first_phase']} est. tokens "
+              f"{'; '.join(r['problems'])}")
+    print("Synthetic routing checks on structured metadata; not host or model behaviour.")
+    return 0 if all(r["ok"] for r in res) else 1
+
+
 def cmd_context(a) -> int:
     rows = local_eval.context_routes()
     reg = local_eval.context_regressions(rows)
     for r in rows:
         eager = r["hypothetical_eager_est_tokens"]
         print(f"{r['route']:<22} planned {r['initial_est_tokens']:>6}  recorded {r['recorded_m05_initial_est_tokens']:>6}  "
-              f"M04 {r['m04_baseline_initial_est_tokens']:>6}  hypothetical-eager {eager:>6}  (est. tokens, not provider usage)")
+              f"M04 {r['m04_baseline_initial_est_tokens']:>6}  M08 {r['m08_baseline_initial_est_tokens']:>6}  "
+              f"first-phase {r['first_phase_est_tokens']:>6}  hypothetical-eager {eager:>6}  (est. tokens, not provider usage)")
     for g in reg:
         print(f"GROWTH {g['route']}: {g['recorded']} -> {g['now']} (+{g['growth_pct']}%); files: {g['files_changed_old_new']}")
     print("Justify any growth in the commit and regenerate benchmarks/context/after-m05.json." if reg else "no route grew beyond tolerance")
@@ -243,6 +254,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("integrity"); p.set_defaults(fn=cmd_integrity)
     p.add_argument("--write", action="store_true"); p.add_argument("--selfcheck", action="store_true")
     p = sub.add_parser("scenarios"); p.set_defaults(fn=cmd_scenarios); p.add_argument("--json", action="store_true")
+    p = sub.add_parser("routing"); p.set_defaults(fn=cmd_routing)
     p = sub.add_parser("context"); p.set_defaults(fn=cmd_context); p.add_argument("--strict", action="store_true")
     p = sub.add_parser("compaction"); p.set_defaults(fn=cmd_compaction)
     p = sub.add_parser("manifest"); p.set_defaults(fn=lambda a: _validate(a.file, evidence.validate_manifest, "manifest")); p.add_argument("file")

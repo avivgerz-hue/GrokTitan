@@ -31,8 +31,10 @@ MAX_STRING = 400
 
 
 def bind(module) -> None:
-    global _A
+    """Share artifacts.py's vocabulary: one identifier rule for criteria, requirements, tasks and decisions."""
+    global _A, ID_RE
     _A = module
+    ID_RE = module.ID_RE
 
 
 def _t(v) -> str:
@@ -60,7 +62,8 @@ def _too_long(doc, path="$") -> list[str]:
 
 
 # ------------------------------------------------------------------ task plan
-TASK_FIELDS = {"id", "objective", "depends_on", "inputs", "outputs", "acceptance", "status", "evidence", "blockers"}
+TASK_FIELDS = {"id", "objective", "depends_on", "inputs", "outputs", "acceptance", "status", "evidence", "blockers",
+               "requirements"}
 PLAN_FIELDS = {"kind", "objective", "tasks", "notes"}
 TASK_STATUSES = ("pending", "in_progress", "blocked", "done", "dropped")
 
@@ -110,6 +113,8 @@ def _plan_tasks(doc) -> tuple[list[str], dict[str, dict]]:
         tid = t.get("id")
         if not (isinstance(tid, str) and ID_RE.match(tid)):
             errs.append(f"{where}: id must match {ID_RE.pattern}")
+        if "requirements" in t and not (_slist(t["requirements"]) and all(ID_RE.match(x) for x in t["requirements"])):
+            errs.append(f"{where}: requirements must be a list of requirement ids")
             continue
         if tid in by_id:
             errs.append(f"{where}: duplicate task id '{tid}'")
@@ -330,7 +335,9 @@ def trace_summary(doc: dict) -> dict:
 
 # ------------------------------------------------------------------ handoff
 HANDOFF_FIELDS = {"kind", "deliverable", "from", "to", "requirements", "decisions", "state", "inputs",
-                  "expected_output", "constraints", "evidence", "open_questions", "next_action"}
+                  "expected_output", "constraints", "evidence", "open_questions", "next_action", "status", "delta"}
+HANDOFF_STATUSES = ("in_progress", "blocked", "complete")
+DELTA_FIELDS = {"base", "changed", "still_valid", "stale_evidence", "added_requirements", "changed_requirements"}
 DECISION_FIELDS = {"id", "topic", "text", "owner", "status", "superseded_by", "reason"}
 # Single source of truth: which capability owns which shared fact.
 OWNERSHIP = {
@@ -352,6 +359,21 @@ def _chars(doc) -> int:
     return len(json.dumps(doc, ensure_ascii=False))
 
 
+def _delta_errors(delta) -> list[str]:
+    """A delta handoff points at a stable earlier artifact and lists only what changed."""
+    if not isinstance(delta, dict):
+        return ["delta must be an object"]
+    errs = _fields(delta, {"base"}, DELTA_FIELDS, "delta")
+    if "base" in delta and not (_t(delta["base"]) and len(delta["base"]) <= 200):
+        errs.append("delta.base must name the earlier artifact (id, path or commit) in at most 200 characters")
+    for f in DELTA_FIELDS - {"base"}:
+        if f in delta and not _slist(delta[f]):
+            errs.append(f"delta.{f} must be a list of non-empty strings")
+    if not any(delta.get(f) for f in DELTA_FIELDS - {"base"}):
+        errs.append("a delta must say what changed, what stays valid or what became stale")
+    return errs
+
+
 def validate_handoff(doc) -> list[str]:
     errs = _object(doc, "handoff")
     if errs:
@@ -371,6 +393,10 @@ def validate_handoff(doc) -> list[str]:
             errs.append(f"{f} must be a list of non-empty strings")
     if "state" in doc and not _t(doc["state"]):
         errs.append("state must be non-empty text")
+    if "status" in doc and doc["status"] not in HANDOFF_STATUSES:
+        errs.append(f"status must be one of {HANDOFF_STATUSES}")
+    if "delta" in doc:
+        errs += _delta_errors(doc["delta"])
     ids: dict[str, dict] = {}
     decisions = doc.get("decisions", [])
     if not isinstance(decisions, list):

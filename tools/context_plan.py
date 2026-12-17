@@ -47,11 +47,12 @@ class SpecError(ValueError):
 
 
 def measure(text: str) -> dict:
-    return {"chars": len(text), "words": len(text.split()), "est_tokens": round(len(text) / 4)}
+    return {"chars": len(text), "bytes": len(text.encode("utf-8")), "words": len(text.split()),
+            "est_tokens": round(len(text) / 4)}
 
 
 def _sum(items: list[dict]) -> dict:
-    return {k: sum(i[k] for i in items) for k in ("chars", "words", "est_tokens")}
+    return {k: sum(i[k] for i in items) for k in ("chars", "bytes", "words", "est_tokens")}
 
 
 def skill_text(path: Path) -> str:
@@ -203,6 +204,8 @@ def plan(spec: dict, reg: dict, skills_dir: Path, budget: int | None = None) -> 
     activation = _sum(initial)
     total_initial = {k: disc[k] + activation[k] for k in activation}
     expanded = {k: total_initial[k] + _sum(deferred)[k] for k in activation}
+    by_skill = {c.get("skill"): cid for cid, c in caps.items() if c.get("skill")}
+    dup_tokens = sum(p.files[d["file"]]["est_tokens"] for d in p.duplicates if d["file"] in p.files)
     out = {
         "id": spec_id,
         "note": NOTE,
@@ -224,6 +227,16 @@ def plan(spec: dict, reg: dict, skills_dir: Path, budget: int | None = None) -> 
             "unique_files_initial": len(initial),
             "unique_files_expanded": len(initial) + len(deferred),
         },
+        "attribution": {
+            "initial": attribute(initial, by_skill),
+            "deferred": attribute(deferred, by_skill),
+            "phases": phase_footprints(initial, deferred, by_skill, disc),
+            "repeated_load_exposure": {"duplicate_requests_removed": len(p.duplicates),
+                                       "est_tokens_not_loaded_twice": dup_tokens},
+            "shared_artifact_footprint": None,
+            "provider_context": None,
+            "unmeasured": "shared artifacts depend on the task; provider context is host-managed and not measured here",
+        },
         "notes": notes + r["notes"],
         "advisories": [],
     }
@@ -235,12 +248,63 @@ def plan(spec: dict, reg: dict, skills_dir: Path, budget: int | None = None) -> 
     return out
 
 
+def _owner(file: str, by_skill: dict[str, str]) -> str:
+    """Capability id that owns a planned file (Core for the home skill)."""
+    return by_skill.get(file.split("/", 1)[0], "core")
+
+
+def _phase_of(owner: str) -> str:
+    return router.PHASE_OF.get(owner, "all")
+
+
+def attribute(files: list[dict], by_skill: dict[str, str]) -> dict:
+    """Context 3.0 breakdown of a file set: totals, per capability and largest contributors."""
+    per: dict[str, dict] = {}
+    for f in files:
+        row = per.setdefault(_owner(f["file"], by_skill), {"files": 0, "est_tokens": 0, "words": 0, "chars": 0, "bytes": 0})
+        row["files"] += 1
+        for k in ("est_tokens", "words", "chars", "bytes"):
+            row[k] += f[k]
+    return {"unique_files": len(files), **_sum(files), "by_capability": dict(sorted(per.items())),
+            "largest": [{"file": f["file"], "est_tokens": f["est_tokens"]}
+                        for f in sorted(files, key=lambda f: (-f["chars"], f["file"]))[:3]]}
+
+
+def phase_footprints(initial: list[dict], deferred: list[dict], by_skill: dict[str, str], disc: dict) -> dict:
+    """Planned footprint by task phase. Core and Flux are phase 'all'.
+
+    first_phase is the smallest set that supports the next decision (Core plus the earliest phase that has
+    required files). It says WHEN files are needed, not that anything is unloaded later: a host that read an
+    earlier phase still holds it, so the cumulative footprint reaches `initial` by the last phase."""
+    order = [p for p in router.PHASES if p != "refinement"]
+    rows = []
+    core = [f for f in initial if _phase_of(_owner(f["file"], by_skill)) == "all"]
+    seen_tokens = _sum(core)["est_tokens"]
+    for ph in order:
+        mine = [f for f in initial if _phase_of(_owner(f["file"], by_skill)) == ph]
+        later = [f for f in deferred if _phase_of(_owner(f["file"], by_skill)) == ph]
+        if not (mine or later):
+            continue
+        seen_tokens += _sum(mine)["est_tokens"]
+        rows.append({"phase": ph, "required": [f["file"] for f in mine], "required_est_tokens": _sum(mine)["est_tokens"],
+                     "conditional_est_tokens": _sum(later)["est_tokens"], "cumulative_required_est_tokens": seen_tokens})
+    first = next((r for r in rows if r["required"]), None)
+    first_tokens = disc["est_tokens"] + _sum(core)["est_tokens"] + (first["required_est_tokens"] if first else 0)
+    return {"phases": rows, "core_est_tokens": _sum(core)["est_tokens"], "first_phase": first["phase"] if first else None,
+            "first_phase_initial_est_tokens": first_tokens,
+            "note": "Framework planning only. Hosts do not unload earlier phases; the cumulative total is the real footprint."}
+
+
 def render(o: dict) -> str:
     c = o["context"]
     lines = [f"Plan {o['id'] or ''} [{o['category']}, {o['profile']}]  ({o['note']})",
              f"  initial  ~{c['initial']['est_tokens']} est. tokens, {c['unique_files_initial']} files "
              f"(L0 discovery ~{c['discovery_L0']['est_tokens']} + activation ~{c['activation']['est_tokens']})",
              f"  expanded ~{c['expanded']['est_tokens']} est. tokens, {c['unique_files_expanded']} files"]
+    ph = o["attribution"]["phases"]
+    if ph["first_phase"]:
+        lines.append(f"  first phase ({ph['first_phase']}) ~{ph['first_phase_initial_est_tokens']} est. tokens "
+                     "(when files are needed, not unloading)")
     lines += ["  load now:"] + [f"    {f['file']} (~{f['est_tokens']}): {f['reason']}" for f in o["required"]]
     if o["deferred"]:
         lines += ["  on demand:"] + [f"    {f['file']} (~{f['est_tokens']}): {f['reason']}" for f in o["deferred"]]

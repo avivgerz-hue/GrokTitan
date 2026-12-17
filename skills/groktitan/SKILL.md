@@ -83,15 +83,15 @@ External sources → research. High risk → a security review. Multi-session wo
 the user wants kept → memory. Limited budget → flux. Substantial or premium
 product work → product.
 
-**Available now:** Core (this file) and eight sibling skills: verify
-(`titan-verify`), design (`titan-design`), engineering (`titan-engineering`),
-research (`titan-research`), product (`titan-product`), flux (`titan-flux`),
-memory (`titan-memory`) and workflow (`titan-workflow`). When the route's `load`
-lists one, activate it (or read its `SKILL.md`); entries under `on_demand` wait
-until a step needs them. Verify's entry point loads up front only at APEX: below
-that, read it when you write an acceptance contract or evidence record. Each
-sibling uses a product brief or acceptance contract that already exists instead
-of restating it. If a skill isn't installed, use the craft notes below.
+**Available now:** Core and eight sibling skills: `titan-verify`, `titan-design`,
+`titan-engineering`, `titan-research`, `titan-product`, `titan-flux`, `titan-memory`
+and `titan-workflow`. Activate (or read the `SKILL.md` of) each one the route's
+`load` lists; `on_demand` entries wait until a step needs them. Verify's entry
+point loads up front only at APEX; below that, read it when you write an
+acceptance contract or evidence record. On a staged APEX route,
+`route.py --phases` lists what each phase needs: read a phase's files when you
+enter it. Siblings reuse an existing product brief or acceptance contract
+instead of restating it. If a skill isn't installed, use the craft notes below.
 
 ## Profiles
 
@@ -127,10 +127,9 @@ deep references are read when their decision comes up. Detail:
   and security-relevant line in full. Say when output was cut.
 - Don't re-read an unchanged file, re-run an unchanged check or repeat a failed
   command unchanged. Results go stale when their inputs change: re-check then.
-- Use a script for stable, repetitive rules (sorting, totals, schema checks);
-  keep judgment for judgment.
-- Make independent tool calls together. Use subagents only for independent
-  parallel work. Don't debate yourself.
+- Use a script for stable, repetitive rules (sorting, totals, schema checks).
+- Make independent tool calls together; use subagents only for independent
+  parallel work.
 
 ## Verify and refine
 

@@ -49,6 +49,8 @@ cited as factual sources:
   **not** included in this repository because its license was not established.
 - Docs from docs.grok.com and agentskills.io were read for facts only; no text was copied.
 
+M09 (unification): no third-party text or code was copied; the Agent Skills specification was read for facts only.
+
 M08 (advanced capabilities): no third-party text or code was copied. Patterns, failure modes and checks are original and rest on general engineering practice.
 
 ## Template for future entries

@@ -100,6 +100,7 @@ def context_routes() -> list[dict]:
     specs = json.loads(ROUTES.read_text(encoding="utf-8"))["routes"]
     baseline = {o["id"]: o for o in json.loads((CONTEXT_DIR / "baseline-4867e75.json").read_text(encoding="utf-8"))}
     after = {o["id"]: o for o in json.loads((CONTEXT_DIR / "after-m05.json").read_text(encoding="utf-8"))}
+    m08 = {o["id"]: o for o in json.loads((CONTEXT_DIR / "baseline-m08.json").read_text(encoding="utf-8"))}
     thresholds = json.loads((CONTEXT_DIR / "thresholds.json").read_text(encoding="utf-8"))
     rows = []
     for spec in specs:
@@ -119,6 +120,11 @@ def context_routes() -> list[dict]:
             "hypothetical_eager_est_tokens": eager_tokens(spec, reg, pl),
             "m04_baseline_initial_est_tokens": baseline[spec["id"]]["context"]["initial"]["est_tokens"],
             "recorded_m05_initial_est_tokens": after[spec["id"]]["context"]["initial"]["est_tokens"],
+            "m08_baseline_initial_est_tokens": m08[spec["id"]]["context"]["initial"]["est_tokens"],
+            "m08_baseline_expanded_est_tokens": m08[spec["id"]]["context"]["expanded"]["est_tokens"],
+            "expanded_est_tokens_now": c["expanded"]["est_tokens"],
+            "first_phase": pl["attribution"]["phases"]["first_phase"],
+            "first_phase_est_tokens": pl["attribution"]["phases"]["first_phase_initial_est_tokens"],
             "file_est_tokens": {x["file"]: x["est_tokens"] for x in pl["required"] + pl["deferred"]},
             "recorded_file_est_tokens": {x["file"]: x["est_tokens"] for x in after[spec["id"]]["required"] + after[spec["id"]]["deferred"]},
             "advisory_target_est_tokens": thresholds["targets"].get(spec["id"]),

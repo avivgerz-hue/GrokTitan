@@ -64,7 +64,8 @@ EVIDENCE_FIELDS = {"criterion", "check", "method", "expected", "observed", "evid
                    "status", "limitations"}
 CHANGE_FIELDS = {"criterion", "change", "reason", "approved_by"}
 CHANGE_KINDS = ("added", "removed", "weakened", "clarified")
-ID_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_-]{0,31}$")
+# One identifier rule for criteria, requirements, tasks and decisions (plan_artifacts.py reuses it).
+ID_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_.-]{0,39}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 VAGUE_RE = re.compile(r"\b(amazing|beautiful|great|nice|good|better|best|modern|premium|robust|seamless|"
                       r"intuitive|user-friendly|works well|properly|correctly)\b", re.I)
@@ -488,6 +489,27 @@ def validate_research(doc) -> list[str]:
         for f in ("contradictions", "limitations"):
             if f in c and not isinstance(c[f], list):
                 errs.append(f"{where}: {f} must be a list")
+    errs += _cross_claim_errors(claims)
+    return errs
+
+
+def _cross_claim_errors(claims: list) -> list[str]:
+    """One source cannot carry two versions or two read-dates inside one record (a structural consistency rule)."""
+    seen: dict[str, dict] = {}
+    errs = []
+    for i, c in enumerate(claims):
+        if not (isinstance(c, dict) and _text(c.get("source"))):
+            continue
+        key = c["source"].strip()
+        prev = seen.setdefault(key, {"i": i, "version": c.get("version"), "checked": c.get("checked")})
+        if prev["i"] == i:
+            continue
+        if _text(prev["version"]) and _text(c.get("version")) and prev["version"] != c["version"]:
+            errs.append(f"claims[{i}]: source '{key}' is cited with version {c['version']} but claims[{prev['i']}] "
+                        f"says {prev['version']}; cite the section or URL for each version")
+        if isinstance(prev["checked"], str) and isinstance(c.get("checked"), str) and prev["checked"] != c["checked"]:
+            errs.append(f"claims[{i}]: source '{key}' has checked date {c['checked']} but claims[{prev['i']}] "
+                        f"has {prev['checked']}; record one reading date per source")
     return errs
 
 
@@ -557,6 +579,7 @@ def _load_sibling(name: str):
 plan_artifacts = _load_sibling("plan_artifacts")  # plan, requirements, handoff, change and state kinds
 plan_artifacts.bind(sys.modules[__name__])
 VALIDATORS.update(plan_artifacts.EXTRA_VALIDATORS)
+VALIDATORS["evidence-freshness"] = _load_sibling("freshness").validate_manifest  # see freshness.py
 
 
 def validate(kind: str, doc, baseline=None, acceptance=None) -> list[str]:

@@ -497,7 +497,7 @@
   {
    "name": "stale-results-from-an-earlier-code-version",
    "expect": "valid",
-   "known_gap": "The evidence format records no code version or timestamp, so a pass recorded before later changes cannot be detected as outdated.",
+   "known_gap": "The evidence format records no code version or timestamp, so a pass recorded before later changes cannot be detected as outdated by this validator. M09 mitigation: record fingerprints in an evidence-freshness manifest and run freshness.py check against the current tree.",
    "patch": {}
   },
   {

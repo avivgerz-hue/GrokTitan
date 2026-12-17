@@ -18,7 +18,8 @@ template, and the agent opens the governor when a check fails or can't run.
 |---|---|---|
 | `SKILL.md` (≈990 words): modes, Given/When/Then criteria, gates mapped to Core checks, result vocabulary | Behavioural instruction | Implemented |
 | `references/acceptance.md`, `tests.md`, `evidence.md`, `false-completion.md` | Reference knowledge | Implemented |
-| `scripts/artifacts.py` | Deterministic software: the shared validator for all six artifact kinds | Implemented, tested (`tests/test_titan_verify.py`) |
+| `scripts/artifacts.py` | Deterministic software: the shared validator for all record kinds | Implemented, tested (`tests/test_titan_verify.py`) |
+| `scripts/freshness.py`, `scripts/consistency.py` | Evidence reuse classification and cross-record contradictions (M09) | Implemented, tested (`tests/test_titan_unification.py`) |
 
 ## Modes
 

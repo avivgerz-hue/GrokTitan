@@ -209,6 +209,9 @@ def recommend_strategy(task: dict, category: str, profile: str) -> dict:
             and (task.get("quality_bar") == "premium" or complexity == "substantial"):
         extra.append("explore")
         why.append("premium or substantial interface: weigh visual directions in the brief before building")
+    if category == "visual-redesign":
+        extra.append("incremental")
+        why.append("redesign keeps existing behaviour and brand: change in verified steps and preserve what works")
     if risk == "high" or (category in ("bugfix", "refactor", "performance") and complexity != "small"):
         extra.append("incremental")
     if risk == "high":

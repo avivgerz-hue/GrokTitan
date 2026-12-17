@@ -202,8 +202,7 @@
   },
   {
    "name": "different-versions-of-one-dependency-across-claims",
-   "expect": "valid",
-   "known_gap": "Two claims may state different versions of the same dependency; the validator does not compare claims with each other.",
+   "expect": "invalid",
    "patch": {
     "claims": [
      {
@@ -223,12 +222,14 @@
       "version": "3.9"
      }
     ]
-   }
+   },
+   "contains": [
+    "is cited with version"
+   ]
   },
   {
    "name": "contradictory-source-metadata-between-claims",
-   "expect": "valid",
-   "known_gap": "The same source cited with different checked dates or versions is not cross-checked.",
+   "expect": "invalid",
    "patch": {
     "claims": [
      {
@@ -245,6 +246,34 @@
       "source": "https://example.org/docs/compat",
       "checked": "2026-11-01",
       "confidence": "high",
+      "version": "4.2"
+     }
+    ]
+   },
+   "contains": [
+    "has checked date"
+   ]
+  },
+  {
+   "name": "contradictory-claims-from-different-sources",
+   "expect": "valid",
+   "known_gap": "Two claims from different sources can contradict each other in meaning ('requires 18' and 'requires 20'); only same-source version and date conflicts are detected.",
+   "patch": {
+    "claims": [
+     {
+      "claim": "The package manager reports the dependency is compatible with the runtime",
+      "source_type": "official-docs",
+      "source": "https://example.org/docs/compat",
+      "checked": "2026-12-10",
+      "confidence": "high",
+      "version": "4.2"
+     },
+     {
+      "claim": "The library requires runtime 20",
+      "source_type": "official-docs",
+      "source": "https://example.org/docs/other",
+      "checked": "2026-12-10",
+      "confidence": "medium",
       "version": "4.2"
      }
     ]
