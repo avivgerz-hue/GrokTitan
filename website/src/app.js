@@ -80,11 +80,12 @@
         doc.getElementById(t.getAttribute("aria-controls")).hidden = !on;
       });
       if (focus) { tab.focus(); }
+      box.dispatchEvent(new CustomEvent("tabselect", { detail: doc.getElementById(tab.getAttribute("aria-controls")) }));
     }
     tabs.forEach(function (t, i) {
       t.addEventListener("click", function () {
         select(t, false);
-        if (history.replaceState) { history.replaceState(null, "", "#" + t.getAttribute("aria-controls")); }
+        if (!box.hasAttribute("data-nohash") && history.replaceState) { history.replaceState(null, "", "#" + t.getAttribute("aria-controls")); }
       });
       t.addEventListener("keydown", function (ev) {
         var k = ev.key, n = null;
@@ -100,10 +101,43 @@
     if (wanted) { box.scrollIntoView(); }
   });
 
-  /* ---------- hero route monitor */
+  /* ---------- motion preferences */
+  var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var canObserve = "IntersectionObserver" in window;
+  var motion = !reduced && canObserve;
+  if (motion) { doc.documentElement.classList.add("motion"); }
+  function timers() {
+    var list = [];
+    return { at: function (ms, fn) { list.push(window.setTimeout(fn, ms)); }, clear: function () { list.forEach(window.clearTimeout); list = []; } };
+  }
+  function onceVisible(node, fn, threshold) {
+    if (!canObserve) { fn(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { io.disconnect(); fn(); } });
+    }, { threshold: threshold || 0.25 });
+    io.observe(node);
+  }
+  function countUp(n) {
+    var target = Number(n.getAttribute("data-count"));
+    if (!motion || !target) { return; }
+    var t0 = null, dur = 1300;
+    var step = function (ts) {
+      if (t0 === null) { t0 = ts; }
+      var p = Math.min(1, (ts - t0) / dur), eased = 1 - Math.pow(1 - p, 3);
+      n.textContent = fmt(Math.round(target * eased));
+      if (p < 1) { window.requestAnimationFrame(step); }
+    };
+    window.requestAnimationFrame(step);
+  }
+
+  /* ---------- hero route monitor, with a self-running tour that can be paused (WCAG 2.2.2) */
   var heroData = data("hero-routes");
   if (heroData) {
-    var dial = $(".dial");
+    var dial = $(".dial"), instrument = $(".instrument");
+    var maxScale = 0;
+    Object.keys(heroData).forEach(function (k) { var r = heroData[k]; maxScale = Math.max(maxScale, r.initial, r.target || 0); });
+    maxScale *= 1.08;
+    var flash = function (node) { node.classList.remove("flash"); void node.offsetWidth; node.classList.add("flash"); };
     var show = function (id) {
       var r = heroData[id];
       $$(".node, .spoke", dial).forEach(function (n) {
@@ -118,10 +152,169 @@
       var over = r.target !== null && r.initial > r.target;
       v.textContent = r.target === null ? "no target" : (over ? "over" : "within");
       v.classList.toggle("over", over);
+      var fill = $('[data-r="meter"]'), mark = $('[data-r="meter-target"]');
+      fill.style.transform = "scaleX(" + (r.initial / maxScale).toFixed(4) + ")";
+      fill.classList.toggle("over", over);
+      mark.style.left = r.target === null ? "100%" : (100 * r.target / maxScale).toFixed(2) + "%";
+      mark.hidden = r.target === null;
+      $$(".readout .v").forEach(flash);
     };
-    $$('input[name="hero-route"]').forEach(function (i) {
-      i.addEventListener("change", function () { show(i.value); });
+    var radios = $$('input[name="hero-route"]');
+    var tourBtn = $("[data-tour]"), tour = null, hovering = false, heroSeen = true;
+    var setPaused = function (paused) {
+      if (!tourBtn) { return; }
+      if (paused) { tourBtn.setAttribute("data-paused", ""); } else { tourBtn.removeAttribute("data-paused"); }
+      $(".tour-word", tourBtn).textContent = paused ? "Play tour" : "Pause tour";
+    };
+    var advance = function () {
+      if (hovering || !heroSeen || doc.hidden) { return; }
+      var i = 0;
+      radios.forEach(function (r, k) { if (r.checked) { i = k; } });
+      var next = radios[(i + 1) % radios.length];
+      next.checked = true; show(next.value);
+    };
+    var startTour = function () { if (!tour) { tour = window.setInterval(advance, 4500); } setPaused(false); };
+    var stopTour = function () { if (tour) { window.clearInterval(tour); tour = null; } setPaused(true); };
+    radios.forEach(function (i) {
+      i.addEventListener("change", function () { show(i.value); stopTour(); });
       if (i.checked) { show(i.value); }
+    });
+    if (tourBtn && !reduced) {
+      tourBtn.hidden = false;
+      tourBtn.addEventListener("click", function () { if (tour) { stopTour(); announce("Tour paused."); } else { advance(); startTour(); announce("Tour playing."); } });
+      instrument.addEventListener("pointerenter", function () { hovering = true; });
+      instrument.addEventListener("pointerleave", function () { hovering = false; });
+      instrument.addEventListener("focusin", function () { hovering = true; });
+      instrument.addEventListener("focusout", function () { hovering = false; });
+      if (canObserve) {
+        new IntersectionObserver(function (en) { heroSeen = en[0].isIntersecting; }).observe(instrument);
+      }
+      startTour();
+    }
+  }
+
+  /* ---------- scroll reveals, count-ups, staggering */
+  if (motion) {
+    var groups = new Map();
+    $$(".reveal").forEach(function (n) {
+      var key = n.parentNode, i = groups.get(key) || 0;
+      groups.set(key, i + 1);
+      n.style.setProperty("--delay", Math.min(i, 8) * 0.07 + "s");
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) { return; }
+        en.target.classList.add("in");
+        $$("[data-count]", en.target).forEach(function (c) { if (!c.closest(".wt-panel")) { countUp(c); } });
+        io.unobserve(en.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    $$(".reveal, .section-head").forEach(function (n) { io.observe(n); });
+    $$(".ctx-list .bars .fill").forEach(function (f, i) { f.style.setProperty("--delay", i * 0.08 + "s"); });
+  }
+
+  /* ---------- anatomy of a request: steps light up in order */
+  $$("[data-anatomy]").forEach(function (box) {
+    var t = timers(), replay = $("[data-wt-replay]", box), current = null, started = false;
+    var play = function (panel) {
+      t.clear(); current = panel;
+      if (!motion || !panel) { return; }
+      var steps = $$(".wt-step", panel);
+      panel.classList.remove("done");
+      steps.forEach(function (s) { s.classList.remove("lit", "now"); });
+      steps.forEach(function (s, i) {
+        t.at(200 + i * 700, function () {
+          steps.forEach(function (x) { x.classList.remove("now"); });
+          s.classList.add("lit", "now");
+          $$("[data-count]", s).forEach(countUp);
+        });
+      });
+      t.at(200 + steps.length * 700 + 900, function () { steps.forEach(function (x) { x.classList.remove("now"); }); panel.classList.add("done"); });
+    };
+    box.addEventListener("tabselect", function (ev) { if (started) { play(ev.detail); } else { current = ev.detail; } });
+    current = $(".wt-panel:not([hidden])", box);
+    if (motion) {
+      replay.hidden = false;
+      replay.addEventListener("click", function () { play(current); });
+      onceVisible(box, function () { started = true; play(current); }, 0.3);
+    }
+  });
+
+  /* ---------- terminal replay of the real installer session */
+  $$("[data-terminal]").forEach(function (fig) {
+    var screen = $(".term-screen", fig), blocks = $$(".term-block", fig), chips = $$("[data-term-chip]", fig);
+    var replay = $("[data-term-replay]", fig), t = timers();
+    var follow = function () { screen.scrollTop = screen.scrollHeight; };
+    var finish = function () {
+      t.clear(); screen.classList.remove("playing");
+      blocks.forEach(function (b) { b.classList.remove("pending"); $(".term-typed", b).classList.remove("typing"); });
+      $$(".ln", fig).forEach(function (l) { l.classList.remove("pending"); });
+      chips.forEach(function (c) { c.classList.remove("now"); c.classList.add("done"); });
+    };
+    var play = function () {
+      t.clear(); screen.classList.add("playing"); screen.scrollTop = 0;
+      blocks.forEach(function (b) { b.classList.add("pending"); $(".term-typed", b).classList.remove("typing"); });
+      $$(".ln", fig).forEach(function (l) { l.classList.add("pending"); });
+      chips.forEach(function (c) { c.classList.remove("now", "done"); });
+      var at = 350;
+      blocks.forEach(function (b, i) {
+        var typed = $(".term-typed", b), n = typed.textContent.length, dur = Math.min(1700, 300 + n * 14);
+        t.at(at, function () {
+          b.classList.remove("pending");
+          typed.style.setProperty("--n", String(n)); typed.style.setProperty("--dur", dur + "ms");
+          typed.classList.add("typing");
+          chips.forEach(function (c, j) { c.classList.toggle("now", j === i); c.classList.toggle("done", j < i); });
+          follow();
+        });
+        at += dur + 250;
+        t.at(at, function () { typed.classList.remove("typing"); });
+        $$(".ln", b).forEach(function (l) { at += 55; t.at(at, function () { l.classList.remove("pending"); follow(); }); });
+        at += 1100;
+      });
+      t.at(at, finish);
+    };
+    if (motion) {
+      replay.hidden = false;
+      replay.addEventListener("click", play);
+      screen.addEventListener("keydown", function (ev) { if (ev.key === "Escape") { finish(); } });
+      onceVisible(fig, play, 0.35);
+    }
+  });
+
+  /* ---------- cursor glow on cards, scroll progress */
+  if (!reduced) {
+    doc.addEventListener("pointermove", function (ev) {
+      var g = ev.target.closest ? ev.target.closest(".glow") : null;
+      if (!g) { return; }
+      var r = g.getBoundingClientRect();
+      g.style.setProperty("--mx", (ev.clientX - r.left) + "px");
+      g.style.setProperty("--my", (ev.clientY - r.top) + "px");
+    }, { passive: true });
+  }
+  if (doc.documentElement.scrollHeight > window.innerHeight * 2) {
+    var bar = el("div", { cls: "progress", "aria-hidden": "true" });
+    doc.body.appendChild(bar);
+    var ticking = false;
+    var paint = function () {
+      var h = doc.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, window.scrollY / h) : 0).toFixed(4) + ")";
+      ticking = false;
+    };
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; window.requestAnimationFrame(paint); } }, { passive: true });
+    paint();
+  }
+
+  /* ---------- example filter (how-to page) */
+  var exChips = $$("[data-area].chip");
+  if (exChips.length) {
+    var cards = $$(".ex-card"), exCount = $("[data-ex-count]");
+    exChips.forEach(function (c) {
+      c.addEventListener("click", function () {
+        var area = c.getAttribute("data-area"), shown = 0;
+        exChips.forEach(function (x) { x.setAttribute("aria-pressed", String(x === c)); });
+        cards.forEach(function (k) { var on = area === "all" || k.getAttribute("data-area") === area; k.hidden = !on; if (on) { shown += 1; } });
+        exCount.textContent = shown + (shown === 1 ? " example request" : " example requests") + (area === "all" ? "" : " for " + area);
+      });
     });
   }
 

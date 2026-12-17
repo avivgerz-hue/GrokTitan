@@ -25,7 +25,8 @@ Nothing on the site is typed twice. The generator refuses to build when `docs/we
 
 | Page | Content | Source (computed at build time) |
 |---|---|---|
-| Home | Version, independence statement, profiles, capability index, route monitor | `docs/website-data.json`, `distribution/guide.json`, `tools/context_plan.py` over `benchmarks/context/routes.json` |
+| Home | Version, independence statement, profiles, capability index, route monitor, at-a-glance counts, request anatomy, installer replay | `docs/website-data.json`, `distribution/guide.json`, `tools/context_plan.py` over `benchmarks/context/routes.json`; the anatomy runs `tools/route.py` and `tools/context_plan.py` on four sample tasks; the replay and the "files in a full install" count are captured as below |
+| How to use | One-minute path, prerequisites, environments, installer session, 15 example requests, profiles, local demos, update and removal | `docs/getting-started.md`, `docs/examples.md` (tables parsed), `distribution/guide.json`; the session is real output of `tools/install.py` (plan, install, uninstall) and `tools/doctor.py` run in process in a temporary folder at build time, with that folder shown as `~/my-project` |
 | Capabilities | Nine skills, modes, helper scripts, architecture, advanced mechanisms | `skills/groktitan/registry.json`, each skill's `scripts/` docstrings |
 | Playground: routing | 153 distinct results for 16 categories × 3 complexities × 2 risks × 2 quality bars | `tools/route.py` (`route`, `phase_plan`) and `tools/context_plan.py`, run in process. Precomputed |
 | Playground: contrast | WCAG contrast ratio and thresholds | `website/src/contrast.js`, a browser port of `skills/titan-design/scripts/contrast.py`. Runs in the browser |
@@ -41,6 +42,7 @@ The test count on the Evidence page is the number of test methods defined in `te
 ## Demonstrations: real or precomputed
 
 * **Real in the browser:** the contrast lab. On every load it recomputes 12 reference pairs that `contrast.py` computed at build time and says whether they match. `tests/test_titan_launch.py` runs the same port with node on further pairs through `benchmarks/harness/procs.py` (skipped when node is missing).
+* **Captured at build time:** the installer and doctor session on the home and How to use pages. The build fails if any of those commands exits non-zero. The doctor line names the Python that built the site.
 * **Precomputed:** routing and pattern selection. The browser only looks results up; tests compare samples of the stored grid with `tools/route.py` and `patterns.py`.
 * The routing lab has no specialist modes, so its footprint can differ from the context lab's routes, which include modes. Both pages say so.
 
@@ -56,7 +58,7 @@ The test count on the Evidence page is the number of test methods defined in `te
 
 Automated, on every `check`: one `h1` and one `main` per page, `lang`, title and description, no skipped heading levels, unique ids, accessible names for buttons and inputs, `alt` on images, working internal links and anchors.
 
-Done once for this milestone with Playwright in a local Chromium (not automated in CI): no horizontal overflow at 360, 390, 768, 1024 and 1440 pixels on 13 pages; no console errors and no requests outside the local server; keyboard journeys (skip link first, tab arrows, Home and End, Escape closes the mobile menu); the pages read without JavaScript. Colour pairs of the palette are in [brand-guidelines.md](brand-guidelines.md). This is not a WCAG conformance claim: no audit with assistive technology was done.
+Done once for this milestone with Playwright in a local Chromium (not automated in CI): no horizontal overflow at 360, 390, 768, 1024 and 1440 pixels on 13 pages (the home and How to use pages rechecked at 390 and 1440 after the redesign, with reduced motion and without JavaScript: nothing hidden); no console errors and no requests outside the local server; keyboard journeys (skip link first, tab arrows, Home and End, Escape closes the mobile menu); the pages read without JavaScript. Colour pairs of the palette are in [brand-guidelines.md](brand-guidelines.md). This is not a WCAG conformance claim: no audit with assistive technology was done.
 
 ## Size
 
@@ -64,13 +66,14 @@ Measured on the build of this milestone (bytes, raw / gzip -9; figures change wi
 
 | File | Raw | Gzip |
 |---|---|---|
-| `index.html` | 36,004 | 8,889 |
-| `playground.html` (includes the routing grid) | 221,924 | 18,184 |
-| `evidence.html` | 77,359 | 12,828 |
-| `assets/styles.css` | 50,350 | 9,938 |
-| `assets/app.js` | 20,236 | 6,526 |
-| `assets/search-index.js` (docs pages only) | 215,622 | 70,624 |
-| Whole site (63 pages, 78 files) | 1,864,369 | n/a |
+| `index.html` | 58,698 | 12,804 |
+| `usage.html` | 32,230 | 8,194 |
+| `playground.html` (includes the routing grid) | 221,970 | 18,211 |
+| `evidence.html` | 77,403 | 12,840 |
+| `assets/styles.css` | 74,100 | 14,534 |
+| `assets/app.js` | 30,073 | 9,075 |
+| `assets/search-index.js` (docs pages only) | 215,655 | 70,634 |
+| Whole site (64 pages, 79 files) | 1,955,785 | n/a |
 
 These are file sizes, not load times; no page speed was measured on a network.
 

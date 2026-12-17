@@ -75,6 +75,92 @@ def load_config() -> dict:
 
 # ---------------------------------------------------------------- data from canonical sources
 
+def route_row(task: dict, reg: dict) -> dict:
+    """tools/route.py, its phase plan and the context planner for one structured task (no specialist modes)."""
+    r = router.route(task, reg)
+    ph = router.phase_plan(r, reg)
+    ctx = cp.plan({"id": "grid", "task": task}, reg, cl.SKILLS_DIR)["context"]
+    s = r["strategy"]
+    return {"profile": r["profile"], "planning": r["planning"], "rationale": r["rationale"],
+            "primary": r["capabilities"]["primary"], "supporting": r["capabilities"]["supporting"],
+            "load": r["load"], "on_demand": r["on_demand"],
+            "checks": [[c["id"], c["level"], c["availability"]] for c in r["checks"]],
+            "strategy": [s["primary"], s["also"], s["planning_artifact"], s["why"]],
+            "phases": [[p["phase"], p["capabilities"], len(p["references_now"]), len(p["deferred_references"])]
+                       for p in ph["phases"]],
+            "refinement": r["refinement_passes"], "ceiling": r["completion_ceiling"],
+            "initial": ctx["initial"]["est_tokens"], "expanded": ctx["expanded"]["est_tokens"]}
+
+
+# Example requests for the walkthrough. The metadata is what a host agent might assign; the prompts come from
+# docs/examples.md and docs/getting-started.md. Everything after the metadata is computed by route.py.
+WALKTHROUGH = [
+    ("typo", "Fix a typo in an error message", "Fix the typo in the \"Pasword is required\" error message.",
+     {"category": "small-fix", "complexity": "small", "risk": "low"}),
+    ("csv", "Add a feature", "Add CSV export to the reports page, with tests.",
+     {"category": "feature", "complexity": "moderate", "risk": "low"}),
+    ("bug", "Find a risky bug", "Totals are wrong when a discount and tax both apply. Find the cause and fix it.",
+     {"category": "bugfix", "complexity": "moderate", "risk": "high"}),
+    ("site", "Design a website", "Design a landing page for a small ceramics studio. Warm, tactile, no stock-startup look.",
+     {"category": "ui-creation", "complexity": "substantial", "risk": "low", "quality_bar": "premium"}),
+]
+
+
+def walkthrough(reg: dict) -> list[dict]:
+    return [{"id": i, "title": t, "prompt": prompt, "task": task, **route_row(task, reg)} for i, t, prompt, task in WALKTHROUGH]
+
+
+def cli_sessions() -> list[dict]:
+    """Run the real installer and doctor in-process in a temporary project and keep their output.
+
+    Everything is written inside a temporary folder that is deleted afterwards; its path is shown as ~/my-project.
+    """
+    import contextlib
+    import io
+    import doctor
+    import install
+
+    steps = [("plan", "Preview", install.main, ["plan", "--scope", "terminal-project", "--project", "P"]),
+             ("install", "Apply", install.main, ["install", "--scope", "terminal-project", "--project", "P", "--apply"]),
+             ("doctor", "Check", doctor.main, ["check", "--scope", "terminal-project", "--project", "P"]),
+             ("uninstall", "Remove", install.main, ["uninstall", "--scope", "terminal-project", "--project", "P", "--apply"])]
+    script = {"plan": "tools/install.py", "install": "tools/install.py", "doctor": "tools/doctor.py", "uninstall": "tools/install.py"}
+    out = []
+    with tempfile.TemporaryDirectory() as tmp:
+        proj = Path(tmp) / "my-project"
+        proj.mkdir()
+        for key, title, fn, argv in steps:
+            argv = [str(proj) if a == "P" else a for a in argv]
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+                rc = fn(argv)
+            if rc != 0:
+                raise SiteError(f"captured {key} session failed with exit status {rc}")
+            text = buf.getvalue().replace(str(proj), "~/my-project").replace(tmp, "~").rstrip()
+            command = "python3 " + script[key] + " " + " ".join("~/my-project" if a == str(proj) else a for a in argv)
+            out.append({"id": key, "title": title, "command": command, "output": text})
+    return out
+
+
+EXAMPLE_AREAS = ("Design", "Engineering", "Research", "Workflow", "Product")
+
+
+def example_requests() -> list[dict]:
+    """Rows of the example tables in docs/examples.md (intended workflow, not observed Grok output)."""
+    rows, area = [], ""
+    for line in (ROOT / "docs" / "examples.md").read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            area = next((a for a in EXAMPLE_AREAS if line[3:].startswith(a)), "")
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")] if line.startswith("|") else []
+        if area and len(cells) == 5 and cells[0] not in ("Goal",) and not set(cells[0]) <= set("-: "):
+            rows.append({"area": area, "goal": cells[0], "prompt": cells[1].strip('"'), "profile": cells[2],
+                         "workflow": cells[3], "verify": cells[4]})
+    if len(rows) < 10:
+        raise SiteError("docs/examples.md: expected its example tables")
+    return rows
+
+
 def route_grid(reg: dict) -> dict:
     """Run tools/route.py and the context planner over a fixed grid of structured inputs."""
     results, index = [], {}
@@ -83,20 +169,7 @@ def route_grid(reg: dict) -> dict:
         for cx in GRID_COMPLEXITY:
             for risk in GRID_RISK:
                 for q in GRID_QUALITY:
-                    task = {"category": cat, "complexity": cx, "risk": risk, "quality_bar": q}
-                    r = router.route(task, reg)
-                    ph = router.phase_plan(r, reg)
-                    ctx = cp.plan({"id": "grid", "task": task}, reg, cl.SKILLS_DIR)["context"]
-                    s = r["strategy"]
-                    row = {"profile": r["profile"], "planning": r["planning"], "rationale": r["rationale"],
-                           "primary": r["capabilities"]["primary"], "supporting": r["capabilities"]["supporting"],
-                           "load": r["load"], "on_demand": r["on_demand"],
-                           "checks": [[c["id"], c["level"], c["availability"]] for c in r["checks"]],
-                           "strategy": [s["primary"], s["also"], s["planning_artifact"], s["why"]],
-                           "phases": [[p["phase"], p["capabilities"], len(p["references_now"]), len(p["deferred_references"])]
-                                      for p in ph["phases"]],
-                           "refinement": r["refinement_passes"], "ceiling": r["completion_ceiling"],
-                           "initial": ctx["initial"]["est_tokens"], "expanded": ctx["expanded"]["est_tokens"]}
+                    row = route_row({"category": cat, "complexity": cx, "risk": risk, "quality_bar": q}, reg)
                     key = json.dumps(row, sort_keys=True)
                     if key not in seen:
                         seen[key] = len(results)
@@ -250,6 +323,7 @@ def collect() -> dict:
         "patterns": pattern_data(), "contrast": contrast_parity(), "bot": bot_kit(), "release": release_info(),
         "install": install_commands(), "tests": count_tests(), "guide": _load("distribution/guide.json"),
         "catalog": catalog, "register": register, "claims": claims, "compat": compat,
+        "walkthrough": walkthrough(reg), "sessions": cli_sessions(), "examples": example_requests(),
         "refinement": router.REFINEMENT_PASSES, "planning": router.PLANNING,
         "categories": list(reg["categories"]),
     }

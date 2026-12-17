@@ -15,7 +15,7 @@ import site_md
 ROOT = Path(__file__).resolve().parent.parent
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; "
        "connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'")
-NAV = [("capabilities", "Capabilities", "capabilities.html"), ("playground", "Playground", "playground.html"),
+NAV = [("usage", "How to use", "usage.html"), ("capabilities", "Capabilities", "capabilities.html"), ("playground", "Playground", "playground.html"),
        ("context", "Context lab", "context.html"), ("install", "Install", "install.html"),
        ("evidence", "Evidence", "evidence.html"), ("docs", "Docs", "docs/index.html"),
        ("releases", "Releases", "releases.html")]
@@ -223,29 +223,125 @@ def layout(d: dict, path: str, title: str, description: str, body: str, active: 
 
 # ---------------------------------------------------------------- home
 
+HERO_ROUTES = ("eco-small-correction", "balanced-feature", "balanced-research", "apex-premium-website")
+
+
+def inline_md(text: str) -> str:
+    """Escape text, then turn `code` spans into <code> (the only inline markup the example tables use)."""
+    return re.sub(r"`([^`]+)`", r"<code>\1</code>", e(text))
+
+
+def over_target_sentence(routes: list[dict]) -> str:
+    """Say how many routes exceed their advisory target, computed from the plan (never a fixed number)."""
+    over = [r for r in routes if r["target"] and r["initial"] > r["target"]]
+    words = {0: "No route is", 1: "One route is", 2: "Two routes are", 3: "Three routes are", 4: "Four routes are"}
+    lead = words.get(len(over), f"{len(over)} routes are")
+    if not over:
+        return f"{lead} over its advisory target."
+    names = ", ".join(re.sub(r"^[A-Z]+ ", "", r["label"]).lower() for r in over)
+    return (f"{lead} over {'its' if len(over) == 1 else 'their'} advisory target ({e(names)}). "
+            "That is an open item (IR-03), shown rather than hidden.")
+
+
+CHECK_NAMES = {"diff_review": "Review the diff", "targeted_tests": "Run targeted tests", "acceptance_review": "Check acceptance criteria",
+               "build_or_typecheck": "Build or type-check", "regression_tests": "Run regression tests",
+               "reproduce_failure": "Reproduce the failure first", "security_review": "Security review",
+               "visual_render": "Render and inspect the UI", "accessibility_basics": "Accessibility basics"}
+STRATEGY_WORDS = {"direct": "act directly", "debug": "reproduce, isolate, then fix", "staged": "work in staged phases"}
+
+
+def anatomy(d: dict) -> str:
+    """The 'anatomy of a request' stepper: four sample tasks, each routed by tools/route.py at build time."""
+    tabs, panels = [], []
+    for i, w in enumerate(d["walkthrough"]):
+        sel = "true" if i == 0 else "false"
+        tabs.append(f'<button type="button" role="tab" id="wt-tab-{e(w["id"])}" aria-controls="wt-{e(w["id"])}" aria-selected="{sel}" '
+                    f'class="wt-tab"><span class="route-profile p-{e(w["profile"])}">{e(w["profile"].upper())}</span> {e(w["title"])}</button>')
+        meta = "".join(f'<li><span class="k">{e(k.replace("_", " "))}</span> <span class="v">{e(v)}</span></li>' for k, v in w["task"].items())
+        skills = [CAP_SHORT[c] for c in w["primary"]] + [CAP_SHORT[c] for c in w["supporting"]]
+        loaded = "".join(f"<li><code>{e(f)}</code></li>" for f in w["load"]) or "<li>Core entry point only</li>"
+        checks = "".join(f'<li class="lvl-{e(lvl)}"><span class="chk-name">{e(CHECK_NAMES.get(cid, cid.replace("_", " ")))}</span>'
+                         f'<span class="chk-lvl">{e(lvl)}</span></li>' for cid, lvl, _avail in w["checks"])
+        why = "; ".join(w["rationale"])
+        phases = ""
+        if len(w["phases"]) > 1:
+            phases = '<p class="wt-note">Phases: ' + " → ".join(e(p[0]) for p in w["phases"]) + "</p>"
+        steps = [
+            ("You ask", f'<p class="wt-prompt"><q>{e(w["prompt"])}</q></p><p class="wt-note">A sample request from the docs.</p>'),
+            ("Task metadata", f'<ul class="wt-meta">{meta}</ul><p class="wt-note">Set by the host or by you. Core never parses free text for routing.</p>'),
+            ("Profile", f'<p class="wt-big p-{e(w["profile"])}">{e(w["profile"].upper())}</p><p class="wt-note">{e(why)}. Planning: {e(w["planning"])}.</p>'),
+            ("Skills loaded", f'<p class="wt-skills">{e(" + ".join(skills))}</p><ul class="wt-files">{loaded}</ul>'
+                              f'<p class="wt-note"><span class="num-em" data-count="{w["initial"]}">{fmt(w["initial"])}</span> est. tokens first; '
+                              f'{len(w["on_demand"])} more files only on demand.</p>{phases}'),
+            ("Checks", f'<ul class="wt-checks">{checks}</ul><p class="wt-note">Strategy: {e(STRATEGY_WORDS.get(w["strategy"][0], w["strategy"][0]))}. '
+                       f'Refinement passes: {w["refinement"]}.</p>'),
+            ("Report", f'<p class="wt-big wt-status">{e(w["ceiling"])}</p><p class="wt-note">The best status this route can report, and only '
+                       'if every required check ran and passed. Otherwise the report says partial, blocked or failed.</p>'),
+        ]
+        lis = "".join(f'<li class="wt-step"><span class="wt-idx" aria-hidden="true">{n:02d}</span><h3 class="wt-h">{e(t)}</h3>{body}</li>'
+                      for n, (t, body) in enumerate(steps, 1))
+        panels.append(f'<div role="tabpanel" id="wt-{e(w["id"])}" aria-labelledby="wt-tab-{e(w["id"])}" class="wt-panel" tabindex="0">'
+                      f'<ol class="wt-steps">{lis}</ol></div>')
+    return (f'<div class="walkthrough" data-tabs data-nohash data-anatomy><div class="wt-tabs" role="tablist" aria-label="Sample task">{"".join(tabs)}</div>'
+            f'{"".join(panels)}<div class="wt-foot"><button type="button" class="button button-small" data-wt-replay hidden>Replay</button>'
+            '<p class="fineprint">Every value above is the output of <code>tools/route.py</code> and <code>tools/context_plan.py</code>, '
+            'run when this site was built. How Grok then follows the skills is not verified.</p></div></div>')
+
+
+def terminal(d: dict, ids: tuple[str, ...] = ("plan", "install", "doctor", "uninstall"), label: str = "Installer session") -> str:
+    """Real installer and doctor output captured at build time in a temporary folder, replayed as a terminal."""
+    sessions = [s for s in d["sessions"] if s["id"] in ids]
+    chips = "".join(f'<li data-term-chip="{n}"><span class="num">{n + 1}</span> {e(s["title"])}</li>' for n, s in enumerate(sessions))
+    blocks = []
+    for n, s in enumerate(sessions):
+        lines = "".join(f'<span class="ln">{e(line) if line else " "}</span>' for line in s["output"].splitlines())
+        blocks.append(f'<div class="term-block" data-term-step="{n}"><p class="term-cmd"><span class="term-prompt" aria-hidden="true">$</span> '
+                      f'<code class="term-typed">{e(s["command"])}</code></p><pre class="term-out">{lines}</pre></div>')
+    return (f'<figure class="terminal" data-terminal><div class="term-bar"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>'
+            f'<span class="term-title">GrokTitan checkout · bash</span><button type="button" class="term-replay" data-term-replay hidden>Replay</button></div>'
+            f'<ol class="term-chips" aria-hidden="true">{chips}</ol>'
+            f'<div class="term-screen" tabindex="0" role="region" aria-label="{e(label)}">{"".join(blocks)}</div>'
+            '<figcaption>Real output of <code>tools/install.py</code> and <code>tools/doctor.py</code>, captured when this site was built, '
+            'in a temporary folder shown here as <code>~/my-project</code>. Your output will name your own folder and Python version.</figcaption></figure>')
+
+
 def hero_dial(d: dict) -> str:
+    import math
     caps = [c for c in d["capabilities"] if c["id"] != "core"]
     cx = cy = 240
     parts = ['<svg class="dial" viewBox="0 0 480 480" role="img" aria-labelledby="dial-title dial-desc">',
              '<title id="dial-title">Titan Core and eight specialist capabilities</title>',
              '<desc id="dial-desc">A ring of eight specialists around Titan Core. Highlighted specialists are the ones the '
-             'selected example route asks the host to use; the others stay unloaded.</desc>']
-    import math
+             'selected example route asks the host to use; the others stay unloaded.</desc>',
+             '<defs><linearGradient id="sweep-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff7a3d" stop-opacity="0"/>'
+             '<stop offset="1" stop-color="#ff7a3d" stop-opacity="0.22"/></linearGradient>'
+             '<radialGradient id="core-glow"><stop offset="0" stop-color="#ff7a3d" stop-opacity="0.35"/>'
+             '<stop offset="1" stop-color="#ff7a3d" stop-opacity="0"/></radialGradient></defs>',
+             f'<circle class="core-halo" cx="{cx}" cy="{cy}" r="110" fill="url(#core-glow)"/>',
+             '<g class="dial-ticks">']
     for i in range(120):
         a = i * 3 * math.pi / 180
         r1, r2 = (222, 236) if i % 10 == 0 else (228, 234)
         parts.append(f'<line class="tick{" tick-major" if i % 10 == 0 else ""}" x1="{cx + r1 * math.sin(a):.1f}" y1="{cy - r1 * math.cos(a):.1f}" '
                      f'x2="{cx + r2 * math.sin(a):.1f}" y2="{cy - r2 * math.cos(a):.1f}"/>')
+    parts.append("</g>")
+    # radar sweep: a 40-degree wedge that turns slowly (decorative)
+    a0, a1 = 0.0, 40 * math.pi / 180
+    parts.append(f'<g class="dial-sweep"><path d="M{cx} {cy} L{cx + 218 * math.sin(a0):.1f} {cy - 218 * math.cos(a0):.1f} '
+                 f'A218 218 0 0 1 {cx + 218 * math.sin(a1):.1f} {cy - 218 * math.cos(a1):.1f} Z" fill="url(#sweep-grad)"/></g>')
     parts.append(f'<circle class="ring" cx="{cx}" cy="{cy}" r="160"/><circle class="ring ring-inner" cx="{cx}" cy="{cy}" r="96"/>')
+    parts.append(f'<g class="dial-orbit"><circle class="orbit-dot" cx="{cx}" cy="{cy - 96}" r="3"/></g>')
     for i, c in enumerate(caps):
         a = (i * 45 + 22.5) * math.pi / 180
         x, y = cx + 160 * math.sin(a), cy - 160 * math.cos(a)
-        parts.append(f'<line class="spoke" data-cap="{e(c["id"])}" x1="{cx + 58 * math.sin(a):.1f}" y1="{cy - 58 * math.cos(a):.1f}" '
-                     f'x2="{x - 21 * math.sin(a):.1f}" y2="{y + 21 * math.cos(a):.1f}"/>')
+        coords = (f'x1="{cx + 58 * math.sin(a):.1f}" y1="{cy - 58 * math.cos(a):.1f}" '
+                  f'x2="{x - 21 * math.sin(a):.1f}" y2="{y + 21 * math.cos(a):.1f}"')
+        parts.append(f'<line class="spoke" data-cap="{e(c["id"])}" {coords}/>')
+        parts.append(f'<line class="spoke pulse" data-cap="{e(c["id"])}" {coords} pathLength="100"/>')
     for i, c in enumerate(caps):
         a = (i * 45 + 22.5) * math.pi / 180
         x, y = cx + 160 * math.sin(a), cy - 160 * math.cos(a)
-        parts.append(f'<g class="node" data-cap="{e(c["id"])}"><circle cx="{x:.1f}" cy="{y:.1f}" r="21"/>'
+        parts.append(f'<g class="node" data-cap="{e(c["id"])}"><circle class="node-ring" cx="{x:.1f}" cy="{y:.1f}" r="27"/><circle cx="{x:.1f}" cy="{y:.1f}" r="21"/>'
                      f'<text class="node-num" x="{x:.1f}" y="{y + 4:.1f}" text-anchor="middle">{i + 2:02d}</text>'
                      f'<text class="node-label" x="{x:.1f}" y="{y + 37:.1f}" text-anchor="middle">{e(CAP_SHORT[c["id"]].upper())}</text></g>')
     parts.append(f'<g class="node node-core on" data-cap="core"><circle cx="{cx}" cy="{cy}" r="56"/>'
@@ -255,7 +351,10 @@ def hero_dial(d: dict) -> str:
     return "".join(parts)
 
 
-HERO_ROUTES = ("eco-small-correction", "balanced-feature", "balanced-research", "apex-premium-website")
+def install_count(d: dict) -> int | None:
+    plan = next((s for s in d["sessions"] if s["id"] == "plan"), None)
+    m = re.search(r"Changes:\s+(\d+) create", plan["output"]) if plan else None
+    return int(m.group(1)) if m else None
 
 
 def page_home(d: dict) -> str:
@@ -271,12 +370,13 @@ def page_home(d: dict) -> str:
                                                     "files_expanded", "expanded")} for rid in HERO_ROUTES}
     caps = d["capabilities"]
     cap_rows = "".join(
-        f'<li><a href="capabilities.html#cap-{e(c["id"])}"><span class="num">{i:02d}</span>'
+        f'<li class="reveal"><a class="glow" href="capabilities.html#cap-{e(c["id"])}"><span class="num">{i:02d}</span>'
         f'<span class="cap-name">{e(c["name"])}</span><span class="cap-purpose">{e(c["purpose"].split(". ")[0].rstrip("."))}.</span></a></li>'
         for i, c in enumerate(caps, 1))
+    marquee_items = "".join(f'<li><span class="num">{i:02d}</span> {e(c["name"])}</li>' for i, c in enumerate(caps, 1))
     prof = wd["profiles"]
     profile_cols = "".join(
-        f'<article class="profile p-{k}"><h3><span class="profile-name">{k.upper()}</span></h3>'
+        f'<article class="profile p-{k} glow reveal"><h3><span class="profile-name">{k.upper()}</span></h3>'
         f'<p class="profile-summary">{e(v["summary"])}</p><dl class="spec">'
         f'<dt>Use when</dt><dd>{e(v["use_when"])}</dd><dt>Example</dt><dd>{e(v["example"])}</dd>'
         f'<dt>Planning</dt><dd>{e(d["planning"][k])}</dd><dt>Refinement passes</dt><dd>{d["refinement"][k]}</dd></dl></article>'
@@ -290,20 +390,29 @@ def page_home(d: dict) -> str:
         for r in d["context"])
     counts = wd["claims"]["counts_by_status"]
     total = sum(counts.values())
-    claim_seg = "".join(f'<li class="seg status-{STATUS_MARK[s][1]}"><span class="seg-num">{n}</span> {e(s.title())}</li>'
+    claim_seg = "".join(f'<li class="seg status-{STATUS_MARK[s][1]}"><span class="seg-num" data-count="{n}">{n}</span> {e(s.title())}</li>'
                         for s, n in sorted(counts.items(), key=lambda kv: ["SUPPORTED", "DOCUMENTED", "UNVERIFIED", "REJECTED"].index(kv[0])))
     open_n = wd["improvement_register"]["counts_by_status"].get("open", 0)
+    files_n = install_count(d)
+    stats = [(len(caps), "Agent Skills", "one router, eight specialists"),
+             (files_n, "files in a full install", "previewed before anything is written"),
+             (d["tests"]["defined"], "tests defined", "standard-library Python, run locally"),
+             (total, "public claims tracked", f'{counts.get("SUPPORTED", 0)} supported, the rest labelled'),
+             (0, "network modules in its tools", "enforced by a test")]
+    stat_html = "".join(f'<li class="stat reveal"><span class="stat-num" data-count="{n}">{fmt(n)}</span>'
+                        f'<span class="stat-label">{e(lab)}</span><span class="stat-sub">{e(sub)}</span></li>' for n, lab, sub in stats if n is not None)
     body = f"""
 <section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true"><span class="hero-grid-lines"></span><span class="glow-orb orb-1"></span><span class="glow-orb orb-2"></span></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="kicker">Open-source Agent Skills for Grok Build and Grok Bot</p>
-      <h1 id="hero-title" class="hero-title"><span>Same model.</span> <span class="hero-accent">Greater power.</span></h1>
+      <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>Open-source Agent Skills for Grok Build and Grok Bot</p>
+      <h1 id="hero-title" class="hero-title"><span class="line"><span class="w">Same</span> <span class="w">model.</span></span> <span class="line hero-accent"><span class="w">Greater</span> <span class="w">power.</span></span></h1>
       <p class="hero-lede">GrokTitan is an independent framework of nine Agent Skills: a Core router and eight specialists for
       design, engineering, verification, research, product, context, memory and workflow. It gives the agent you already
       use structured methods, deterministic checks and an honest way to report what it verified.</p>
-      <div class="actions"><a class="button button-primary" href="install.html">Install safely</a>
-        <a class="button" href="capabilities.html">Explore capabilities</a></div>
+      <div class="actions"><a class="button button-primary shine" href="usage.html">Start in 60 seconds</a>
+        <a class="button" href="#anatomy">Watch a request</a><a class="button button-ghost" href="install.html">Install options</a></div>
       <ul class="status-strip" aria-label="Project status">
         <li><span class="dot dot-warn" aria-hidden="true"></span>Technical preview {e(p['version'])}</li>
         <li><span class="dot" aria-hidden="true"></span>Release files unsigned</li>
@@ -312,6 +421,8 @@ def page_home(d: dict) -> str:
       </ul>
     </div>
     <figure class="instrument" aria-labelledby="instrument-cap">
+      <div class="instrument-top"><span class="instrument-name">Route monitor</span>
+        <button type="button" class="tour-toggle" data-tour hidden><span class="tour-icon" aria-hidden="true"></span><span class="tour-word">Pause tour</span></button></div>
       {hero_dial(d)}
       <fieldset class="route-picker"><legend>Example task</legend>{radios}</fieldset>
       <div class="readout" aria-live="polite" data-readout>
@@ -319,6 +430,7 @@ def page_home(d: dict) -> str:
         <div class="readout-row"><span class="k">Capabilities</span><span class="v" data-r="caps">{e(', '.join(CAP_SHORT[c] for c in first['capabilities']))}</span></div>
         <div class="readout-row"><span class="k">Loaded first</span><span class="v"><span data-r="initial">{fmt(first['initial'])}</span> est. tokens · <span data-r="files">{first['files_initial']} file{'s' if first['files_initial'] != 1 else ''}</span></span></div>
         <div class="readout-row"><span class="k">Advisory target</span><span class="v"><span data-r="target">{fmt(first['target']) if first['target'] else 'none set'}</span> <span data-r="verdict" class="verdict{' over' if first['target'] and first['initial'] > first['target'] else ''}">{('over' if first['initial'] > first['target'] else 'within') if first['target'] else 'no target'}</span></span></div>
+        <div class="meter" aria-hidden="true"><span class="meter-fill" data-r="meter"></span><span class="meter-target" data-r="meter-target"></span></div>
       </div>
       <figcaption id="instrument-cap">Real routes from <code>benchmarks/context/routes.json</code>, planned by
       <code>tools/context_plan.py</code> at build time. Estimates (characters ÷ 4), not provider tokens or a live trace.</figcaption>
@@ -326,18 +438,47 @@ def page_home(d: dict) -> str:
   </div>
 </section>
 
+<div class="marquee" aria-hidden="true"><ul class="marquee-track">{marquee_items}{marquee_items}</ul></div>
+
+<section class="band band-stats" aria-label="At a glance">
+  <div class="wrap"><ul class="stat-row">{stat_html}</ul>
+  <p class="fineprint">Counts are read from the repository when the site is built. Tests are counted in source, not a CI result.</p></div>
+</section>
+
+<section class="band band-anatomy" aria-labelledby="anatomy">
+  <div class="wrap">
+    {section_head('01', 'Watch a request move through GrokTitan', 'anatomy', 'Pick a task. Core turns its metadata into a profile, loads only the skills it needs, and names the checks that must pass before the work can be called verified.')}
+    {anatomy(d)}
+  </div>
+</section>
+
+<section class="band band-start" aria-labelledby="start">
+  <div class="wrap split split-start">
+    <div class="reveal">{section_head('02', 'From zero to installed in 60 seconds', 'start', 'Preview every file, apply on purpose, check the result, and remove it cleanly whenever you like. This is the real output of the installer.')}
+      <ol class="mini-steps">
+        <li><span class="num">1</span><span><strong>Preview.</strong> Nothing is written.</span></li>
+        <li><span class="num">2</span><span><strong>Apply</strong> with <code>--apply</code>, on purpose.</span></li>
+        <li><span class="num">3</span><span><strong>Check</strong> with the read-only doctor.</span></li>
+        <li><span class="num">4</span><span><strong>Ask Grok</strong> to list its skills, or invoke <code>/groktitan</code>.</span></li>
+      </ol>
+      <div class="actions"><a class="button button-primary shine" href="usage.html">Read the how-to guide</a><a class="button" href="install.html">Choose your environment</a></div>
+    </div>
+    <div class="reveal">{terminal(d)}</div>
+  </div>
+</section>
+
 <section class="band band-ledger" aria-labelledby="what">
   <div class="wrap">
-    {section_head('01', 'What it is, and what it is not', 'what')}
+    {section_head('03', 'What it is, and what it is not', 'what')}
     <div class="ledger">
-      <div class="ledger-col"><h3>It is</h3><ul class="ticks">
+      <div class="ledger-col reveal"><h3>It is</h3><ul class="ticks">
         <li>Nine Agent Skills in the open <code>SKILL.md</code> format, loaded only when a task needs them.</li>
         <li>Structured routing: a category, complexity and risk choose a profile, capabilities and checks.</li>
         <li>Specialist methods for design, engineering, verification, research and product work.</li>
         <li>Deterministic helpers in standard-library Python: contrast, routing, context plans, record validators.</li>
         <li>A preview-first installer, a read-only doctor and five reproducible package formats.</li>
         <li>An evidence system that keeps what is verified apart from what is not.</li></ul></div>
-      <div class="ledger-col ledger-not"><h3>It is not</h3><ul class="crosses">
+      <div class="ledger-col ledger-not reveal"><h3>It is not</h3><ul class="crosses">
         <li>A new model, a model upgrade or a change to Grok's reasoning settings.</li>
         <li>A way to unlock products, raise usage limits or bypass any restriction.</li>
         <li>Proven to improve Grok's output: no live comparison has been run.</li>
@@ -349,7 +490,7 @@ def page_home(d: dict) -> str:
 
 <section class="band" aria-labelledby="caps">
   <div class="wrap split">
-    <div>{section_head('02', 'Nine capabilities, loaded by need', 'caps', 'Core reads structured task metadata and asks the host to load only the specialists a task calls for. A typo fix needs one skill entry point; a complete application needs several.')}
+    <div class="reveal">{section_head('04', 'Nine capabilities, loaded by need', 'caps', 'Core reads structured task metadata and asks the host to load only the specialists a task calls for. A typo fix needs one skill entry point; a complete application needs several.')}
       <p><a class="more" href="capabilities.html">Open the capability explorer</a></p></div>
     <ol class="cap-index">{cap_rows}</ol>
   </div>
@@ -357,24 +498,24 @@ def page_home(d: dict) -> str:
 
 <section class="band band-profiles" aria-labelledby="profiles">
   <div class="wrap">
-    {section_head('03', 'Three execution profiles', 'profiles', e(wd['profiles_note'].split('. ', 1)[1]))}
+    {section_head('05', 'Three execution profiles', 'profiles', e(wd['profiles_note'].split('. ', 1)[1]))}
     <div class="profiles">{profile_cols}</div>
   </div>
 </section>
 
 <section class="band" aria-labelledby="context">
   <div class="wrap">
-    {section_head('04', 'Context, measured in the open', 'context', 'Planned instructions for eight documented routes, against advisory targets. Two APEX routes are over their targets; that is an open item (IR-03), shown rather than hidden.')}
-    <ul class="ctx-list" aria-label="Planned initial context per route, estimated tokens">{ctx_rows}</ul>
+    {section_head('06', 'Context, measured in the open', 'context', f'Planned instructions for {len(d["context"])} documented routes, against advisory targets. ' + over_target_sentence(d["context"]))}
+    <ul class="ctx-list reveal" aria-label="Planned initial context per route, estimated tokens">{ctx_rows}</ul>
     <p class="fineprint">Bars share one linear scale from zero. The dashed line is the advisory target. Estimates are characters ÷ 4 of the files a route asks the host to load; they are not provider tokens, usage or cost. <a href="context.html">Open the context lab</a>.</p>
   </div>
 </section>
 
 <section class="band band-evidence" aria-labelledby="evidence-h">
   <div class="wrap split">
-    <div>{section_head('05', 'Evidence before adjectives', 'evidence-h', 'Every public statement is in a claims registry with an evidence category and a status. Unverified claims are listed as plainly as supported ones.')}
+    <div class="reveal">{section_head('07', 'Evidence before adjectives', 'evidence-h', 'Every public statement is in a claims registry with an evidence category and a status. Unverified claims are listed as plainly as supported ones.')}
       <p><a class="more" href="evidence.html">See all {total} claims and their limits</a></p></div>
-    <div class="evidence-panel">
+    <div class="evidence-panel reveal">
       <ol class="segments" aria-label="Claims by status">{claim_seg}</ol>
       <dl class="facts">
         <div><dt>Live Grok verification</dt><dd>None yet</dd></div>
@@ -388,22 +529,12 @@ def page_home(d: dict) -> str:
   </div>
 </section>
 
-<section class="band band-install" aria-labelledby="install-h">
-  <div class="wrap">
-    {section_head('06', 'Preview first. Apply on purpose.', 'install-h', 'The installer shows every file it would write and changes nothing until you add <code>--apply</code>. Run it from a GrokTitan checkout; <code>~/my-project</code> stands for your project.')}
-    <ol class="steps">
-      <li><h3><span class="num">1</span> Preview</h3>{cmd('python3 tools/install.py plan --scope terminal-project --project ~/my-project')}</li>
-      <li><h3><span class="num">2</span> Apply</h3>{cmd('python3 tools/install.py install --scope terminal-project --project ~/my-project --apply')}</li>
-      <li><h3><span class="num">3</span> Check</h3>{cmd('python3 tools/doctor.py check --scope terminal-project --project ~/my-project')}</li>
-    </ol>
-    <p class="fineprint">Copying a command does not run it. Doctor checks files only; whether Grok discovers the skills is not verified by this project. <a href="install.html">Choose your environment</a>.</p>
-  </div>
-</section>
-
-<section class="band band-contribute" aria-labelledby="contribute-h">
-  <div class="wrap split">
-    {section_head('07', 'Help make it measurable', 'contribute-h', 'The most valuable contribution is evidence: an authorized, reproducible run on a real Grok host, a compatibility report, a deterministic check or a sharper limitation.')}
-    <div class="cta-stack"><a class="button" href="contribute.html">How to contribute</a><a class="button" href="security.html">Security and trust</a></div>
+<section class="band band-finale" aria-labelledby="contribute-h">
+  <div class="wrap finale reveal">
+    <p class="index-label"><span>08</span></p>
+    <h2 id="contribute-h" class="finale-title">Give the agent you already use a method.</h2>
+    <p class="lede">Install it in a minute, remove it in one command. And if you can run it on a real Grok host, your evidence is the most valuable contribution there is.</p>
+    <div class="actions"><a class="button button-primary shine" href="usage.html">How to use GrokTitan</a><a class="button" href="contribute.html">How to contribute</a><a class="button button-ghost" href="security.html">Security and trust</a></div>
   </div>
 </section>
 """
@@ -411,6 +542,132 @@ def page_home(d: dict) -> str:
                   "GrokTitan: an independent open-source framework of nine Agent Skills for Grok Build and Grok Bot. "
                   "Technical preview with deterministic tools, honest evidence and preview-first installation.",
                   body, "", data_blocks=json_block("hero-routes", hero_data))
+
+
+# ---------------------------------------------------------------- how to use
+
+USAGE_ENVS = [("terminal", "Grok Build Terminal", "A terminal session in your project.", "terminal-project"),
+              ("agents", "Agents Window", "The desktop Agents Window; plain skills or the native plugin.", "agents-project"),
+              ("cloud", "Cloud Agents", "Skills committed to the repository the cloud agent clones.", "agents-project"),
+              ("bot", "Grok Bot", "A text kit you paste or attach; Bot has no documented skill import.", None)]
+
+
+def page_usage(d: dict) -> str:
+    repo = d["wd"]["project"]["repository"]
+    guide = d["guide"]["profiles"]
+    sess = {s["id"]: s for s in d["sessions"]}
+    toc = [("u-minute", "In one minute"), ("u-before", "Before you start"), ("u-path", "Choose your path"), ("u-install", "Install, step by step"),
+           ("u-use", "Use it"), ("u-profiles", "Choose a profile"), ("u-local", "Try it without a model"), ("u-update", "Update and remove"),
+           ("u-help", "When something is off")]
+    toc_html = "".join(f'<li><a href="#{a}"><span class="num">{i:02d}</span> {e(t)}</a></li>' for i, (a, t) in enumerate(toc, 1))
+    paths = "".join(f'<li class="reveal"><a class="path-card glow" href="install.html#env-{k}"><span class="path-name">{e(n)}</span>'
+                    f'<span class="path-sub">{e(sub)}</span><span class="path-scope">{e("--scope " + sc) if sc else "text kit, no installer"}</span></a></li>'
+                    for k, n, sub, sc in USAGE_ENVS)
+    areas = sorted({x["area"] for x in d["examples"]}, key=lambda a: [x["area"] for x in d["examples"]].index(a))
+    chips = '<button type="button" class="chip" aria-pressed="true" data-area="all">All</button>' + "".join(
+        f'<button type="button" class="chip" aria-pressed="false" data-area="{e(a)}">{e(a)}</button>' for a in areas)
+    ex_cards = "".join(
+        f'<li class="ex-card glow" data-area="{e(x["area"])}"><p class="ex-area">{e(x["area"])} · <span class="route-profile p-{e(x["profile"].split()[0].lower())}">{e(x["profile"])}</span></p>'
+        f'<h3>{e(x["goal"])}</h3><p class="ex-prompt"><q>{inline_md(x["prompt"])}</q></p>'
+        f'<dl class="spec"><dt>Intended workflow</dt><dd>{inline_md(x["workflow"])}</dd><dt>How it is checked</dt><dd>{inline_md(x["verify"])}</dd></dl></li>'
+        for x in d["examples"])
+    prof_cards = "".join(
+        f'<article class="profile p-{k} glow reveal"><h3><span class="profile-name">{k.upper()}</span></h3><p class="profile-summary">{e(v["summary"])}</p>'
+        f'<dl class="spec"><dt>Use when</dt><dd>{e(v["use_when"])}</dd><dt>Say</dt><dd><q>{e(v["example"])}</q> + <q>use the {k.upper()} profile</q></dd></dl></article>'
+        for k, v in guide.items() if not k.startswith("_"))
+    demos = [("Route a risky bug fix", """echo '{"category":"bugfix","risk":"high"}' | python3 tools/route.py -""",
+              "Which profile and skills a high-risk bug fix selects, and why."),
+             ("Plan context for every route", "python3 tools/context_plan.py benchmarks/context/routes.json",
+              "Which files each route asks a host to load, as estimated tokens."),
+             ("Check a colour pair", 'python3 skills/titan-design/scripts/contrast.py "#767676" "#ffffff"', "A WCAG contrast ratio."),
+             ("Find an engineering pattern", "python3 skills/titan-engineering/scripts/patterns.py select --tag retry",
+              "A reviewed pattern with a way to verify it."),
+             ("Validate a workflow contract", "python3 skills/titan-workflow/scripts/workflow.py validate skills/titan-workflow/data/workflows/csv-cleanup.json",
+              "Checks the contract; its steps are never executed.")]
+    demo_html = "".join(f'<li class="demo reveal"><h3>{e(t)}</h3><p>{e(why)}</p>{cmd(c)}</li>' for t, c, why in demos)
+    body = f"""
+<section class="page-intro page-intro-usage"><div class="wrap usage-intro">
+  <div><p class="kicker">How to use</p>
+  <h1>Install it, ask for work, read the report.</h1>
+  <p class="lede">GrokTitan is a set of skills your Grok Build agent reads. You do not run it like an app: you put the skills where Grok
+  looks for them, then ask for work as usual. This page takes you from nothing to a checked install, then shows what to ask for.</p>
+  <p class="fineprint">Locally validated on Linux only. Whether a live Grok host lists and follows the skills has not been verified by this project.</p></div>
+  <nav class="usage-toc" aria-label="On this page"><ol>{toc_html}</ol></nav>
+</div></section>
+
+<section class="band" aria-labelledby="u-minute"><div class="wrap">
+  {section_head('01', 'In one minute', 'u-minute', 'Four steps. Only the third one writes anything, and only because you asked it to.')}
+  <ol class="minute">
+    <li class="reveal"><span class="minute-n">1</span><h3>Get the source</h3>{cmd('git clone ' + repo)}<p>Run every command below from the root of that folder.</p></li>
+    <li class="reveal"><span class="minute-n">2</span><h3>Preview</h3>{cmd(sess['plan']['command'])}<p><code>~/my-project</code> is your project. Read what it would create.</p></li>
+    <li class="reveal"><span class="minute-n">3</span><h3>Apply and check</h3>{cmd(sess['install']['command'] + chr(10) + sess['doctor']['command'])}<p>The doctor is read-only and reports what it could and could not establish.</p></li>
+    <li class="reveal"><span class="minute-n">4</span><h3>Ask Grok</h3><p class="say"><q>List your skills.</q></p><p>Reload the session and ask, or invoke <code>/groktitan</code>. Then ask for real work.</p></li>
+  </ol>
+</div></section>
+
+<section class="band band-tint" aria-labelledby="u-before"><div class="wrap split">
+  {section_head('02', 'Before you start', 'u-before')}
+  <ul class="ticks reveal">
+    <li><strong>To use the skills:</strong> a Grok Build surface that reads skills folders. Nothing else.</li>
+    <li><strong>For the installer and helpers:</strong> Python 3.11 or newer (<code>python3 --version</code>). Standard library only; nothing is downloaded.</li>
+    <li><strong>Optional:</strong> Node and a Playwright you already have, for the local layout probes. Skills load without them.</li>
+    <li><strong>No API key, account or payment.</strong> GrokTitan never talks to the network.</li>
+  </ul>
+</div></section>
+
+<section class="band" aria-labelledby="u-path"><div class="wrap">
+  {section_head('03', 'Choose your path', 'u-path', 'Install one distribution per skill: a second copy can make a host list each skill twice.')}
+  <ul class="paths">{paths}</ul>
+  <p class="fineprint">Each card opens the exact commands from that environment's guide. Want only part of it? Add <code>--skills titan-design</code> (or another set) to the install command; the <a href="install.html#builder">command builder</a> shows every option.</p>
+</div></section>
+
+<section class="band band-tint" aria-labelledby="u-install"><div class="wrap split split-start">
+  <div class="reveal">{section_head('04', 'Install, step by step', 'u-install', 'This is what you will see. Nothing is written until the second command, and removal is one command.')}
+    <ol class="mini-steps">
+      <li><span class="num">1</span><span><strong>Preview</strong> lists the destination, version, skills and every file it would create.</span></li>
+      <li><span class="num">2</span><span><strong>Apply</strong> writes exactly that. An existing file of yours stops the run instead of being overwritten.</span></li>
+      <li><span class="num">3</span><span><strong>Doctor</strong> keeps four evidence levels apart. A clean file check does not mean Grok lists the skills.</span></li>
+      <li><span class="num">4</span><span><strong>Remove</strong> deletes only unchanged files it installed; anything you edited stays and is named.</span></li>
+    </ol></div>
+  <div class="reveal">{terminal(d, label="Installer session, step by step")}</div>
+</div></section>
+
+<section class="band" aria-labelledby="u-use"><div class="wrap">
+  {section_head('05', 'Use it', 'u-use', 'Ask for work in your own words. The host decides when a skill applies; you can also name one, or a profile, in the request.')}
+  <div class="filter-bar" role="group" aria-label="Filter examples by area">{chips}</div>
+  <p class="hint" aria-live="polite" data-ex-count>{len(d['examples'])} example requests</p>
+  <ul class="examples">{ex_cards}</ul>
+  <p class="fineprint">Prompts and workflows from <a href="docs/examples.html">the examples guide</a>. They describe what the skills ask the agent to do; they are not recorded Grok output.</p>
+</div></section>
+
+<section class="band band-profiles" aria-labelledby="u-profiles"><div class="wrap">
+  {section_head('06', 'Choose a profile', 'u-profiles', 'Say it in your request. With the native plugin in the Agents Window you can use <code>/titan-eco</code>, <code>/titan-balanced</code>, <code>/titan-apex</code> and <code>/titan-handoff</code> (how the host passes their arguments is unverified).')}
+  <div class="profiles">{prof_cards}</div>
+  <p class="fineprint">{e(guide['_note'])}</p>
+</div></section>
+
+<section class="band" aria-labelledby="u-local"><div class="wrap">
+  {section_head('07', 'Try it without a model', 'u-local', 'These run locally and deterministically, with no model and no network. They show the framework’s tools, not Grok’s behaviour. The <a href="playground.html">playground</a> runs the same logic in your browser.')}
+  <ul class="demos">{demo_html}</ul>
+</div></section>
+
+<section class="band band-tint" aria-labelledby="u-update"><div class="wrap split">
+  <div>{section_head('08', 'Update and remove', 'u-update', 'Both preview by default; add <code>--apply</code> to act. Update replaces only files you have not changed. Unrelated files in the same folder are never touched.')}</div>
+  <div class="reveal">{cmd('python3 tools/install.py update --scope agents-project --project ~/my-project' + chr(10) + 'python3 tools/install.py uninstall --scope agents-project --project ~/my-project')}</div>
+</div></section>
+
+<section class="band" aria-labelledby="u-help"><div class="wrap">
+  {section_head('09', 'When something is off', 'u-help')}
+  <ul class="help-grid">
+    <li class="reveal"><a class="glow" href="docs/troubleshooting.html"><strong>Troubleshooting</strong><span>Conflicts, a skill that does not appear, recovery.</span></a></li>
+    <li class="reveal"><a class="glow" href="docs/faq.html"><strong>FAQ</strong><span>What it changes, what it cannot do, and why.</span></a></li>
+    <li class="reveal"><a class="glow" href="docs/configuration.html"><strong>Configuration</strong><span>Every scope and where it writes.</span></a></li>
+    <li class="reveal"><a class="glow" href="evidence.html#compatibility"><strong>Compatibility</strong><span>What is verified, documented or unknown per surface.</span></a></li>
+  </ul>
+</div></section>
+"""
+    return layout(d, "usage.html", "How to use", "How to use GrokTitan: install the skills safely, check the result, ask Grok for work, "
+                  "choose a profile and remove it again. With real installer output.", body, "usage")
 
 
 # ---------------------------------------------------------------- capabilities
@@ -1177,7 +1434,7 @@ def page_404(d: dict) -> str:
 
 def render_all(d: dict) -> dict[str, str | bytes]:
     files: dict[str, str | bytes] = {
-        "index.html": page_home(d), "capabilities.html": page_capabilities(d), "playground.html": page_playground(d),
+        "index.html": page_home(d), "usage.html": page_usage(d), "capabilities.html": page_capabilities(d), "playground.html": page_playground(d),
         "context.html": page_context(d), "install.html": page_install(d), "evidence.html": page_evidence(d),
         "releases.html": page_releases(d), "security.html": page_security(d), "contribute.html": page_contribute(d),
         "404.html": page_404(d),

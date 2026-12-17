@@ -6,6 +6,7 @@ the optional contrast parity check through benchmarks/harness/procs.py (skipped 
 from __future__ import annotations
 
 import json
+import html
 import re
 import sys
 import tempfile
@@ -25,7 +26,7 @@ import site_pages  # noqa: E402
 import titan_registry as tr  # noqa: E402
 import titan_site  # noqa: E402
 
-PAGES = ("index.html", "capabilities.html", "playground.html", "context.html", "install.html", "evidence.html",
+PAGES = ("index.html", "usage.html", "capabilities.html", "playground.html", "context.html", "install.html", "evidence.html",
          "releases.html", "security.html", "contribute.html", "404.html", "docs/index.html")
 
 
@@ -139,6 +140,58 @@ class BuiltSite(unittest.TestCase):
         for opt in re.findall(r'<option value="(--skills [^"]+)"', page):
             for skill in opt.split()[1].split(","):
                 self.assertIn(skill, names)
+
+    def test_usage_page_is_linked_first_and_uses_captured_sessions(self):
+        self.assertIn('href="usage.html"', self.html["index.html"])
+        nav = re.search(r'<nav id="site-nav".*?</nav>', self.html["capabilities.html"], re.S).group(0)
+        self.assertLess(nav.index("usage.html"), nav.index("capabilities.html"))
+        page = self.html["usage.html"]
+        for s in titan_site.collect()["sessions"]:
+            self.assertIn(html.escape(s["command"], quote=True), page)
+        self.assertEqual(page.count('class="ex-card'), len(titan_site.example_requests()))
+
+    def test_captured_sessions_are_real_and_sanitized(self):
+        sessions = {s["id"]: s for s in titan_site.cli_sessions()}
+        self.assertEqual(set(sessions), {"plan", "install", "doctor", "uninstall"})
+        self.assertIn("Preview only: nothing was written.", sessions["plan"]["output"])
+        self.assertIn("HOST_DISCOVERED          not established", sessions["doctor"]["output"])
+        self.assertIn("Remaining files: none", sessions["uninstall"]["output"])
+        tmp = tempfile.gettempdir()
+        for s in sessions.values():
+            self.assertNotIn(tmp, s["output"] + s["command"])
+            self.assertIn("~/my-project", s["command"])
+
+    def test_walkthrough_matches_route_py(self):
+        reg = tr.load(cl.SKILLS_DIR / tr.HOME_SKILL / "registry.json")
+        for w in titan_site.collect()["walkthrough"]:
+            r = router.route(w["task"], reg)
+            self.assertEqual(w["profile"], r["profile"], w["id"])
+            self.assertEqual(w["load"], r["load"], w["id"])
+            self.assertIn(f'aria-controls="wt-{w["id"]}"', self.html["index.html"])
+
+    def test_over_target_sentence_is_computed(self):
+        ctx = titan_site.collect()["context"]
+        over = [r for r in ctx if r["target"] and r["initial"] > r["target"]]
+        sentence = site_pages.over_target_sentence(ctx)
+        self.assertIn(html.escape(sentence.split(" (")[0]), self.html["index.html"])
+        self.assertTrue(sentence.startswith({0: "No route", 1: "One route", 2: "Two routes", 3: "Three routes"}.get(len(over), str(len(over)))))
+        fake = [{"label": "X a", "target": 10, "initial": 5}]
+        self.assertTrue(site_pages.over_target_sentence(fake).startswith("No route is over"))
+
+    def test_motion_respects_reduced_motion_and_has_a_pause(self):
+        css = (ROOT / "website" / "src" / "styles.css").read_text(encoding="utf-8")
+        js = (ROOT / "website" / "src" / "app.js").read_text(encoding="utf-8")
+        self.assertIn("@media (prefers-reduced-motion: reduce)", css)
+        # every keyframe animation is declared inside the no-preference block
+        start = css.index("@media (prefers-reduced-motion: no-preference)")
+        self.assertNotIn("@keyframes", css[:start])
+        self.assertIn("prefers-reduced-motion: reduce", js)
+        self.assertIn("data-tour", self.html["index.html"])
+        self.assertIn("stopTour", js)
+        # reveal hiding only applies once the script has added .motion
+        for line in css.splitlines():
+            if "opacity: 0" in line and ".reveal" in line:
+                self.assertIn(".motion", line)
 
     def test_no_affiliation_or_unverified_claims(self):
         for p, text in self.html.items():

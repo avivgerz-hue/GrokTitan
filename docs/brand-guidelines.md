@@ -43,7 +43,10 @@ Ratios from `python3 skills/titan-design/scripts/contrast.py FG BG`. Text on an 
 
 * Content width 1240 px, reading measure 68 characters, a 4 px based spacing scale, 3 px radius.
 * Sections open with a mono index ("01 ····") and a plain title. One idea per section.
-* Motion is limited to short transitions on state changes. `prefers-reduced-motion` turns transitions off. Nothing moves on its own.
+* Motion explains or draws the eye to real data; it never carries meaning on its own. The home hero's route monitor turns slowly, sends pulses along the spokes of the selected route and runs a tour of four routes every 4.5 s. The tour has a visible Pause button, stops when you pick a route, and holds while the pointer or focus is on the monitor (WCAG 2.2.2).
+* Sections and cards rise in as they scroll into view; numbers count up; context bars grow from zero; the request anatomy lights its six steps in order; the installer session replays line by line with a Replay button. All of it ends in the same state the page has without motion.
+* `prefers-reduced-motion: reduce` turns every animation and transition off, shows everything at once and hides the tour button. Without JavaScript nothing is hidden: the script adds the `motion` class only after it has set up its observers.
+* Motion uses CSS keyframes and transitions only; no animation library, no inline styles (custom properties are set through the CSSOM, which the Content Security Policy allows).
 
 ## Do not
 
