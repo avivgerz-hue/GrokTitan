@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta name="referrer" content="no-referrer">
+<title>Install · GrokTitan</title>
+<meta name="description" content="Install GrokTitan safely: choose an environment, preview every file, apply on purpose, check with a read-only doctor, remove cleanly. Includes the Grok Bot text kit.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0E0F0C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Install · GrokTitan">
+<meta property="og:description" content="Install GrokTitan safely: choose an environment, preview every file, apply on purpose, check with a read-only doctor, remove cleanly. Includes the Grok Bot text kit.">
+<meta property="og:image" content="assets/brand/social-preview.png">
+<meta property="og:image:alt" content="GrokTitan: Same model. Greater power. An independent open-source skill framework, technical preview.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body data-page="install">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap masthead-bar">
+    <a class="brand" href="index.html" aria-label="GrokTitan home"><svg class="mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="24" height="6" rx="1" fill="currentColor"/><rect x="12" y="12" width="8" height="5" rx="1" fill="currentColor"/><rect x="12" y="19" width="8" height="5" rx="1" fill="currentColor"/><rect x="12" y="26" width="8" height="3" rx="1" class="mark-signal"/></svg><span class="brand-name">GrokTitan</span></a>
+    <a class="build-tag" href="releases.html"><span class="build-version">0.12.0-preview.1</span> <span class="build-maturity">technical preview</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary"><ul><li><a href="usage.html">How to use</a></li><li><a href="capabilities.html">Capabilities</a></li><li><a href="playground.html">Playground</a></li><li><a href="context.html">Context lab</a></li><li><a href="install.html" aria-current="page">Install</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="docs/index.html">Docs</a></li><li><a href="releases.html">Releases</a></li></ul></nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<section class="page-intro"><div class="wrap">
+  <p class="kicker">Install</p>
+  <h1>Install with a preview, verify, remove cleanly</h1>
+  <p class="lede">Every command here is taken from the installation guides or built from options the installer defines.
+  Nothing on this page runs anything: you copy a command, read it and run it yourself from a GrokTitan checkout.</p>
+  <aside class="notice" aria-label="Compatibility status"><p><strong>Before you install:</strong> GrokTitan is a technical preview.
+  The skill layouts follow Grok's published documentation, but no Grok host has been observed loading them by this project,
+  and only Linux was tested. <a href="evidence.html#compatibility">Compatibility details</a>.</p></aside>
+</div></section>
+
+<section class="band" aria-labelledby="choose"><div class="wrap">
+  <header class="section-head"><p class="index-label"><span>01</span></p><h2 id="choose">Choose your environment</h2></header>
+  <fieldset class="env-picker" data-env-picker><legend>Where will you use GrokTitan?</legend><label class="env-option"><input type="radio" name="env" value="terminal" checked>Grok Build Terminal</label><label class="env-option"><input type="radio" name="env" value="agents">Agents Window</label><label class="env-option"><input type="radio" name="env" value="cloud">Cloud Agents</label><label class="env-option"><input type="radio" name="env" value="bot">Grok Bot</label><label class="env-option"><input type="radio" name="env" value="manual">Manual skills</label></fieldset>
+  <div class="env-panels">
+<section class="env-panel" id="env-terminal" data-env="terminal" aria-labelledby="env-terminal-h">
+  <h3 id="env-terminal-h">Grok Build Terminal</h3>
+  <dl class="spec spec-wide">
+    <dt>Distribution</dt><dd>Plain skills: You use Grok Build and want the skill folders in a skills directory. This is the default choice.</dd>
+    <dt>Environment</dt><dd>Grok Build Terminal UI, Agents Window and Cloud Agents (project skills only for Cloud Agents).</dd>
+    <dt>Prerequisites</dt><dd>None to load the skills. Python 3.11+ only for the optional helper scripts; Node and Playwright only for the optional layout and interaction probes.</dd>
+    <dt>Activation</dt><dd>The host discovers skills in its skills folders; invoke by name (for example /groktitan) or let the host select. Discovery is documented but not verified by this project.</dd>
+    <dt>Validated</dt><dd>Statically validated and tested on synthetic folders (Linux only). Not installed into a live Grok host by this project.</dd>
+    <dt>Limits</dt><dd>Install into one location only; a second copy can make a host list each skill twice.</dd>
+  </dl>
+  <h4>Commands from the guide</h4>
+  <div class="cmd"><div class="cmd-bar"><span class="cmd-lang">bash</span><button type="button" class="copy" data-copy>Copy</button></div><pre tabindex="0"><code>python3 tools/install.py plan --scope terminal-project --project ~/my-project
+python3 tools/install.py install --scope terminal-project --project ~/my-project --apply</code></pre></div><div class="cmd"><div class="cmd-bar"><span class="cmd-lang">bash</span><button type="button" class="copy" data-copy>Copy</button></div><pre tabindex="0"><code>python3 tools/doctor.py check --scope terminal-project --project ~/my-project</code></pre></div><div class="cmd"><div class="cmd-bar"><span class="cmd-lang">bash</span><button type="button" class="copy" data-copy>Copy</button></div><pre tabindex="0"><code>python3 tools/install.py uninstall --scope terminal-project --project ~/my-project
+python3 tools/install.py uninstall --scope terminal-project --project ~/my-project --apply</code></pre></div>
+  <p class="fineprint">Verbatim from <a href="docs/install-terminal.html">the Grok Build Terminal guide</a>. Placeholders such as <code>~/my-project</code> stand for your own folders.</p>
+</section>
+<section class="env-panel" id="env-agents" data-env="agents" aria-labelledby="env-agents-h">
+  <h3 id="env-agents-h">Agents Window</h3>
+  <dl class="spec spec-wide">
+    <dt>Distribution</dt><dd>Plain skills: You use Grok Build and want the skill folders in a skills directory. This is the default choice.</dd>
+    <dt>Environment</dt><dd>Grok Build Terminal UI, Agents Window and Cloud Agents (project skills only for Cloud Agents).</dd>
+    <dt>Prerequisites</dt><dd>None to load the skills. Python 3.11+ only for the optional helper scripts; Node and Playwright only for the optional layout and interaction probes.</dd>
+    <dt>Activation</dt><dd>The host discovers skills in its skills folders; invoke by name (for example /groktitan) or let the host select. Discovery is documented but not verified by this project.</dd>
+    <dt>Validated</dt><dd>Statically validated and tested on synthetic folders (Linux only). Not installed into a live Grok host by this project.</dd>
+    <dt>Limits</dt><dd>Install into one location only; a second copy can make a host list each skill twice.</dd>
+  </dl>
+  <h4>Commands from the guide</h4>
+  <div class="cmd"><div class="cmd-bar"><span class="cmd-lang">bash</span><button type="button" class="copy" data-copy>Copy</button></div><pre tabindex="0"><code>python3 tools/install.py plan --scope agents-project --project ~/my-project
+python3 tools/install.py install --scope agents-project --project ~/my-project --apply</code></pre></div><div class="cmd"><div class="cmd-bar"><span class="cmd-lang">bash</span><button type="button" class="copy" data-copy>Copy</button></div><pre tabindex="0"><code>python3 tools/package.py build native-plugin --out ./groktitan-plugin
+python3 tools/package.py validate ./groktitan-plugin</code></pre></div><div class="cmd"><div class="cmd-bar"><span class="cmd-lang">bash</span><button type="button" class="copy" data-copy>Copy</button></div><pre tabindex="0"><code>python3 tools/doctor.py check --scope agents-project --project ~/my-project</code></pre></div>
+  <p class="fineprint">Verbatim from <a href="docs/install-agents-window.html">the Agents Window guide</a>. Placeholders such as <code>~/my-project</code> stand for your own folders.</p>
+</section>
+<section class="env-panel" id="env-cloud" data-env="cloud" aria-labelledby="env-cloud-h">
+  <h3 id="env-cloud-h">Cloud Agents</h3>
+  <dl class="spec spec-wide">
+    <dt>Distribution</dt><dd>Plain skills: You use Grok Build and want the skill folders in a skills directory. This is the default choice.</dd>
+    <dt>Environment</dt><dd>Grok Build Terminal UI, Agents Window and Cloud Agents (project skills only for Cloud Agents).</dd>
+    <dt>Prerequisites</dt><dd>None to load the skills. Python 3.11+ only for the optional helper scripts; Node and Playwright only for the optional layout and interaction probes.</dd>
+    <dt>Activation</dt><dd>The host discovers skills in its skills folders; invoke by name (for example /groktitan) or let the host select. Discovery is documented but not verified by this project.</dd>
+    <dt>Validated</dt><dd>Statically validated and tested on synthetic folders (Linux only). Not installed into a live Grok host by this project.</dd>
+    <dt>Limits</dt><dd>Install into one location only; a second copy can make a host list each skill twice.</dd>
+  </dl>
+  <h4>Commands from the guide</h4>
+  <div class="cmd"><div class="cmd-bar"><span class="cmd-lang">bash</span><button type="button" class="copy" data-copy>Copy</button></div><pre tabindex="0"><code>python3 tools/install.py plan --scope cursor-project --project ~/my-project
+python3 tools/install.py install --scope cursor-project --project ~/my-project --apply</code></pre></div><div class="cmd"><div class="cmd-bar"><span class="cmd-lang">bash</span><button type="button" class="copy" data-copy>Copy</button></div><pre tabindex="0"><code>python3 tools/install.py uninstall --scope cursor-project --project ~/my-project --apply</code></pre></div>
+  <p class="fineprint">Verbatim from <a href="docs/install-cloud.html">the Cloud Agents guide</a>. Placeholders such as <code>~/my-project</code> stand for your own folders.</p>
+</section>
+<section class="env-panel" id="env-bot" data-env="bot" aria-labelledby="env-bot-h">
+  <h3 id="env-bot-h">Grok Bot</h3>
+  <dl class="spec spec-wide">
+    <dt>Distribution</dt><dd>Grok Bot text kit: You use Grok Bot. Bot has no documented SKILL.md import, so this is text you paste, not an installation.</dd>
+    <dt>Environment</dt><dd>Grok Bot (documented: a Bot saves skills from written instructions).</dd>
+    <dt>Prerequisites</dt><dd>None. The kit has no scripts because a Bot cannot read your folders.</dd>
+    <dt>Activation</dt><dd>You ask the Bot to save a brief as a skill and review what it saved. Selection by the Bot and inheritance by delegated Cloud Agents are undocumented.</dd>
+    <dt>Validated</dt><dd>Text checked for length, references and source freshness; never pasted into a live Bot by this project.</dd>
+    <dt>Limits</dt><dd>No deterministic helper scripts, no automatic persistence promise, no automatic transfer to Cloud Agents.</dd>
+  </dl>
+  <h4>Commands from the guide</h4>
+  <div class="cmd"><div class="cmd-bar"><span class="cmd-lang">bash</span><button type="button" class="copy" data-copy>Copy</button></div><pre tabindex="0"><code>python3 tools/package.py build bot-kit --out ./titan-bot-kit</code></pre></div>
+  <p class="fineprint">Verbatim from <a href="docs/install-bot.html">the Grok Bot guide</a>. Placeholders such as <code>~/my-project</code> stand for your own folders.</p>
+</section>
+<section class="env-panel" id="env-manual" data-env="manual" aria-labelledby="env-manual-h">
+  <h3 id="env-manual-h">Manual skills</h3>
+  <dl class="spec spec-wide">
+    <dt>Distribution</dt><dd>Plain skills: You use Grok Build and want the skill folders in a skills directory. This is the default choice.</dd>
+    <dt>Environment</dt><dd>Grok Build Terminal UI, Agents Window and Cloud Agents (project skills only for Cloud Agents).</dd>
+    <dt>Prerequisites</dt><dd>None to load the skills. Python 3.11+ only for the optional helper scripts; Node and Playwright only for the optional layout and interaction probes.</dd>
+    <dt>Activation</dt><dd>The host discovers skills in its skills folders; invoke by name (for example /groktitan) or let the host select. Discovery is documented but not verified by this project.</dd>
+    <dt>Validated</dt><dd>Statically validated and tested on synthetic folders (Linux only). Not installed into a live Grok host by this project.</dd>
+    <dt>Limits</dt><dd>Install into one location only; a second copy can make a host list each skill twice.</dd>
+  </dl>
+  <h4>Commands from the guide</h4>
+  <div class="cmd"><div class="cmd-bar"><span class="cmd-lang">bash</span><button type="button" class="copy" data-copy>Copy</button></div><pre tabindex="0"><code>   python3 tools/package.py build skills --out ./titan-skills
+   python3 tools/package.py validate ./titan-skills</code></pre></div><div class="cmd"><div class="cmd-bar"><span class="cmd-lang">bash</span><button type="button" class="copy" data-copy>Copy</button></div><pre tabindex="0"><code>python3 tools/release.py verify ./release-folder</code></pre></div>
+  <p class="fineprint">Verbatim from <a href="docs/install-manual.html">the Manual skills guide</a>. Placeholders such as <code>~/my-project</code> stand for your own folders.</p>
+</section></div>
+</div></section>
+
+<section class="band band-builder" aria-labelledby="builder"><div class="wrap">
+  <header class="section-head"><p class="index-label"><span>02</span></p><h2 id="builder">Build your install command</h2><p class="lede">For skill folders (Terminal UI, Agents Window, Cursor-compatible folders). Subsets use the existing <code>--skills</code> and <code>--with-uses</code> options; there are no presets.</p></header>
+  <div class="lab" data-builder>
+    <form class="lab-controls" aria-label="Install options">
+      <label for="b-scope">Scope</label><select id="b-scope"><option value="terminal-project" selected>terminal-project</option><option value="terminal-user">terminal-user</option><option value="agents-project">agents-project</option><option value="agents-user">agents-user</option><option value="cursor-project">cursor-project</option><option value="cursor-user">cursor-user</option></select>
+      <label for="b-project">Project folder</label><input id="b-project" type="text" value="~/my-project" spellcheck="false" autocomplete="off" aria-describedby="b-project-hint">
+      <p id="b-project-hint" class="hint">Used by <code>*-project</code> scopes. User scopes install under your home folder instead.</p>
+      <label for="b-set">Skills</label><select id="b-set"><option value="">Complete framework (all nine skills)</option><option value="--skills titan-design">Design only</option><option value="--skills groktitan,titan-engineering,titan-verify --with-uses">Engineering set</option><option value="--skills titan-workflow,titan-research,titan-memory --with-uses">Workflow set</option></select>
+    </form>
+    <div class="lab-output" data-builder-out>
+      <h3 class="step-h">Preview (writes nothing)</h3><div data-b="plan"><div class="cmd"><div class="cmd-bar"><span class="cmd-lang">bash</span><button type="button" class="copy" data-copy>Copy</button></div><pre tabindex="0"><code>python3 tools/install.py plan --scope terminal-project --project ~/my-project</code></pre></div></div>
+      <h3 class="step-h">Apply</h3><div data-b="install"><div class="cmd"><div class="cmd-bar"><span class="cmd-lang">bash</span><button type="button" class="copy" data-copy>Copy</button></div><pre tabindex="0"><code>python3 tools/install.py install --scope terminal-project --project ~/my-project --apply</code></pre></div></div>
+      <h3 class="step-h">Check files (read-only)</h3><div data-b="doctor"><div class="cmd"><div class="cmd-bar"><span class="cmd-lang">bash</span><button type="button" class="copy" data-copy>Copy</button></div><pre tabindex="0"><code>python3 tools/doctor.py check --scope terminal-project --project ~/my-project</code></pre></div></div>
+      <h3 class="step-h">Remove (preview, then add --apply)</h3><div data-b="uninstall"><div class="cmd"><div class="cmd-bar"><span class="cmd-lang">bash</span><button type="button" class="copy" data-copy>Copy</button></div><pre tabindex="0"><code>python3 tools/install.py uninstall --scope terminal-project --project ~/my-project</code></pre></div></div>
+    </div>
+  </div>
+  <ul class="notes"><li><strong>Complete framework (all nine skills)</strong>: (no --skills option)</li><li><strong>Design only</strong>: --skills titan-design (standalone; Core routing is optional)</li><li><strong>Engineering set</strong>: --skills groktitan,titan-engineering,titan-verify --with-uses</li><li><strong>Workflow set</strong>: --skills titan-workflow,titan-research,titan-memory --with-uses (also pulls in titan-verify, which those skills mention)</li></ul>
+  <p class="fineprint">Install into one location only: a second copy can make a host list each skill twice. Updates never overwrite a file you edited unless you choose <code>--on-conflict overwrite</code>, which keeps a backup.</p>
+</div></section>
+
+<section class="band" aria-labelledby="formats"><div class="wrap">
+  <header class="section-head"><p class="index-label"><span>03</span></p><h2 id="formats">Five distribution formats</h2></header>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Distribution formats"><table class="data">
+  <thead><tr><th scope="col">Format</th><th scope="col">Choose when</th><th scope="col">Validated</th><th scope="col">Limits</th></tr></thead><tbody><tr><th scope="row">Plain skills</th><td>You use Grok Build and want the skill folders in a skills directory. This is the default choice.</td><td>Statically validated and tested on synthetic folders (Linux only). Not installed into a live Grok host by this project.</td><td>Install into one location only; a second copy can make a host list each skill twice.</td></tr><tr><th scope="row">Grok Build native plugin</th><td>You want the plugin form (adds four slash commands: titan-eco, titan-balanced, titan-apex, titan-handoff) and your host&#x27;s plugin flow accepts a local folder.</td><td>Manifest and layout validated by this repository&#x27;s checks; never loaded by a Grok host here.</td><td>Do not install it together with plain skills: the same skills would be listed twice.</td></tr><tr><th scope="row">Portable agent plugin</th><td>Your tool supports the Agent Plugins open standard (plugin.json) and you want that format.</td><td>Manifest checked against the published rules in this repository; not loaded by any host here.</td><td>Same duplicate-skill risk as the native plugin.</td></tr><tr><th scope="row">Marketplace layout</th><td>You run your own plugin marketplace repository and want a ready layout.</td><td>Layout validated only. It is not an approved or listed marketplace entry, and GrokTitan submits nothing.</td><td>Not an official listing.</td></tr><tr><th scope="row">Grok Bot text kit</th><td>You use Grok Bot. Bot has no documented SKILL.md import, so this is text you paste, not an installation.</td><td>Text checked for length, references and source freshness; never pasted into a live Bot by this project.</td><td>No deterministic helper scripts, no automatic persistence promise, no automatic transfer to Cloud Agents.</td></tr></tbody></table></div>
+</div></section>
+
+<section class="band band-bot" aria-labelledby="bot"><div class="wrap">
+  <header class="section-head"><p class="index-label"><span>04</span></p><h2 id="bot">Grok Bot text kit</h2><p class="lede">Grok Bot has no documented SKILL.md import, so the Bot kit is text you paste, not an installation. Paste one brief at a time, ask the Bot to save it as a skill, and review what it saved. Nothing here was pasted into a live Bot by this project.</p></header>
+  <div class="briefs"><details class="brief"><summary><span class="brief-title">GrokTitan: hand a build to a Cloud Agent</span><span class="brief-meta">316 words · from titan-product, titan-design, titan-engineering, titan-verify</span></summary><p class="limit"><span>Limit</span> Whether a delegated agent receives Bot skills or instructions is not documented; this handoff carries everything in its text.</p><div class="cmd"><div class="cmd-bar"><span class="cmd-lang">brief</span><button type="button" class="copy" data-copy>Copy</button></div><pre tabindex="0"><code># GrokTitan: hand a build to a Cloud Agent
+
+Paste the request below into a chat with your Bot. Review the skill it saves
+before relying on it.
+
+---
+
+Save the process below as a skill called &quot;GrokTitan: hand a build to a Cloud Agent&quot;. Include the sections
+as written. Do not add tools or data sources I have not connected.
+
+**When to use it:** I want an app or site built and the Bot will delegate the build. Use it to write the requirements before delegating.
+
+**Required inputs:** My idea, the audience, the look and feel, any existing repository, and what must work on day one.
+
+**Procedure:**
+1. Write the product brief: audience, problem, main outcome, out of scope.
+2. Write the design direction: tone, key screens, and the accessibility basics that must hold (readable contrast, keyboard use, labelled controls).
+3. Write the functional requirements as essential, important and optional.
+4. List architecture constraints: existing repository, languages, hosting limits, data that must not be stored.
+5. Write the acceptance statements: for each essential requirement, how it will be checked.
+6. List verification expectations: which checks must be run and reported, and that unverified items must be named.
+7. Show me the whole handoff before sending it, and tell me whether the target repository already contains GrokTitan guidance.
+
+**How to validate the result:**
+- Each essential requirement has an acceptance statement.
+- No secrets, personal data or private files are included.
+
+**What to return:** One handoff document with the sections above, ready to review.
+
+**If something fails:**
+- If the target repository is unknown, say the delegated agent will not have project guidance and keep the handoff self-contained.
+
+**When to stop:**
+- I approve the handoff.
+- A missing decision needs my answer.
+
+**What requires my approval:**
+- Ask my approval before delegating the build, before publishing anything the build produces, and before connecting any account.
+</code></pre></div></details><details class="brief"><summary><span class="brief-title">GrokTitan: proportionate work</span><span class="brief-meta">358 words · from groktitan</span></summary><p class="limit"><span>Limit</span> This is a working policy for the Bot. It does not change the model or its reasoning settings.</p><div class="cmd"><div class="cmd-bar"><span class="cmd-lang">brief</span><button type="button" class="copy" data-copy>Copy</button></div><pre tabindex="0"><code># GrokTitan: proportionate work
+
+Paste the request below into a chat with your Bot. Review the skill it saves
+before relying on it.
+
+---
+
+Save the process below as a skill called &quot;GrokTitan: proportionate work&quot;. Include the sections
+as written. Do not add tools or data sources I have not connected.
+
+**When to use it:** Any multi-step request where I want effort sized to the task: a quick answer for a small request, more care for a bigger or riskier one.
+
+**Required inputs:** My request, any limits I state (time, scope, tools), and how risky a mistake would be.
+
+**Procedure:**
+1. Restate the request in one or two sentences and say what finished looks like.
+2. Choose a profile and tell me which: ECO for a small, narrow task (minimal planning, essential checks only); BALANCED as the default (proportionate research and checking); APEX for complex or high-stakes work (deliberate plan, stronger checks, at most two focused refinement passes).
+3. Use only the tools and apps I have connected. If something I would expect is missing, say so and continue with what exists.
+4. Do the work in the smallest coherent steps. Do not repeat a search or check when nothing has changed since last time.
+5. Check the result against what finished looks like before you report.
+
+**How to validate the result:**
+- Each requirement I stated is met, or listed as not met.
+- Anything you could not check is named as unchecked, not described as done.
+
+**What to return:** The result, then a short report: what was done, what was checked and how, what was not checked, and any open issues.
+
+**If something fails:**
+- After two failed attempts at the same approach, change approach or report the blocker.
+- Never present a failed or skipped step as a success.
+
+**When to stop:**
+- The requirements are met and checked.
+- The refinement limit for the chosen profile is reached.
+- Further work needs a decision or permission from me.
+
+**What requires my approval:**
+- Ask my approval before deleting or overwriting anything, sending a message, publishing, buying, scheduling, or any other action outside this chat.
+</code></pre></div></details><details class="brief"><summary><span class="brief-title">GrokTitan: clear product requirements</span><span class="brief-meta">308 words · from titan-product</span></summary><p class="limit"><span>Limit</span> Requirements are only as good as the information I give.</p><div class="cmd"><div class="cmd-bar"><span class="cmd-lang">brief</span><button type="button" class="copy" data-copy>Copy</button></div><pre tabindex="0"><code># GrokTitan: clear product requirements
+
+Paste the request below into a chat with your Bot. Review the skill it saves
+before relying on it.
+
+---
+
+Save the process below as a skill called &quot;GrokTitan: clear product requirements&quot;. Include the sections
+as written. Do not add tools or data sources I have not connected.
+
+**When to use it:** Planning an app, feature or site before anything is built: turning an idea into requirements someone can build and check.
+
+**Required inputs:** The idea, who it is for, what problem it solves, and any constraints such as deadline, budget, platform or content.
+
+**Procedure:**
+1. Write a short brief: audience, problem, the one main outcome, and what is out of scope.
+2. List features and sort each as essential, important, optional or out of scope. Keep essential short.
+3. Write the main user journeys step by step, including the first visit, the main task, an error, and returning later.
+4. List open questions and assumptions separately. Ask me only the ones that change the plan.
+5. Turn each essential feature into a checkable statement: given a situation, when the user acts, then this is observable.
+
+**How to validate the result:**
+- Every essential feature appears in at least one journey.
+- Every essential feature has a checkable statement.
+- Nothing in the brief contradicts what I said.
+
+**What to return:** The brief, the prioritised feature list, the journeys, the open questions, and the checkable statements.
+
+**If something fails:**
+- If the idea is too vague to prioritise, ask up to three focused questions first.
+- Do not invent facts about users or markets; label guesses as assumptions.
+
+**When to stop:**
+- I approve the brief.
+- Remaining questions need my decision.
+
+**What requires my approval:**
+- Ask my approval before treating the brief as final, and before sharing it outside this chat.
+</code></pre></div></details><details class="brief"><summary><span class="brief-title">GrokTitan: evidence-based research</span><span class="brief-meta">339 words · from titan-research</span></summary><p class="limit"><span>Limit</span> Quality depends on the sources the Bot can reach.</p><div class="cmd"><div class="cmd-bar"><span class="cmd-lang">brief</span><button type="button" class="copy" data-copy>Copy</button></div><pre tabindex="0"><code># GrokTitan: evidence-based research
+
+Paste the request below into a chat with your Bot. Review the skill it saves
+before relying on it.
+
+---
+
+Save the process below as a skill called &quot;GrokTitan: evidence-based research&quot;. Include the sections
+as written. Do not add tools or data sources I have not connected.
+
+**When to use it:** Technical or factual research where I will rely on the answer: comparing options, checking how a tool or interface works, summarising what is known.
+
+**Required inputs:** The question, how I will use the answer, the versions or dates that matter, and any sources I want used or avoided.
+
+**Procedure:**
+1. State the question and what decision it supports.
+2. Prefer primary sources: official documentation, the project&#x27;s own repository and release notes, standards. Treat forum posts and blogs as leads, not proof.
+3. For anything version-dependent, note the version or date each source applies to.
+4. Compare options on the criteria I care about, using the same criteria for each option.
+5. When sources disagree, show both and say which you trust more and why.
+6. Keep a source list with the date you read each one.
+
+**How to validate the result:**
+- Every important claim has a source I can open.
+- Claims that rest on one weak source are marked as such.
+- Dates and versions are stated, not assumed.
+
+**What to return:** A short answer first, then the evidence: sources with dates, how confident you are in each key claim, and what you could not verify.
+
+**If something fails:**
+- If a source cannot be opened, say so and do not paraphrase it from memory.
+- If no good source exists, say the answer is uncertain instead of guessing.
+
+**When to stop:**
+- The question is answered with stated confidence.
+- More searching would not change the answer.
+- Answering needs access I do not have.
+
+**What requires my approval:**
+- Ask my approval before using a login, a paid service or a private document, and before sharing anything outside this chat.
+</code></pre></div></details><details class="brief"><summary><span class="brief-title">GrokTitan: honest completion checks</span><span class="brief-meta">291 words · from titan-verify</span></summary><p class="limit"><span>Limit</span> Checks are limited to what the Bot can actually run or inspect.</p><div class="cmd"><div class="cmd-bar"><span class="cmd-lang">brief</span><button type="button" class="copy" data-copy>Copy</button></div><pre tabindex="0"><code># GrokTitan: honest completion checks
+
+Paste the request below into a chat with your Bot. Review the skill it saves
+before relying on it.
+
+---
+
+Save the process below as a skill called &quot;GrokTitan: honest completion checks&quot;. Include the sections
+as written. Do not add tools or data sources I have not connected.
+
+**When to use it:** Before you tell me something is finished, and whenever I ask whether work really meets its requirements.
+
+**Required inputs:** The requirements or acceptance statements, and the result to check.
+
+**Procedure:**
+1. List each requirement as a statement that can pass or fail.
+2. For each, say how you will check it and what evidence would show it passed.
+3. Run the checks you can. For each, record what you did and what you saw.
+4. Mark each requirement: passed, failed, or not checked (with the reason).
+5. Do not change a requirement to make a result pass. If a requirement seems wrong, tell me and ask.
+6. Report an overall status: complete and verified, complete but partly unverified, incomplete, or blocked.
+
+**How to validate the result:**
+- Every requirement has a status and evidence or a reason.
+- The overall status matches the individual statuses.
+
+**What to return:** A table of requirements with status and evidence, the overall status, and a list of anything unverified.
+
+**If something fails:**
+- If a check cannot run, mark it not checked. Never mark it passed.
+- If a check fails, report the failure plainly, then fix and re-check only what changed.
+
+**When to stop:**
+- All requirements have a status.
+- A fix needs a decision from me.
+
+**What requires my approval:**
+- Ask my approval before changing, deleting or publishing anything as part of a fix.
+</code></pre></div></details><details class="brief"><summary><span class="brief-title">GrokTitan: documents, data and repeatable procedures</span><span class="brief-meta">353 words · from titan-workflow, titan-memory</span></summary><p class="limit"><span>Limit</span> Spreadsheet formulas and file formats depend on what the Bot&#x27;s computer can open.</p><div class="cmd"><div class="cmd-bar"><span class="cmd-lang">brief</span><button type="button" class="copy" data-copy>Copy</button></div><pre tabindex="0"><code># GrokTitan: documents, data and repeatable procedures
+
+Paste the request below into a chat with your Bot. Review the skill it saves
+before relying on it.
+
+---
+
+Save the process below as a skill called &quot;GrokTitan: documents, data and repeatable procedures&quot;. Include the sections
+as written. Do not add tools or data sources I have not connected.
+
+**When to use it:** Producing a report or document, cleaning or summarising a table, or turning a task that worked into a repeatable procedure.
+
+**Required inputs:** The source material or data, who will read the result and for what decision, the format wanted, and what must not change.
+
+**Procedure:**
+1. Confirm who the result is for and what decision it supports.
+2. Inspect the input first: columns, types, missing values, duplicates and cells that begin with an equals sign, plus, minus or at sign.
+3. Plan the steps and say which will change data. Work on a copy; never edit the original.
+4. Do the work in order, checking row counts and totals before and after each change.
+5. Validate against the source: totals reconcile, nothing was dropped silently, wording matches the data.
+6. Deliver the result and a short note of what changed and what you assumed.
+7. If I want it reusable, save the procedure with its inputs, steps, checks and approval points, and no stored credentials.
+
+**How to validate the result:**
+- Row counts and key totals reconcile with the source, or the difference is explained.
+- Every figure in prose matches the data.
+
+**What to return:** The finished document or table, a change note, and, if asked, the saved procedure.
+
+**If something fails:**
+- If the data is missing or stale, report that instead of filling gaps.
+- If a step fails twice, stop and report what you saw.
+
+**When to stop:**
+- The result is validated and delivered.
+- A step needs data or access I have not given.
+
+**What requires my approval:**
+- Ask my approval before overwriting or deleting a file, sending a message, publishing, scheduling a routine, or buying anything. Never schedule a routine without my explicit request.
+</code></pre></div></details></div>
+  <details class="brief"><summary><span class="brief-title">Bot-to-Build hand-off template</span><span class="brief-meta">for delegating a build</span></summary>
+    <p class="limit"><span>Limit</span> Whether a delegated Cloud Agent receives Bot skills or instructions is undocumented; the hand-off carries everything in its own text.</p><div class="cmd"><div class="cmd-bar"><span class="cmd-lang">template</span><button type="button" class="copy" data-copy>Copy</button></div><pre tabindex="0"><code># Build handoff template
+
+Fill each section. Keep it self-contained: a delegated Grok Build Cloud Agent
+sees this text, not your Bot&#x27;s saved skills or conversation. Remove anything
+you would not put in a public document (keys, internal URLs, customer data).
+
+## 1. Product brief
+- Audience:
+- Problem:
+- Main outcome (one sentence):
+- Out of scope:
+
+## 2. Design direction
+- Tone and look:
+- Key screens:
+- Accessibility basics that must hold: readable contrast, keyboard use, labelled controls
+
+## 3. Functional requirements
+| Requirement | Priority (essential / important / optional) |
+|---|---|
+
+## 4. Architecture constraints
+- Existing repository (name, or &quot;none&quot;):
+- Languages, frameworks, hosting limits:
+- Data that must not be stored:
+
+## 5. Acceptance contract
+| Requirement | Given / When / Then | How it is checked |
+|---|---|---|
+
+## 6. Verification expectations
+- Report each check that was run and its result.
+- Name anything that could not be verified instead of calling it done.
+- Do not change a requirement to make a result pass.
+
+## 7. If this updates an earlier handoff
+Skip this for a first handoff. Otherwise list only what changed; point to the earlier
+document instead of copying it.
+- Earlier handoff (name or date):
+- Requirements added or changed:
+- Decisions that still stand:
+- Earlier checks that may be out of date (and why):
+
+## 8. Where GrokTitan applies
+- Does the target repository already contain GrokTitan skills (for example under
+  `.agents/skills/` or `.cursor/skills/`)? yes / no / unknown
+- If no or unknown, the delegated agent works from this document alone.
+</code></pre></div></details>
+  <p class="fineprint">Canonical text: generated from <code>adapters/grok-bot/</code> by <code>python3 tools/package.py build bot-kit --out ./titan-bot-kit</code>. The kit has no scripts, no automatic persistence and no automatic transfer to Cloud Agents.</p>
+</div></section>
+
+</main>
+<footer class="colophon">
+  <div class="wrap colophon-grid">
+    <div class="colophon-brand">
+      <p class="brand brand-static"><svg class="mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="24" height="6" rx="1" fill="currentColor"/><rect x="12" y="12" width="8" height="5" rx="1" fill="currentColor"/><rect x="12" y="19" width="8" height="5" rx="1" fill="currentColor"/><rect x="12" y="26" width="8" height="3" rx="1" class="mark-signal"/></svg><span class="brand-name">GrokTitan</span></p>
+      <p class="colophon-line">Same model. Greater power. A brand line, not a measurement.</p>
+      <p class="independence">Independent community project. Not affiliated with, endorsed by or supported by xAI or SpaceXSI. Grok is a trademark of its owner and is named here only to describe compatibility.</p>
+    </div>
+    <nav aria-label="Explore" class="colophon-col"><h2>Explore</h2><ul>
+      <li><a href="capabilities.html">Capabilities</a></li><li><a href="playground.html">Playground</a></li>
+      <li><a href="context.html">Context lab</a></li><li><a href="docs/index.html">Documentation</a></li></ul></nav>
+    <nav aria-label="Trust" class="colophon-col"><h2>Trust</h2><ul>
+      <li><a href="evidence.html">Evidence</a></li><li><a href="security.html">Security</a></li>
+      <li><a href="evidence.html#compatibility">Compatibility</a></li><li><a href="releases.html">Releases</a></li></ul></nav>
+    <nav aria-label="Project" class="colophon-col"><h2>Project</h2><ul>
+      <li><a href="install.html">Install</a></li><li><a href="contribute.html">Contribute</a></li>
+      <li><a href="https://github.com/avivgerz-hue/GrokTitan" rel="noopener">Source on GitHub</a></li>
+      <li><a href="docs/changelog.html">Changelog</a></li></ul></nav>
+  </div>
+  <div class="wrap colophon-meta">
+    <p>MIT licence. Built by <code>tools/titan_site.py</code> from <code>01a61f5ad5ce</code> (clean source). No analytics, cookies or third-party requests.</p>
+  </div>
+</footer>
+
+</body>
+</html>
