@@ -255,6 +255,12 @@ def collect() -> dict:
     }
 
 
+def source_label(src: dict) -> str:
+    """'<revision> (<state>)' from release.source_state(), whose state is clean, uncommitted-changes or unknown."""
+    words = {"clean": "clean", "uncommitted-changes": "uncommitted changes"}
+    return f"{str(src.get('revision') or 'unknown')[:12]} ({words.get(src.get('state'), 'state unknown')})"
+
+
 # ---------------------------------------------------------------- build
 
 def build(out: Path) -> dict:
@@ -467,7 +473,7 @@ def check(as_json: bool) -> int:
         print(json.dumps(report, indent=2))
     else:
         print(f"site: {report['pages']} pages, {report['files']} files, {report['bytes']:,} bytes; "
-              f"source {info['source'].get('revision', 'unknown')[:12]} ({'clean' if info['source'].get('clean') else 'uncommitted changes'})")
+              f"source {source_label(info['source'])}")
         for p in problems:
             print(f"  problem: {p}")
         print("site check passed" if not problems else f"site check FAILED ({len(problems)} problems)")
@@ -491,7 +497,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     src = info["source"]
     print(f"built {len(info['pages'])} pages ({info['files']} files, {info['bytes']:,} bytes) into {a.out}")
-    print(f"source {str(src.get('revision', 'unknown'))[:12]} ({'clean' if src.get('clean') else 'uncommitted changes'}); "
+    print(f"source {source_label(src)}; "
           "preview: open index.html, or serve the folder yourself (see website/README.md)")
     return 0
 

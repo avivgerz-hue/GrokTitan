@@ -215,6 +215,12 @@ class Generator(unittest.TestCase):
         self.assertEqual(clean_clone.STEPS["website"][0], ["tools/titan_site.py", "check"])
         self.assertIn("python tools/titan_site.py check", (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8"))
 
+    def test_source_label_reads_release_source_state(self):
+        rev = "a" * 40
+        self.assertEqual(titan_site.source_label({"revision": rev, "state": "clean"}), "aaaaaaaaaaaa (clean)")
+        self.assertEqual(titan_site.source_label({"revision": rev, "state": "uncommitted-changes"}), "aaaaaaaaaaaa (uncommitted changes)")
+        self.assertEqual(titan_site.source_label({"revision": "unknown", "state": "unknown"}), "unknown (state unknown)")
+
     def test_stale_website_data_is_refused(self):
         real = titan_site.website_data.render
         try:
