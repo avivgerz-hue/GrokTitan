@@ -128,9 +128,15 @@ an offline observatory report, ablation footprints A to H, hardened manual impor
 
 Security and reliability audit with fixes (`docs/security-audit.md`): installer re-verification, exclusive temporaries and lock file, truthful state after a failed uninstall; trusted/candidate modes for the acceptance runner; one explicit-outcome process launcher; broader and honest secret scan; lock covers symlinks; explicit-expectation interaction probe; `tools/clean_clone.py`; extended CI workflow (**never run remotely**). No sandbox, no signing, no live evidence. Zero spend, zero live requests.
 
-## M12: Release preparation (next)
+## M12: Titan Experience (done, local technical preview)
 
-Pin CI actions by digest and obtain a real remote run; decide signing and provenance; Windows and macOS checks; private vulnerability reporting; optional container recipe for isolated candidate runs.
+One canonical version (`0.12.0-preview.1`), reproducible release zips with checksums and a manifest, `tools/release.py` gates, a start-here guide, configuration reference, FAQ, examples, provenance and release-process docs, clearer installer previews and doctor output, installer case-collision check, generated website data, issue and PR templates, changelog and draft release notes. **Nothing is published, tagged or signed.** Zero spend, zero live requests.
+
+Still open and not done in M12: a real remote CI run and digest-pinned actions (IR-28, IR-32), signing (IR-32), Windows and macOS runs (IR-31), private vulnerability reporting (IR-34), a candidate-isolation recipe (IR-29), live Grok discovery evidence (IR-24).
+
+## M13: Public website (next)
+
+Build the website from `docs/website-data.json` and `docs/website-handoff.md`, with every unverified category shown as plainly as the verified ones.
 
 ## P1 (after the release)
 

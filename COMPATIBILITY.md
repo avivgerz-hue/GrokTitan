@@ -1,6 +1,6 @@
 # Compatibility
 
-Last reviewed: 2026-12-16. Full research: [docs/research/compatibility-matrix.md](docs/research/compatibility-matrix.md).
+Last reviewed: 2026-12-17. Full research: [docs/research/compatibility-matrix.md](docs/research/compatibility-matrix.md).
 
 **Runtime verification:** none yet (Milestone 07 ran no live requests; all smoke tests S1–S10 are NOT RUN). "Documented" means the official Grok docs describe
 the behaviour; GrokTitan has not yet observed it.
@@ -36,3 +36,5 @@ the behaviour; GrokTitan has not yet observed it.
 | Operating systems | Tested on **Linux only** (Python 3.11, 3.12, 3.13). Windows and macOS are untested; path rules (no drive letters, backslashes, `..`; case-collision checks in packages) are written for them but were not run there. Process-group cleanup of timed-out runs is POSIX only |
 | Remote CI | `.github/workflows/ci.yml` exists but has **never produced a result**: all recorded GitHub Actions runs show jobs that did not start (account billing/spending-limit condition reported by GitHub). Local reproduction: `python3 tools/clean_clone.py` |
 | Interaction and layout probes (`interaction_probe.mjs`, `layout_probe.mjs`) | Optional; need Node and Playwright with Chromium, which GrokTitan never installs. Without them the checks report "unavailable" and nothing is claimed |
+| Release tooling (`tools/release.py`, version `0.12.0-preview.1`) | Implemented (M12), locally validated on Linux. Builds reproducible zips, checksums and a manifest; artifacts are **unsigned**; nothing is published. Not run on Windows or macOS |
+| Windows and macOS names | Static checks only: names Windows cannot create and names differing only by case are rejected in packages and treated as installer conflicts. Not run on those systems |

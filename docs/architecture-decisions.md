@@ -436,3 +436,21 @@ B1, …) refer to [`research/evidence-and-methodology.md`](research/evidence-and
 - **Decision:** The importer scans every artifact within the size limit and reports anything it could not read as `NOT SCANNED`; matched values are never echoed.
 - **Why:** An unscanned file reported as clean is a false assurance.
 - **Status:** Accepted (M11).
+
+## ADR-047: One canonical version, semver pre-release labels
+
+- **Decision:** `distribution/connect.json` holds the only release version. It follows Semantic Versioning with a pre-release label (`0.12.0-preview.1`) and a `maturity` of `technical-preview`; pre-release identifiers take part in ordering. A release check fails when documents that state the version disagree.
+- **Why:** The version had silently stayed at `0.6.0-draft` through eleven milestones, so installers, plugins and documents could not say what they were. A stable-sounding number would also overstate evidence that is local and Linux-only.
+- **Status:** Accepted (M12). Do not move to 1.0.0 until live discovery evidence, a remote CI result and the other blockers in `docs/release-readiness.md` are resolved.
+
+## ADR-048: Reproducible artifacts, honest manifest, no publication step
+
+- **Decision:** `tools/release.py` builds deterministic zips, `SHA256SUMS` and `release-manifest.json` (source revision and cleanliness, sizes, checksums, "unsigned", validation scope). It verifies, rehearses reproducibility and reports gates as `pass`, `fail` or `not-run`. It never publishes, uploads, tags, signs or pushes, and has no network or process access.
+- **Why:** A release process that needs remote CI cannot run while CI cannot start, and a script that publishes removes the maintainer's decision. A checksum shows integrity relative to a trusted value, not the publisher, so the manifest says so.
+- **Status:** Accepted (M12).
+
+## ADR-049: Progressive documentation, one data source for choosing and for the website
+
+- **Decision:** Entry points per audience link to short pages (start here, one page per surface, configuration, FAQ, troubleshooting); detail stays in architecture pages. Distribution and profile text lives once in `distribution/guide.json`; the website data is generated from canonical sources and a test fails when it is stale. Documented commands are checked against the scripts and options that exist.
+- **Why:** Documentation that describes commands that do not exist, or a website that retypes numbers, drifts from the truth.
+- **Status:** Accepted (M12).

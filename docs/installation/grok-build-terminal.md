@@ -1,33 +1,44 @@
 # Grok Build Terminal UI
 
-**Documented** (`/build/features/skills-plugins-marketplaces`, inspected 2026-12-16): skills load from `./.grok/skills/` (walking up to the repo root), `~/.grok/skills/`, enabled plugins' `skills/`, `[skills] paths` in `~/.grok/config.toml`, and `~/.agents/skills/`. **Locally validated:** installer into those folders on synthetic directories. **Live-tested:** no. The page does not document the plugin manifest or `commands/` for the Terminal UI, so the native plugin there is **experimental**.
+| | |
+|---|---|
+| **Environment** | Grok Build Terminal UI |
+| **Distribution** | Plain skills (default). The native plugin is experimental here: the docs page does not describe the plugin manifest or `commands/` for the Terminal UI |
+| **Prerequisites** | The GrokTitan source on disk; Python 3.11+ for the installer and helpers |
+| **Documented** | `/build/features/skills-plugins-marketplaces`, inspected 2026-12-16: skills load from `./.grok/skills/` (walking up to the repo root), `~/.grok/skills/`, enabled plugins' `skills/`, `[skills] paths` in `~/.grok/config.toml`, and `~/.agents/skills/` |
+| **Locally validated** | The installer on synthetic folders (Linux) |
+| **Live-tested** | No |
 
-## Install skills (recommended)
+## Install
 
-Preview first; nothing is written without `--apply`.
+Run from the GrokTitan checkout; `~/my-project` stands for your project (replace it). Nothing is written until `--apply`.
 
 ```bash
-python3 tools/install.py plan --scope terminal-project --project .
-python3 tools/install.py install --scope terminal-project --project . --apply
-python3 tools/doctor.py check --scope terminal-project --project .
+python3 tools/install.py plan --scope terminal-project --project ~/my-project
+python3 tools/install.py install --scope terminal-project --project ~/my-project --apply
 ```
 
-User-wide: `--scope terminal-user` (uses `$GROK_HOME` if set, else `~/.grok`; pass `--grok-home` to override). Cross-surface user install: `--scope agents-user`.
+User-wide: `--scope terminal-user` (uses `$GROK_HOME` if set, else `~/.grok`; override with `--grok-home`). Both local Build surfaces: `--scope agents-user`. Install into **one** place only, or the host may list skills twice.
 
-## Choose what loads
+Fewer skills: add `--skills groktitan,titan-design --with-uses`, or disable some with the host's documented `[skills] disabled` setting. GrokTitan does not edit `config.toml`.
 
-Install fewer skills with `--skills groktitan,titan-design --with-uses`, or disable some through the host's documented `[skills] disabled` setting. GrokTitan does not edit `config.toml`.
+## Activate and verify
 
-## Verify discovery yourself
+```bash
+python3 tools/doctor.py check --scope terminal-project --project ~/my-project
+```
 
-Ask the host to list skills (the page mentions `grok inspect` for config sources). If you record what you saw, save an evidence file; see [runtime-validation.md](../runtime-validation.md).
+That checks files only. To see whether the host discovered the skills, ask it to list them (the docs mention `grok inspect` for config sources) and invoke `/groktitan`. If you record what you saw, save an evidence file ([runtime validation](../runtime-validation.md)); doctor reports it as **claimed**, never as verified.
+
+## Limits
+
+Discovery and activation are unverified. Project hooks need `/hooks-trust` per the docs; GrokTitan ships no hooks.
 
 ## Remove
 
 ```bash
-python3 tools/install.py uninstall --scope terminal-project --project . --apply
+python3 tools/install.py uninstall --scope terminal-project --project ~/my-project
+python3 tools/install.py uninstall --scope terminal-project --project ~/my-project --apply
 ```
 
-Only files in the manifest and unchanged are removed; edited files stay and are listed.
-
-Project hooks need `/hooks-trust` per the docs; GrokTitan ships none.
+The first command previews. Only manifest-listed, unchanged files are removed; files you edited stay and are listed; unrelated files are never touched.

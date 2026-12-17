@@ -14,4 +14,4 @@ Skills are discovered as immediate children of `skills/` in both plugin forms. G
 
 **Not shipped:** hooks, MCP, subagents, rules. The plugin cannot grant itself permissions, run at startup or touch configuration. The generated manifest also passed validation against the official JSON Schema in a one-time local cross-check; the schema is not vendored (license unknown), and tests use the in-repo validator.
 
-**Version.** `0.6.0-draft` is the package version from `distribution/connect.json`; individual skill versions are unchanged.
+**Version.** The package version comes from `distribution/connect.json` (the only place it is set); individual skill versions are unchanged.

@@ -2,7 +2,7 @@
 
 Improvement register for Milestone 08 planning. Types are kept apart on purpose: a local-defect has evidence from a local test or measurement; an architecture-opportunity is a limit or idea with no observed live weakness; a hypothesis-needs-live-validation cannot be settled without authorised live runs. Edit this JSON, then run `python3 tools/titan_eval.py register --write`.
 
-## Local defect (9)
+## Local defect (11)
 
 ### IR-01 Mutation tests assert only that some error occurred (P1, partly-fixed)
 
@@ -102,6 +102,20 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 - **Dependencies:** none
 - **Remaining uncertainty:** No isolation is provided (AL-01); POSIX only for descendant cleanup.
 
+### IR-30 Package version had not followed the milestones and pre-release versions could not be ordered (P1, fixed)
+
+- **Problem or need:** distribution/connect.json said 0.6.0-draft after eleven milestones, no release artifacts or checksums existed, and the installer compared only the numeric part of a version, so preview.1 and preview.2 looked equal.
+- **Evidence:** M12 baseline: version 0.6.0-draft versus the claims registry's 0.11.0-draft; connect_lib.version_tuple ignored pre-release identifiers. (`docs/release-readiness.md`)
+- **Capability:** Titan Connect, release tooling
+- **Proposal:** One canonical semver in connect.json, version_key with semver precedence, release.py build/verify, a gate that checks the version where it is stated.
+- **Expected benefit:** Consistent versions and reproducible, checkable release files.
+- **Complexity:** low
+- **Context overhead:** none
+- **Security:** none
+- **Verification:** tests/test_titan_experience.py (version ordering, release build, verify, reproducibility).
+- **Dependencies:** none
+- **Remaining uncertainty:** Fixed locally; not published.
+
 ### IR-02 Tautological assertion in the engineering harness test (P2, fixed)
 
 - **Problem or need:** `assertLess(len(failed), ran + 1)` is true whenever the count is sane, so it checked nothing.
@@ -129,6 +143,20 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 - **Verification:** Add one scenario per validator for the chosen policy.
 - **Dependencies:** none
 - **Remaining uncertainty:** Warning may be intended for memory because users may choose to store contact names.
+
+### IR-33 Installer and doctor output did not explain ownership, impact or the next step (P2, fixed)
+
+- **Problem or need:** A conflict showed only a short reason; the plan command told users to re-run with --apply, which plan does not accept; doctor suggested update --apply for a modified file, which would not restore it.
+- **Evidence:** M12 audit of the preview, update, uninstall and doctor flows in a scratch project. (`docs/installation/troubleshooting.md`)
+- **Capability:** Installer, doctor
+- **Proposal:** Explain ownership and options per conflict, print the exact apply command, add --json, and give doctor findings an impact and next step.
+- **Expected benefit:** Users can tell what will happen before approving.
+- **Complexity:** low
+- **Context overhead:** none
+- **Security:** none
+- **Verification:** tests/test_titan_experience.py (preview, conflicts, json, doctor impact).
+- **Dependencies:** none
+- **Remaining uncertainty:** Wording is judged by reading, not measured with users.
 
 ## Architecture opportunity (9)
 
@@ -258,7 +286,7 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 - **Dependencies:** none
 - **Remaining uncertainty:** May be unnecessary for strong hosts.
 
-## Hypothesis needs live validation (11)
+## Hypothesis needs live validation (14)
 
 ### IR-10 Live behaviour of selective loading is unobserved (P0, open)
 
@@ -347,7 +375,7 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 ### IR-28 Remote CI has never produced a result (P1, open)
 
 - **Problem or need:** All GitHub Actions runs show jobs that did not start (account billing or spending-limit condition reported by GitHub). The workflow is untested remotely and uses tag-pinned actions.
-- **Evidence:** gh api actions runs and job annotation, 2026-12-17. (`docs/security-audit.md`)
+- **Evidence:** gh api actions runs and job annotation, 2026-12-17. M12 observed a fifth recorded run (the push of the M11 commit): jobs again ended without starting any step. GrokTitan changed no billing setting. (`docs/security-audit.md`)
 - **Capability:** CI
 - **Proposal:** When remote CI can run: pin actions by digest and record one passing run.
 - **Expected benefit:** Remote evidence for local claims.
@@ -361,7 +389,7 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 ### IR-29 Isolated candidate execution is not provided (P1, open)
 
 - **Problem or need:** Candidate code runs as the current user; the runner can only refuse and label.
-- **Evidence:** docs/security-audit.md AL-01. (`docs/security-audit.md`)
+- **Evidence:** docs/security-audit.md AL-01. M12 states the limit in the FAQ, README and community guide; no container recipe was prepared because isolation could not be verified in this environment. (`docs/security-audit.md`)
 - **Capability:** Benchmark harness
 - **Proposal:** Document and, if wanted, ship a container recipe the user builds themselves; do not claim isolation.
 - **Expected benefit:** Safer live evaluation.
@@ -371,6 +399,34 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 - **Verification:** Review plus a run inside the user's own isolated environment.
 - **Dependencies:** none
 - **Remaining uncertainty:** A recipe is only useful if someone isolates correctly.
+
+### IR-31 Windows and macOS are untested (P1, open)
+
+- **Problem or need:** Only Linux has run the tests. Process termination, file locking, atomic replace, Unicode normalisation and case-insensitive file systems are untested on other systems.
+- **Evidence:** Only static name checks (case collisions, Windows reserved names) exist; M12 did not run any other operating system. (`docs/release-readiness.md`)
+- **Capability:** Installer, packager, harness
+- **Proposal:** Run the test suite and release check on Windows and macOS, by a contributor or on runners the owner chooses; record results as reported or verified accordingly.
+- **Expected benefit:** Known behaviour on the main desktop systems.
+- **Complexity:** low
+- **Context overhead:** none
+- **Security:** none
+- **Verification:** Run python3 -m unittest discover -s tests and python3 tools/release.py check there.
+- **Dependencies:** none
+- **Remaining uncertainty:** No hosted runners were bought; community reports are user-reported only.
+
+### IR-32 Release files are unsigned and CI actions are pinned by tag (P1, open)
+
+- **Problem or need:** No signature or attestation exists, and the workflow references actions by tag, not commit digest.
+- **Evidence:** docs/provenance.md; digests could not be obtained from an authorised source in M12 (the action repositories are outside the session's repository scope). (`docs/provenance.md`)
+- **Capability:** Release, CI
+- **Proposal:** Maintainer decides on signed tags or keyless attestation after a remote CI run exists; pin actions by verified digest.
+- **Expected benefit:** Stronger provenance for downloads and CI.
+- **Complexity:** medium
+- **Context overhead:** none
+- **Security:** medium
+- **Verification:** A verified signature; a remote run using pinned actions.
+- **Dependencies:** none
+- **Remaining uncertainty:** Depends on the owner's choices and on remote CI becoming available.
 
 ### IR-16 Deterministic strategy suggestion may or may not match what hosts do (P2, open)
 
@@ -413,3 +469,17 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 - **Verification:** python3 tools/titan_eval.py suite comprehensive
 - **Dependencies:** none
 - **Remaining uncertainty:** Priority depends on whether live use shows these cases occur.
+
+### IR-34 Private vulnerability reporting is not verified enabled (P2, open)
+
+- **Problem or need:** SECURITY.md names GitHub private vulnerability reporting, a repository setting no code here can change or check.
+- **Evidence:** SECURITY.md states the pending state; no remote setting was changed. (`SECURITY.md`)
+- **Capability:** Security process
+- **Proposal:** The repository owner enables it and updates SECURITY.md.
+- **Expected benefit:** A private channel for reports.
+- **Complexity:** low
+- **Context overhead:** none
+- **Security:** none
+- **Verification:** Check the repository's Security tab.
+- **Dependencies:** none
+- **Remaining uncertainty:** Owner action.

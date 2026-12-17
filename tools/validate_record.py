@@ -240,7 +240,10 @@ def main(argv: list[str] | None = None) -> int:
     try:
         rec = json.loads(Path(args.record).read_text(encoding="utf-8"))
         reg = tr.load(args.registry)
-    except (OSError, json.JSONDecodeError, tr.RegistryError) as exc:
+    except json.JSONDecodeError as exc:
+        print(f"error: {args.record} is not valid JSON: {exc}", file=sys.stderr)
+        return 2
+    except (OSError, tr.RegistryError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     errs = validate(rec, reg)

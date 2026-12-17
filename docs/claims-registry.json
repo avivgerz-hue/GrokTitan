@@ -814,6 +814,109 @@
       "limitations": [
         "It does not: the runner refuses candidate code by default and labels results isolation-unverified (docs/security-audit.md AL-01). This claim is recorded as rejected so it is never made."
       ]
+    },
+    {
+      "id": "release-builds-reproducible",
+      "claim": "The five distributions build to byte-identical zip files from the same committed source, and `release.py rehearse` checks this.",
+      "evidence_category": [
+        "B"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "tools/release.py",
+        "tests/test_titan_experience.py",
+        "docs/release-process.md"
+      ],
+      "version": "0.12.0-preview.1",
+      "limitations": [
+        "Same source and tooling on Linux, Python 3.11 to 3.13. Shows the files match that source, not who built them. Other operating systems untested."
+      ],
+      "measurement_method": "tests/test_titan_experience.py builds every distribution twice and compares tree digests and zip bytes; `python3 tools/release.py rehearse` repeats this on demand."
+    },
+    {
+      "id": "release-manifest-and-checksums",
+      "claim": "`release.py build` writes a manifest with sizes and SHA-256 checksums, and `release.py verify` rejects missing, extra, altered, duplicate and malformed entries and version mismatches.",
+      "evidence_category": [
+        "B"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "tools/release.py",
+        "tests/test_titan_experience.py",
+        "docs/provenance.md"
+      ],
+      "version": "0.12.0-preview.1",
+      "limitations": [
+        "A checksum shows integrity relative to a value you trust; it does not authenticate the publisher."
+      ],
+      "measurement_method": "tests/test_titan_experience.py builds a release folder, verifies it, then alters, removes, adds and duplicates entries and expects each to be reported."
+    },
+    {
+      "id": "release-artifacts-signed",
+      "claim": "Release artifacts are signed.",
+      "evidence_category": [
+        "A"
+      ],
+      "status": "REJECTED",
+      "artifacts": [
+        "docs/provenance.md"
+      ],
+      "version": "0.12.0-preview.1",
+      "limitations": [
+        "They are unsigned. `release.py verify` accepts only the status `unsigned`. Recorded as rejected so it is never claimed."
+      ]
+    },
+    {
+      "id": "documented-commands-valid",
+      "claim": "Documented python3 and node commands name existing scripts and options those scripts define (commands with placeholders are skipped).",
+      "evidence_category": [
+        "A",
+        "B"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "tools/release.py",
+        "tests/test_titan_experience.py"
+      ],
+      "version": "0.12.0-preview.1",
+      "limitations": [
+        "A static check; most commands are not executed by it. Says nothing about behaviour on a Grok host."
+      ],
+      "measurement_method": "`python3 tools/release.py check` (gate doc-commands) parses fenced shell blocks in the documentation; tests inject a bad script and a bad option and expect failures."
+    },
+    {
+      "id": "website-data-generated-from-sources",
+      "claim": "`docs/website-data.json` is generated from canonical sources and a test fails when it is stale.",
+      "evidence_category": [
+        "A",
+        "B"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "tools/website_data.py",
+        "docs/website-handoff.md",
+        "tests/test_titan_experience.py"
+      ],
+      "version": "0.12.0-preview.1",
+      "limitations": [
+        "Context figures are estimates (characters / 4), not provider usage. No website exists yet."
+      ],
+      "measurement_method": "`python3 tools/website_data.py --check`; a test regenerates the data and compares it with the committed file."
+    },
+    {
+      "id": "works-on-windows-macos",
+      "claim": "GrokTitan's tools and tests work on Windows and macOS.",
+      "evidence_category": [
+        "E"
+      ],
+      "status": "UNVERIFIED",
+      "artifacts": [
+        "docs/release-readiness.md"
+      ],
+      "version": "0.12.0-preview.1",
+      "limitations": [
+        "Only Linux has run the tests; only static name checks exist for other systems (IR-31)."
+      ]
     }
   ]
 }

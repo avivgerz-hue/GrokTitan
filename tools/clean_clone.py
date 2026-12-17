@@ -43,6 +43,8 @@ STEPS: dict[str, tuple[list[str], int]] = {
     "claims": (["tools/titan_eval.py", "claims"], 120),
     "register": (["tools/titan_eval.py", "register"], 120),
     "comprehensive": (["tools/titan_eval.py", "suite", "comprehensive"], 600),
+    "release-check": (["tools/release.py", "check"], 300),
+    "release-rehearsal": (["tools/release.py", "rehearse"], 300),
 }
 
 
@@ -87,7 +89,7 @@ def available_pythons(wanted: list[str]) -> tuple[dict[str, str], list[str]]:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--rev", default="HEAD")
-    ap.add_argument("--steps", default=",".join(STEPS), help="comma-separated subset of: " + ", ".join(STEPS) + ", tests")
+    ap.add_argument("--steps", default=",".join([*STEPS, "tests"]), help="comma-separated subset of: " + ", ".join(STEPS) + ", tests")
     ap.add_argument("--pythons", default="3.11,3.12,3.13", help="versions to run the test suite on (those on PATH)")
     ap.add_argument("--keep", action="store_true", help="keep the clone and print its path")
     ap.add_argument("--json", action="store_true")

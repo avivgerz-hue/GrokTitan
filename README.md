@@ -2,101 +2,78 @@
 
 **Same model. Greater power.**
 
-GrokTitan is an independent, open-source enhancement framework for **Grok Build**
-and **Grok Bot**. Its goal is better UI/UX, better engineering, less wasted usage
-and honest, evidence-backed results, by changing *how* the agent works rather
-than by piling more instructions into its context.
+GrokTitan is an independent, open-source enhancement framework for **Grok Build** and **Grok Bot**. It changes *how the agent works*, not the model: nine Agent Skills (Markdown plus small local Python tools) for design, engineering, verification, research, product thinking, context efficiency, project memory and workflows.
 
-> **Status: pre-alpha (Milestone 09).** Titan Core, its deterministic tools and eight
-> sibling skills exist: Design, Engineering, Verify, Research, Product, Flux, Memory and
-> Workflow. **No agent benchmark has been run and nothing has been runtime-verified on
-> Grok, so this project makes no performance claims.** Context figures are static
-> estimates (characters / 4) of what the routing asks a host to load; see
-> [docs/context-efficiency-report.md](docs/context-efficiency-report.md). See [ROADMAP.md](ROADMAP.md).
+> **Status: technical preview, version 0.12.0-preview.1 (unreleased, unsigned).** Everything is implemented and **locally validated on Linux** (Python 3.11 to 3.13). **Nothing has been verified on a live Grok host, no benchmark has been run against any agent, and Windows, macOS and a remote CI run are all untested or pending.** So this project makes **no performance, quality or usage-saving claim**. Context figures are estimates (characters / 4) of what a route asks a host to load. See [release readiness](docs/release-readiness.md).
 >
-> GrokTitan is a community project. It is not affiliated with, endorsed by or
-> supported by xAI / SpaceXSI.
+> GrokTitan is a community project. It is not affiliated with, endorsed by or supported by xAI / SpaceXSI.
 
-## What it does today
+## What you get
 
-| Component | What it is | Status |
-|---|---|---|
-| `skills/groktitan/` | **Titan Core** (Agent Skills format). It classifies the task into one of 16 categories, selects the minimum capability set, and picks an **ECO / BALANCED / APEX** workflow profile. It verifies with checks that can fail, degrades gracefully when tools are missing, and ends with an explicit completion status | Implemented (M02), unbenchmarked |
-| `skills/titan-design/` | **Titan Design**, a sibling skill that Core routes to for UI work. Mode-based loading (6 modes, 6 facets), art-direction brief with a concrete visual thesis, 12 archetypes, 31 contextual anti-patterns, 10 type strategies, evidence-typed critique and bounded refinement. Scripts: WCAG contrast, brief/issue validators, token scan (Python stdlib) and an optional local-only layout probe (Node + Playwright). See [docs/titan-design.md](docs/titan-design.md) | Implemented (M03), experimental, unbenchmarked |
-| `skills/titan-engineering/` | **Titan Engineering**: repository understanding, ten sized workflows (small fix to production readiness), complete-application rules with honest implementation labels, decision records, implementation and integration craft, a 12-step debugging loop with classified outcomes, refactoring, measurement-first performance. Script: bounded, read-only `repo_inventory.py`. See [docs/titan-engineering.md](docs/titan-engineering.md) | Implemented (M04), unbenchmarked |
-| `skills/titan-verify/` | **Titan Verify**: acceptance contracts (Given/When/Then, no silent weakening), test selection, evidence typed by gate, six result values, false-completion review. Script: `artifacts.py`, the shared validator for six record types. Core keeps the quality governor. See [docs/titan-verify.md](docs/titan-verify.md) and [docs/verification-evidence.md](docs/verification-evidence.md) | Implemented (M04), unbenchmarked |
-| `skills/titan-research/` | **Titan Research**: source hierarchy, version-pinned API and dependency verification, research records with stated confidence. See [docs/titan-research.md](docs/titan-research.md) | Implemented (M04), unbenchmarked |
-| `skills/titan-product/` | **Titan Product**: compact brief, essential/important/optional/out-of-scope priorities, complete journeys. See [docs/titan-product.md](docs/titan-product.md) | Implemented (M04), unbenchmarked |
-| `skills/titan-flux/` | **Titan Flux**: staged context loading (levels L0–L4), honest tool-output compaction, reuse only while inputs are unchanged, scripts for rule-based work, verification timing. Script: `compact_output.py` (reads existing output, never runs commands). Never controls or evades provider limits. See [docs/titan-flux.md](docs/titan-flux.md) | Implemented (M05), unbenchmarked |
-| `skills/titan-memory/` | **Titan Memory**: opt-in, local, reviewable project memory with sources, freshness and invalidation, and session handoffs. Script: read-only `memory.py` (validate, stale, fingerprint, list, handoff). See [docs/titan-memory.md](docs/titan-memory.md) | Implemented (M05), unbenchmarked |
-| `skills/titan-workflow/` | **Titan Workflow**: lifecycle for documents, reports, data and procedures; non-executable workflow contracts with five examples; approval before any consequential action. Script: `workflow.py` (validate, profile-csv). See [docs/titan-workflow.md](docs/titan-workflow.md) | Implemented (M05), unbenchmarked |
-| `tools/context_plan.py`, `benchmarks/context/` | Deterministic context planner and the before/after audit of eight routes | Implemented, tested |
-| `benchmarks/efficiency/` | Deterministic efficiency fixtures F1–F6 (planning, compaction, discovery, reuse, memory freshness, CSV profiling) | Run on fixtures; **not agent runs** |
-| `benchmarks/tasks/design-*` | Nine design benchmark tasks (A–I; G–I are holdout) with synthetic fixtures and a functional acceptance script for the redesign task | Specs only; **not run** |
-| `benchmarks/tasks/eng-*` | Eleven engineering tasks (A–K; I–K are holdout) with starting code, frozen hash-checked acceptance suites and maintainer-only reference solutions. See [docs/engineering-benchmarks.md](docs/engineering-benchmarks.md) | Self-checked; **not run against any agent** |
-| `skills/groktitan/registry.json` | Capability registry: 9 capability families, all implemented as skills, categories, conditions, checks, platforms | Implemented, validated |
-| `tools/route.py` | Deterministic router from structured task metadata, with rationale | Implemented, tested (38 simulated fixtures) |
-| `tools/titan_registry.py`, `tools/context_audit.py`, `tools/validate_record.py`, `tools/validate_skills.py` | Validators: registry (including dependency cycles), context cost (estimates), execution records and acceptance criteria, skill spec and safety | Implemented, tested |
-| `tools/package.py`, `tools/install.py`, `tools/doctor.py`, `adapters/` | **Titan Connect**: generates the portable plugin, native Grok Build plugin (4 commands), marketplace layout, plain skills package and a Grok Bot kit; a plan-first installer with a manifest, conflict handling and uninstall; a read-only doctor with four evidence levels. See [docs/titan-connect.md](docs/titan-connect.md) | Implemented (M06), tested on synthetic folders; **not installed into or run on any Grok surface** |
-| `skills/titan-verify/scripts/plan_artifacts.py`, `skills/titan-engineering/scripts/{repo_map,patterns}.py`, `skills/titan-design/scripts/static_check.py`, `tools/route.py --phases` | **Advanced capabilities (M08)**: validators for task plans, requirement traces, hand-offs, strategy changes and state models; bounded static repository map and change impact; pattern and failure-mode retrieval; source-level design checks and issue classes; deterministic strategy suggestion. All local and deterministic. See [docs/advanced-intelligence.md](docs/advanced-intelligence.md) | Implemented (M08), tested on fixtures. **No live evidence that they improve agent results** |
-| `tools/context_plan.py`, `skills/titan-verify/scripts/{freshness,consistency}.py`, `tools/ref_graph.py`, `titan_eval.py routing` | **Unification (M09)**: phase and per-capability context attribution, evidence-freshness classification, cross-record consistency, delta hand-offs, reference graph, nine cross-capability routing scenarios. See [docs/unification-report.md](docs/unification-report.md) | Implemented (M09), tested. **The all-required APEX footprint did not shrink; no live evidence** |
-| `tools/titan_eval.py` (`list`, `suite`, `controls`, `reproduce`, `snapshot`, `observatory`), `benchmarks/suites`, `benchmarks/controls` | **Evidence (M10)**: benchmark catalog with coverage, executable local suites, negative controls, replay records, history snapshots, hardened manual import. See [docs/comprehensive-evaluation.md](docs/comprehensive-evaluation.md) and [docs/community-evaluation.md](docs/community-evaluation.md) | Implemented (M10), tested locally. **Evaluation tooling only; not in installed packages; no live or comparative result exists** |
-| `tools/titan_eval.py`, `benchmarks/harness/`, `benchmarks/suites/` | **Evaluation framework (M07)**: result records, integrity lock for 20 benchmarks, 154 synthetic scenarios, local context/compaction/package measurements, comparison and manual import tooling, claims registry. Offline and deterministic. See [docs/evaluation-framework.md](docs/evaluation-framework.md) and [docs/local-evaluation-report.md](docs/local-evaluation-report.md) | Implemented (M07), tested. **Completed with zero spend and zero live model requests; no live evidence exists** |
-| `docs/research/` | Research on Grok's extension surfaces, competitors, licensing and the evidence base | Done (M01) |
+| Skill | In one line |
+|---|---|
+| `groktitan` (Core) | Sizes the task, picks a profile (ECO / BALANCED / APEX) and the minimum skills, verifies with checks that can fail, ends with an honest completion status |
+| `titan-design` | Art direction, type and colour, layout and accessibility, evidence-typed critique, bounded refinement; optional local layout and interaction probes |
+| `titan-engineering` | Repository understanding, sized workflows, a debugging loop, refactoring, a bounded repository map and pattern retrieval |
+| `titan-verify` | Acceptance contracts, typed evidence, false-completion review |
+| `titan-research` | Source hierarchy, version-pinned verification, stated confidence |
+| `titan-product` | Compact briefs, prioritised scope, complete user journeys |
+| `titan-flux` | Staged context loading, honest tool-output compaction |
+| `titan-memory` | Opt-in, local, reviewable project memory and hand-offs |
+| `titan-workflow` | Documents, reports, data and procedures, with approval before consequential steps |
 
-The profiles are **workflow policies for the agent**. They do not change Grok's
-model, reasoning settings or usage limits.
-
-## Planned (not yet available)
-
-A live Grok smoke test (all of S1–S10 are NOT RUN; plan in [docs/runtime-validation.md](docs/runtime-validation.md), needs your
-approval of a request budget) and a paired benchmark against stock Grok. Priorities and sequence are in
-[ROADMAP.md](ROADMAP.md).
-
-## Try the draft skill (manual install)
-
-The paths below come from the official Grok Build docs (inspected 2026-12-16).
-**They have not yet been verified at runtime by this project.** See
-[COMPATIBILITY.md](COMPATIBILITY.md).
-
-```bash
-# Grok Build Terminal UI, project scope
-mkdir -p .grok/skills && cp -R /path/to/GrokTitan/skills/* .grok/skills/
-```
-
-```bash
-# Grok Build Agents Window, project scope
-mkdir -p .agents/skills && cp -R /path/to/GrokTitan/skills/* .agents/skills/
-# For Cloud Agents, commit the folder under the target repo's .cursor/skills/ instead
-```
-
-```bash
-# Both local Build surfaces, user scope
-mkdir -p ~/.agents/skills && cp -R /path/to/GrokTitan/skills/* ~/.agents/skills/
-```
-
-This copies all nine skill folders (`groktitan`, `titan-design`, `titan-engineering`,
-`titan-verify`, `titan-research`, `titan-product`, `titan-flux`, `titan-memory`,
-`titan-workflow`). Copy only the ones you want;
-Core falls back to short craft notes for any that are missing. To remove them,
-delete the copied folders. Each skill activates when the agent judges it relevant,
-or explicitly by name (for example `/groktitan` or `/titan-engineering`). Each
-specialist skill also works alone, without Core's routing. Its layout probe is
-optional and needs Node and Playwright already installed. Nothing is installed for you.
+Each specialist works alone. Details and statuses: [docs/components.md](docs/components.md). The profiles are **workflow policies for the agent**: they do not change Grok's model, reasoning settings or usage limits, and none promises savings or better output ([profiles](docs/execution-profiles.md)).
 
 ## Install
 
-Preview, then apply (nothing is written without `--apply`; see [docs/installation/](docs/installation/manual.md)):
+Start with **[docs/getting-started.md](docs/getting-started.md)**: pick a distribution, check prerequisites, preview, apply, check. The short version for Grok Build (run from a checkout of this repository; `~/my-project` is your project):
 
 ```bash
-python3 tools/install.py plan --scope agents-project --project .
-python3 tools/install.py install --scope agents-project --project . --apply
-python3 tools/doctor.py check --scope agents-project --project .
+python3 tools/install.py plan --scope agents-project --project ~/my-project
+python3 tools/install.py install --scope agents-project --project ~/my-project --apply
+python3 tools/doctor.py check --scope agents-project --project ~/my-project
 ```
 
-Static validation only so far; discovery by a real Grok host is unverified.
+Nothing is written without `--apply`; your own files are never overwritten silently; `uninstall` removes only what the installer put there and you did not edit. Whether Grok then lists the skills is **unverified**; doctor checks files, not the host.
 
-## Develop
+| You use | Page |
+|---|---|
+| Grok Build Terminal UI | [installation/grok-build-terminal.md](docs/installation/grok-build-terminal.md) |
+| Grok Build Agents Window (skills or native plugin) | [installation/grok-build-agents-window.md](docs/installation/grok-build-agents-window.md) |
+| Grok Build Cloud Agents | [installation/grok-build-cloud.md](docs/installation/grok-build-cloud.md) |
+| Grok Bot (text kit, not an install) | [installation/grok-bot.md](docs/installation/grok-bot.md) |
+| By hand, or from release files | [installation/manual.md](docs/installation/manual.md) |
+| Something went wrong | [installation/troubleshooting.md](docs/installation/troubleshooting.md) |
+
+Five distribution formats exist (plain skills, native plugin, portable agent plugin, marketplace layout, Bot kit); install **one** per skill. Settings are listed in [docs/configuration.md](docs/configuration.md): there is no config file.
+
+## Try it without a model
+
+```bash
+echo '{"category":"bugfix","risk":"high"}' | python3 tools/route.py -
+python3 skills/titan-design/scripts/contrast.py "#767676" "#ffffff"
+python3 tools/context_plan.py benchmarks/context/routes.json
+```
+
+These are deterministic local tools; no model takes part. More in [docs/examples.md](docs/examples.md). Questions: [FAQ](docs/faq.md).
+
+## Architecture and evidence
+
+Core classifies and routes; specialists load references on demand (progressive disclosure); deterministic helpers handle mechanical rules; everything is generated into distributions from one source tree ([architecture](docs/architecture.md), [decisions](docs/architecture-decisions.md)). Local technical evidence (tests, 23 benchmark tasks with frozen acceptance material, executable local suites, negative controls) is described in [comprehensive evaluation](docs/comprehensive-evaluation.md) and the [claims registry](docs/claims-registry.json) with each claim's status. The APEX routes exceed their advisory context targets (IR-03, open).
+
+## Compatibility
+
+Skill folder locations come from official documentation (inspected 2026-12-16) and are **documented, not live-verified**: [COMPATIBILITY.md](COMPATIBILITY.md), [matrix](docs/compatibility-matrix.md).
+
+## Security and privacy
+
+No telemetry, no network calls from the tools, no credential access; the installer previews first and keeps ownership by manifest. **No sandbox exists** for running benchmark candidate code, release files are **unsigned**, and secret detection is heuristic. This is an internal review, not an independent audit: [SECURITY.md](SECURITY.md), [security audit](docs/security-audit.md).
+
+## Contributing
+
+No paid tools or model access are needed. [CONTRIBUTING.md](CONTRIBUTING.md), [skill authoring](docs/skill-authoring.md), [release process](docs/release-process.md), [changelog](CHANGELOG.md), [roadmap](ROADMAP.md).
+
+## Develop (command reference)
 
 ```bash
 python3 tools/validate_skills.py          # validate skills/*
@@ -166,6 +143,8 @@ Python standard library only, with no third-party dependencies. The tests pass o
 
 ## Documentation
 
+- Start: [getting started](docs/getting-started.md) · [configuration](docs/configuration.md) · [examples](docs/examples.md) · [FAQ](docs/faq.md) · [troubleshooting](docs/installation/troubleshooting.md)
+- Release: [release process](docs/release-process.md) · [release readiness](docs/release-readiness.md) · [provenance](docs/provenance.md) · [release notes (draft)](docs/release-notes-0.12.0-preview.1.md) · [website handoff](docs/website-handoff.md)
 - [Architecture](docs/architecture.md) · [Decisions](docs/architecture-decisions.md)
 - Titan Core: [overview](docs/titan-core.md) · [profiles](docs/execution-profiles.md) ·
   [registry and routing](docs/capability-registry.md) · [context policy](docs/context-policy.md) ·

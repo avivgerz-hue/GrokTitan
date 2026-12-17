@@ -34,6 +34,12 @@ DISTRIBUTIONS = {
 BOT_MODULES_DIR = cl.ROOT / "adapters" / "grok-bot" / "modules"
 BOT_HANDOFF = cl.ROOT / "adapters" / "grok-bot" / "handoff-template.md"
 COMMANDS_DIR = cl.ROOT / "adapters" / "grok-build" / "commands"
+NOTICES = cl.ROOT / "THIRD_PARTY_NOTICES.md"
+BOT_NOTICES = """# Third-party notices
+
+This kit contains no third-party code, text, data, fonts or images. Every brief is original project material
+under the MIT license (see LICENSE). The full notices for the source repository are in its THIRD_PARTY_NOTICES.md.
+"""
 
 
 def dumps(doc: object) -> bytes:
@@ -87,7 +93,7 @@ def build_tree(dist: str, skills: dict[str, dict[str, bytes]], cfg: dict) -> dic
         raise cl.ConnectError(f"cannot build {dist!r} this way")
     license_bytes = (cl.ROOT / "LICENSE").read_bytes()
     names = sorted(skills)
-    tree: dict[str, bytes] = {"LICENSE": license_bytes}
+    tree: dict[str, bytes] = {"LICENSE": license_bytes, "THIRD_PARTY_NOTICES.md": NOTICES.read_bytes()}
     for n in names:
         for rel, data in skills[n].items():
             tree[f"skills/{n}/{rel}"] = data
@@ -116,6 +122,7 @@ def build_tree(dist: str, skills: dict[str, dict[str, bytes]], cfg: dict) -> dic
                      "repository": cfg["repository"]}],
     })
     out["LICENSE"] = license_bytes
+    out["THIRD_PARTY_NOTICES.md"] = NOTICES.read_bytes()
     return out
 
 
@@ -213,7 +220,7 @@ def validate_bot_module(mod: dict, skills_root: Path | None = None) -> tuple[lis
 
 def build_bot_kit(cfg: dict) -> dict[str, bytes]:
     mods = load_bot_modules()
-    tree: dict[str, bytes] = {"LICENSE": (cl.ROOT / "LICENSE").read_bytes()}
+    tree: dict[str, bytes] = {"LICENSE": (cl.ROOT / "LICENSE").read_bytes(), "THIRD_PARTY_NOTICES.md": BOT_NOTICES.encode("utf-8")}
     index = []
     for m in mods:
         errs, _ = validate_bot_module(m, cl.SKILLS_DIR)
@@ -341,6 +348,7 @@ def validate_package(root: Path) -> tuple[list[str], list[str]]:
         if cl.sha256_file(root / rel) != listed[rel]:
             errs.append(f"checksum mismatch: {rel}")
     errs += [f"names differ only by case: {c}" for c in cl.case_collisions(sorted(on_disk))]
+    errs += cl.portable_path_problems(sorted(on_disk))
     for rel in sorted(on_disk):
         if cl.excluded(rel, cfg) and rel != "LICENSE":
             errs.append(f"development or private file in package: {rel}")

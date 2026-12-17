@@ -204,6 +204,29 @@ def version_tuple(version: str) -> tuple[int, ...]:
         return (0,)
 
 
+SEMVER_RE = re.compile(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?")
+
+
+def is_semver(version: object) -> bool:
+    """True for a Semantic Versioning 2.0.0 string such as 0.12.0-preview.1."""
+    return isinstance(version, str) and SEMVER_RE.fullmatch(version) is not None
+
+
+def version_key(version: str) -> tuple:
+    """Sortable key following semver precedence: a pre-release sorts before its release.
+
+    Unparseable input sorts lowest, so a damaged manifest never looks newer than a real package.
+    """
+    m = SEMVER_RE.fullmatch(version) if isinstance(version, str) else None
+    if not m:
+        return ((0, 0, 0), 0, ())
+    core = tuple(int(m.group(i)) for i in (1, 2, 3))
+    if m.group(4) is None:
+        return (core, 1, ())
+    ids = tuple((0, int(x), "") if x.isdigit() else (1, 0, x) for x in m.group(4).split("."))
+    return (core, 0, ids)
+
+
 def validate_agent_plugin_manifest(doc: object) -> list[str]:
     """Check plugin.json against the Agent Plugins 1.0.0 manifest rules.
 
@@ -307,3 +330,22 @@ def _check_plugin_name(name: object) -> list[str]:
     if not re.match(r"^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$", name) or "--" in name or ".." in name:
         return ["name must use lowercase letters, digits, hyphens and periods, start and end alphanumeric, with no '--' or '..'"]
     return []
+
+
+_WIN_RESERVED = {"con", "prn", "aux", "nul", *(f"com{i}" for i in range(1, 10)), *(f"lpt{i}" for i in range(1, 10))}
+
+
+def portable_path_problems(paths: list[str]) -> list[str]:
+    """Names that work on Linux but cannot be created on Windows (reserved or restricted names).
+
+    A static check on names only (case collisions: see case_collisions). It does not test any other operating system.
+    """
+    out: set[str] = set()
+    for p in paths:
+        for part in p.split("/"):
+            stem = part.split(".", 1)[0].casefold()
+            if stem in _WIN_RESERVED:
+                out.add(f"reserved device name on Windows: {p!r}")
+            elif part != part.rstrip(" .") or any(c in part for c in '<>:"|?*\\'):
+                out.add(f"name not allowed on Windows: {p!r}")
+    return sorted(out)

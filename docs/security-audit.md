@@ -105,10 +105,14 @@ Mandatory: Python 3.11 to 3.13 standard library only. Optional: Node.js and Play
 
 Passing gates is not release approval: the accepted limitations above remain, and publication, signing and tag pinning need a maintainer's decision.
 
-## 12. Outstanding for M12
+## 12. Status after Milestone 12
 
-1. Pin CI actions by digest and get one real remote CI run.
-2. Decide the signing and provenance mechanism; produce release checksums.
-3. Decide whether to offer an isolated candidate runner (container recipe documented, not shipped).
-4. Test on Windows and macOS if available; add case-insensitive collision checks to the installer.
-5. Enable private vulnerability reporting (remote setting, not changed here).
+| Item from M11 | M12 outcome |
+|---|---|
+| Pin CI actions by digest; one real remote run | **Not done.** Digests could not be obtained from an authorised source (the action repositories are outside this session's repository scope) and none was invented. A fifth remote run (the M11 push) also ended without starting any step; GrokTitan changed no billing setting and did not re-trigger it. `.github/workflows/ci.yml` is unchanged and a test keeps it least-privilege (IR-28, IR-32) |
+| Signing and provenance; release checksums | **Checksums and a manifest: done** (`tools/release.py`, `docs/provenance.md`). **Signing: not done**; the options are documented and no key was created or searched for. Artifacts are labelled unsigned and the verifier rejects any other status (AL-05, IR-32) |
+| Isolated candidate runner | **Not shipped; no recipe prepared**, because isolation could not be verified here. The limits are stated in the FAQ, README and the community guide (AL-01, IR-29) |
+| Windows and macOS; installer case-collision check | **Collision check done** in the installer (a differently-cased existing file is a conflict that `--on-conflict overwrite` does not touch) and Windows-reserved names are rejected in packages. **Other systems still untested** (AL-06, IR-31) |
+| Private vulnerability reporting | **Pending, remote setting.** SECURITY.md says it is not verified enabled (IR-34) |
+
+M12 added no new network access, no process launching outside the two named files, and no credential access. Existing M11 protections are unchanged, and the full M11 regression tests still run.

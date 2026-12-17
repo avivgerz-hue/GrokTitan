@@ -38,12 +38,48 @@ LEVEL_NAMES = {"static": "STATICALLY_VALID", "documented": "DOCUMENTATION_SUPPOR
                "host_discovered": "HOST_DISCOVERED", "live_verified": "LIVE_VERIFIED"}
 
 
+# code -> (what it means for you, whether it stops the install from working). Ordinary language, no guesses about the host.
+IMPACT = {
+    "dest-missing": ("There is nothing to check: no skills folder exists here.", True),
+    "no-skills": ("A host will find no skills in this folder.", True),
+    "name-mismatch": ("A host may refuse the skill because its name and folder differ.", True),
+    "skill-invalid": ("The skill may be skipped or misread by a host.", True),
+    "duplicate-skill": ("A host may list the skill twice or choose either copy. Nothing is deleted.", False),
+    "broken-reference": ("Routing between GrokTitan skills fails for that link; each skill still loads on its own.", False),
+    "broken-link": ("A documentation link inside a skill points nowhere; the skill still loads.", False),
+    "absolute-path": ("The skill mentions a path that only exists on one machine.", False),
+    "optional-helper-absent": ("Only the deterministic helper scripts of the missing skill are unavailable.", False),
+    "interrupted-install": ("Some files may be missing and the manifest may not list every file.", True),
+    "lock-present": ("A new install, update or uninstall will refuse to start until the lock is cleared.", True),
+    "manifest-corrupt": ("update, uninstall and verify cannot work until the manifest is repaired.", True),
+    "unmanaged": ("The installer cannot update or uninstall these files because it does not own them.", False),
+    "managed-modified": ("Your edit is kept. update will report a conflict and will not overwrite it.", False),
+    "managed-missing": ("A skill file is absent, so that skill may not work fully.", True),
+    "managed-interrupted": ("The previous install did not finish.", True),
+    "unmanaged-skill": ("GrokTitan will not touch that folder.", False),
+    "package-invalid": ("This package should not be installed.", True),
+    "python-old": ("Helper scripts are untested on this Python version.", False),
+    "python-not-on-path": ("An agent shell cannot run the helper scripts; the skills still load.", False),
+    "evidence-unreadable": ("The evidence file is ignored, so no extra level is reported.", False),
+    "evidence-invalid": ("The evidence file is ignored, so no extra level is reported.", False),
+}
+
+
 class Finding:
     def __init__(self, level: str, code: str, message: str, hint: str = "") -> None:
         self.level, self.code, self.message, self.hint = level, code, message, hint
 
+    @property
+    def impact(self) -> str:
+        return IMPACT.get(self.code, ("", False))[0]
+
+    @property
+    def blocks(self) -> bool:
+        return IMPACT.get(self.code, ("", self.level == "error"))[1]
+
     def as_dict(self) -> dict:
-        return {"level": self.level, "code": self.code, "message": self.message, "hint": self.hint}
+        return {"level": self.level, "code": self.code, "message": self.message, "hint": self.hint,
+                "impact": self.impact, "blocks_operation": self.blocks}
 
 
 def _skills_in(dest: Path) -> dict[str, dict[str, bytes]]:
@@ -88,6 +124,9 @@ def check_skills_dir(dest: Path, also: list[Path], managed: bool) -> list[Findin
     f += [Finding("info", "optional-helper-absent", n) for n in notes]
     f += [Finding("error", "broken-link", e) for e in cl.check_markdown_links(skills)]
     f += [Finding("warn", "absolute-path", f"machine-specific path in {h}") for h in cl.find_absolute_paths(skills)]
+    if (dest / install.LOCK_NAME).exists():
+        f.append(Finding("warn", "lock-present", f"{install.LOCK_NAME} exists in the skills folder",
+                         "If no install, update or uninstall is running (for example after a crash), delete that one file and re-run."))
     if (dest / cl.JOURNAL_NAME).exists():
         f.append(Finding("warn", "interrupted-install", "an earlier install or update did not finish (journal present)",
                          "Re-run install.py install --apply (or update --apply) to finish it."))
@@ -100,10 +139,14 @@ def check_skills_dir(dest: Path, also: list[Path], managed: bool) -> list[Findin
             f.append(Finding("info", "unmanaged", "no GrokTitan manifest: these files were not installed by tools/install.py",
                              "Uninstall and update through the installer only work on managed installs."))
         else:
+            f.append(Finding("info", "installed", f"GrokTitan {manifest.get('version', '?')}: {len(manifest['skills'])} skill(s), "
+                             f"{len(manifest['files'])} managed files; packaged version here is {cl.load_config()['version']}"))
             for p in problems:
                 kind = p.split(":")[0]
                 f.append(Finding("warn" if kind == "modified" else "error", f"managed-{kind.split()[0]}", p,
-                                 "Run install.py update --apply to restore, or keep your edit." if kind in ("missing", "modified")
+                                 ("Run install.py update --apply to restore the missing file." if kind == "missing"
+                                  else "Keep your edit, or run install.py update --on-conflict overwrite --apply "
+                                       "(saves a .groktitan-bak copy first).") if kind in ("missing", "modified")
                                  else "Re-run install.py install --apply to finish."))
             extra = sorted(set(skills) - set(manifest["skills"]))
             f += [Finding("info", "unmanaged-skill", f"{n} is in this folder but not managed by GrokTitan") for n in extra]
@@ -202,11 +245,18 @@ def main(argv: list[str] | None = None) -> int:
         else:
             print(f"Titan Doctor: {target}")
             for x in findings:
-                print(f"  [{x.level}] {x.message}" + (f"\n         -> {x.hint}" if x.hint else ""))
-            print("Evidence:")
+                print(f"  [{x.level}] {x.message}")
+                if x.level != "info" or x.hint:
+                    if x.impact:
+                        print(f"         impact: {x.impact}" + (" (blocks operation)" if x.blocks else " (does not block)"))
+                    if x.hint:
+                        print(f"         next:   {x.hint}")
+            print("Evidence (each level is separate; a file check never implies the last two):")
             for k, v in levels.items():
                 print(f"  {LEVEL_NAMES[k]:24} {v}")
-            print(f"{errors} error(s)." if errors else "No errors found.")
+            warns = sum(1 for x in findings if x.level == "warn")
+            print((f"{errors} error(s), {warns} warning(s)." if errors else "No errors found" + (f", {warns} warning(s)." if warns else "."))
+                  + " Doctor is read-only: it changed nothing.")
         return 3 if errors else 0
     except cl.ConnectError as exc:
         print(f"error: {exc}", file=sys.stderr)

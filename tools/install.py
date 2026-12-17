@@ -31,6 +31,7 @@ import argparse
 import datetime
 import json
 import os
+import shlex
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -241,21 +242,38 @@ def _local_state(dest: Path, rel: str) -> tuple[str, str]:
     return "file", cl.sha256_file(p)
 
 
+def _existing_names(dest: Path, top: set[str]) -> dict[str, str]:
+    """{casefolded relative path: actual relative path} for files under the skill folders about to be written."""
+    out: dict[str, str] = {}
+    for t in sorted(top):
+        base = dest / t
+        if base.is_dir() and not base.is_symlink():
+            for p in base.rglob("*"):
+                if p.is_file() and not p.is_symlink():
+                    rel = p.relative_to(dest).as_posix()
+                    out[rel.casefold()] = rel
+    return out
+
+
 def plan_install(action: str, dest: Path, source: dict[str, bytes], version: str, names: list[str],
                  manifest: dict | None, journal: dict | None, on_conflict: str, scope: str) -> Plan:
     plan = Plan(action, dest, version, names, scope=scope)
     managed = dict(manifest["files"]) if manifest else {}
     pending = dict(journal["pending"]) if journal else {}
     if manifest:
-        if cl.version_tuple(manifest.get("version", "0")) > cl.version_tuple(version):
+        if cl.version_key(manifest.get("version", "0")) > cl.version_key(version):
             plan.notes.append(f"installed version {manifest.get('version')} is newer than {version}; this would downgrade")
+    on_disk_names = _existing_names(dest, {r.split("/", 1)[0] for r in source})
     for rel in sorted(source):
         if not cl.is_safe_relpath(rel):
             raise cl.ConnectError(f"unsafe path in package: {rel!r}")
         new_sha = cl.sha256_bytes(source[rel])
         state, local = _local_state(dest, rel)
         old = managed.get(rel)
-        if state == "absent":
+        twin = on_disk_names.get(rel.casefold())
+        if state == "absent" and twin and twin != rel:
+            plan.items.append(Item("conflict", rel, f"a file named {twin} exists; names differing only by case collide on macOS and Windows", new_sha))
+        elif state == "absent":
             plan.items.append(Item("restore" if old else "create", rel, "managed file is missing" if old else "", new_sha))
         elif state == "other":
             plan.items.append(Item("conflict", rel, "exists and is not a regular file", new_sha))
@@ -298,22 +316,87 @@ def plan_uninstall(dest: Path, manifest: dict, remove_modified: bool, scope: str
     return plan
 
 
-def render_plan(plan: Plan, apply: bool, on_conflict: str) -> str:
+CONFLICT_EXPLAIN = {
+    "managed file was modified locally": "GrokTitan installed this file and it has changed since",
+    "exists and is not managed by GrokTitan": "not in the GrokTitan manifest, so it is yours",
+    "identical to the package but not managed by GrokTitan": "not in the GrokTitan manifest; content equals the package",
+    "exists and is not a regular file": "a link or folder is where a file should be",
+}
+
+
+def _skill_of(rel: str) -> str:
+    return rel.split("/", 1)[0]
+
+
+def apply_command(a: argparse.Namespace, action: str) -> str:
+    """The exact command that applies a previewed action (so a user can copy it)."""
+    parts = ["python3 tools/install.py", action]
+    for flag, val in (("--scope", a.scope), ("--project", a.project), ("--dest", a.dest), ("--home", a.home),
+                      ("--grok-home", a.grok_home)):
+        if val:
+            parts.append(f"{flag} {shlex.quote(val)}")
+    if getattr(a, "skills", None):
+        parts.append(f"--skills {shlex.quote(a.skills)}")
+    if getattr(a, "with_uses", False):
+        parts.append("--with-uses")
+    if getattr(a, "from_dir", None):
+        parts.append(f"--from {shlex.quote(a.from_dir)}")
+    if getattr(a, "on_conflict", "abort") != "abort":
+        parts.append(f"--on-conflict {a.on_conflict}")
+    if getattr(a, "remove_modified", False):
+        parts.append("--remove-modified")
+    parts.append("--apply")
+    return " ".join(parts)
+
+
+def render_plan(plan: Plan, apply: bool, on_conflict: str, next_cmd: str = "") -> str:
     lines = [f"Action:       {plan.action}", f"Platform:     {sys.platform}", f"Destination:  {plan.dest}",
              f"Scope:        {plan.scope}", f"Version:      {plan.version}", f"Skills:       {', '.join(plan.skills) or '-'}"]
     counts = {k: plan.count(k) for k in ("create", "restore", "replace", "unchanged", "remove", "keep", "missing", "drop", "conflict")}
     lines.append("Changes:      " + ", ".join(f"{v} {k}" for k, v in counts.items() if v))
+    many = len(plan.items) > 20
     for i in plan.items:
-        if i.op in ("conflict", "keep", "remove", "replace", "restore") or (i.op == "create" and len(plan.items) <= 20):
+        if i.op in ("conflict", "keep", "remove", "replace", "restore") or (i.op == "create" and not many):
+            if i.op == "remove" and many and plan.action == "uninstall":
+                continue
             lines.append(f"  {i.op:9} {i.rel}" + (f"  ({i.detail})" if i.detail else ""))
+            if i.op == "conflict":
+                lines.append(f"            why: {CONFLICT_EXPLAIN.get(i.detail, i.detail)}")
+                lines.append("            if you continue: skip leaves it as it is; overwrite saves a "
+                             f"{cl.BACKUP_SUFFIX} copy first, then replaces it")
+    if many:
+        for op in ("create", "remove"):
+            per: dict[str, int] = {}
+            for i in plan.items:
+                if i.op == op and (op == "create" or plan.action == "uninstall"):
+                    per[_skill_of(i.rel)] = per.get(_skill_of(i.rel), 0) + 1
+            if per:
+                lines.append(f"  {op} by skill: " + ", ".join(f"{k} ({v})" for k, v in sorted(per.items())))
     for n in plan.notes:
         lines.append(f"note: {n}")
     if plan.conflicts:
         lines.append(f"{len(plan.conflicts)} conflict(s): " + ("will be handled with --on-conflict " + on_conflict
                      if on_conflict != "abort" else "re-run with --on-conflict skip (leave them) or overwrite (back up, then replace)"))
     lines.append("Known limits: static install only; whether the host discovers or follows these skills is not checked here.")
-    lines.append("Applied." if apply else "Preview only: nothing was written. Re-run with --apply to make these changes.")
+    if apply:
+        lines.append("Applied.")
+        if plan.action != "uninstall":
+            lines.append(f"Next: python3 tools/doctor.py check --dest {shlex.quote(str(plan.dest))}"
+                         "  (a file check only; it cannot tell whether Grok lists the skills).")
+    else:
+        lines.append("Preview only: nothing was written.")
+        if next_cmd:
+            lines.append(f"To apply exactly this: {next_cmd}")
     return "\n".join(lines)
+
+
+def plan_to_json(plan: Plan, applied: bool, extra: dict | None = None) -> dict:
+    doc = {"action": plan.action, "destination": str(plan.dest), "scope": plan.scope, "version": plan.version,
+           "skills": plan.skills, "applied": applied, "notes": plan.notes,
+           "counts": {k: plan.count(k) for k in ("create", "restore", "replace", "unchanged", "remove", "keep", "missing", "drop", "conflict")},
+           "items": [{"op": i.op, "path": i.rel, "detail": i.detail} for i in plan.items]}
+    doc.update(extra or {})
+    return doc
 
 
 # --------------------------------------------------------------------- apply
@@ -370,7 +453,8 @@ def apply_install(plan: Plan, source: dict[str, bytes], manifest: dict | None, o
                 undo.steps.append(("write", target, old))
                 atomic_write(target, source[i.rel])
             elif i.op == "conflict" and on_conflict == "overwrite":
-                raise cl.ConnectError(f"cannot replace {i.rel}: not a regular file")
+                raise cl.ConnectError(f"cannot replace {i.rel}: " + ("a file whose name differs only by letter case exists; "
+                                      "rename or remove that file yourself" if not target.exists() else "not a regular file"))
             elif i.op == "remove":
                 old = target.read_bytes()
                 if cl.sha256_bytes(old) != (manifest or {}).get("files", {}).get(i.rel):
@@ -513,29 +597,41 @@ def main(argv: list[str] | None = None) -> int:
             if manifest is None:
                 raise cl.ConnectError("nothing to uninstall: no GrokTitan manifest in this folder")
             plan = plan_uninstall(dest, manifest, a.remove_modified if hasattr(a, "remove_modified") else False, scope)
-            print(render_plan(plan, apply, a.on_conflict))
+            if not a.json:
+                print(render_plan(plan, apply, a.on_conflict, apply_command(a, "uninstall")))
+            left: list[str] = []
             if apply:
                 with _Lock(dest):
                     left = apply_uninstall(plan, manifest)
-                print("Remaining files: " + (", ".join(left) if left else "none"))
+                if not a.json:
+                    print("Remaining files: " + (", ".join(left) if left else "none"))
+                    print("Files you changed were kept on purpose; delete them yourself if you no longer want them."
+                          if left else "Everything GrokTitan installed here has been removed.")
+            if a.json:
+                print(json.dumps(plan_to_json(plan, apply, {"remaining": left}), indent=2))
             return 0
         wanted = [s for s in (a.skills or "").split(",") if s] or None
         source, version, names, notes = load_source(a.from_dir, wanted, a.with_uses)
         journal = load_journal(dest)
         if action == "update" and manifest is None:
             raise cl.ConnectError("no GrokTitan install here to update; use install")
-        if manifest and not a.allow_downgrade and cl.version_tuple(manifest.get("version", "0")) > cl.version_tuple(version):
+        if manifest and not a.allow_downgrade and cl.version_key(manifest.get("version", "0")) > cl.version_key(version):
             raise cl.ConnectError(f"installed version {manifest['version']} is newer than {version}; use --allow-downgrade")
         plan = plan_install(action, dest, source, version, names, manifest, journal, a.on_conflict, scope)
         plan.notes += notes
         blocked = apply and bool(plan.conflicts) and a.on_conflict == "abort"
-        print(render_plan(plan, apply and not blocked, a.on_conflict))
+        if not a.json:
+            print(render_plan(plan, apply and not blocked, a.on_conflict, apply_command(a, "update" if action == "update" else "install")))
         if blocked:
+            if a.json:
+                print(json.dumps(plan_to_json(plan, False, {"blocked": "unresolved conflicts"}), indent=2))
             print("error: unresolved conflicts; nothing was changed", file=sys.stderr)
             return 3
         if apply:
             with _Lock(dest):
                 apply_install(plan, source, manifest, a.on_conflict)
+        if a.json:
+            print(json.dumps(plan_to_json(plan, apply), indent=2))
         return 0
     except cl.ConnectError as exc:
         print(f"error: {exc}", file=sys.stderr)

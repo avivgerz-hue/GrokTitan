@@ -72,14 +72,19 @@ An internal review (not an independent audit) is in [docs/security-audit.md](doc
 
 ## Supported versions
 
-Pre-alpha: only the latest commit on the default branch is supported.
+Technical preview: only the latest commit on the default branch is supported.
 
 ## Reporting a vulnerability
 
 Please **do not** open a public issue for vulnerabilities, including prompt-injection
-weaknesses in skill text. Use GitHub's **private vulnerability reporting** ("Report a
-vulnerability" under the repository's Security tab). If it is not enabled yet, open a
-minimal public issue asking the maintainers for a private contact, without any details.
+weaknesses in skill text.
+
+**Current state (honest):** GitHub's private vulnerability reporting ("Report a vulnerability" under
+the repository's Security tab) is the intended channel, but it is a repository setting that this
+project has **not verified is enabled**. Check the Security tab: if the button is there, use it. If it
+is not, open a minimal public issue that says only "I have a security report; please enable a private
+channel", with no details, and wait for the maintainers. There is no security email address, security
+team or response-time commitment.
 
 Include the affected file, the agent and surface (for example Grok Build TUI), steps to
 reproduce, and the impact. Use synthetic values: never include real credentials, private
@@ -91,5 +96,8 @@ their documented scope, execute content they should only read, expose secrets, m
 verification, or weaken a host's permissions. What does not: the documented limitations (no
 sandbox, heuristic secret scan, checksums without signatures, unverified live behaviour).
 
-> Maintainer note: private vulnerability reporting must be enabled in the repository
-> settings. This milestone did not change any remote settings.
+> Maintainer note: private vulnerability reporting is a remote repository setting. No code or tool in
+> this project changes remote settings, so it is pending the repository owner. To enable it, use the
+> repository's Settings, "Code security" area and follow GitHub's current documentation for private
+> vulnerability reporting (the exact menu wording changes; check it rather than trusting this note).
+> Until it is enabled, this file is accurate only as written above.

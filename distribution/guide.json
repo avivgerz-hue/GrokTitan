@@ -1,0 +1,79 @@
+{
+  "_note": "Canonical text for choosing a distribution. docs/getting-started.md, docs/website-data.json and tests read this file; edit it here, not in copies. Nothing here claims a live Grok host was tested.",
+  "schema": "groktitan-dist-guide/1",
+  "distributions": {
+    "skills": {
+      "title": "Plain skills",
+      "choose_when": "You use Grok Build and want the skill folders in a skills directory. This is the default choice.",
+      "environment": "Grok Build Terminal UI, Agents Window and Cloud Agents (project skills only for Cloud Agents).",
+      "includes": "Nine skill folders (SKILL.md, references, data, helper scripts), LICENSE, THIRD_PARTY_NOTICES.md.",
+      "install": "python3 tools/install.py install --scope <scope> --apply (the installer builds this layout from the source tree), or copy the folders by hand.",
+      "scopes": "terminal-project, terminal-user, agents-project, agents-user, cursor-project, cursor-user",
+      "activation": "The host discovers skills in its skills folders; invoke by name (for example /groktitan) or let the host select. Discovery is documented but not verified by this project.",
+      "dependencies": "None to load the skills. Python 3.11+ only for the optional helper scripts; Node and Playwright only for the optional layout and interaction probes.",
+      "validation": "Statically validated and tested on synthetic folders (Linux only). Not installed into a live Grok host by this project.",
+      "limitations": "Install into one location only; a second copy can make a host list each skill twice."
+    },
+    "native-plugin": {
+      "title": "Grok Build native plugin",
+      "choose_when": "You want the plugin form (adds four slash commands: titan-eco, titan-balanced, titan-apex, titan-handoff) and your host's plugin flow accepts a local folder.",
+      "environment": "Grok Build Agents Window plugin flow (documented). The Terminal UI page does not document the plugin manifest, so treat it as experimental there.",
+      "includes": "skills/, commands/, .cursor-plugin/plugin.json, LICENSE, THIRD_PARTY_NOTICES.md.",
+      "install": "python3 tools/package.py build native-plugin --out ./groktitan-plugin, then add it through the host's plugin flow. The installer does not install plugins.",
+      "scopes": "Decided by the host's plugin flow, not by GrokTitan.",
+      "activation": "Through the host after the plugin is added. How the host passes command arguments is unverified.",
+      "dependencies": "Same as plain skills.",
+      "validation": "Manifest and layout validated by this repository's checks; never loaded by a Grok host here.",
+      "limitations": "Do not install it together with plain skills: the same skills would be listed twice."
+    },
+    "agent-plugin": {
+      "title": "Portable agent plugin",
+      "choose_when": "Your tool supports the Agent Plugins open standard (plugin.json) and you want that format.",
+      "environment": "Any host that supports the Agent Plugins standard. Whether a given Grok surface accepts it is unverified.",
+      "includes": "skills/, plugin.json, LICENSE, THIRD_PARTY_NOTICES.md.",
+      "install": "python3 tools/package.py build agent-plugin --out ./groktitan-agent-plugin, then use the host's plugin support or copy skills/*.",
+      "scopes": "Decided by the host.",
+      "activation": "Through the host.",
+      "dependencies": "Same as plain skills.",
+      "validation": "Manifest checked against the published rules in this repository; not loaded by any host here.",
+      "limitations": "Same duplicate-skill risk as the native plugin."
+    },
+    "marketplace": {
+      "title": "Marketplace layout",
+      "choose_when": "You run your own plugin marketplace repository and want a ready layout.",
+      "environment": "A Grok Build marketplace you control.",
+      "includes": "marketplace.json plus the native plugin folder, LICENSE, THIRD_PARTY_NOTICES.md.",
+      "install": "python3 tools/package.py build marketplace --out ./groktitan-marketplace, then publish it yourself.",
+      "scopes": "Decided by the host.",
+      "activation": "Through the host's marketplace flow.",
+      "dependencies": "Same as plain skills.",
+      "validation": "Layout validated only. It is not an approved or listed marketplace entry, and GrokTitan submits nothing.",
+      "limitations": "Not an official listing."
+    },
+    "bot-kit": {
+      "title": "Grok Bot text kit",
+      "choose_when": "You use Grok Bot. Bot has no documented SKILL.md import, so this is text you paste, not an installation.",
+      "environment": "Grok Bot (documented: a Bot saves skills from written instructions).",
+      "includes": "Six short briefs (about 420 words each), a Bot-to-Build handoff template, INDEX.json, README, LICENSE, THIRD_PARTY_NOTICES.md.",
+      "install": "python3 tools/package.py build bot-kit --out ./titan-bot-kit, then paste one brief at a time to your Bot.",
+      "scopes": "Not applicable.",
+      "activation": "You ask the Bot to save a brief as a skill and review what it saved. Selection by the Bot and inheritance by delegated Cloud Agents are undocumented.",
+      "dependencies": "None. The kit has no scripts because a Bot cannot read your folders.",
+      "validation": "Text checked for length, references and source freshness; never pasted into a live Bot by this project.",
+      "limitations": "No deterministic helper scripts, no automatic persistence promise, no automatic transfer to Cloud Agents."
+    }
+  },
+  "profiles": {
+    "_note": "Plain-language onboarding text for the three execution profiles. They are behavioural policies for the agent. They do not change Grok's model, reasoning effort or usage limits, and none of them guarantees savings or better output (docs/execution-profiles.md).",
+    "eco": {"summary": "Focused work with only the essential verification.", "use_when": "A small, localised change where the cause and the check are clear.", "example": "Fix a typo in an error message, or correct one off-by-one in a single function."},
+    "balanced": {"summary": "The default: proportionate planning, relevant context and a check that can fail.", "use_when": "A normal feature, a bug whose cause is not yet known, or an interface improvement.", "example": "Add CSV export to an existing report page, or improve the spacing and states of a settings form."},
+    "apex": {"summary": "Written plan and acceptance criteria first, deeper specialist guidance, a small fixed budget of refinement passes.", "use_when": "A substantial or high-stakes deliverable where a miss is costly.", "example": "Plan and build a complete booking application with accessibility and responsive checks."}
+  },
+  "selective_installs": {
+    "_note": "Subsets use the existing --skills and --with-uses options; dependencies come from the skills' own sibling references, not from a second registry.",
+    "design-focused": "--skills titan-design (standalone; Core routing is optional)",
+    "engineering-focused": "--skills groktitan,titan-engineering,titan-verify --with-uses",
+    "workflow-focused": "--skills titan-workflow,titan-research,titan-memory --with-uses (also pulls in titan-verify, which those skills mention)",
+    "complete": "(no --skills option)"
+  }
+}

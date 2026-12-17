@@ -50,6 +50,23 @@ The tiers answer different questions and are not a quality ranking of contributo
 
 Rerun the same benchmark with the same manifest values and import yours. `titan_eval.py compare` refuses to compute numbers when model, host, tools, permissions or budget differ, and says so instead of guessing.
 
+## Before you run candidate code
+
+A benchmark acceptance run executes the code an agent produced. **Treat it as untrusted.**
+
+- Candidate code can run with your operating-system permissions: your files, your processes and your network.
+- `--candidate-code-acknowledged` is an acknowledgement, **not isolation**. A reduced environment, a timeout and an output limit are not a sandbox.
+- Prefer non-executing checks for anything you did not write: the structural checks in `titan_eval.py` and the result validators read files without running them.
+- If you do run candidates, do it in an environment you have isolated yourself (a disposable machine or VM with no credentials, no access to your files and a restricted network). GrokTitan does not provide, test or attest to such an environment, and has no container recipe.
+- Never run candidates in a place where credentials, a real home folder or production systems are reachable.
+
+## Quick path for a first contribution
+
+1. `python3 tools/titan_eval.py integrity` (and `list`, `describe BENCHMARK`).
+2. Run your own authorised comparison with the same conditions in both arms; keep every artifact you are willing to share, with secrets removed.
+3. Import with `titan_eval.py` as in [manual import](manual-result-import.md): the importer verifies the benchmark digests, scans for secret-like text and labels the record contributor-reported. It never executes what it imports.
+4. State limitations and include negative results. You never need to buy anything or work around a limit to contribute.
+
 ## 8. Checklist
 
 - [ ] Benchmark unmodified (integrity passes)

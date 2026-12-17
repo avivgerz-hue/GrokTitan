@@ -55,3 +55,8 @@ jobs:
         run: |
           python tools/package.py list
           python tools/titan_eval.py suite integration
+      - name: Release gates and reproducible release rehearsal (local equivalents of the release process; nothing is published)
+        run: |
+          python tools/release.py check
+          python tools/release.py rehearse
+          python tools/website_data.py --check

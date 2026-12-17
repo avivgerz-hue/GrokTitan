@@ -63,3 +63,8 @@ python3 tools/doctor.py check --scope agents-project --project ./myapp
 ## Limits
 
 Windows paths are handled with `pathlib` and tested only on Linux. Interrupted installs finish on the next run (roll-forward); the installer is not claimed to be transactional. Two processes installing at once are not supported.
+
+## Release tooling (M12)
+
+`tools/release.py` builds one deterministic zip per distribution plus `SHA256SUMS` and `release-manifest.json`, verifies them, and runs local release gates. It never publishes, uploads, tags or signs, and artifacts are labelled unsigned. See [release process](release-process.md), [provenance](provenance.md) and, for choosing a distribution, [getting started](getting-started.md).
+

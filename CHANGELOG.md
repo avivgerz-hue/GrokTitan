@@ -1,0 +1,48 @@
+# Changelog
+
+Format: grouped by Added, Changed, Fixed, Security, Compatibility and Known limitations. Dates are given only where a git commit date exists. **No version has been published, tagged or released yet**; the sections below the first describe internal development milestones, which are not versioned releases.
+
+## [0.12.0-preview.1] - unreleased (local technical preview)
+
+### Added
+- `tools/release.py`: `plan`, `check`, `build`, `verify`, `rehearse`. Deterministic zips for all five distributions, `SHA256SUMS` and `release-manifest.json` (source revision, sizes, checksums, "unsigned", platform and validation status).
+- Start-here guide, configuration reference, FAQ, usage examples, release process, release readiness, provenance and skill-authoring docs; rewritten quickstarts for each Grok surface.
+- `distribution/guide.json` (one source for distribution choice and profile text) and `tools/website_data.py`, which generates `docs/website-data.json` for a future website.
+- Issue and pull-request templates; `CHANGELOG.md`; draft release notes.
+- `tools/clean_clone.py` runs the release check and a two-build reproducibility rehearsal.
+
+### Changed
+- One canonical semantic version (`distribution/connect.json`), replacing the stale `0.6.0-draft`. Pre-release identifiers now order correctly (`preview.2` is newer than `preview.1`).
+- Installer previews summarise large creates per skill, explain each conflict (who owns the file, what each option does), print the exact apply command, and support `--json`.
+- Titan Doctor reports impact, whether a finding blocks, and the next step; it also reports a leftover lock file and the installed versus packaged version.
+- Every distribution now includes `THIRD_PARTY_NOTICES.md` next to `LICENSE`.
+- `README.md` restructured for newcomers; the component table moved to `docs/components.md`.
+
+### Fixed
+- A confusing "re-run with `--apply`" hint on the `plan` command; the doctor's suggestion for modified files (it pointed at a command that would not restore them).
+- `validate_record.py` now names the file when the JSON is invalid.
+
+### Security
+- Installer refuses to treat a file whose name differs only by letter case as free to create (it would collide on macOS and Windows); package validation rejects names Windows cannot create.
+- All Milestone 11 protections are unchanged.
+
+### Compatibility
+- Still **Linux only** for actual testing (Python 3.11, 3.12, 3.13). Windows and macOS are untested. Live Grok behaviour is unverified for every surface.
+
+### Known limitations
+- Unsigned artifacts; no remote CI result; no candidate-code sandbox; heuristic secret detection; filesystem race windows remain; APEX routes exceed advisory context targets (IR-03); no benchmark has been run against any agent (IR-24). See [release readiness](docs/release-readiness.md).
+
+## Internal development milestones (not releases)
+
+| Milestone | Commit | Summary |
+|---|---|---|
+| M11 Titan Shield | `223fb2b` | Security audit with fixes: installer re-verification, exclusive temporaries, lock file, truthful state after a failed uninstall; trusted versus candidate modes; one process launcher with explicit outcomes; broader secret scan that reports what it could not scan; symlink-aware benchmark lock; explicit-expectation interaction probe; `clean_clone.py` |
+| M10 Titan Evidence | `2e9de88` | Benchmark catalog (23), executable local suites, negative controls, replay records, history snapshots, hardened manual import. Fixed a `.gitignore` rule that had hidden a benchmark from fresh clones, and a path-dependent measurement |
+| M09 Unification | `6dee473` | Context measurement per capability and phase, evidence freshness, record consistency, reference graph, routing scenarios |
+| M08 Advanced capabilities | `7dec17b` | Strategy changes, planning records, bounded repository map and impact, pattern retrieval, design static checks |
+| M07 Evaluation | `d81879e` | Result records, integrity lock, synthetic scenarios, claims registry, local measurements |
+| M06 Titan Connect | `d991e7c` | Five distributions, installer, doctor, Bot kit, compatibility matrix |
+| M05 Flux, Memory, Workflow | `7451668` | Context planner, three skills, efficiency fixtures |
+| M04 Engineering, Verify, Research, Product | `4867e75` | Four skills, engineering benchmarks |
+| M03 Titan Design | `62b421c` | Design skill, tools, fixtures |
+| M01 to M02 Foundation and Core | `800731f`, `1b8daa7` | Research, architecture, Titan Core, registry, router |

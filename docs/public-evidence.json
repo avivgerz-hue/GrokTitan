@@ -49,9 +49,9 @@
  "claims": {
   "by_status": {
    "DOCUMENTED": 2,
-   "REJECTED": 2,
-   "SUPPORTED": 31,
-   "UNVERIFIED": 12
+   "REJECTED": 3,
+   "SUPPORTED": 35,
+   "UNVERIFIED": 13
   },
   "items": [
    {
@@ -608,9 +608,77 @@
      "It does not: the runner refuses candidate code by default and labels results isolation-unverified (docs/security-audit.md AL-01). This claim is recorded as rejected so it is never made."
     ],
     "status": "REJECTED"
+   },
+   {
+    "claim": "The five distributions build to byte-identical zip files from the same committed source, and `release.py rehearse` checks this.",
+    "evidence_category": [
+     "B"
+    ],
+    "id": "release-builds-reproducible",
+    "limitations": [
+     "Same source and tooling on Linux, Python 3.11 to 3.13. Shows the files match that source, not who built them. Other operating systems untested."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "`release.py build` writes a manifest with sizes and SHA-256 checksums, and `release.py verify` rejects missing, extra, altered, duplicate and malformed entries and version mismatches.",
+    "evidence_category": [
+     "B"
+    ],
+    "id": "release-manifest-and-checksums",
+    "limitations": [
+     "A checksum shows integrity relative to a value you trust; it does not authenticate the publisher."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "Release artifacts are signed.",
+    "evidence_category": [
+     "A"
+    ],
+    "id": "release-artifacts-signed",
+    "limitations": [
+     "They are unsigned. `release.py verify` accepts only the status `unsigned`. Recorded as rejected so it is never claimed."
+    ],
+    "status": "REJECTED"
+   },
+   {
+    "claim": "Documented python3 and node commands name existing scripts and options those scripts define (commands with placeholders are skipped).",
+    "evidence_category": [
+     "A",
+     "B"
+    ],
+    "id": "documented-commands-valid",
+    "limitations": [
+     "A static check; most commands are not executed by it. Says nothing about behaviour on a Grok host."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "`docs/website-data.json` is generated from canonical sources and a test fails when it is stale.",
+    "evidence_category": [
+     "A",
+     "B"
+    ],
+    "id": "website-data-generated-from-sources",
+    "limitations": [
+     "Context figures are estimates (characters / 4), not provider usage. No website exists yet."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "GrokTitan's tools and tests work on Windows and macOS.",
+    "evidence_category": [
+     "E"
+    ],
+    "id": "works-on-windows-macos",
+    "limitations": [
+     "Only Linux has run the tests; only static name checks exist for other systems (IR-31)."
+    ],
+    "status": "UNVERIFIED"
    }
   ],
-  "total": 47
+  "total": 53
  },
  "compatibility": {
   "cell_status_counts": {
