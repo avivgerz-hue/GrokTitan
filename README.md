@@ -1,3 +1,5 @@
+<p align="center"><img src="website/src/brand/readme-banner.png" alt="GrokTitan: Same model. Greater power. An independent community project for Grok Build and Grok Bot." width="100%"></p>
+
 # GrokTitan
 
 **Same model. Greater power.**
