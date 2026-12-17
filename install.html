@@ -128,9 +128,10 @@ python3 tools/install.py install --scope cursor-project --project ~/my-project -
   <header class="section-head"><p class="index-label"><span>02</span></p><h2 id="builder">Build your install command</h2><p class="lede">For skill folders (Terminal UI, Agents Window, Cursor-compatible folders). Subsets use the existing <code>--skills</code> and <code>--with-uses</code> options; there are no presets.</p></header>
   <div class="lab" data-builder>
     <form class="lab-controls" aria-label="Install options">
+      <label for="b-os">Your system</label><select id="b-os"><option value="unix" selected>macOS / Linux (bash, zsh)</option><option value="win">Windows PowerShell (untested)</option></select>
       <label for="b-scope">Scope</label><select id="b-scope"><option value="terminal-project" selected>terminal-project</option><option value="terminal-user">terminal-user</option><option value="agents-project">agents-project</option><option value="agents-user">agents-user</option><option value="cursor-project">cursor-project</option><option value="cursor-user">cursor-user</option></select>
       <label for="b-project">Project folder</label><input id="b-project" type="text" value="~/my-project" spellcheck="false" autocomplete="off" aria-describedby="b-project-hint">
-      <p id="b-project-hint" class="hint">Used by <code>*-project</code> scopes. User scopes install under your home folder instead.</p>
+      <p id="b-project-hint" class="hint">The folder of <em>your</em> project (replace the example). Used by <code>*-project</code> scopes; user scopes install under your home folder instead. Run the commands from the <code>GrokTitan</code> folder.</p>
       <label for="b-set">Skills</label><select id="b-set"><option value="">Complete framework (all nine skills)</option><option value="--skills titan-design">Design only</option><option value="--skills groktitan,titan-engineering,titan-verify --with-uses">Engineering set</option><option value="--skills titan-workflow,titan-research,titan-memory --with-uses">Workflow set</option></select>
     </form>
     <div class="lab-output" data-builder-out>
@@ -456,7 +457,7 @@ document instead of copying it.
       <li><a href="docs/changelog.html">Changelog</a></li></ul></nav>
   </div>
   <div class="wrap colophon-meta">
-    <p>MIT licence. Built by <code>tools/titan_site.py</code> from <code>01a61f5ad5ce</code> (clean source). No analytics, cookies or third-party requests.</p>
+    <p>MIT licence. Built by <code>tools/titan_site.py</code> from <code>0f677bc8942e</code> (clean source). No analytics, cookies or third-party requests.</p>
   </div>
 </footer>
 

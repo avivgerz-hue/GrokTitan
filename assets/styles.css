@@ -934,3 +934,4 @@ h2:hover .anchor, h3:hover .anchor, h4:hover .anchor { opacity: 1; }
     background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); animation: shine 5s 2s ease-in-out infinite; }
   @keyframes shine { 0% { left: -60%; } 18%, 100% { left: 130%; } }
 }
+.placeholder-note { margin: 0 0 var(--s5); }
