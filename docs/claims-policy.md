@@ -17,3 +17,7 @@ Rules:
 4. Synthetic results are demonstrations of tooling. They are never quoted as results.
 5. Imported live results are quoted as supplied by the evaluator, with their limitations.
 6. Add the claim to the registry before using it in README, COMPATIBILITY or the site. `python3 tools/titan_eval.py claims --public-text README.md` flags text that restates an UNVERIFIED claim as fact.
+
+## Contributor evidence tiers (M10)
+
+Imported results carry one of five tiers (self-reported, artifact-supported, deterministically-rechecked, independently-reproduced, live-comparative). Only the first two are automatic. A tier is not a status: a claim moves to SUPPORTED only by the rules above.

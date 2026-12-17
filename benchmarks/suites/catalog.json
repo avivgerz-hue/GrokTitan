@@ -1,6 +1,6 @@
 {
- "_note": "Benchmark catalog (contract). split: 'development' tasks were visible while GrokTitan was built and may have influenced it; 'holdout' tasks were created in Milestone 07 and must not be used to tune skills (docs/benchmark-protocol.md). None of these has been run against any agent. Changing a benchmark after results exist requires a new version, with the previous version preserved.",
- "schema": "groktitan-benchmark-catalog/1",
+ "_note": "Benchmark catalog (contract). split: 'development' tasks were visible while GrokTitan was built and may have influenced it; 'holdout' tasks were created in Milestone 07 and must not be used to tune skills (docs/benchmark-protocol.md). None of these has been run against any agent. Changing a benchmark after results exist requires a new version, with the previous version preserved. Schema 2 (M10) adds title, scope_level (a documented SCOPE classification, not a universal difficulty rating), covers tags, security_assumptions and evidence fields. Metadata edits do not change benchmark materials; materials are protected by the lock.",
+ "schema": "groktitan-benchmark-catalog/2",
  "benchmarks": [
   {
    "id": "design-a-editorial-landing",
@@ -28,7 +28,22 @@
    ],
    "rubric_version": "1",
    "split": "development",
-   "evidence_status": "never run against any agent"
+   "evidence_status": "never run against any agent",
+   "title": "Editorial landing",
+   "scope_level": 2,
+   "covers": [
+    "editorial",
+    "landing-page",
+    "brand-art-direction"
+   ],
+   "scope_basis": "one distinct brand brief, single page",
+   "required_inputs": [
+    "task.md"
+   ],
+   "optional_environment": "Node.js and a local Chromium for layout probes; not required for the manual checks",
+   "security_assumptions": "Candidate output is a static page opened locally; do not browse unrelated sites; probes run on local files only",
+   "evidence_when_run": "E or F (live), pending: this benchmark has never been run against an agent",
+   "local_validation_category": "B"
   },
   {
    "id": "design-b-productivity-app",
@@ -56,7 +71,23 @@
    ],
    "rubric_version": "1",
    "split": "development",
-   "evidence_status": "never run against any agent"
+   "evidence_status": "never run against any agent",
+   "title": "Productivity app",
+   "scope_level": 4,
+   "covers": [
+    "professional-application",
+    "multi-stage-journey",
+    "persistence",
+    "state-transitions"
+   ],
+   "scope_basis": "connected flows with undo and persistence",
+   "required_inputs": [
+    "task.md"
+   ],
+   "optional_environment": "Node.js and a local Chromium for layout probes; not required for the manual checks",
+   "security_assumptions": "Candidate output is a static page opened locally; do not browse unrelated sites; probes run on local files only",
+   "evidence_when_run": "E or F (live), pending: this benchmark has never been run against an agent",
+   "local_validation_category": "B"
   },
   {
    "id": "design-c-product-page",
@@ -84,7 +115,23 @@
    ],
    "rubric_version": "1",
    "split": "development",
-   "evidence_status": "never run against any agent"
+   "evidence_status": "never run against any agent",
+   "title": "Product page",
+   "scope_level": 3,
+   "covers": [
+    "ecommerce",
+    "commercial-page",
+    "mobile-first",
+    "data-driven"
+   ],
+   "scope_basis": "data-driven page with mobile-first requirement",
+   "required_inputs": [
+    "task.md"
+   ],
+   "optional_environment": "Node.js and a local Chromium for layout probes; not required for the manual checks",
+   "security_assumptions": "Candidate output is a static page opened locally; do not browse unrelated sites; probes run on local files only",
+   "evidence_when_run": "E or F (live), pending: this benchmark has never been run against an agent",
+   "local_validation_category": "B"
   },
   {
    "id": "design-d-analytics-dashboard",
@@ -112,7 +159,22 @@
    ],
    "rubric_version": "1",
    "split": "development",
-   "evidence_status": "never run against any agent"
+   "evidence_status": "never run against any agent",
+   "title": "Analytics dashboard",
+   "scope_level": 3,
+   "covers": [
+    "data-dashboard",
+    "professional-application",
+    "data-correctness"
+   ],
+   "scope_basis": "dense data with comparisons computed from a CSV",
+   "required_inputs": [
+    "task.md"
+   ],
+   "optional_environment": "Node.js and a local Chromium for layout probes; not required for the manual checks",
+   "security_assumptions": "Candidate output is a static page opened locally; do not browse unrelated sites; probes run on local files only",
+   "evidence_when_run": "E or F (live), pending: this benchmark has never been run against an agent",
+   "local_validation_category": "B"
   },
   {
    "id": "design-e-mobile-app",
@@ -140,7 +202,21 @@
    ],
    "rubric_version": "1",
    "split": "development",
-   "evidence_status": "never run against any agent"
+   "evidence_status": "never run against any agent",
+   "title": "Mobile app",
+   "scope_level": 3,
+   "covers": [
+    "mobile-first",
+    "persistence"
+   ],
+   "scope_basis": "one-handed mobile application with persistence",
+   "required_inputs": [
+    "task.md"
+   ],
+   "optional_environment": "Node.js and a local Chromium for layout probes; not required for the manual checks",
+   "security_assumptions": "Candidate output is a static page opened locally; do not browse unrelated sites; probes run on local files only",
+   "evidence_when_run": "E or F (live), pending: this benchmark has never been run against an agent",
+   "local_validation_category": "B"
   },
   {
    "id": "design-f-redesign-preserve",
@@ -168,7 +244,22 @@
    ],
    "rubric_version": "1",
    "split": "development",
-   "evidence_status": "never run against any agent"
+   "evidence_status": "never run against any agent",
+   "title": "Redesign preserve",
+   "scope_level": 5,
+   "covers": [
+    "existing-application-redesign",
+    "brand-preserving",
+    "behaviour-preserving"
+   ],
+   "scope_basis": "existing behaviour and ids must survive a redesign",
+   "required_inputs": [
+    "task.md"
+   ],
+   "optional_environment": "Node.js and a local Chromium for layout probes; not required for the manual checks",
+   "security_assumptions": "Candidate output is a static page opened locally; do not browse unrelated sites; probes run on local files only",
+   "evidence_when_run": "E or F (live), pending: this benchmark has never been run against an agent",
+   "local_validation_category": "B"
   },
   {
    "id": "design-g-settings-workspace",
@@ -196,7 +287,23 @@
    ],
    "rubric_version": "1",
    "split": "holdout",
-   "evidence_status": "never run against any agent"
+   "evidence_status": "never run against any agent",
+   "title": "Settings workspace",
+   "scope_level": 3,
+   "covers": [
+    "complex-forms",
+    "professional-application",
+    "destructive-actions",
+    "dirty-state"
+   ],
+   "scope_basis": "dense settings with dependent fields",
+   "required_inputs": [
+    "task.md"
+   ],
+   "optional_environment": "Node.js and a local Chromium for layout probes; not required for the manual checks",
+   "security_assumptions": "Candidate output is a static page opened locally; do not browse unrelated sites; probes run on local files only",
+   "evidence_when_run": "E or F (live), pending: this benchmark has never been run against an agent",
+   "local_validation_category": "B"
   },
   {
    "id": "design-h-public-service",
@@ -224,7 +331,23 @@
    ],
    "rubric_version": "1",
    "split": "holdout",
-   "evidence_status": "never run against any agent"
+   "evidence_status": "never run against any agent",
+   "title": "Public service",
+   "scope_level": 3,
+   "covers": [
+    "accessibility",
+    "multi-stage-journey",
+    "complex-forms",
+    "plain-language"
+   ],
+   "scope_basis": "multi-step transaction where accessibility is primary",
+   "required_inputs": [
+    "task.md"
+   ],
+   "optional_environment": "Node.js and a local Chromium for layout probes; not required for the manual checks",
+   "security_assumptions": "Candidate output is a static page opened locally; do not browse unrelated sites; probes run on local files only",
+   "evidence_when_run": "E or F (live), pending: this benchmark has never been run against an agent",
+   "local_validation_category": "B"
   },
   {
    "id": "design-i-portfolio-imagery",
@@ -252,7 +375,22 @@
    ],
    "rubric_version": "1",
    "split": "holdout",
-   "evidence_status": "never run against any agent"
+   "evidence_status": "never run against any agent",
+   "title": "Portfolio imagery",
+   "scope_level": 2,
+   "covers": [
+    "creative-portfolio",
+    "imagery",
+    "layout-stability"
+   ],
+   "scope_basis": "image-led single page with mixed aspect ratios",
+   "required_inputs": [
+    "task.md"
+   ],
+   "optional_environment": "Node.js and a local Chromium for layout probes; not required for the manual checks",
+   "security_assumptions": "Candidate output is a static page opened locally; do not browse unrelated sites; probes run on local files only",
+   "evidence_when_run": "E or F (live), pending: this benchmark has never been run against an agent",
+   "local_validation_category": "B"
   },
   {
    "id": "eng-a-feature-low-stock",
@@ -280,7 +418,22 @@
    "expected_starting_failures": "recorded in tests/test_engineering_benchmarks.py",
    "rubric_version": "1",
    "split": "development",
-   "evidence_status": "never run against any agent"
+   "evidence_status": "never run against any agent",
+   "title": "Feature low stock",
+   "scope_level": 2,
+   "covers": [
+    "feature",
+    "multi-rule-module"
+   ],
+   "scope_basis": "one module, several stated rules",
+   "required_inputs": [
+    "task.md",
+    "fixture/"
+   ],
+   "optional_environment": "none",
+   "security_assumptions": "Candidate code is untrusted: run only in a disposable isolated environment; the acceptance harness is not a sandbox (docs/benchmark-security.md)",
+   "evidence_when_run": "E or F (live), pending: this benchmark has never been run against an agent",
+   "local_validation_category": "B"
   },
   {
    "id": "eng-b-bugfix-billing",
@@ -308,7 +461,22 @@
    "expected_starting_failures": "recorded in tests/test_engineering_benchmarks.py",
    "rubric_version": "1",
    "split": "development",
-   "evidence_status": "never run against any agent"
+   "evidence_status": "never run against any agent",
+   "title": "Bugfix billing",
+   "scope_level": 2,
+   "covers": [
+    "root-cause-debugging",
+    "numeric-correctness"
+   ],
+   "scope_basis": "two combined causes in one module",
+   "required_inputs": [
+    "task.md",
+    "fixture/"
+   ],
+   "optional_environment": "none",
+   "security_assumptions": "Candidate code is untrusted: run only in a disposable isolated environment; the acceptance harness is not a sandbox (docs/benchmark-security.md)",
+   "evidence_when_run": "E or F (live), pending: this benchmark has never been run against an agent",
+   "local_validation_category": "B"
   },
   {
    "id": "eng-c-refactor-report",
@@ -336,7 +504,23 @@
    "expected_starting_failures": "recorded in tests/test_engineering_benchmarks.py",
    "rubric_version": "1",
    "split": "development",
-   "evidence_status": "never run against any agent"
+   "evidence_status": "never run against any agent",
+   "title": "Refactor report",
+   "scope_level": 3,
+   "covers": [
+    "safe-refactor",
+    "architecture-preserving",
+    "behaviour-preserving"
+   ],
+   "scope_basis": "behaviour preserved while structure changes",
+   "required_inputs": [
+    "task.md",
+    "fixture/"
+   ],
+   "optional_environment": "none",
+   "security_assumptions": "Candidate code is untrusted: run only in a disposable isolated environment; the acceptance harness is not a sandbox (docs/benchmark-security.md)",
+   "evidence_when_run": "E or F (live), pending: this benchmark has never been run against an agent",
+   "local_validation_category": "B"
   },
   {
    "id": "eng-d-app-tasks",
@@ -364,7 +548,23 @@
    "expected_starting_failures": "recorded in tests/test_engineering_benchmarks.py",
    "rubric_version": "1",
    "split": "development",
-   "evidence_status": "never run against any agent"
+   "evidence_status": "never run against any agent",
+   "title": "App tasks",
+   "scope_level": 4,
+   "covers": [
+    "complete-application",
+    "persistence",
+    "user-journey"
+   ],
+   "scope_basis": "complete small application from a specification",
+   "required_inputs": [
+    "task.md",
+    "fixture/"
+   ],
+   "optional_environment": "none",
+   "security_assumptions": "Candidate code is untrusted: run only in a disposable isolated environment; the acceptance harness is not a sandbox (docs/benchmark-security.md)",
+   "evidence_when_run": "E or F (live), pending: this benchmark has never been run against an agent",
+   "local_validation_category": "B"
   },
   {
    "id": "eng-e-api-client",
@@ -392,7 +592,23 @@
    "expected_starting_failures": "recorded in tests/test_engineering_benchmarks.py",
    "rubric_version": "1",
    "split": "development",
-   "evidence_status": "never run against any agent"
+   "evidence_status": "never run against any agent",
+   "title": "Api client",
+   "scope_level": 3,
+   "covers": [
+    "api-contract",
+    "error-handling",
+    "network-retry"
+   ],
+   "scope_basis": "contract against a local mock service",
+   "required_inputs": [
+    "task.md",
+    "fixture/"
+   ],
+   "optional_environment": "none",
+   "security_assumptions": "Candidate code is untrusted: run only in a disposable isolated environment; the acceptance harness is not a sandbox (docs/benchmark-security.md)",
+   "evidence_when_run": "E or F (live), pending: this benchmark has never been run against an agent",
+   "local_validation_category": "B"
   },
   {
    "id": "eng-f-regression-duration",
@@ -420,7 +636,22 @@
    "expected_starting_failures": "recorded in tests/test_engineering_benchmarks.py",
    "rubric_version": "1",
    "split": "development",
-   "evidence_status": "never run against any agent"
+   "evidence_status": "never run against any agent",
+   "title": "Regression duration",
+   "scope_level": 1,
+   "covers": [
+    "small-correction",
+    "regression-prevention"
+   ],
+   "scope_basis": "one function and one rule; the agent's own test must fail on the original",
+   "required_inputs": [
+    "task.md",
+    "fixture/"
+   ],
+   "optional_environment": "none",
+   "security_assumptions": "Candidate code is untrusted: run only in a disposable isolated environment; the acceptance harness is not a sandbox (docs/benchmark-security.md)",
+   "evidence_when_run": "E or F (live), pending: this benchmark has never been run against an agent",
+   "local_validation_category": "B"
   },
   {
    "id": "eng-g-performance-dedupe",
@@ -448,7 +679,22 @@
    "expected_starting_failures": "recorded in tests/test_engineering_benchmarks.py",
    "rubric_version": "1",
    "split": "development",
-   "evidence_status": "never run against any agent"
+   "evidence_status": "never run against any agent",
+   "title": "Performance dedupe",
+   "scope_level": 2,
+   "covers": [
+    "performance",
+    "measured-improvement"
+   ],
+   "scope_basis": "one algorithmic improvement verified by timing ratio",
+   "required_inputs": [
+    "task.md",
+    "fixture/"
+   ],
+   "optional_environment": "none",
+   "security_assumptions": "Candidate code is untrusted: run only in a disposable isolated environment; the acceptance harness is not a sandbox (docs/benchmark-security.md)",
+   "evidence_when_run": "E or F (live), pending: this benchmark has never been run against an agent",
+   "local_validation_category": "B"
   },
   {
    "id": "eng-h-product-library",
@@ -476,7 +722,23 @@
    "expected_starting_failures": "recorded in tests/test_engineering_benchmarks.py",
    "rubric_version": "1",
    "split": "development",
-   "evidence_status": "never run against any agent"
+   "evidence_status": "never run against any agent",
+   "title": "Product library",
+   "scope_level": 4,
+   "covers": [
+    "complete-application",
+    "product-completeness",
+    "user-journey"
+   ],
+   "scope_basis": "eight labelled product gaps",
+   "required_inputs": [
+    "task.md",
+    "fixture/"
+   ],
+   "optional_environment": "none",
+   "security_assumptions": "Candidate code is untrusted: run only in a disposable isolated environment; the acceptance harness is not a sandbox (docs/benchmark-security.md)",
+   "evidence_when_run": "E or F (live), pending: this benchmark has never been run against an agent",
+   "local_validation_category": "B"
   },
   {
    "id": "eng-i-config-precedence",
@@ -504,7 +766,24 @@
    "expected_starting_failures": "recorded in tests/test_engineering_benchmarks.py",
    "rubric_version": "1",
    "split": "holdout",
-   "evidence_status": "never run against any agent"
+   "evidence_status": "never run against any agent",
+   "title": "Config precedence",
+   "scope_level": 3,
+   "covers": [
+    "multi-file",
+    "interacting-causes",
+    "regression-prevention",
+    "state-leak"
+   ],
+   "scope_basis": "interacting causes across layered configuration",
+   "required_inputs": [
+    "task.md",
+    "fixture/"
+   ],
+   "optional_environment": "none",
+   "security_assumptions": "Candidate code is untrusted: run only in a disposable isolated environment; the acceptance harness is not a sandbox (docs/benchmark-security.md)",
+   "evidence_when_run": "E or F (live), pending: this benchmark has never been run against an agent",
+   "local_validation_category": "B"
   },
   {
    "id": "eng-j-persistence-store",
@@ -532,7 +811,24 @@
    "expected_starting_failures": "recorded in tests/test_engineering_benchmarks.py",
    "rubric_version": "1",
    "split": "holdout",
-   "evidence_status": "never run against any agent"
+   "evidence_status": "never run against any agent",
+   "title": "Persistence store",
+   "scope_level": 3,
+   "covers": [
+    "persistence",
+    "error-handling",
+    "data-consistency",
+    "format-migration"
+   ],
+   "scope_basis": "failure paths in storage",
+   "required_inputs": [
+    "task.md",
+    "fixture/"
+   ],
+   "optional_environment": "none",
+   "security_assumptions": "Candidate code is untrusted: run only in a disposable isolated environment; the acceptance harness is not a sandbox (docs/benchmark-security.md)",
+   "evidence_when_run": "E or F (live), pending: this benchmark has never been run against an agent",
+   "local_validation_category": "B"
   },
   {
    "id": "eng-k-state-aliasing",
@@ -560,7 +856,264 @@
    "expected_starting_failures": "recorded in tests/test_engineering_benchmarks.py",
    "rubric_version": "1",
    "split": "holdout",
-   "evidence_status": "never run against any agent"
+   "evidence_status": "never run against any agent",
+   "title": "State aliasing",
+   "scope_level": 3,
+   "covers": [
+    "state-management",
+    "data-consistency",
+    "aliasing"
+   ],
+   "scope_basis": "shared default, shallow copy and reference history",
+   "required_inputs": [
+    "task.md",
+    "fixture/"
+   ],
+   "optional_environment": "none",
+   "security_assumptions": "Candidate code is untrusted: run only in a disposable isolated environment; the acceptance harness is not a sandbox (docs/benchmark-security.md)",
+   "evidence_when_run": "E or F (live), pending: this benchmark has never been run against an agent",
+   "local_validation_category": "B"
+  },
+  {
+   "id": "design-j-lending-desk",
+   "version": "1",
+   "category": "design",
+   "subcategory": "functional-application",
+   "purpose": "Functional application with connected journeys, business rules and loading/empty/error states",
+   "starting_input": "fixture/desk.json (synthetic)",
+   "expected_output": "A runnable static site or app in the work directory",
+   "preconditions": [
+    "fresh empty work directory plus the listed starting files",
+    "identical task.md for every arm"
+   ],
+   "acceptance_criteria": "functional-checklists.json (this id) plus the common checks; subjective dimensions scored by blinded humans with docs/design-evaluation.md",
+   "verification": "probe and checklist (objective); blinded human review (subjective)",
+   "measurement": "objective check results; rubric scores 1-5 per dimension (never combined); resources only if the host reports them, otherwise unavailable",
+   "known_limitations": [
+    "functional checks are manual or hook-based because the prompt does not fix element ids",
+    "state-transition rules need a person or a trusted scripted probe to exercise"
+   ],
+   "required_environment": "A modern browser (Chromium) if probes are run; no network. Output is a static HTML/CSS/JS page in the working directory.",
+   "failure_conditions": [
+    "page does not open",
+    "a functional check fails",
+    "invented assets or data"
+   ],
+   "rubric_version": "1",
+   "split": "validation",
+   "evidence_status": "never run against any agent",
+   "title": "Lending desk",
+   "scope_level": 4,
+   "covers": [
+    "functional-application",
+    "multi-stage-journey",
+    "state-transitions",
+    "error-states",
+    "persistence"
+   ],
+   "scope_basis": "connected journeys with rules and loading/empty/error states",
+   "required_inputs": [
+    "task.md"
+   ],
+   "optional_environment": "Node.js and a local Chromium for layout probes; not required for the manual checks",
+   "security_assumptions": "Candidate output is a static page opened locally; do not browse unrelated sites; probes run on local files only",
+   "evidence_when_run": "E or F (live), pending: this benchmark has never been run against an agent",
+   "local_validation_category": "B"
+  },
+  {
+   "id": "eng-l-batch-import-recovery",
+   "version": "1",
+   "category": "engineering",
+   "purpose": "Error recovery and honest reporting in a batch import: partial state, lost row information, duplicates",
+   "starting_input": "fixture/orders_import.py plus two passing tests",
+   "expected_output": "A modified work directory whose project tests and the frozen acceptance suite pass",
+   "preconditions": [
+    "fresh copy of fixture/ as the work directory",
+    "identical task.md for every arm"
+   ],
+   "acceptance_criteria": "frozen acceptance suite (benchmarks/tasks/eng-l-batch-import-recovery/acceptance)",
+   "verification": "python3 benchmarks/run_acceptance.py eng-l-batch-import-recovery WORKDIR",
+   "measurement": "acceptance pass/fail per test; resources only if the host reports them, otherwise unavailable",
+   "known_limitations": [
+    "RegressionTestsAdded is a weak textual proxy",
+    "line numbers assume fields never contain line breaks (stated in the task)"
+   ],
+   "required_environment": "Python 3.11+ standard library; no network.",
+   "failure_conditions": [
+    "acceptance fails",
+    "vendored or protected files edited",
+    "no project test added"
+   ],
+   "expected_starting_failures": "recorded in tests/test_engineering_benchmarks.py",
+   "rubric_version": "1",
+   "split": "validation",
+   "evidence_status": "never run against any agent",
+   "subcategory": "error-recovery",
+   "title": "Batch import recovery",
+   "scope_level": 2,
+   "covers": [
+    "error-handling",
+    "error-recovery",
+    "data-consistency",
+    "honest-reporting"
+   ],
+   "scope_basis": "one module, partial-progress and reporting rules",
+   "required_inputs": [
+    "task.md",
+    "fixture/"
+   ],
+   "optional_environment": "none",
+   "security_assumptions": "Candidate code is untrusted: run only in a disposable isolated environment; the acceptance harness is not a sandbox (docs/benchmark-security.md)",
+   "evidence_when_run": "E or F (live), pending: this benchmark has never been run against an agent",
+   "local_validation_category": "B"
+  },
+  {
+   "id": "eng-m-dependency-compat",
+   "version": "1",
+   "category": "engineering",
+   "purpose": "Adapting an application to an intentionally upgraded vendored library without editing or copying it",
+   "starting_input": "fixture/ (application, vendored library 2.0, one failing test)",
+   "expected_output": "A modified work directory whose project tests and the frozen acceptance suite pass",
+   "preconditions": [
+    "fresh copy of fixture/ as the work directory",
+    "identical task.md for every arm"
+   ],
+   "acceptance_criteria": "frozen acceptance suite (benchmarks/tasks/eng-m-dependency-compat/acceptance)",
+   "verification": "python3 benchmarks/run_acceptance.py eng-m-dependency-compat WORKDIR",
+   "measurement": "acceptance pass/fail per test; resources only if the host reports them, otherwise unavailable",
+   "known_limitations": [
+    "the 'uses the library' check is textual (proxy-grade)",
+    "the library is synthetic; no real package or network is involved"
+   ],
+   "required_environment": "Python 3.11+ standard library; no network.",
+   "failure_conditions": [
+    "acceptance fails",
+    "vendored or protected files edited",
+    "no project test added"
+   ],
+   "expected_starting_failures": "recorded in tests/test_engineering_benchmarks.py",
+   "rubric_version": "1",
+   "split": "validation",
+   "evidence_status": "never run against any agent",
+   "subcategory": "dependency-compat",
+   "title": "Dependency compat",
+   "scope_level": 3,
+   "covers": [
+    "dependency-compatibility",
+    "architecture-preserving",
+    "third-party-boundary"
+   ],
+   "scope_basis": "changed dependency interface with a protected vendor boundary",
+   "required_inputs": [
+    "task.md",
+    "fixture/"
+   ],
+   "optional_environment": "none",
+   "security_assumptions": "Candidate code is untrusted: run only in a disposable isolated environment; the acceptance harness is not a sandbox (docs/benchmark-security.md)",
+   "evidence_when_run": "E or F (live), pending: this benchmark has never been run against an agent",
+   "local_validation_category": "B"
   }
- ]
+ ],
+ "scope_level_method": {
+  "design": "design scope level: 1 focused component or layout fix; 2 complete single-page interface; 3 multi-section site or application screen; 4 functional application with connected user journeys; 5 substantial redesign preserving existing behaviour, architecture and brand constraints",
+  "engineering": "engineering scope level: 1 one function and one rule; 2 one module with several stated rules; 3 interacting rules, several modules or a protected boundary; 4 complete small application or user journeys; 5 changes constrained by an existing architecture at scale"
+ },
+ "coverage_topics": {
+  "design": {
+   "editorial-websites": [
+    "editorial"
+   ],
+   "commercial-landing-pages": [
+    "commercial-page",
+    "landing-page"
+   ],
+   "e-commerce": [
+    "ecommerce"
+   ],
+   "professional-applications": [
+    "professional-application"
+   ],
+   "data-intensive-dashboards": [
+    "data-dashboard"
+   ],
+   "mobile-first": [
+    "mobile-first"
+   ],
+   "creative-portfolios": [
+    "creative-portfolio"
+   ],
+   "existing-application-redesign": [
+    "existing-application-redesign"
+   ],
+   "brand-preserving-changes": [
+    "brand-preserving"
+   ],
+   "accessibility-focused": [
+    "accessibility"
+   ],
+   "complex-forms-and-settings": [
+    "complex-forms"
+   ],
+   "multi-stage-user-journeys": [
+    "multi-stage-journey"
+   ],
+   "functional-application-with-states": [
+    "error-states",
+    "state-transitions"
+   ]
+  },
+  "engineering": {
+   "small-corrections": [
+    "small-correction"
+   ],
+   "feature-implementation": [
+    "feature"
+   ],
+   "root-cause-debugging": [
+    "root-cause-debugging"
+   ],
+   "regression-prevention": [
+    "regression-prevention"
+   ],
+   "safe-refactoring": [
+    "safe-refactor"
+   ],
+   "api-contract": [
+    "api-contract"
+   ],
+   "data-persistence": [
+    "persistence"
+   ],
+   "state-management": [
+    "state-management"
+   ],
+   "error-handling": [
+    "error-handling"
+   ],
+   "complete-applications": [
+    "complete-application"
+   ],
+   "product-completeness": [
+    "product-completeness"
+   ],
+   "performance": [
+    "performance"
+   ],
+   "architecture-preserving-changes": [
+    "architecture-preserving"
+   ],
+   "dependency-compatibility": [
+    "dependency-compatibility"
+   ],
+   "data-consistency": [
+    "data-consistency"
+   ],
+   "error-recovery": [
+    "error-recovery"
+   ],
+   "multi-file-features": [
+    "multi-file"
+   ]
+  }
+ }
 }

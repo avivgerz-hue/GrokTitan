@@ -66,6 +66,20 @@ EXPECTED_INITIAL_FAILURES = {
         "book_on_loan_cannot_be_lent_again", "borrow_and_shelf", "data_survives_restart", "mistakes_refused",
         "overdue_list", "renew_once", "renew_refused_when_overdue_or_not_on_loan",
         "return_makes_book_available", "three_book_limit")},
+    "eng-l-batch-import-recovery": {
+        "Atomic.test_atomic_import_applies_everything_when_clean", "Atomic.test_atomic_import_changes_nothing_on_any_rejection",
+        "Header.test_missing_column_raises_and_leaves_the_book_alone",
+        "RegressionTestsAdded.test_project_tests_cover_a_bad_quantity", "Rejections.test_bad_quantities_do_not_stop_the_import",
+        "Rejections.test_duplicate_in_file_keeps_the_first", "Rejections.test_every_data_row_is_accounted_for",
+        "Rejections.test_existing_order_is_not_overwritten", "Rejections.test_missing_id_or_sku_is_rejected",
+        "Valid.test_blank_lines_are_ignored_but_counted_in_line_numbers", "Valid.test_valid_rows_are_added_with_int_qty"},
+    "eng-m-dependency-compat": {
+        "Boundaries.test_application_uses_the_library_instead_of_copying_it", "Index.test_default_limit_is_forty",
+        "Index.test_duplicates_get_suffixes_in_order", "Index.test_empty_catalogue",
+        "Index.test_entries_keep_title_order_and_map_slug_to_title", "Index.test_punctuation_and_accents",
+        "Index.test_title_without_letters", "Index.test_truncated_duplicates_are_both_listed_and_unique",
+        "Index.test_truncation_is_reported_by_final_slug",
+        "RegressionTestsAdded.test_project_tests_exercise_duplicates_or_truncation"},
 }
 HINTS = ("groktitan", "titan", "skill", "acceptance/", "reference/", "evidence record")
 

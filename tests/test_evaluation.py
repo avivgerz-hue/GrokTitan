@@ -404,7 +404,7 @@ class Integrity(unittest.TestCase):
     def test_shipped_catalog_and_lock_are_consistent(self):
         self.assertEqual(integrity.catalog_errors(self.catalog), [])
         self.assertEqual(integrity.verify_lock(self.catalog, self.lock), [])
-        self.assertEqual(len(self.catalog["benchmarks"]), 20)
+        self.assertEqual(len(self.catalog["benchmarks"]), 23)
         self.assertEqual(integrity.catalog_errors(self.catalog, self.tasks), [])
         self.assertEqual(self.verify(), [])
 
@@ -980,7 +980,7 @@ class Safety(unittest.TestCase):
     def test_subprocess_only_in_the_test_runner(self):
         for p in self.FILES:
             has_sub = "subprocess" in p.read_text(encoding="utf-8")
-            self.assertEqual(has_sub, p.name == "reporting.py", p.name)
+            self.assertEqual(has_sub, p.name in ("reporting.py", "procs.py"), p.name)
 
     def test_cli_has_no_model_or_publishing_commands(self):
         help_text = titan_eval.build_parser().format_help().lower()
@@ -1050,7 +1050,9 @@ class Cli(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             imp = Path(d) / "imp"
             imp.mkdir()
-            (imp / "manifest.json").write_text(json.dumps(live_manifest()), encoding="utf-8")
+            locked = json.loads((BENCH / "suites" / "lock.json").read_text(encoding="utf-8"))["benchmarks"]["eng-b-bugfix-billing"]
+            digests = {k: locked[k] for k in ("prompt_sha256", "fixture_sha256") if k in locked}
+            (imp / "manifest.json").write_text(json.dumps(live_manifest(**digests)), encoding="utf-8")
             (imp / "result.json").write_text(json.dumps(live_result()), encoding="utf-8")
             code, out = self.run_cli("import", str(imp))
             self.assertEqual(code, 0)

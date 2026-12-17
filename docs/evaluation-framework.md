@@ -46,3 +46,7 @@ python3 tools/titan_eval.py register --write
 - Token figures are estimates (characters divided by 4). Provider tokens and subscription usage are NOT MEASURED.
 - The synthetic demo records in `benchmarks/results/synthetic-demo/` are invented. They test the tooling and say nothing about Grok.
 - The CI workflow was added but has not been executed.
+
+## M10 commands
+
+`list`, `describe`, `coverage`, `suites`, `checks`, `suite`, `controls`, `gaps`, `reproduce`, `snapshot`, `history`, `observatory`, `public-evidence`, `timing`, `ablation-matrix`. See `docs/comprehensive-evaluation.md`.

@@ -1,0 +1,642 @@
+{
+ "capabilities": [
+  {
+   "id": "core",
+   "name": "Titan Core",
+   "status": "implemented"
+  },
+  {
+   "id": "verify",
+   "name": "Titan Verify",
+   "status": "implemented"
+  },
+  {
+   "id": "design",
+   "name": "Titan Design",
+   "status": "implemented"
+  },
+  {
+   "id": "engineering",
+   "name": "Titan Engineering",
+   "status": "implemented"
+  },
+  {
+   "id": "flux",
+   "name": "Titan Flux",
+   "status": "implemented"
+  },
+  {
+   "id": "research",
+   "name": "Titan Research",
+   "status": "implemented"
+  },
+  {
+   "id": "memory",
+   "name": "Titan Memory",
+   "status": "implemented"
+  },
+  {
+   "id": "product",
+   "name": "Titan Product",
+   "status": "implemented"
+  },
+  {
+   "id": "workflow",
+   "name": "Titan Workflow",
+   "status": "implemented"
+  }
+ ],
+ "claims": {
+  "by_status": {
+   "DOCUMENTED": 2,
+   "REJECTED": 1,
+   "SUPPORTED": 25,
+   "UNVERIFIED": 11
+  },
+  "items": [
+   {
+    "claim": "GrokTitan provides nine modular skills (a Core router plus eight specialists) with deterministic validation utilities.",
+    "evidence_category": [
+     "A",
+     "B"
+    ],
+    "id": "modular-skills",
+    "limitations": [
+     "Says nothing about how a model uses the skills."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "For each of eight documented routes the context planner selects a smaller set of instruction files than hypothetical eager loading of the same skills.",
+    "evidence_category": [
+     "B"
+    ],
+    "id": "planner-selects-less-than-eager",
+    "limitations": [
+     "Eager loading is a hypothetical reference configuration, not stock Grok behaviour.",
+     "Sizes are characters/4 estimates, not provider tokens."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "Planned initial context for the eight routes is lower than the M04 recorded baseline on every route.",
+    "evidence_category": [
+     "B"
+    ],
+    "id": "context-below-m04-baseline",
+    "limitations": [
+     "Estimates (characters/4); planned context, not measured model consumption."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "On nine synthetic diagnostic fixtures, Titan Flux compaction kept every maintainer-listed material line.",
+    "evidence_category": [
+     "B"
+    ],
+    "id": "compaction-keeps-material-lines",
+    "limitations": [
+     "Nine author-written fixtures; real tool output may differ.",
+     "Character and byte reductions are not provider token savings."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "Five distribution formats are generated deterministically from skills/ and rebuild byte-identically.",
+    "evidence_category": [
+     "B"
+    ],
+    "id": "reproducible-packages",
+    "limitations": [
+     "Checksums detect accidental change, not a malicious publisher.",
+     "Local fixture validation only; not installed into a real Grok environment."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "On local fixtures the installer previews by default, refuses symlinks and path traversal, preserves unrelated skills and removes only files recorded in its manifest.",
+    "evidence_category": [
+     "B",
+     "C"
+    ],
+    "id": "installer-safe-on-fixtures",
+    "limitations": [
+     "Not run against a real authenticated Grok environment.",
+     "Not a defence against a malicious package."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "GrokTitan includes an offline evaluation framework: experiment manifests, result records, manual result import, deterministic comparison and reports.",
+    "evidence_category": [
+     "B"
+    ],
+    "id": "offline-evaluation-framework",
+    "limitations": [
+     "It evaluates records; it does not run any model."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "The repository contains nine design and eleven engineering benchmark tasks with frozen materials; none has been run against any agent.",
+    "evidence_category": [
+     "A"
+    ],
+    "id": "benchmark-suite-exists",
+    "limitations": [
+     "The lock detects edits; it is not tamper resistance.",
+     "No agent results exist."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "The agent-plugin package follows the Agent Plugins format described by agent-plugins.org on 2026-12-16.",
+    "evidence_category": [
+     "D"
+    ],
+    "id": "agent-plugin-layout-documented",
+    "limitations": [
+     "Documentation read on one date; not re-verified live; no live load test."
+    ],
+    "status": "DOCUMENTED"
+   },
+   {
+    "claim": "Grok Build documents loading Agent Skills from project and user skills folders, as recorded on 2026-12-16.",
+    "evidence_category": [
+     "D"
+    ],
+    "id": "skill-discovery-paths-documented",
+    "limitations": [
+     "Documentation, not an observed load."
+    ],
+    "status": "DOCUMENTED"
+   },
+   {
+    "claim": "GrokTitan skills activate in a live Grok Build or Grok Bot session.",
+    "evidence_category": [
+     "E"
+    ],
+    "id": "live-activation",
+    "limitations": [
+     "Smoke tests S1-S10 are prepared and NOT RUN."
+    ],
+    "status": "UNVERIFIED"
+   },
+   {
+    "claim": "GrokTitan reduces the provider-reported tokens a Grok session uses.",
+    "evidence_category": [
+     "F"
+    ],
+    "id": "token-savings",
+    "limitations": [
+     "No provider-reported usage has been collected."
+    ],
+    "status": "UNVERIFIED"
+   },
+   {
+    "claim": "GrokTitan reduces actual Grok subscription usage.",
+    "evidence_category": [
+     "F"
+    ],
+    "id": "subscription-savings",
+    "limitations": [
+     "Subscription usage is not measurable by GrokTitan."
+    ],
+    "status": "UNVERIFIED"
+   },
+   {
+    "claim": "GrokTitan produces better designs than stock Grok.",
+    "evidence_category": [
+     "F"
+    ],
+    "id": "better-design",
+    "limitations": [
+     "No agent has been run on the design benchmarks; no human ratings exist."
+    ],
+    "status": "UNVERIFIED"
+   },
+   {
+    "claim": "GrokTitan raises engineering task success compared with stock Grok.",
+    "evidence_category": [
+     "F"
+    ],
+    "id": "better-engineering",
+    "limitations": [
+     "No agent has been run on the engineering benchmarks."
+    ],
+    "status": "UNVERIFIED"
+   },
+   {
+    "claim": "Grok Bot imports GrokTitan skills natively.",
+    "evidence_category": [
+     "D"
+    ],
+    "id": "bot-native-import",
+    "limitations": [
+     "No documented SKILL.md import for Grok Bot was found; the Bot kit is a set of text briefs."
+    ],
+    "status": "UNVERIFIED"
+   },
+   {
+    "claim": "GrokTitan output is WCAG compliant.",
+    "evidence_category": [
+     "B"
+    ],
+    "id": "accessibility-compliance",
+    "limitations": [
+     "Partial automated checks cannot establish conformance; no output has been evaluated."
+    ],
+    "status": "UNVERIFIED"
+   },
+   {
+    "claim": "ECO, BALANCED and APEX are native Grok reasoning modes.",
+    "evidence_category": [
+     "A"
+    ],
+    "id": "profiles-are-native-modes",
+    "limitations": [
+     "The profiles are behavioural workflow policies expressed as instructions; they do not change the model or provider-side inference settings."
+    ],
+    "status": "REJECTED"
+   },
+   {
+    "claim": "GrokTitan provides structured validation for task plans, requirements, hand-offs, strategy changes and state models.",
+    "evidence_category": [
+     "B",
+     "C"
+    ],
+    "id": "structured-record-validation",
+    "limitations": [
+     "Checks structure and rules only, not whether a plan or decision is wise.",
+     "Says nothing about whether agents use the records."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "GrokTitan provides a bounded static repository map and change-impact helper that never executes project code.",
+    "evidence_category": [
+     "B",
+     "C"
+    ],
+    "id": "repo-map-and-impact",
+    "limitations": [
+     "Python is analysed with ast; JS/TS imports are approximate.",
+     "'No dependents found' is not proof of safety."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "GrokTitan provides deterministic pattern and failure-mode retrieval that returns only tag-matched cards, each with a reason.",
+    "evidence_category": [
+     "B",
+     "C"
+    ],
+    "id": "pattern-retrieval",
+    "limitations": [
+     "Card relevance depends on tags the agent supplies.",
+     "Usefulness to live agents is unmeasured."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "GrokTitan provides source-level HTML/CSS checks and design issue classes that separate objective defects from judgment.",
+    "evidence_category": [
+     "B",
+     "C"
+    ],
+    "id": "source-level-design-checks",
+    "limitations": [
+     "Cannot see rendered layout or real contrast.",
+     "No findings does not mean a design is good or accessible."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "GrokTitan suggests a work strategy deterministically from structured task metadata; free text is ignored.",
+    "evidence_category": [
+     "B",
+     "C"
+    ],
+    "id": "strategy-suggestion-deterministic",
+    "limitations": [
+     "The mapping is a judgment, not a measured optimum.",
+     "Hosts may ignore the suggestion."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "Structured plans and traces improve results on large tasks.",
+    "evidence_category": [
+     "F"
+    ],
+    "id": "better-planning-outcomes",
+    "limitations": [
+     "No live or comparative run has been performed."
+    ],
+    "status": "UNVERIFIED"
+   },
+   {
+    "claim": "The suggested strategy improves agent outcomes.",
+    "evidence_category": [
+     "F"
+    ],
+    "id": "strategy-improves-outcomes",
+    "limitations": [
+     "No live or comparative run has been performed."
+    ],
+    "status": "UNVERIFIED"
+   },
+   {
+    "claim": "GrokTitan's context planner reports, per route, initial, expanded and first-phase footprints with per-capability attribution and de-duplicated files.",
+    "evidence_category": [
+     "B",
+     "C"
+    ],
+    "id": "phase-aware-footprint-reporting",
+    "limitations": [
+     "Estimates are characters/4, not tokenizer or provider usage.",
+     "The first-phase figure says when files are needed; hosts do not unload earlier phases."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "On the two APEX benchmark routes the planned first-phase footprint is 6,042 est. tokens against 17,758 and 18,710 for all required files; the all-required footprint did not shrink versus M08.",
+    "evidence_category": [
+     "B",
+     "C"
+    ],
+    "id": "first-phase-footprint-smaller",
+    "limitations": [
+     "Planned estimate only; not provider context, token or subscription savings.",
+     "Depends on a host following phase-wise reading."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "GrokTitan classifies recorded verification results as current, potentially stale, superseded, unsupported or of unknown freshness by comparing sha256 fingerprints, commit and contract version.",
+    "evidence_category": [
+     "B",
+     "C"
+    ],
+    "id": "evidence-freshness-classification",
+    "limitations": [
+     "A changed fingerprint means review, not wrongness; an unchanged one does not prove the result still holds.",
+     "Entries without fingerprints are unknown_freshness."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "GrokTitan reports contradictions between task plans, requirements, evidence and hand-offs.",
+    "evidence_category": [
+     "B",
+     "C"
+    ],
+    "id": "record-consistency-check",
+    "limitations": [
+     "Agreeing records do not prove the work is correct."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "GrokTitan checks that skill references and index entries resolve, and reports orphans and cross-skill mentions.",
+    "evidence_category": [
+     "B",
+     "C"
+    ],
+    "id": "reference-graph-integrity",
+    "limitations": [
+     "Structure only; not what a host loads."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "Nine synthetic cross-capability scenarios hold for the deterministic router and planner.",
+    "evidence_category": [
+     "B",
+     "C"
+    ],
+    "id": "cross-capability-routing-scenarios",
+    "limitations": [
+     "Structured metadata only; says nothing about host or model behaviour."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "Phase-gated reading changes what a host loads or what it costs.",
+    "evidence_category": [
+     "E"
+    ],
+    "id": "phase-gating-changes-host-loading",
+    "limitations": [
+     "No host observation exists (IR-19)."
+    ],
+    "status": "UNVERIFIED"
+   },
+   {
+    "claim": "The benchmark catalog (23 benchmarks) documents scope level, covered topics, inputs and security assumptions for each benchmark, and every documented design and engineering topic is covered by at least one benchmark.",
+    "evidence_category": [
+     "A",
+     "B"
+    ],
+    "id": "catalog-covers-topics",
+    "limitations": [
+     "Scope levels classify task scope, not difficulty.",
+     "Says nothing about how any agent performs."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "Twelve deliberately wrong trusted fixtures are rejected by the local checks, except one documented blind spot (a button that does nothing) that no automated check detects.",
+    "evidence_category": [
+     "B"
+    ],
+    "id": "negative-controls-detected",
+    "limitations": [
+     "Controls show the checks can fail; they do not show a benchmark is representative.",
+     "The layout probe needs an optional local browser."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "A registered trusted check can be rerun and compared with an earlier record, yielding reproduced, reproduced_with_changes, potentially_stale, not_reproduced or unsupported.",
+    "evidence_category": [
+     "B"
+    ],
+    "id": "replay-records",
+    "limitations": [
+     "Reproducing a deterministic check says nothing about stochastic model behaviour."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "All 16 documented scenario gaps were reviewed and classified; none is a demonstrated software defect, and six remain open.",
+    "evidence_category": [
+     "C"
+    ],
+    "id": "gaps-are-not-defects",
+    "limitations": [
+     "Synthetic scenarios; zero unexpected outcomes does not mean zero defects."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "Manual result import checks benchmark id, version and digests, refuses secret-like content, and labels every imported result contributor-reported.",
+    "evidence_category": [
+     "B"
+    ],
+    "id": "import-hardening",
+    "limitations": [
+     "The secret scan is heuristic; a clean scan does not prove privacy.",
+     "Imported results are never independently reproduced automatically."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "Eight planned ablation configurations (A to H) have deterministic estimated context footprints for the eight routes.",
+    "evidence_category": [
+     "B"
+    ],
+    "id": "context-ablation-footprints",
+    "limitations": [
+     "Estimated tokens (characters/4), not provider usage.",
+     "Footprint says nothing about quality; no configuration was run live."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "GrokTitan improves generated software, design quality, resource use or reliability compared with stock Grok.",
+    "evidence_category": [
+     "F"
+    ],
+    "id": "groktitan-improves-model-output",
+    "limitations": [
+     "No live comparative run exists. Local results are class A and B only and are never evidence for this claim."
+    ],
+    "status": "UNVERIFIED"
+   }
+  ],
+  "total": 39
+ },
+ "compatibility": {
+  "cell_status_counts": {
+   "DOCUMENTED": 28,
+   "PARTIAL": 3,
+   "STATIC": 8,
+   "UNKNOWN": 12,
+   "UNSUPPORTED": 17
+  },
+  "inspected": "2026-12-16",
+  "live_verified_cells": 0
+ },
+ "context_routes": {
+  "routes": {
+   "apex-complete-app": {
+    "expanded": 37441,
+    "initial": 18710
+   },
+   "apex-premium-website": {
+    "expanded": 35811,
+    "initial": 17758
+   },
+   "balanced-bugfix": {
+    "expanded": 17277,
+    "initial": 5990
+   },
+   "balanced-document": {
+    "expanded": 14073,
+    "initial": 4757
+   },
+   "balanced-feature": {
+    "expanded": 17976,
+    "initial": 5671
+   },
+   "balanced-research": {
+    "expanded": 17291,
+    "initial": 6694
+   },
+   "eco-small-bugfix": {
+    "expanded": 14187,
+    "initial": 3106
+   },
+   "eco-small-correction": {
+    "expanded": 14187,
+    "initial": 3106
+   }
+  },
+  "unit": "estimated tokens (characters/4); not provider usage; no saving is claimed"
+ },
+ "generated_from": "repository files only; regenerate with `python3 tools/titan_eval.py public-evidence --write`",
+ "limitations": [
+  "Local checks show the software works as designed, not that a model performs better.",
+  "Every live runtime and live comparative claim is unverified until authorised evidence is imported.",
+  "Context figures are estimates of instruction size, not tokens billed by any provider."
+ ],
+ "local_evaluation": {
+  "agent_benchmark_results": null,
+  "benchmarks": {
+   "agent_runs": 0,
+   "by_category": {
+    "design": 10,
+    "engineering": 13
+   },
+   "by_scope_level": {
+    "1": 1,
+    "2": 6,
+    "3": 11,
+    "4": 4,
+    "5": 1
+   },
+   "by_split": {
+    "development": 14,
+    "holdout": 6,
+    "validation": 3
+   },
+   "count": 23,
+   "uncovered_topics": []
+  },
+  "evidence_categories_pending": [
+   "E",
+   "F"
+  ],
+  "evidence_categories_present": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "gap_review": {
+   "by_classification": {
+    "design-decision": 3,
+    "evaluation-limitation": 7,
+    "unsupported-capability": 6
+   },
+   "by_status": {
+    "accepted-limit": 9,
+    "mitigated": 1,
+    "open": 6
+   },
+   "total": 16
+  },
+  "scenario_areas": 12,
+  "scenario_cases": 154,
+  "scenario_known_gaps": 16,
+  "scenario_unexpected_outcomes": 0
+ },
+ "milestone_reference": "see ROADMAP.md",
+ "not_collected": {
+  "download_counts": null,
+  "model_performance_percentages": null,
+  "provider_token_savings": null,
+  "ratings": null,
+  "testimonials": null,
+  "user_counts": null
+ },
+ "project": {
+  "claims_registry_version": null,
+  "identity": "independent open-source community project",
+  "licence": "MIT",
+  "name": "GrokTitan",
+  "tagline": "Same model. Greater power."
+ },
+ "schema": "groktitan-public-evidence/1"
+}

@@ -1,0 +1,85 @@
+{
+ "_note": "Synthetic data for design benchmark J. Names and tools are fictional.",
+ "items": [
+  {
+   "id": "T01",
+   "name": "Cordless drill",
+   "category": "Power tools",
+   "condition": "good",
+   "deposit": 20
+  },
+  {
+   "id": "T02",
+   "name": "Orbital sander",
+   "category": "Power tools",
+   "condition": "good",
+   "deposit": 15
+  },
+  {
+   "id": "T03",
+   "name": "Tile cutter",
+   "category": "Hand tools",
+   "condition": "fair",
+   "deposit": 25
+  },
+  {
+   "id": "T04",
+   "name": "Ladder (3 m)",
+   "category": "Garden",
+   "condition": "good",
+   "deposit": 30
+  },
+  {
+   "id": "T05",
+   "name": "Hedge trimmer",
+   "category": "Garden",
+   "condition": "needs-repair",
+   "deposit": 20
+  },
+  {
+   "id": "T06",
+   "name": "Socket set",
+   "category": "Hand tools",
+   "condition": "good",
+   "deposit": 10
+  },
+  {
+   "id": "T07",
+   "name": "Wet vacuum",
+   "category": "Cleaning",
+   "condition": "good",
+   "deposit": 20
+  },
+  {
+   "id": "T08",
+   "name": "Carpet cleaner",
+   "category": "Cleaning",
+   "condition": "fair",
+   "deposit": 25
+  }
+ ],
+ "members": [
+  {
+   "id": "M1",
+   "name": "Ana Okoye",
+   "loans_allowed": 2
+  },
+  {
+   "id": "M2",
+   "name": "Ben Hartley",
+   "loans_allowed": 3
+  },
+  {
+   "id": "M3",
+   "name": "Chidi Mensah",
+   "loans_allowed": 1
+  }
+ ],
+ "loans": [
+  {
+   "item": "T02",
+   "member": "M2",
+   "due": "2026-12-24"
+  }
+ ]
+}

@@ -8,3 +8,7 @@ Trust model: benchmark fixtures, reference solutions and acceptance tests are re
 - `benchmarks/protocols/capture.mjs` (screenshots with the pre-installed Playwright) refuses non-local targets, blocks external requests and freezes animation. It is optional and never run by tests except for its refusal paths.
 - Imported results are validated as data. Artifacts are never executed, symlinks and traversal are rejected, size is capped.
 - No live service is contacted by any benchmark command, and CI uses read-only permissions with no secrets.
+
+## M10
+
+All process launching is in `benchmarks/harness/procs.py` (fixed argument lists, read-only git queries). Controls and evaluation material are excluded from installed packages (tested). The acceptance harness is not a sandbox; isolation is an M11 item.

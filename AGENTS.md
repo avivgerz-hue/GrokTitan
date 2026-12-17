@@ -24,6 +24,7 @@ The source of truth for design decisions is `docs/architecture.md` and
   `python3 skills/titan-design/scripts/static_check.py DIR`, `python3 tools/route.py task.json --phases`, and `artifacts.py` kinds `task-plan|requirements|handoff|strategy-change|state-model`
   (see `docs/advanced-intelligence.md`). Keep these local, bounded and free of execution; static results must say they are heuristics.
 - Unification (M09): `skills/titan-verify/scripts/freshness.py record|check`, `consistency.py --plan --requirements --evidence --handoff`, `python3 tools/ref_graph.py`, `python3 tools/titan_eval.py routing`. Compare context with `benchmarks/context/baseline-m08.json`; never edit `routes.json` to show an improvement.
+- Evidence (M10): `python3 tools/titan_eval.py list|coverage|suite NAME|controls|gaps|reproduce CHECK|snapshot|history|observatory|public-evidence`. Never run `future-live`. A control that passes means a missing check: strengthen it. Process launching only in `benchmarks/harness/procs.py`. After changing benchmark files run `integrity --write` and verify from a clean clone (ignore rules once hid a benchmark).
 - Context: `python3 tools/context_plan.py benchmarks/context/routes.json`. After changing any
   SKILL.md, reference or index, regenerate `benchmarks/context/after-m05.json` (`--json`) and
   `benchmarks/results/efficiency-m05-fixtures.json` and say why if context grew.

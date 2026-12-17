@@ -474,7 +474,7 @@ class ProbeStaticTests(unittest.TestCase):
 class BenchmarkFixtureTests(unittest.TestCase):
     def test_design_tasks_have_prompt_and_rubric(self):
         tasks = sorted(p for p in TASKS.glob("design-*") if p.is_dir())
-        self.assertEqual([t.name[len("design-")] for t in tasks], list("abcdefghi"))  # M03 a-f, M07 g-i
+        self.assertEqual([t.name[len("design-")] for t in tasks], list("abcdefghij"))  # M03 a-f, M07 g-i, M10 j
         for t in tasks:
             with self.subTest(task=t.name):
                 self.assertTrue((t / "task.md").is_file())

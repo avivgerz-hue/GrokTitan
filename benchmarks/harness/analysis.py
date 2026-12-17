@@ -11,6 +11,16 @@ import statistics
 from evidence import CATEGORIES, LIVE, is_number, validate_manifest, validate_result
 
 SMALL_SAMPLE = 5
+PERCENTILE_MIN = 20  # observations needed before quartiles and p90 are reported
+
+
+def percentile(sorted_values: list, q: float) -> float:
+    """Linear-interpolation percentile of an already sorted list (q in 0..100)."""
+    if not sorted_values:
+        raise ValueError("no values")
+    k = (len(sorted_values) - 1) * q / 100
+    lo, hi = int(k), min(int(k) + 1, len(sorted_values) - 1)
+    return sorted_values[lo] + (sorted_values[hi] - sorted_values[lo]) * (k - lo)
 
 
 def pct_change(base, new):
@@ -20,17 +30,29 @@ def pct_change(base, new):
     return round((new - base) / abs(base) * 100, 2)
 
 
-def describe(values: list, *, total_runs: int | None = None, failed_runs: int = 0) -> dict:
-    """Descriptive statistics over the numeric values; missing values are counted, never filled."""
+def describe(values: list, *, total_runs: int | None = None, failed_runs: int = 0,
+             excluded: int = 0, exclusion_rule: str | None = None) -> dict:
+    """Descriptive statistics over the numeric values; missing values are counted, never filled.
+
+    Exclusions must be declared with the rule that was fixed BEFORE looking at the results; they are
+    reported, never applied silently. Pass the already-filtered values and the count removed."""
+    if excluded and not (isinstance(exclusion_rule, str) and exclusion_rule.strip()):
+        raise ValueError("excluded observations need an exclusion_rule written before the analysis")
     nums = [v for v in values if is_number(v)]
     n = len(nums)
-    out = {"n": n, "missing": len(values) - n, "failed_runs": failed_runs,
-           "total_runs": total_runs if total_runs is not None else len(values)}
+    out = {"n": n, "missing": len(values) - n, "failed_runs": failed_runs, "excluded": excluded,
+           "successful_observations": n,
+           "total_runs": total_runs if total_runs is not None else len(values) + excluded}
+    if excluded:
+        out["exclusion_rule"] = exclusion_rule
     if n:
         out.update(min=min(nums), max=max(nums), median=statistics.median(nums),
-                   mean=round(statistics.fmean(nums), 6))
+                   mean=round(statistics.fmean(nums), 6), range=round(max(nums) - min(nums), 6))
         if n >= 2:
             out["stdev"] = round(statistics.stdev(nums), 6)
+        if n >= PERCENTILE_MIN:
+            srt = sorted(nums)
+            out["percentiles"] = {f"p{q}": round(percentile(srt, q), 6) for q in (25, 75, 90)}
     out["note"] = ("preliminary: fewer than %d observations; no confidence statement is made" % SMALL_SAMPLE
                    if n < SMALL_SAMPLE else "descriptive only; no significance test is run")
     return out
@@ -53,6 +75,11 @@ def pair_problems(ma: dict, mb: dict, ra: dict, rb: dict) -> list[str]:
             probs.append(f"different {text}: {ma.get(k)!r} vs {mb.get(k)!r}")
     if ma.get("arm") == mb.get("arm"):
         probs.append("both records are the same arm")
+    for k in ("tools", "permissions"):
+        if sorted(ma.get(k) or []) != sorted(mb.get(k) or []):
+            probs.append(f"different {k}: {sorted(ma.get(k) or [])} vs {sorted(mb.get(k) or [])}")
+    if (ma.get("resource_budget") or None) != (mb.get("resource_budget") or None):
+        probs.append(f"different resource budget: {ma.get('resource_budget')!r} vs {mb.get('resource_budget')!r}")
     for k in ("model", "host_surface", "runtime_version"):
         a, b = ma.get(k), mb.get(k)
         if a in (None, "unknown") or b in (None, "unknown"):
@@ -84,7 +111,10 @@ def compare(ma: dict, mb: dict, ra: dict, rb: dict) -> dict:
         pc = pct_change(a, b)
         rows.append({"name": n, "a": a, "b": b, "difference": round(b - a, 6), "percent": pc,
                      "note": "" if pc is not None else "percentage undefined: baseline is zero"})
-    return {"comparable": not blocking, "controlled": not problems, "problems": problems, "rows": rows,
+    level = ("plugin-level: same benchmark, host, model and settings; only the enhancement differs" if not problems else
+             "not a controlled plugin comparison: factors differ or are unknown, so a difference cannot be attributed to GrokTitan"
+             if not blocking else "not comparable")
+    return {"comparable": not blocking, "controlled": not problems, "comparison_level": level, "problems": problems, "rows": rows,
             "status": {"a": ra.get("status"), "b": rb.get("status")},
             "acceptance": {"a": ra.get("acceptance"), "b": rb.get("acceptance")}}
 
@@ -104,7 +134,8 @@ def report(ma: dict, mb: dict, ra: dict, rb: dict) -> str:
     lines += [f"- Evidence category: {cat} ({CATEGORIES.get(cat, 'invalid')})",
               f"- Arm A (baseline): `{ma.get('arm')}`, model {_fmt(ma.get('model'))}, status `{ra.get('status')}`",
               f"- Arm B: `{mb.get('arm')}`, model {_fmt(mb.get('model'))}, status `{rb.get('status')}`",
-              f"- Comparable: {'yes' if c['comparable'] else 'NO'}; controlled: {'yes' if c['controlled'] else 'NO'}", ""]
+              f"- Comparable: {'yes' if c['comparable'] else 'NO'}; controlled: {'yes' if c['controlled'] else 'NO'}",
+              f"- Comparison level: {c['comparison_level']}", ""]
     if c["problems"]:
         lines += ["## Problems", *[f"- {p}" for p in c["problems"]], ""]
     lines += ["## Acceptance"]

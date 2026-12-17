@@ -59,3 +59,7 @@ absent, 2 weak, 3 competent, 4 strong, 5 exceptional for this brief.
 - **Screenshot capture** (`benchmarks/protocols/capture.mjs`) uses the installed Playwright against local pages only and writes a manifest of browser version, viewports and fixture hash. It is a protocol; no captured results are shipped.
 - **Blinded review**: `titan_eval.py blind` assigns neutral ids, the local form `benchmarks/protocols/human-review/review-form.html` collects 1-5 scores with null allowed, and `titan_eval.py reviews` aggregates per dimension with a disagreement flag (range above 2). No reviewer scores are shipped; no claim of better design is made (`better-design` is UNVERIFIED).
 - Automated checks cannot establish accessibility compliance (`accessibility-compliance` is UNVERIFIED).
+
+## M10
+
+Added `design-j-lending-desk` (functional tool, scope level 4) and three negative controls plus a documented blind spot: a button that does nothing is not detected by any automated check.

@@ -1,0 +1,23 @@
+{
+ "schema": "groktitan-ablation-configs/1",
+ "_note": "Future experiment configurations A-H (nothing is run: no live model request is made by defining or measuring them). Footprints are planned instruction sizes in estimated tokens (characters/4), computed from the representative routes; they are not provider tokens and say nothing about answer quality. Smaller is not assumed to be better. Every configuration keeps the host's own safety, permission and approval rules.",
+ "configurations": [
+  {"id": "A", "name": "Stock Grok", "skills": "none", "loading": "none", "omit_references": [],
+   "guidance": "none (host defaults only)", "limitations": ["no GrokTitan files may be discoverable in this arm"]},
+  {"id": "B", "name": "Titan Core only", "skills": "core", "loading": "route", "omit_references": [],
+   "guidance": "routing, profiles, quality governor, completion honesty", "limitations": ["specialist references are absent; Core may name capabilities that are not installed"]},
+  {"id": "C", "name": "Relevant specialist only", "skills": "relevant-specialists", "loading": "route", "omit_references": [],
+   "guidance": "specialist workflow without Core routing or its host-precedence statement", "limitations": ["tests the specialist's value, not Core's safety framing", "which specialists are relevant is taken from the route fixture"]},
+  {"id": "D", "name": "Core plus relevant specialist", "skills": "core+relevant-specialists", "loading": "route", "omit_references": [],
+   "guidance": "Core routing with only the specialists the task needs", "limitations": ["installing only a subset hides unselected capabilities"]},
+  {"id": "E", "name": "Complete GrokTitan", "skills": "all", "loading": "route", "omit_references": [],
+   "guidance": "all nine skills installed; route-based reference loading", "limitations": ["L0 discovery text of all skills is present"]},
+  {"id": "F", "name": "Complete GrokTitan, eager loading", "skills": "all", "loading": "eager", "omit_references": [],
+   "guidance": "every SKILL.md and reference of the selected skills read up front (hypothetical: no host is known to do this)", "limitations": ["a model for an upper bound, not a documented host behaviour"]},
+  {"id": "G", "name": "Complete GrokTitan, phase-aware loading", "skills": "all", "loading": "phase", "omit_references": [],
+   "guidance": "files are read when their phase begins (route.py --phases)", "limitations": ["a host that keeps earlier phases in context does not free anything; whether phase-gated reading changes host loading is unverified (IR-19)"]},
+  {"id": "H", "name": "Complete GrokTitan without selected advanced references", "skills": "all", "loading": "route",
+   "omit_references": ["groktitan/references/strategy.md", "titan-design/references/advanced.md", "titan-engineering/references/reliability.md", "titan-verify/references/traceability.md"],
+   "guidance": "all behaviour except the M08 advanced references", "limitations": ["a modified copy: record it as arm titan-variant with its checksum"]}
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "environment": {
+  "machine": "x86_64",
+  "python": "3.13.18",
+  "system": "Linux"
+ },
+ "note": "Local script speed only. It is not model speed and must not be extrapolated to live runs. Not asserted in automated tests.",
+ "schema": "groktitan-tool-timing/1",
+ "tools": {
+  "context_plan": {
+   "cold_first_s": 0.099,
+   "max_s": 0.121,
+   "min_s": 0.081,
+   "runs": 5,
+   "warm_median_s": 0.096
+  },
+  "ref_graph": {
+   "cold_first_s": 0.066,
+   "max_s": 0.066,
+   "min_s": 0.047,
+   "runs": 5,
+   "warm_median_s": 0.058
+  },
+  "repo_map": {
+   "cold_first_s": 0.725,
+   "max_s": 0.826,
+   "min_s": 0.716,
+   "runs": 5,
+   "warm_median_s": 0.764
+  },
+  "scenarios": {
+   "cold_first_s": 0.139,
+   "max_s": 0.159,
+   "min_s": 0.139,
+   "runs": 5,
+   "warm_median_s": 0.152
+  },
+  "static_check": {
+   "cold_first_s": 0.061,
+   "max_s": 0.065,
+   "min_s": 0.056,
+   "runs": 5,
+   "warm_median_s": 0.062
+  },
+  "validate_skills": {
+   "cold_first_s": 0.148,
+   "max_s": 0.17,
+   "min_s": 0.148,
+   "runs": 5,
+   "warm_median_s": 0.163
+  }
+ },
+ "unit": "seconds, wall clock including interpreter start-up"
+}

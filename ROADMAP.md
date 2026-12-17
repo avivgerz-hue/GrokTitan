@@ -116,9 +116,17 @@ diagnosis found no avoidable duplication: the APEX all-required footprint is unc
 18.7k est. tokens) and stays above its advisory target; a first-phase footprint (about 6k) is reported.
 Zero spend and zero live requests; live effects are unverified (IR-19, IR-20).
 
-## M10: Comprehensive evaluation (planned)
+## M10: Titan Evidence (done, local)
 
-Not started. Needs the request-budget decision above before any live run.
+Catalog schema 2 (23 benchmarks incl. design-j, eng-l, eng-m), seven executable suites plus a never-executed
+`future-live`, 12 negative controls, replay records, gap review (16 gaps, none a defect), history snapshots and
+an offline observatory report, ablation footprints A to H, hardened manual import and comparison, community guide
+(`docs/comprehensive-evaluation.md`, `docs/community-evaluation.md`). Found and fixed two reproducibility defects
+(IR-21, IR-22). Zero spend, zero live requests. No model-performance claim is made (IR-24, IR-03 stay open).
+
+## M11: Security audit (next)
+
+Audit the trust boundaries listed in `docs/comprehensive-evaluation.md` section 11.
 
 ## P1 (after the release)
 

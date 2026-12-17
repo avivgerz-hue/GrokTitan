@@ -20,6 +20,17 @@ Usage: python3 tools/titan_eval.py COMMAND [options]
   reviews FILE...   aggregate reviewer records (per artifact and dimension, no composite score)
   register      validate the improvement register (--write refreshes docs/improvement-register.md)
 
+Discovery and reproduction (M10; all local and deterministic):
+  list [--category C] [--split S]   benchmark tasks;  suites / checks   list suites or trusted local checks
+  describe ID   one benchmark with its current validation status;  coverage   topics and the tasks covering them
+  suite NAME [--fast] [--json]   run a local suite (quick, standard, comprehensive, design, engineering, efficiency,
+                integration); the future-live suite is never executable
+  controls [--id ID]   negative controls (deliberately wrong fixtures the evaluation must reject)
+  gaps   reviewed scenario gaps;  reproduce CHECK [--record-out F] [--against F]   rerun a trusted check and compare
+  snapshot --label L   versioned measurement record;  history [--compare A B]   compare stored snapshots
+  observatory   technical summary (--md-out, --html-out, --json-out);  public-evidence [--write]   facts for a website
+  timing [--runs N]   wall-clock timing of local tools (not asserted in tests);  ablation-matrix   planned footprints of A-H
+
 Everything runs offline in the standard library. Nothing here calls a model, reads credentials
 or uses the network. Exit codes: 0 ok, 1 findings or invalid input, 2 usage error.
 """
@@ -37,7 +48,12 @@ sys.path.insert(0, str(ROOT / "benchmarks"))
 
 import ablation  # noqa: E402
 import analysis  # noqa: E402
+import catalog as catalog_mod  # noqa: E402
+import checks as checks_mod  # noqa: E402
 import claims  # noqa: E402
+import controls as controls_mod  # noqa: E402
+import gaps as gaps_mod  # noqa: E402
+import observatory  # noqa: E402
 import evidence  # noqa: E402
 import human_eval  # noqa: E402
 import importer  # noqa: E402
@@ -159,12 +175,16 @@ def _validate(path: str, fn, label: str) -> int:
 
 
 def cmd_import(a) -> int:
-    res = importer.import_result(Path(a.dir), RESULTS, apply=a.apply)
+    res = importer.import_result(Path(a.dir), RESULTS, apply=a.apply, verify_benchmark=True)
     for e in res["errors"]:
         print(f"error: {e}")
+    for w in res.get("warnings", []):
+        print(f"warning: {w}")
     if res["ok"]:
         print(("imported to " + res["destination"]) if res["applied"] else "valid; preview only (add --apply to copy)")
         print(res["label"])
+        print(f"evidence quality: {res['evidence_quality']['tier']} ({res['evidence_quality']['basis']})")
+        print("Automatic checks cannot guarantee that an artifact is free of private data: review before sharing.")
     return 0 if res["ok"] else 1
 
 
@@ -243,6 +263,202 @@ def cmd_reviews(a) -> int:
     print(json.dumps(human_eval.aggregate(recs), indent=1, sort_keys=True))
     return 0
 
+# ------------------------------------------------------------------ M10: discovery, suites, controls, replay, history
+def _lock() -> dict:
+    return json.loads(integrity.LOCK.read_text(encoding="utf-8"))
+
+
+def cmd_list(a) -> int:
+    rows = catalog_mod.listing(integrity.load_catalog(), a.category, a.split)
+    emit(rows, a.json, "\n".join(f"{r['id']:<34} v{r['version']} {r['category']:<12} level {r['level']} {r['split']:<11} {r['purpose']}" for r in rows)
+         or "no benchmarks match")
+    print("Scope levels describe task scope, not difficulty for any agent. No benchmark has been run against an agent.", file=sys.stderr)
+    return 0
+
+
+def cmd_describe(a) -> int:
+    d = catalog_mod.describe(integrity.load_catalog(), _lock(), a.id)
+    if d is None:
+        print(f"error: unknown benchmark {a.id!r}", file=sys.stderr)
+        return 2
+    print(json.dumps(d, indent=1, sort_keys=True))
+    return 0 if d["validation_status"]["materials_match_lock"] else 1
+
+
+def cmd_coverage(a) -> int:
+    cov = catalog_mod.coverage(integrity.load_catalog())
+    for cat, rows in cov.items():
+        print(f"{cat}:")
+        for topic, ids in rows.items():
+            print(f"  {'GAP' if not ids else 'ok '} {topic}: {', '.join(ids) if ids else 'no benchmark covers this topic'}")
+    un = catalog_mod.uncovered(integrity.load_catalog())
+    print(f"{len(un)} uncovered topic(s). Coverage is by maintainer-assigned tag; it does not measure benchmark quality.")
+    return 1 if un else 0
+
+
+def cmd_suites(a) -> int:
+    for s in checks_mod.load_suites()["suites"]:
+        print(f"{s['id']:<14} {'executable' if s['executable'] else 'NEVER EXECUTED':<15} {s['purpose']} ({len(s['checks'])} checks)")
+    return 0
+
+
+def cmd_checks(a) -> int:
+    for c in checks_mod.load_checks()["checks"]:
+        print(f"{c['id']:<22} {c['evidence_category']} {'slow' if c['slow'] else 'fast'} {c['title']}")
+    return 0
+
+
+def cmd_suite(a) -> int:
+    try:
+        res = checks_mod.run_suite(a.name, include_slow=not a.fast)
+    except KeyError:
+        print(f"error: unknown suite {a.name!r}", file=sys.stderr)
+        return 2
+    except PermissionError as exc:
+        print(f"refused: {exc}", file=sys.stderr)
+        return 2
+    emit(res, a.json, "\n".join(f"{'ok  ' if r['ok'] else 'FAIL'} {r['id']:<22} [{r['evidence_category']}] {r['summary']}" for r in res))
+    print("These are local deterministic checks. They make no model request and say nothing about model performance.", file=sys.stderr)
+    return 0 if all(r["ok"] for r in res) else 1
+
+
+def cmd_controls(a) -> int:
+    rows = controls_mod.run_all(a.id)
+    for r in rows:
+        print(f"{r['outcome']:<22} {r['id']:<40} {r['deficiency']}")
+    bad = controls_mod.problems(rows)
+    for b in bad:
+        print(f"UNEXPECTED PASS: {b}")
+    print("A control that passes means missing coverage: strengthen the benchmark, never relax it." if bad else
+          "every control was rejected (or its blind spot is documented)")
+    return 1 if bad else 0
+
+
+def cmd_gaps(a) -> int:
+    doc = gaps_mod.load()
+    for g in doc["gaps"]:
+        print(f"{g['status']:<15} {g['classification']:<22} {g['key']}")
+    errs = gaps_mod.errors(doc)
+    print("\n".join(errs) if errs else f"{len(doc['gaps'])} gaps reviewed: {gaps_mod.summary(doc)}")
+    return 1 if errs else 0
+
+
+def cmd_reproduce(a) -> int:
+    if a.check not in checks_mod.IMPLS:
+        print(f"error: unknown check {a.check!r} (see `checks`)", file=sys.stderr)
+        return 2
+    rec = checks_mod.replay_record(a.check)
+    if a.record_out:
+        Path(a.record_out).write_text(json.dumps(rec, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    print(f"{a.check}: {'ok' if rec['outcome']['ok'] else 'FAIL'}: {rec['outcome']['summary']}")
+    print(f"  revision {rec['source_revision'][:10]} ({rec['working_tree']}), python {rec['environment']['python']}, outcome digest {rec['outcome']['data_sha256'][:12]}")
+    if a.against:
+        cmp = checks_mod.compare_replay(load_json(a.against), rec)
+        print(f"  against {a.against}: {cmp['verdict']}")
+        for r in cmp["reasons"]:
+            print(f"    - {r}")
+        return 0 if cmp["verdict"] in ("reproduced", "reproduced_with_changes") else 1
+    return 0 if rec["outcome"]["ok"] else 1
+
+
+def cmd_snapshot(a) -> int:
+    rec = local_eval.collect(include_slow=not a.fast)
+    tests = reporting.run_tests(a.pythons.split(",")) if a.pythons else None
+    snap = observatory.snapshot(rec, ROOT, a.label, a.date, tests)
+    text = json.dumps(snap, indent=1, sort_keys=True) + "\n"
+    if a.write:
+        dest = observatory.HISTORY / f"snapshot-{a.label}.json"
+        if dest.exists():
+            print(f"error: {dest.name} exists; snapshots are history and are not overwritten", file=sys.stderr)
+            return 2
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(text, encoding="utf-8")
+        print(f"wrote {dest.relative_to(ROOT)}")
+    else:
+        print(text)
+    return 0
+
+
+def cmd_history(a) -> int:
+    snaps = observatory.load_history()
+    errs = observatory.history_errors(snaps)
+    if errs:
+        print("\n".join(errs))
+        return 1
+    if a.compare:
+        by = {s["label"]: s for s in snaps}
+        missing = [x for x in a.compare if x not in by]
+        if missing:
+            print(f"error: no snapshot labelled {missing}", file=sys.stderr)
+            return 2
+        cmp = observatory.compare_snapshots(by[a.compare[0]], by[a.compare[1]])
+        print(f"{cmp['a']} ({cmp['a_revision'][:10]}) -> {cmp['b']} ({cmp['b_revision'][:10]}); method changed: {cmp['method_changed'] or 'no'}")
+        for r in cmp["changes"]:
+            print(f"  {r['metric']}: {r['a']} -> {r['b']}" + (f" ({r['delta']:+g})" if r['delta'] is not None else "") + (f"  [{r['note']}]" if r['note'] else ""))
+        print(f"{cmp['unchanged_metrics']} metrics unchanged. Differences are measurements, not quality scores.")
+        return 0
+    for s in snaps:
+        print(f"{s['label']:<14} {s['source_revision'][:10]} {s.get('recorded_on') or 'unknown date'}")
+    return 0
+
+
+def cmd_observatory(a) -> int:
+    snaps = observatory.load_history()
+    rec = local_eval.collect(include_slow=not a.fast)
+    snap = observatory.snapshot(rec, ROOT, a.label, None)
+    md = observatory.render_markdown(snap, snaps, gaps_mod.summary())
+    if a.md_out:
+        Path(a.md_out).write_text(md, encoding="utf-8")
+    if a.html_out:
+        Path(a.html_out).write_text(observatory.render_html(snap, snaps), encoding="utf-8")
+    if a.json_out:
+        Path(a.json_out).write_text(json.dumps(snap, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    if not (a.md_out or a.html_out or a.json_out):
+        print(md)
+    return 0
+
+
+def cmd_public_evidence(a) -> int:
+    doc = observatory.public_evidence()
+    text = json.dumps(doc, indent=1, sort_keys=True) + "\n"
+    path = ROOT / "docs" / "public-evidence.json"
+    if a.write:
+        path.write_text(text, encoding="utf-8")
+        print(f"wrote {path.relative_to(ROOT)}")
+        return 0
+    if not path.is_file() or path.read_text(encoding="utf-8") != text:
+        print("docs/public-evidence.json is out of date: run `titan_eval.py public-evidence --write`")
+        return 1
+    print("public evidence is current")
+    return 0
+
+
+def cmd_timing(a) -> int:
+    res = observatory.timing(a.runs)
+    text = json.dumps(res, indent=1, sort_keys=True)
+    if a.json_out:
+        Path(a.json_out).write_text(text + "\n", encoding="utf-8")
+    print(text)
+    return 0
+
+
+def cmd_ablation_matrix(a) -> int:
+    errs = ablation.config_errors()
+    if errs:
+        print("\n".join(errs))
+        return 1
+    rows = ablation.footprints()
+    if a.json:
+        print(json.dumps(rows, indent=1, sort_keys=True))
+        return 0
+    routes = sorted({r["route"] for r in rows})
+    print("planned initial / expanded footprint in est. tokens (characters/4); nothing is run; smaller is not assumed better")
+    print(f"{'route':<24}" + "".join(f"{c:>14}" for c in "ABCDEFGH"))
+    for route in routes:
+        cells = {r["config"]: r for r in rows if r["route"] == route}
+        print(f"{route:<24}" + "".join(f"{str(cells[c]['initial_est_tokens']) + '/' + str(cells[c]['expanded_est_tokens']):>14}" for c in "ABCDEFGH"))
+    return 0
+
 
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0], formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -270,6 +486,23 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("blind"); p.set_defaults(fn=cmd_blind); p.add_argument("labels", nargs="+"); p.add_argument("--seed", required=True)
     p = sub.add_parser("reviews"); p.set_defaults(fn=cmd_reviews); p.add_argument("files", nargs="+")
     p = sub.add_parser("register"); p.set_defaults(fn=cmd_register); p.add_argument("--write", action="store_true")
+    p = sub.add_parser("list"); p.set_defaults(fn=cmd_list); p.add_argument("--category"); p.add_argument("--split"); p.add_argument("--json", action="store_true")
+    p = sub.add_parser("describe"); p.set_defaults(fn=cmd_describe); p.add_argument("id")
+    p = sub.add_parser("coverage"); p.set_defaults(fn=cmd_coverage)
+    p = sub.add_parser("suites"); p.set_defaults(fn=cmd_suites)
+    p = sub.add_parser("checks"); p.set_defaults(fn=cmd_checks)
+    p = sub.add_parser("suite"); p.set_defaults(fn=cmd_suite); p.add_argument("name"); p.add_argument("--fast", action="store_true"); p.add_argument("--json", action="store_true")
+    p = sub.add_parser("controls"); p.set_defaults(fn=cmd_controls); p.add_argument("--id")
+    p = sub.add_parser("gaps"); p.set_defaults(fn=cmd_gaps)
+    p = sub.add_parser("reproduce"); p.set_defaults(fn=cmd_reproduce); p.add_argument("check"); p.add_argument("--record-out"); p.add_argument("--against")
+    p = sub.add_parser("snapshot"); p.set_defaults(fn=cmd_snapshot); p.add_argument("--label", required=True); p.add_argument("--date")
+    p.add_argument("--fast", action="store_true"); p.add_argument("--write", action="store_true"); p.add_argument("--pythons")
+    p = sub.add_parser("history"); p.set_defaults(fn=cmd_history); p.add_argument("--compare", nargs=2, metavar=("A", "B"))
+    p = sub.add_parser("observatory"); p.set_defaults(fn=cmd_observatory); p.add_argument("--label", default="current"); p.add_argument("--fast", action="store_true")
+    p.add_argument("--md-out"); p.add_argument("--html-out"); p.add_argument("--json-out")
+    p = sub.add_parser("public-evidence"); p.set_defaults(fn=cmd_public_evidence); p.add_argument("--write", action="store_true")
+    p = sub.add_parser("timing"); p.set_defaults(fn=cmd_timing); p.add_argument("--runs", type=int, default=5); p.add_argument("--json-out")
+    p = sub.add_parser("ablation-matrix"); p.set_defaults(fn=cmd_ablation_matrix); p.add_argument("--json", action="store_true")
     return ap
 
 

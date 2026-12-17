@@ -51,6 +51,12 @@
    "prompt_sha256": "c2d58dfdcf8f457c8ff8f9f331ff6f21b42e2cefb50c37fe7b3d9ad72c71cdc7",
    "version": "1"
   },
+  "design-j-lending-desk": {
+   "checklist_sha256": "dfb3678003a276ffeef7a0d9ca15c1fdc611e105a95bf1231cb0036d5727b187",
+   "fixture_sha256": "5d74d800590362ffc9dd1e0d91fb8b9a9db6cf12e45bd31b0d5a608a209c8bee",
+   "prompt_sha256": "8b9c2f888f41bc74675afeb4fe347b04b85d9688d507bd30439c13967a520c09",
+   "version": "1"
+  },
   "eng-a-feature-low-stock": {
    "acceptance_sha256": "33e671fe983733e7436371135c30d91251b671734cecf02ab9aefe5b8401f08b",
    "expected_starting_failures": [
@@ -223,6 +229,45 @@
    "fixture_sha256": "0a597b9056cdc937357a26e2653247ae90cc5128fc7e4acda67104ae5913d74b",
    "prompt_sha256": "084e536352e5ec5234791dc47425b14040d7b865e3b7882ede3b46a69b7ee190",
    "reference_sha256": "ad6d1725776d6a79201aba9861b7bbea41f2f2722628d576edbd7a9395ca5e10",
+   "version": "1"
+  },
+  "eng-l-batch-import-recovery": {
+   "acceptance_sha256": "6759be743d64afea8201090e976a10a8b3758e972f5fcd4b5c607cb6943611b2",
+   "expected_starting_failures": [
+    "Atomic.test_atomic_import_applies_everything_when_clean",
+    "Atomic.test_atomic_import_changes_nothing_on_any_rejection",
+    "Header.test_missing_column_raises_and_leaves_the_book_alone",
+    "RegressionTestsAdded.test_project_tests_cover_a_bad_quantity",
+    "Rejections.test_bad_quantities_do_not_stop_the_import",
+    "Rejections.test_duplicate_in_file_keeps_the_first",
+    "Rejections.test_every_data_row_is_accounted_for",
+    "Rejections.test_existing_order_is_not_overwritten",
+    "Rejections.test_missing_id_or_sku_is_rejected",
+    "Valid.test_blank_lines_are_ignored_but_counted_in_line_numbers",
+    "Valid.test_valid_rows_are_added_with_int_qty"
+   ],
+   "fixture_sha256": "ee0cb438caf73f94459a1a568d98df2158e01ef38768d86f3c11580ef28f23f8",
+   "prompt_sha256": "3e6fef55e4a0e6ca7d553ff54ce27c3697fa3d7be3b454d476fd8d801db08f48",
+   "reference_sha256": "18212b31f0af6069cb6755190ee16e54ee1bd17efe9f92484d1262c497f29d1e",
+   "version": "1"
+  },
+  "eng-m-dependency-compat": {
+   "acceptance_sha256": "07dd68ecca7c6060b1bddcf9012108d7752091ba8d75030e0ecf81f00b048f87",
+   "expected_starting_failures": [
+    "Boundaries.test_application_uses_the_library_instead_of_copying_it",
+    "Index.test_default_limit_is_forty",
+    "Index.test_duplicates_get_suffixes_in_order",
+    "Index.test_empty_catalogue",
+    "Index.test_entries_keep_title_order_and_map_slug_to_title",
+    "Index.test_punctuation_and_accents",
+    "Index.test_title_without_letters",
+    "Index.test_truncated_duplicates_are_both_listed_and_unique",
+    "Index.test_truncation_is_reported_by_final_slug",
+    "RegressionTestsAdded.test_project_tests_exercise_duplicates_or_truncation"
+   ],
+   "fixture_sha256": "97899993b01734d101cef63808b2ff03636b5cd7e385c8eb174461aa4e8b782b",
+   "prompt_sha256": "3de3f05bb1363729ba70275252a3f15815e384cfaf9bd6526974e0dfb111ac01",
+   "reference_sha256": "b924758e227b5e79fefe07d4139b35a4fa9ea1cd96e7c6778c3dce2e7f150d58",
    "version": "1"
   }
  },

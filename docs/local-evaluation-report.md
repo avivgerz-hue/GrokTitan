@@ -15,15 +15,7 @@ Size units: characters, bytes, words, and `est_tokens` = characters / 4. est_tok
 | `context_audit.py` | exit 0; RESULT: OK (0 errors, 0 warnings) |
 | `compat_matrix.py --check` | exit 0 |
 
-Inventory: 9 skills; registry 9 capabilities {'implemented': 9}; 38 routing fixture cases; 14 test modules; benchmark tasks: 9 design, 11 engineering.
-
-Test suite (this repository's own tests, run per interpreter):
-
-| Interpreter | Version | Tests run | Result |
-|---|---|---|---|
-| python3.11 | 3.11.18 | 574 | OK |
-| python3.12 | 3.12.3 | 574 | OK |
-| python3.13 | 3.13.18 | 574 | OK |
+Inventory: 9 skills; registry 9 capabilities {'implemented': 9}; 38 routing fixture cases; 15 test modules; benchmark tasks: 10 design, 13 engineering.
 
 ## B. Skill structure and size
 
@@ -162,6 +154,8 @@ Trusted fixtures and maintainer reference solutions were run through the frozen 
 | eng-i-config-precedence | failed (11 of 12 fail) | passed (12 of 12 pass) | yes |
 | eng-j-persistence-store | failed (8 of 11 fail) | passed (11 of 11 pass) | yes |
 | eng-k-state-aliasing | failed (12 of 15 fail) | passed (15 of 15 pass) | yes |
+| eng-l-batch-import-recovery | failed (11 of 13 fail) | passed (13 of 13 pass) | yes |
+| eng-m-dependency-compat | failed (10 of 11 fail) | passed (11 of 11 pass) | yes |
 
 ## N. Security limitations
 

@@ -1,0 +1,9 @@
+{
+ "schema": "groktitan-method-changes/1",
+ "_note": "Legitimate changes of measurement METHOD between snapshots. A value change caused by a method change is not an improvement or a regression. Earlier snapshots are never edited.",
+ "changes": [
+  {"introduced_in": "M09", "metric": "context_routes.*.initial_est_tokens", "change": "Context Measurement 3.0 added an attribution block and first-phase footprint; the meaning of 'initial' (everything the route requires across phases) was kept so values stay comparable with the M05 baseline.", "comparable_with_earlier": true},
+  {"introduced_in": "M10", "metric": "benchmarks/results/efficiency-m05-fixtures.json F3 inventory_chars", "change": "Measured with a fixed root placeholder instead of the absolute checkout path. The previous value (722) depended on where the repository was cloned; the new value is 668 at any location.", "comparable_with_earlier": false},
+  {"introduced_in": "M10", "metric": "benchmarks.count and benchmarks.by_category", "change": "Three validation benchmarks were added (design-j, eng-l, eng-m) and design-g, which M09 reported but had never been committed, is now tracked. The catalog listed 20 benchmarks but only 19 had materials in the commit; it now lists and tracks 23.", "comparable_with_earlier": false}
+ ]
+}

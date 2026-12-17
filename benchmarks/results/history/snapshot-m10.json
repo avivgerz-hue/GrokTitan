@@ -1,0 +1,314 @@
+{
+ "benchmarks": {
+  "by_category": {
+   "design": 10,
+   "engineering": 13
+  },
+  "by_split": {
+   "development": 14,
+   "holdout": 6,
+   "validation": 3
+  },
+  "catalog_errors": 0,
+  "count": 23,
+  "lock_errors": 0,
+  "locked": 23,
+  "versions": {
+   "design-a-editorial-landing": "1",
+   "design-b-productivity-app": "1",
+   "design-c-product-page": "1",
+   "design-d-analytics-dashboard": "1",
+   "design-e-mobile-app": "1",
+   "design-f-redesign-preserve": "1",
+   "design-g-settings-workspace": "1",
+   "design-h-public-service": "1",
+   "design-i-portfolio-imagery": "1",
+   "design-j-lending-desk": "1",
+   "eng-a-feature-low-stock": "1",
+   "eng-b-bugfix-billing": "1",
+   "eng-c-refactor-report": "1",
+   "eng-d-app-tasks": "1",
+   "eng-e-api-client": "1",
+   "eng-f-regression-duration": "1",
+   "eng-g-performance-dedupe": "1",
+   "eng-h-product-library": "1",
+   "eng-i-config-precedence": "1",
+   "eng-j-persistence-store": "1",
+   "eng-k-state-aliasing": "1",
+   "eng-l-batch-import-recovery": "1",
+   "eng-m-dependency-compat": "1"
+  }
+ },
+ "capabilities": {
+  "by_status": {
+   "implemented": 9
+  },
+  "registry_total": 9
+ },
+ "claims": {
+  "by_status": {
+   "DOCUMENTED": 2,
+   "REJECTED": 1,
+   "SUPPORTED": 25,
+   "UNVERIFIED": 11
+  },
+  "total": 39
+ },
+ "compaction": {
+  "malformed-json": {
+   "compacted_bytes": 93,
+   "material_preserved": "1/1",
+   "original_bytes": 93
+  },
+  "mixed-success-failure": {
+   "compacted_bytes": 249,
+   "material_preserved": "6/6",
+   "original_bytes": 1771
+  },
+  "multiline-error": {
+   "compacted_bytes": 899,
+   "material_preserved": "5/5",
+   "original_bytes": 5557
+  },
+  "multiple-failures": {
+   "compacted_bytes": 741,
+   "material_preserved": "7/7",
+   "original_bytes": 6538
+  },
+  "near-truncation-boundary": {
+   "compacted_bytes": 661,
+   "material_preserved": "4/4",
+   "original_bytes": 4426
+  },
+  "non-english": {
+   "compacted_bytes": 607,
+   "material_preserved": "6/6",
+   "original_bytes": 2708
+  },
+  "repeated-harmless": {
+   "compacted_bytes": 348,
+   "material_preserved": "2/2",
+   "original_bytes": 17434
+  },
+  "security-warnings": {
+   "compacted_bytes": 715,
+   "material_preserved": "5/5",
+   "original_bytes": 5306
+  },
+  "unexpected-format": {
+   "compacted_bytes": 2549,
+   "material_preserved": "2/2",
+   "original_bytes": 2550
+  }
+ },
+ "context_routes": {
+  "apex-complete-app": {
+   "deferred_files": 19,
+   "expanded_est_tokens": 37441,
+   "first_phase_est_tokens": 6042,
+   "initial_est_tokens": 18710,
+   "profile": "apex",
+   "required_files": 15
+  },
+  "apex-premium-website": {
+   "deferred_files": 18,
+   "expanded_est_tokens": 35811,
+   "first_phase_est_tokens": 6042,
+   "initial_est_tokens": 17758,
+   "profile": "apex",
+   "required_files": 14
+  },
+  "balanced-bugfix": {
+   "deferred_files": 10,
+   "expanded_est_tokens": 17277,
+   "first_phase_est_tokens": 5990,
+   "initial_est_tokens": 5990,
+   "profile": "balanced",
+   "required_files": 3
+  },
+  "balanced-document": {
+   "deferred_files": 8,
+   "expanded_est_tokens": 14073,
+   "first_phase_est_tokens": 4757,
+   "initial_est_tokens": 4757,
+   "profile": "balanced",
+   "required_files": 3
+  },
+  "balanced-feature": {
+   "deferred_files": 11,
+   "expanded_est_tokens": 17976,
+   "first_phase_est_tokens": 5671,
+   "initial_est_tokens": 5671,
+   "profile": "balanced",
+   "required_files": 3
+  },
+  "balanced-research": {
+   "deferred_files": 10,
+   "expanded_est_tokens": 17291,
+   "first_phase_est_tokens": 5043,
+   "initial_est_tokens": 6694,
+   "profile": "balanced",
+   "required_files": 5
+  },
+  "eco-small-bugfix": {
+   "deferred_files": 9,
+   "expanded_est_tokens": 14187,
+   "first_phase_est_tokens": 3106,
+   "initial_est_tokens": 3106,
+   "profile": "eco",
+   "required_files": 1
+  },
+  "eco-small-correction": {
+   "deferred_files": 9,
+   "expanded_est_tokens": 14187,
+   "first_phase_est_tokens": 3106,
+   "initial_est_tokens": 3106,
+   "profile": "eco",
+   "required_files": 1
+  }
+ },
+ "efficiency_fixtures": {
+  "f4_redundancy": {
+   "checks": 5,
+   "passed": 5
+  },
+  "f5_freshness": {
+   "checks": 10,
+   "passed": 10
+  },
+  "f6_workflow": {
+   "checks": 19,
+   "passed": 19
+  }
+ },
+ "engineering_selfcheck": {
+  "starts_failing_and_reference_passes": 13,
+  "tasks": 13
+ },
+ "improvement_register": {
+  "by_status": {
+   "fixed": 3,
+   "open": 17,
+   "partly-fixed": 4
+  },
+  "total": 24
+ },
+ "label": "m10",
+ "live_model_requests": 0,
+ "methods": {
+  "context": "estimated tokens = characters/4 (not provider usage); initial = everything the route requires across phases (M05 meaning); first_phase = Core plus the earliest phase (timing, not unloading)",
+  "inventory": "files in skills/ (characters, words, characters/4)",
+  "scenarios": "synthetic validator scenarios (evidence category C)"
+ },
+ "monetary_cost_usd": 0,
+ "packages": {
+  "agent-plugin": {
+   "bytes": 601869,
+   "files": 94,
+   "reproducible": true
+  },
+  "bot-kit": {
+   "bytes": 18977,
+   "files": 11,
+   "reproducible": true
+  },
+  "marketplace": {
+   "bytes": 607719,
+   "files": 100,
+   "reproducible": true
+  },
+  "native-plugin": {
+   "bytes": 604440,
+   "files": 98,
+   "reproducible": true
+  },
+  "skills": {
+   "bytes": 600119,
+   "files": 92,
+   "reproducible": true
+  }
+ },
+ "recorded_on": "2026-12-17",
+ "reference_count": 48,
+ "scenarios": {
+  "areas": 12,
+  "cases": 154,
+  "known_gaps": 16,
+  "unexpected": 0
+ },
+ "schema": "groktitan-snapshot/1",
+ "skills": {
+  "groktitan": {
+   "references": 7,
+   "scripts": 0,
+   "skill_md_chars": 8822,
+   "skill_md_est_tokens": 2206,
+   "skill_md_words": 1324
+  },
+  "titan-design": {
+   "references": 12,
+   "scripts": 4,
+   "skill_md_chars": 8174,
+   "skill_md_est_tokens": 2044,
+   "skill_md_words": 1205
+  },
+  "titan-engineering": {
+   "references": 11,
+   "scripts": 3,
+   "skill_md_chars": 7842,
+   "skill_md_est_tokens": 1960,
+   "skill_md_words": 1205
+  },
+  "titan-flux": {
+   "references": 3,
+   "scripts": 1,
+   "skill_md_chars": 4660,
+   "skill_md_est_tokens": 1165,
+   "skill_md_words": 779
+  },
+  "titan-memory": {
+   "references": 2,
+   "scripts": 1,
+   "skill_md_chars": 5054,
+   "skill_md_est_tokens": 1264,
+   "skill_md_words": 800
+  },
+  "titan-product": {
+   "references": 2,
+   "scripts": 0,
+   "skill_md_chars": 5362,
+   "skill_md_est_tokens": 1340,
+   "skill_md_words": 872
+  },
+  "titan-research": {
+   "references": 3,
+   "scripts": 0,
+   "skill_md_chars": 5889,
+   "skill_md_est_tokens": 1472,
+   "skill_md_words": 936
+  },
+  "titan-verify": {
+   "references": 5,
+   "scripts": 4,
+   "skill_md_chars": 7303,
+   "skill_md_est_tokens": 1826,
+   "skill_md_words": 1133
+  },
+  "titan-workflow": {
+   "references": 3,
+   "scripts": 1,
+   "skill_md_chars": 4753,
+   "skill_md_est_tokens": 1188,
+   "skill_md_words": 743
+  }
+ },
+ "source_revision": "6dee473195c6144817e1c08dcabd6ae3594f89b0",
+ "tests": null,
+ "validators": {
+  "compatibility_matrix": 0,
+  "context_audit": 0,
+  "registry": 0,
+  "validate_skills_strict_spec": 0
+ },
+ "working_tree": "modified"
+}

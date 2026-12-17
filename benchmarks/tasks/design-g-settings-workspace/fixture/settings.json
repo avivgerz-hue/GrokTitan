@@ -1,0 +1,47 @@
+{
+  "_note": "Synthetic settings for a fictional product. No real service, brand or data.",
+  "groups": [
+    {"id": "general", "label": "General", "settings": [
+      {"id": "workspace_name", "label": "Workspace name", "type": "text", "value": "Northwind Projects", "required": true, "max": 40, "help": "Shown in the header and in emails."},
+      {"id": "default_view", "label": "Default view", "type": "select", "value": "board", "options": ["board", "list", "calendar"], "help": "What members see when they open a project."},
+      {"id": "week_start", "label": "Week starts on", "type": "select", "value": "monday", "options": ["sunday", "monday", "saturday"], "help": "Affects calendars and reports."},
+      {"id": "time_zone", "label": "Time zone", "type": "select", "value": "UTC", "options": ["UTC", "Europe/Copenhagen", "America/New_York", "Asia/Tokyo"], "help": "Used for due dates and digests."},
+      {"id": "compact_mode", "label": "Compact density", "type": "toggle", "value": false, "help": "Fits more rows on screen."},
+      {"id": "archive_after_days", "label": "Archive finished projects after (days)", "type": "number", "value": 90, "min": 7, "max": 365, "help": "Between 7 and 365."}
+    ]},
+    {"id": "members", "label": "Members", "settings": [
+      {"id": "invite_policy", "label": "Who can invite", "type": "select", "value": "admins", "options": ["admins", "members", "nobody"], "help": "Controls the invite button."},
+      {"id": "allowed_domains", "label": "Allowed email domains", "type": "list", "value": ["example.org"], "help": "One domain per line. Leave empty to allow any."},
+      {"id": "guest_access", "label": "Allow guests", "type": "toggle", "value": true, "help": "Guests can see only projects they are added to."},
+      {"id": "guest_expiry_days", "label": "Guest access expires after (days)", "type": "number", "value": 30, "min": 1, "max": 180, "depends_on": "guest_access", "help": "Only applies when guests are allowed."},
+      {"id": "require_2fa", "label": "Require two-factor sign-in", "type": "toggle", "value": false, "help": "Members are asked to set it up at next sign-in."},
+      {"id": "session_hours", "label": "Session length (hours)", "type": "number", "value": 12, "min": 1, "max": 72, "help": "Between 1 and 72."}
+    ]},
+    {"id": "notifications", "label": "Notifications", "settings": [
+      {"id": "email_digest", "label": "Email digest", "type": "toggle", "value": true, "help": "A daily summary of activity."},
+      {"id": "digest_time", "label": "Digest time", "type": "select", "value": "08:00", "options": ["06:00", "08:00", "12:00", "17:00"], "depends_on": "email_digest", "help": "Only applies when the email digest is on."},
+      {"id": "mention_alerts", "label": "Alert on @mentions", "type": "toggle", "value": true, "help": "Immediate email when someone mentions you."},
+      {"id": "quiet_hours", "label": "Quiet hours", "type": "toggle", "value": false, "help": "Pause alerts overnight."},
+      {"id": "quiet_start", "label": "Quiet hours start", "type": "select", "value": "22:00", "options": ["20:00", "22:00", "23:00"], "depends_on": "quiet_hours", "help": "Only applies when quiet hours are on."},
+      {"id": "quiet_end", "label": "Quiet hours end", "type": "select", "value": "07:00", "options": ["06:00", "07:00", "08:00"], "depends_on": "quiet_hours", "help": "Only applies when quiet hours are on."}
+    ]},
+    {"id": "integrations", "label": "Integrations", "settings": [
+      {"id": "calendar_sync", "label": "Calendar sync", "type": "toggle", "value": false, "help": "Show due dates in an external calendar feed."},
+      {"id": "calendar_feed_name", "label": "Feed name", "type": "text", "value": "Projects", "max": 30, "depends_on": "calendar_sync", "help": "Only applies when calendar sync is on."},
+      {"id": "chat_webhook", "label": "Chat webhook URL", "type": "text", "value": "", "pattern": "^$|^https:[/][/]\\S+$", "help": "Must start with https:// or be empty."},
+      {"id": "api_access", "label": "Enable API access", "type": "toggle", "value": false, "help": "Lets scripts read project data."},
+      {"id": "api_rate_limit", "label": "API requests per minute", "type": "number", "value": 60, "min": 10, "max": 600, "depends_on": "api_access", "help": "Only applies when API access is on."},
+      {"id": "webhook_events", "label": "Webhook events", "type": "list", "value": ["task.created", "task.done"], "help": "One event name per line."}
+    ]},
+    {"id": "billing", "label": "Billing", "settings": [
+      {"id": "billing_email", "label": "Billing email", "type": "text", "value": "billing@example.org", "required": true, "pattern": "^[^@ ]+@[^@ ]+\\.[^@ ]+$", "help": "Invoices are sent here."},
+      {"id": "invoice_language", "label": "Invoice language", "type": "select", "value": "en", "options": ["en", "da", "de", "ja"], "help": "Language of invoice documents."},
+      {"id": "tax_id", "label": "Tax ID", "type": "text", "value": "", "max": 20, "help": "Optional."},
+      {"id": "seat_limit", "label": "Seat limit", "type": "number", "value": 25, "min": 1, "max": 500, "help": "Between 1 and 500."}
+    ]},
+    {"id": "danger", "label": "Danger zone", "settings": [
+      {"id": "transfer_owner", "label": "Transfer ownership", "type": "text", "value": "", "danger": true, "pattern": "^$|^[^@ ]+@[^@ ]+\\.[^@ ]+$", "help": "Enter the new owner's email. This cannot be undone by you."},
+      {"id": "delete_all_data", "label": "Delete all workspace data", "type": "toggle", "value": false, "danger": true, "help": "Schedules permanent deletion in 14 days."}
+    ]}
+  ]
+}

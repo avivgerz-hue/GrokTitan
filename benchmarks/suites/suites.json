@@ -1,0 +1,17 @@
+{
+ "schema": "groktitan-suites/1",
+ "_note": "Suites select trusted local checks from checks.json. Running any executable suite never calls a model. The future-live suite is a list of prepared protocols and tasks: it is never executed by any command here.",
+ "suites": [
+  {"id": "quick", "executable": true, "purpose": "Inexpensive deterministic checks", "checks": ["catalog", "scenarios", "skills", "claims"]},
+  {"id": "standard", "executable": true, "purpose": "Representative validation across the major capabilities",
+   "checks": ["catalog", "coverage", "scenarios", "gap-review", "routing", "context", "compaction", "controls-design", "skills", "references", "claims", "public-evidence"]},
+  {"id": "comprehensive", "executable": true, "purpose": "Every trusted local check",
+   "checks": ["catalog", "coverage", "fixture-selfcheck", "controls-engineering", "controls-design", "controls-probe", "scenarios", "gap-review", "routing", "context", "ablation-configs", "compaction", "efficiency-fixtures", "skills", "references", "claims", "packages", "install-fixture", "public-evidence"]},
+  {"id": "design", "executable": true, "purpose": "Design benchmark materials and design controls", "checks": ["catalog", "coverage", "controls-design", "controls-probe"]},
+  {"id": "engineering", "executable": true, "purpose": "Engineering fixtures, reference solutions and negative controls", "checks": ["catalog", "fixture-selfcheck", "controls-engineering"]},
+  {"id": "efficiency", "executable": true, "purpose": "Context, compaction and fixture measurements", "checks": ["context", "ablation-configs", "compaction", "efficiency-fixtures"]},
+  {"id": "integration", "executable": true, "purpose": "Packaging, installation and compatibility fixtures", "checks": ["skills", "references", "packages", "install-fixture"]},
+  {"id": "future-live", "executable": false, "purpose": "Prepared live comparison and contributor tasks; never executed automatically",
+   "checks": [], "protocols": ["docs/benchmark-protocol.md", "docs/community-evaluation.md"], "tasks": "all catalog benchmarks"}
+ ]
+}

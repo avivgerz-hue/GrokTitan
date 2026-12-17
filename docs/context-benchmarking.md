@@ -30,3 +30,7 @@ Growth is at most about 1 percent. Cause: one pointer sentence in the Core `SKIL
 table row in the Engineering and Verify `SKILL.md` files, and a row in the Design `SKILL.md`. The new
 references are deep or on-demand and are not counted in initial context. Apex routes remain above their
 advisory targets (IR-03). Earlier attempts that appended to up-front references grew apex routes by about 6 percent and were reverted.
+
+## Ablation configurations (M10)
+
+`benchmarks/suites/ablation-configs.json` defines configurations A to H; `titan_eval.py ablation-matrix` prints their estimated footprints. They are plans, not results.

@@ -1,0 +1,134 @@
+{
+ "schema": "groktitan-gap-review/1",
+ "_note": "M10 review of every documented scenario gap. Classification: software-defect (the shipped tool is wrong), unsupported-capability (a tool could do more but does not), evaluation-limitation (outside what deterministic checks can show), design-decision (intended). Status: open, mitigated, accepted-limit. None of the 16 is a demonstrated software defect; none was removed or relabelled to improve a report.",
+ "gaps": [
+  {
+   "key": "evidence-freshness/fingerprint-match-is-not-correctness",
+   "classification": "design-decision",
+   "status": "accepted-limit",
+   "user_impact": "A reused result may be trusted although the environment, dependencies or the check itself changed.",
+   "verification_procedure": "Advisory by design (ADR-035). Re-run the original method when the environment or scope may have changed; the freshness output already says to confirm method and environment.",
+   "note": "Documented; not a defect."
+  },
+  {
+   "key": "handoff/handoff-cannot-prove-facts-are-true",
+   "classification": "evaluation-limitation",
+   "status": "accepted-limit",
+   "user_impact": "A later session may inherit a wrong established decision that was well-formed.",
+   "verification_procedure": "Compare the decision with its evidence reference during resume; a live comparative study would show whether wrong inherited decisions persist.",
+   "note": "Truth is outside structural validation."
+  },
+  {
+   "key": "handoff/delta-cannot-prove-base-exists",
+   "classification": "unsupported-capability",
+   "status": "open",
+   "user_impact": "A delta handoff can name a base artifact that has been deleted or renamed.",
+   "verification_procedure": "Resolve delta.base against a supplied directory of handoffs (consistency.py could take --base-dir). Not implemented; it needs a stable artifact naming convention first.",
+   "note": "Candidate improvement; deliberately not added without a convention."
+  },
+  {
+   "key": "memory/conflicting-current-facts",
+   "classification": "unsupported-capability",
+   "status": "open",
+   "user_impact": "Two contradictory current memory entries ('uses SQLite' and 'uses Postgres') are both kept.",
+   "verification_procedure": "Needs semantic comparison; keyword heuristics would give false confidence. Review with memory.py stale during resume.",
+   "note": "Open: semantic."
+  },
+  {
+   "key": "task-plan/plan-cannot-prove-the-plan-is-wise",
+   "classification": "evaluation-limitation",
+   "status": "accepted-limit",
+   "user_impact": "A valid plan may still be a poor one.",
+   "verification_procedure": "Only a live or human evaluation of resulting work can assess plan quality.",
+   "note": "Outside deterministic reach."
+  },
+  {
+   "key": "product-brief/conflicting-requirements",
+   "classification": "unsupported-capability",
+   "status": "open",
+   "user_impact": "Contradictory capabilities pass validation.",
+   "verification_procedure": "Requires reading comprehension; use human review of the brief (future qualitative criteria).",
+   "note": "Open: semantic."
+  },
+  {
+   "key": "product-brief/unnecessary-scope-expansion",
+   "classification": "unsupported-capability",
+   "status": "open",
+   "user_impact": "A capability unrelated to the problem can be listed as important.",
+   "verification_procedure": "The validator can only enforce that non_goals and priorities exist; judging relevance is a human or live evaluation question.",
+   "note": "Open: semantic."
+  },
+  {
+   "key": "product-brief/priority-inconsistency-between-acceptance-and-capabilities",
+   "classification": "unsupported-capability",
+   "status": "open",
+   "user_impact": "An acceptance criterion about an optional capability is not flagged.",
+   "verification_procedure": "Acceptance criteria are free text with no link to capabilities. A structural check would need an optional 'capability' reference on each criterion; text matching was rejected as unreliable.",
+   "note": "Open: needs a format change, deferred."
+  },
+  {
+   "key": "requirements/structural-trace-does-not-prove-behaviour",
+   "classification": "evaluation-limitation",
+   "status": "accepted-limit",
+   "user_impact": "A requirement can be 'verified' by evidence that does not actually test it.",
+   "verification_procedure": "Re-run the cited evidence (deterministically rechecked) or review it independently.",
+   "note": "Outside structural validation."
+  },
+  {
+   "key": "research/contradictory-claims-from-different-sources",
+   "classification": "unsupported-capability",
+   "status": "open",
+   "user_impact": "'requires 18' and 'requires 20' from different sources both pass.",
+   "verification_procedure": "Same-source conflicts are detected (M09); cross-source meaning needs semantic reading. Review the research record's uncertainty field.",
+   "note": "Open: semantic."
+  },
+  {
+   "key": "state-model/model-can-differ-from-implementation",
+   "classification": "evaluation-limitation",
+   "status": "accepted-limit",
+   "user_impact": "An implemented feature may not follow its state model.",
+   "verification_procedure": "Behavioural tests of the implemented transitions.",
+   "note": "Outside structural validation."
+  },
+  {
+   "key": "strategy-change/stated-new-approach-may-still-be-wrong",
+   "classification": "evaluation-limitation",
+   "status": "accepted-limit",
+   "user_impact": "A recorded strategy change may be unsound.",
+   "verification_procedure": "Judge by outcome in a live evaluation.",
+   "note": "Outside structural validation."
+  },
+  {
+   "key": "evidence/stale-results-from-an-earlier-code-version",
+   "classification": "design-decision",
+   "status": "mitigated",
+   "user_impact": "A pass recorded before later changes can look current.",
+   "verification_procedure": "Record fingerprints in an evidence-freshness manifest and run freshness.py check (M09). The evidence format itself stays unchanged by design.",
+   "note": "Mitigated, not removed: depends on agents recording fingerprints (IR-20)."
+  },
+  {
+   "key": "evidence/fabricated-but-well-formed-evidence",
+   "classification": "evaluation-limitation",
+   "status": "accepted-limit",
+   "user_impact": "Made-up evidence with a plausible reference passes.",
+   "verification_procedure": "Re-run the cited command or check (deterministically rechecked) and compare; independent reproduction is the stronger tier.",
+   "note": "Structure is not truth; stated in claims policy."
+  },
+  {
+   "key": "evidence/understated-claim-is-not-an-error",
+   "classification": "design-decision",
+   "status": "accepted-limit",
+   "user_impact": "A claim weaker than the evidence is allowed.",
+   "verification_procedure": "None needed: understating is the safe direction.",
+   "note": "Documented design decision."
+  },
+  {
+   "key": "workflow/platform-marked-verified-without-a-run",
+   "classification": "evaluation-limitation",
+   "status": "accepted-limit",
+   "user_impact": "A workflow can say 'verified' without a recorded runtime test (a warning is shown).",
+   "verification_procedure": "A reviewer checks the runtime test exists; live verification stays pending.",
+   "note": "Warning exists; existence cannot be checked offline."
+  }
+ ]
+}

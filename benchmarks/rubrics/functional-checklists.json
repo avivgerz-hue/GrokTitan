@@ -345,6 +345,62 @@
     "method": "probe",
     "kind": "accessibility"
    }
+  ],
+  "design-j-lending-desk": [
+   {
+    "id": "J1",
+    "check": "Search by name and filter by category narrow the list; a search with no result shows an empty state",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "J2",
+    "check": "Each tool shows available or on loan with its due date",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "J3",
+    "check": "Lending refuses a member over their allowance, a tool needing repair and a due date beyond 14 days, each with a message saying what to do",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "J4",
+    "check": "The deposit is shown before the loan is confirmed",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "J5",
+    "check": "Returning records the condition; a tool returned as needs repair is not lendable until marked repaired",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "J6",
+    "check": "History lists today's actions newest first; overdue loans are listed",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "J7",
+    "check": "State survives a reload; reset restores the starting data",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "J8",
+    "check": "A loading state appears on first read",
+    "method": "manual",
+    "kind": "functional"
+   },
+   {
+    "id": "J9",
+    "check": "Works at 768 and 1024 px (tablet) and 360 px without horizontal scrolling",
+    "method": "probe",
+    "kind": "responsive"
+   }
   ]
  }
 }

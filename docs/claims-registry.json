@@ -556,6 +556,126 @@
       "limitations": [
         "No host observation exists (IR-19)."
       ]
+    },
+    {
+      "id": "catalog-covers-topics",
+      "claim": "The benchmark catalog (23 benchmarks) documents scope level, covered topics, inputs and security assumptions for each benchmark, and every documented design and engineering topic is covered by at least one benchmark.",
+      "evidence_category": [
+        "A",
+        "B"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "benchmarks/suites/catalog.json",
+        "benchmarks/harness/catalog.py"
+      ],
+      "version": "0.10.0-draft",
+      "limitations": [
+        "Scope levels classify task scope, not difficulty.",
+        "Says nothing about how any agent performs."
+      ],
+      "measurement_method": "python3 tools/titan_eval.py coverage"
+    },
+    {
+      "id": "negative-controls-detected",
+      "claim": "Twelve deliberately wrong trusted fixtures are rejected by the local checks, except one documented blind spot (a button that does nothing) that no automated check detects.",
+      "evidence_category": [
+        "B"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "benchmarks/controls/controls.json",
+        "benchmarks/harness/controls.py"
+      ],
+      "version": "0.10.0-draft",
+      "limitations": [
+        "Controls show the checks can fail; they do not show a benchmark is representative.",
+        "The layout probe needs an optional local browser."
+      ],
+      "measurement_method": "python3 tools/titan_eval.py controls"
+    },
+    {
+      "id": "replay-records",
+      "claim": "A registered trusted check can be rerun and compared with an earlier record, yielding reproduced, reproduced_with_changes, potentially_stale, not_reproduced or unsupported.",
+      "evidence_category": [
+        "B"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "benchmarks/harness/checks.py",
+        "benchmarks/suites/checks.json"
+      ],
+      "version": "0.10.0-draft",
+      "limitations": [
+        "Reproducing a deterministic check says nothing about stochastic model behaviour."
+      ],
+      "measurement_method": "python3 tools/titan_eval.py reproduce scenarios"
+    },
+    {
+      "id": "gaps-are-not-defects",
+      "claim": "All 16 documented scenario gaps were reviewed and classified; none is a demonstrated software defect, and six remain open.",
+      "evidence_category": [
+        "C"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "benchmarks/suites/gap-review.json"
+      ],
+      "version": "0.10.0-draft",
+      "limitations": [
+        "Synthetic scenarios; zero unexpected outcomes does not mean zero defects."
+      ],
+      "measurement_method": "python3 tools/titan_eval.py gaps"
+    },
+    {
+      "id": "import-hardening",
+      "claim": "Manual result import checks benchmark id, version and digests, refuses secret-like content, and labels every imported result contributor-reported.",
+      "evidence_category": [
+        "B"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "benchmarks/harness/importer.py"
+      ],
+      "version": "0.10.0-draft",
+      "limitations": [
+        "The secret scan is heuristic; a clean scan does not prove privacy.",
+        "Imported results are never independently reproduced automatically."
+      ],
+      "measurement_method": "python3 -m unittest tests.test_titan_evidence"
+    },
+    {
+      "id": "context-ablation-footprints",
+      "claim": "Eight planned ablation configurations (A to H) have deterministic estimated context footprints for the eight routes.",
+      "evidence_category": [
+        "B"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "benchmarks/suites/ablation-configs.json",
+        "benchmarks/harness/ablation.py"
+      ],
+      "version": "0.10.0-draft",
+      "limitations": [
+        "Estimated tokens (characters/4), not provider usage.",
+        "Footprint says nothing about quality; no configuration was run live."
+      ],
+      "measurement_method": "python3 tools/titan_eval.py ablation-matrix"
+    },
+    {
+      "id": "groktitan-improves-model-output",
+      "claim": "GrokTitan improves generated software, design quality, resource use or reliability compared with stock Grok.",
+      "evidence_category": [
+        "F"
+      ],
+      "status": "UNVERIFIED",
+      "artifacts": [
+        "docs/comprehensive-evaluation.md"
+      ],
+      "version": "0.10.0-draft",
+      "limitations": [
+        "No live comparative run exists. Local results are class A and B only and are never evidence for this claim."
+      ]
     }
   ]
 }

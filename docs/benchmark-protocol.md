@@ -24,3 +24,7 @@ Future live categories (only in E or F records): future-live-activation, future-
 ## Live smoke tests
 
 S1 to S10 in `docs/runtime-validation.md` are all **NOT RUN**.
+
+## M10 additions
+
+Future live comparisons must distinguish four levels and never mix them: model (same model, different host), product (stock Grok Build or Bot versus the product with GrokTitan), workflow (a specific procedure) and plugin (one skill removed). Grok Bot tasks are limited to the workflow benchmarks and need the Bot to accept a provided skill, which is still unverified. The `future-live` suite lists these protocols and is never executable. See `docs/comprehensive-evaluation.md`.

@@ -98,7 +98,9 @@ def f2_compaction() -> dict:
 def f3_discovery() -> dict:
     exp = json.loads((HERE / "f3-discovery" / "expected.json").read_text(encoding="utf-8"))
     inv = repo_inventory.inventory(str(HERE / "f3-discovery" / "repo"))
-    dump = json.dumps(inv)
+    # The inventory records the absolute root it scanned; measure the output with a fixed placeholder so the
+    # result does not depend on where the repository is checked out (M10: this was a reproducibility defect).
+    dump = json.dumps({**inv, "root": "<root>"})
     checks = [
         ("manifests found", [m["path"] for m in inv["manifests"]] == exp["manifests"]),
         ("scripts listed as text", inv["scripts"] == exp["scripts"]),

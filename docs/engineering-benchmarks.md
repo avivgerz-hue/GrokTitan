@@ -117,3 +117,7 @@ acceptance JSON, wall time, tool calls and usage where the host reports them
 Three holdout tasks were added: **eng-i-config-precedence** (layered config with coercion and shared-state bugs, 11 of 12 fixture tests start failing), **eng-j-persistence-store** (atomic write, corruption handling, legacy migration; 8 of 11 start failing; one check assumes `os.replace`) and **eng-k-state-aliasing** (shared defaults and aliasing; 12 of 15 start failing, with failures that cascade through shared state). Each reference solution passes. They have never been run against any agent. The starting failures are locked in `benchmarks/suites/lock.json` and verified by `titan_eval.py integrity --selfcheck` and the tests.
 
 A tautological assertion in the old fixture-failure test was replaced by comparisons against the recorded failures. The catalog (`benchmarks/suites/catalog.json`) declares each task's version, split and contract. The rubric for reviewer-judged dimensions is `benchmarks/rubrics/engineering-rubric.json`. No claim of better engineering is made (`better-engineering` is UNVERIFIED).
+
+## M10
+
+Added `eng-l-batch-import-recovery` (starting state fails 11 of 13 acceptance tests) and `eng-m-dependency-compat` (fails 10 of 11); six negative controls under `benchmarks/controls/eng/`. Both are validation tasks, not holdouts.

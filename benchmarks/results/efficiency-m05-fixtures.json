@@ -1,5 +1,5 @@
 {
-  "note": "deterministic fixture results; not live-agent or provider measurements",
+  "note": "deterministic fixture results; not live-agent or provider measurements M10: F3 inventory_chars is measured with a fixed root placeholder so the figure no longer depends on the checkout path (it was 722 at /home/user/GrokTitan with the previous, path-dependent method).",
   "F1": {
     "rows": [
       {
@@ -174,7 +174,7 @@
     "rows": [
       {
         "files_seen": 8,
-        "inventory_chars": 722,
+        "inventory_chars": 668,
         "fixture_chars_total": 992
       }
     ],

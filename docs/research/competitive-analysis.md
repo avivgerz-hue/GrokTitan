@@ -217,3 +217,7 @@ or a third party published. A before/after screenshot is not counted as one.
    advice plus small scripts, and must prove net savings before any hook or MCP is added.
 4. **Nobody publishes a controlled with/without benchmark on Grok.** A small, honest,
    reproducible benchmark is itself a differentiator.
+
+## M10 revisit (2026-12-17, secondary sources only)
+
+Two web searches returned third-party summaries about superpowers, rtk and context-mode (see `docs/comprehensive-evaluation.md` section 12). Repositories were not inspected; nothing here is a verified finding and no competitor is rated.

@@ -2,7 +2,7 @@
 
 Improvement register for Milestone 08 planning. Types are kept apart on purpose: a local-defect has evidence from a local test or measurement; an architecture-opportunity is a limit or idea with no observed live weakness; a hypothesis-needs-live-validation cannot be settled without authorised live runs. Edit this JSON, then run `python3 tools/titan_eval.py register --write`.
 
-## Local defect (4)
+## Local defect (6)
 
 ### IR-01 Mutation tests assert only that some error occurred (P1, partly-fixed)
 
@@ -31,6 +31,34 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 - **Verification:** Re-run `titan_eval.py context`; quality needs live comparison.
 - **Dependencies:** M08 design of selective loading
 - **Remaining uncertainty:** Cutting required Design or Verify guidance would risk quality in a way only live comparison can measure; phase-gated reading is a convention hosts may ignore.
+
+### IR-21 Benchmark materials excluded by an overly broad ignore pattern (P1, fixed)
+
+- **Problem or need:** The pattern `*-workspace/` in .gitignore matched benchmarks/tasks/design-g-settings-workspace/, so its files were never committed. A fresh clone failed benchmark integrity and ten tests, while the original working directory passed.
+- **Evidence:** Clean worktree of the M09 commit: 574 tests, 7 failures and 3 errors on Python 3.11, 3.12 and 3.13. (`docs/comprehensive-evaluation.md`)
+- **Capability:** Evaluation harness, repository hygiene
+- **Proposal:** Anchor the pattern to the repository root, commit the files, add a regression test and a clean-clone check.
+- **Expected benefit:** Reproducible evaluation from a fresh checkout.
+- **Complexity:** low
+- **Context overhead:** none
+- **Security:** none
+- **Verification:** python3 tools/titan_eval.py suite comprehensive
+- **Dependencies:** none
+- **Remaining uncertainty:** Found by a clean-checkout comparison; other ignored paths were not exhaustively reviewed.
+
+### IR-22 A recorded measurement depended on the checkout path (P1, fixed)
+
+- **Problem or need:** The efficiency fixture F3 measured output that included the absolute repository root, so the recorded value matched only at one path length.
+- **Evidence:** test_recorded_results_match_a_fresh_run failed on every Python version in a clean checkout. (`docs/comprehensive-evaluation.md`)
+- **Capability:** Efficiency benchmarks
+- **Proposal:** Measure with a fixed root placeholder; record the method change (722 to 668 characters).
+- **Expected benefit:** Reproducible evaluation from a fresh checkout.
+- **Complexity:** low
+- **Context overhead:** none
+- **Security:** none
+- **Verification:** python3 tools/titan_eval.py suite comprehensive
+- **Dependencies:** none
+- **Remaining uncertainty:** Found by a clean-checkout comparison; other ignored paths were not exhaustively reviewed.
 
 ### IR-02 Tautological assertion in the engineering harness test (P2, fixed)
 
@@ -188,7 +216,7 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 - **Dependencies:** none
 - **Remaining uncertainty:** May be unnecessary for strong hosts.
 
-## Hypothesis needs live validation (7)
+## Hypothesis needs live validation (9)
 
 ### IR-10 Live behaviour of selective loading is unobserved (P0, open)
 
@@ -260,6 +288,20 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 - **Dependencies:** live access
 - **Remaining uncertainty:** Provider context is unmeasured; a host may ignore the phase guidance.
 
+### IR-24 No benchmark has been run against an agent (P1, open)
+
+- **Problem or need:** All 23 benchmarks have been validated only locally (fixtures, reference solutions, controls). No result of any agent run exists, so no class C or comparative conclusion is possible.
+- **Evidence:** benchmarks/suites/suites.json future-live is not executable. (`docs/comprehensive-evaluation.md`)
+- **Capability:** Evaluation harness
+- **Proposal:** Run authorised live protocols and import the results with evidence categories E and F.
+- **Expected benefit:** Reproducible evaluation from a fresh checkout.
+- **Complexity:** low
+- **Context overhead:** none
+- **Security:** none
+- **Verification:** Requires authorised live runs.
+- **Dependencies:** none
+- **Remaining uncertainty:** Depends on authorised usage.
+
 ### IR-16 Deterministic strategy suggestion may or may not match what hosts do (P2, open)
 
 - **Problem or need:** route.py now suggests a strategy and phases from structured metadata; whether hosts follow or benefit from it is untested.
@@ -287,3 +329,17 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 - **Verification:** Live paired tasks.
 - **Dependencies:** live access
 - **Remaining uncertainty:** Overhead of writing manifests may exceed the checks it saves.
+
+### IR-23 Open scenario gaps need semantic reading or format changes (P2, open)
+
+- **Problem or need:** Six of 16 documented scenario gaps remain open (for example linking acceptance criteria to capabilities, contradictory facts, scope relevance).
+- **Evidence:** docs/comprehensive-evaluation.md section 5; benchmarks/suites/gap-review.json. No gap was shown to be a software defect. (`docs/comprehensive-evaluation.md`)
+- **Capability:** Verify, Memory
+- **Proposal:** Decide per gap whether a format change is justified; do not add keyword matching that appears to detect meaning.
+- **Expected benefit:** Reproducible evaluation from a fresh checkout.
+- **Complexity:** low
+- **Context overhead:** none
+- **Security:** none
+- **Verification:** python3 tools/titan_eval.py suite comprehensive
+- **Dependencies:** none
+- **Remaining uncertainty:** Priority depends on whether live use shows these cases occur.

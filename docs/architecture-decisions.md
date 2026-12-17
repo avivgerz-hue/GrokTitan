@@ -376,3 +376,33 @@ B1, …) refer to [`research/evidence-and-methodology.md`](research/evidence-and
 - **Decision:** `artifacts.ID_RE` serves every record kind that references another; statuses stay per kind.
 - **Why:** References must resolve across records; statuses describe different things and merging them would blur meaning.
 - **Status:** Accepted (M09).
+
+## ADR-037: Catalog schema 2 and scope levels
+
+- **Decision:** Each benchmark documents a scope level (1 to 5, by task scope, not difficulty), coverage tags, inputs, security assumptions and the evidence category it would produce when run. Coverage topics map documented topics to tags.
+- **Why:** Users could not tell what a benchmark covers or what running it would prove. A difficulty rating would be an unmeasured claim.
+- **Status:** Accepted (M10).
+
+## ADR-038: Negative controls as trusted fixtures
+
+- **Decision:** Deliberately wrong fixtures live in `benchmarks/controls/`, outside any installed package. An unexpected pass means missing coverage; the check is strengthened, never relaxed. Undetectable deficiencies are recorded as blind spots.
+- **Why:** A check that has never failed proves little.
+- **Status:** Accepted (M10).
+
+## ADR-039: Replay records and one process launcher
+
+- **Decision:** Registered checks produce replay records (definition, inputs, harness digest, revision, environment, outcome digest). Only `benchmarks/harness/procs.py` starts processes, with fixed argument lists and read-only git queries.
+- **Why:** Reproduction must not execute arbitrary commands read from a record, and the subprocess surface needs one reviewable place.
+- **Status:** Accepted (M10).
+
+## ADR-040: Observatory history is append-only snapshots
+
+- **Decision:** Snapshots are JSON files, never edited; method changes are logged separately. Reports are generated, offline and script-free. No database or server.
+- **Why:** Trends need stable history, and changes of method must not look like changes of result.
+- **Status:** Accepted (M10).
+
+## ADR-041: Contributor evidence tiers are not automatic beyond two
+
+- **Decision:** An import can reach `self-reported` or `artifact-supported` only. Higher tiers need maintainer or independent review. All imports are marked contributor-reported.
+- **Why:** The importer cannot verify that a run happened, so it must not imply it.
+- **Status:** Accepted (M10).
