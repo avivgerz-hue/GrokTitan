@@ -375,6 +375,21 @@ class InstallExperience(unittest.TestCase):
         self.assertTrue(out.rstrip().endswith("--apply"))
         self.assertNotIn("Re-run with --apply", out)
 
+    def test_printed_commands_match_the_platform(self):
+        from unittest import mock
+        self.assertEqual(install.python_cmd("linux"), "python3")
+        self.assertEqual(install.python_cmd("darwin"), "python3")
+        self.assertEqual(install.python_cmd("win32"), "python")
+        self.assertEqual(install.quote_arg("C:\\Users\\Ana Ruiz\\shop", "win32"), '"C:\\Users\\Ana Ruiz\\shop"')
+        self.assertEqual(install.quote_arg("C:\\work\\shop", "win32"), "C:\\work\\shop")
+        self.assertEqual(install.quote_arg("/tmp/a b", "linux"), "'/tmp/a b'")
+        with mock.patch.object(install.sys, "platform", "win32"):
+            _, out, _ = cli(install.main, ["plan", *self.common])
+            self.assertIn("To apply exactly this: python tools/install.py install --dest", out)
+            self.assertNotIn("python3 tools/", out)
+            out = self.install()
+            self.assertIn("Next: python tools/doctor.py check --dest", out)
+
     def test_large_previews_are_summarised_per_skill(self):
         _, out, _ = cli(install.main, ["plan", "--dest", str(self.dest), "--skills", "groktitan,titan-design,titan-product"])
         self.assertIn("create by skill:", out)

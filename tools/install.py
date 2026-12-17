@@ -328,19 +328,32 @@ def _skill_of(rel: str) -> str:
     return rel.split("/", 1)[0]
 
 
+def python_cmd(platform: str | None = None) -> str:
+    """The interpreter name users type: `python` on Windows (python3 is often missing there), `python3` elsewhere."""
+    return "python" if (platform or sys.platform) == "win32" else "python3"
+
+
+def quote_arg(value: str, platform: str | None = None) -> str:
+    """Quote one argument for the user's shell: POSIX quoting, or double quotes for PowerShell and cmd on Windows."""
+    if (platform or sys.platform) != "win32":
+        return shlex.quote(value)
+    return f'"{value}"' if any(c in value for c in " \t&()';,`") else value
+
+
 def apply_command(a: argparse.Namespace, action: str) -> str:
-    """The exact command that applies a previewed action (so a user can copy it)."""
-    parts = ["python3 tools/install.py", action]
+    """The exact command that applies a previewed action (so a user can copy it on this platform)."""
+    q = quote_arg
+    parts = [f"{python_cmd()} tools/install.py", action]
     for flag, val in (("--scope", a.scope), ("--project", a.project), ("--dest", a.dest), ("--home", a.home),
                       ("--grok-home", a.grok_home)):
         if val:
-            parts.append(f"{flag} {shlex.quote(val)}")
+            parts.append(f"{flag} {q(val)}")
     if getattr(a, "skills", None):
-        parts.append(f"--skills {shlex.quote(a.skills)}")
+        parts.append(f"--skills {q(a.skills)}")
     if getattr(a, "with_uses", False):
         parts.append("--with-uses")
     if getattr(a, "from_dir", None):
-        parts.append(f"--from {shlex.quote(a.from_dir)}")
+        parts.append(f"--from {q(a.from_dir)}")
     if getattr(a, "on_conflict", "abort") != "abort":
         parts.append(f"--on-conflict {a.on_conflict}")
     if getattr(a, "remove_modified", False):
@@ -381,7 +394,7 @@ def render_plan(plan: Plan, apply: bool, on_conflict: str, next_cmd: str = "") -
     if apply:
         lines.append("Applied.")
         if plan.action != "uninstall":
-            lines.append(f"Next: python3 tools/doctor.py check --dest {shlex.quote(str(plan.dest))}"
+            lines.append(f"Next: {python_cmd()} tools/doctor.py check --dest {quote_arg(str(plan.dest))}"
                          "  (a file check only; it cannot tell whether Grok lists the skills).")
     else:
         lines.append("Preview only: nothing was written.")

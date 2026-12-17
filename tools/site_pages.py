@@ -544,6 +544,44 @@ def page_home(d: dict) -> str:
                   body, "", data_blocks=json_block("hero-routes", hero_data))
 
 
+QUICK_OS = [("unix", "macOS / Linux", "bash", "python3", "~/my-project"),
+            ("win", "Windows PowerShell", "powershell", "python", '"$HOME\\my-project"')]
+
+
+def quickstart(d: dict, repo: str) -> str:
+    """The five-step start, once per shell: python3 and ~ on macOS and Linux, python and $HOME on Windows PowerShell."""
+    n = install_count(d)
+    files = f" ({n} files)" if n else ""
+    tabs, panels = [], []
+    for i, (key, name, lang, py, proj) in enumerate(QUICK_OS):
+        sel = "true" if i == 0 else "false"
+        tabs.append(f'<button type="button" role="tab" id="os-tab-{key}" aria-controls="os-{key}" aria-selected="{sel}" class="wt-tab">{e(name)}</button>')
+        scope = f"--scope terminal-project --project {proj}"
+        steps = [
+            ("Get the source", cmd(f"git clone {repo}" + chr(10) + "cd GrokTitan", lang),
+             "<strong>Writes:</strong> a new <code>GrokTitan</code> folder where you run it. Run the next two steps from inside it."),
+            ("Preview", cmd(f"{py} tools/install.py plan {scope}", lang),
+             "<strong>Writes nothing.</strong> Read the destination and the list of files it would create."),
+            ("Apply and check", cmd(f"{py} tools/install.py install {scope} --apply" + chr(10) + f"{py} tools/doctor.py check {scope}", lang),
+             f"<strong>Writes:</strong> <code>.grok/skills/</code> inside your project{files}. The doctor only reads."),
+            ("Open your project and start Grok", cmd(f"cd {proj}" + chr(10) + "grok", lang),
+             "Grok Build loads project skills from <code>.grok/skills/</code> in the folder you start it from, so start it inside your project. "
+             "<code>grok</code> is Grok Build&rsquo;s terminal command; GrokTitan does not install it."),
+            ("Ask Grok", '<p class="say"><q>List your skills.</q></p>',
+             "Or invoke <code>/groktitan</code>. Then ask for real work in your own words."),
+        ]
+        lis = "".join(f'<li><span class="minute-n">{k}</span><h3>{e(t)}</h3>{body}<p>{note}</p></li>' for k, (t, body, note) in enumerate(steps, 1))
+        extra = ('<p class="fineprint">Windows has not been tested by this project. These are standard PowerShell and Python commands; '
+                 'if <code>python</code> is not found, try <code>py</code>.</p>') if key == "win" else ""
+        panels.append(f'<div role="tabpanel" id="os-{key}" aria-labelledby="os-tab-{key}" class="os-panel" tabindex="0"><ol class="minute">{lis}</ol>{extra}</div>')
+    note = ('<div class="notice placeholder-note"><p><strong>Replace the project path.</strong> <code>~/my-project</code> (macOS, Linux) and '
+            '<code>"$HOME\\my-project"</code> (Windows) stand for <em>your</em> project: the folder of the code you want Grok to work on, '
+            'for example <code>~/code/shop</code> or <code>"C:\\Users\\you\\code\\shop"</code>. Use the same path in every command. '
+            'The <code>GrokTitan</code> folder is only where you run the installer from; the skills are copied into your project.</p></div>')
+    return (f'{note}<div class="os-tabs" data-tabs data-nohash><div class="wt-tabs" role="tablist" aria-label="Your system">{"".join(tabs)}</div>'
+            f'{"".join(panels)}</div>')
+
+
 # ---------------------------------------------------------------- how to use
 
 USAGE_ENVS = [("terminal", "Grok Build Terminal", "A terminal session in your project.", "terminal-project"),
@@ -596,13 +634,8 @@ def page_usage(d: dict) -> str:
 </div></section>
 
 <section class="band" aria-labelledby="u-minute"><div class="wrap">
-  {section_head('01', 'In one minute', 'u-minute', 'Four steps. Only the third one writes anything, and only because you asked it to.')}
-  <ol class="minute">
-    <li class="reveal"><span class="minute-n">1</span><h3>Get the source</h3>{cmd('git clone ' + repo)}<p>Run every command below from the root of that folder.</p></li>
-    <li class="reveal"><span class="minute-n">2</span><h3>Preview</h3>{cmd(sess['plan']['command'])}<p><code>~/my-project</code> is your project. Read what it would create.</p></li>
-    <li class="reveal"><span class="minute-n">3</span><h3>Apply and check</h3>{cmd(sess['install']['command'] + chr(10) + sess['doctor']['command'])}<p>The doctor is read-only and reports what it could and could not establish.</p></li>
-    <li class="reveal"><span class="minute-n">4</span><h3>Ask Grok</h3><p class="say"><q>List your skills.</q></p><p>Reload the session and ask, or invoke <code>/groktitan</code>. Then ask for real work.</p></li>
-  </ol>
+  {section_head('01', 'In one minute', 'u-minute', 'Five steps. Cloning downloads GrokTitan into a new folder; the preview writes nothing; only <code>--apply</code> writes into your project.')}
+  {quickstart(d, repo)}
 </div></section>
 
 <section class="band band-tint" aria-labelledby="u-before"><div class="wrap split">
@@ -622,7 +655,7 @@ def page_usage(d: dict) -> str:
 </div></section>
 
 <section class="band band-tint" aria-labelledby="u-install"><div class="wrap split split-start">
-  <div class="reveal">{section_head('04', 'Install, step by step', 'u-install', 'This is what you will see. Nothing is written until the second command, and removal is one command.')}
+  <div class="reveal">{section_head('04', 'Install, step by step', 'u-install', 'This is what you will see (captured on Linux). The preview writes nothing; the second command writes into your project; removal is one command.')}
     <ol class="mini-steps">
       <li><span class="num">1</span><span><strong>Preview</strong> lists the destination, version, skills and every file it would create.</span></li>
       <li><span class="num">2</span><span><strong>Apply</strong> writes exactly that. An existing file of yours stops the run instead of being overwritten.</span></li>
@@ -649,11 +682,13 @@ def page_usage(d: dict) -> str:
 <section class="band" aria-labelledby="u-local"><div class="wrap">
   {section_head('07', 'Try it without a model', 'u-local', 'These run locally and deterministically, with no model and no network. They show the framework’s tools, not Grok’s behaviour. The <a href="playground.html">playground</a> runs the same logic in your browser.')}
   <ul class="demos">{demo_html}</ul>
+  <p class="fineprint">Shown for macOS and Linux. On Windows PowerShell type <code>python</code> instead of <code>python3</code>; the first demo pipes JSON, which works the same in PowerShell.</p>
 </div></section>
 
 <section class="band band-tint" aria-labelledby="u-update"><div class="wrap split">
   <div>{section_head('08', 'Update and remove', 'u-update', 'Both preview by default; add <code>--apply</code> to act. Update replaces only files you have not changed. Unrelated files in the same folder are never touched.')}</div>
-  <div class="reveal">{cmd('python3 tools/install.py update --scope agents-project --project ~/my-project' + chr(10) + 'python3 tools/install.py uninstall --scope agents-project --project ~/my-project')}</div>
+  <div class="reveal">{cmd('python3 tools/install.py update --scope agents-project --project ~/my-project' + chr(10) + 'python3 tools/install.py uninstall --scope agents-project --project ~/my-project')}
+  <p class="fineprint">Windows PowerShell: <code>python</code> instead of <code>python3</code>, and <code>"$HOME\\my-project"</code> for the project.</p></div>
 </div></section>
 
 <section class="band" aria-labelledby="u-help"><div class="wrap">
@@ -1034,9 +1069,10 @@ def page_install(d: dict) -> str:
   {section_head('02', 'Build your install command', 'builder', 'For skill folders (Terminal UI, Agents Window, Cursor-compatible folders). Subsets use the existing <code>--skills</code> and <code>--with-uses</code> options; there are no presets.')}
   <div class="lab" data-builder>
     <form class="lab-controls" aria-label="Install options">
+      <label for="b-os">Your system</label><select id="b-os"><option value="unix" selected>macOS / Linux (bash, zsh)</option><option value="win">Windows PowerShell (untested)</option></select>
       <label for="b-scope">Scope</label><select id="b-scope">{scope_opts}</select>
       <label for="b-project">Project folder</label><input id="b-project" type="text" value="~/my-project" spellcheck="false" autocomplete="off" aria-describedby="b-project-hint">
-      <p id="b-project-hint" class="hint">Used by <code>*-project</code> scopes. User scopes install under your home folder instead.</p>
+      <p id="b-project-hint" class="hint">The folder of <em>your</em> project (replace the example). Used by <code>*-project</code> scopes; user scopes install under your home folder instead. Run the commands from the <code>GrokTitan</code> folder.</p>
       <label for="b-set">Skills</label><select id="b-set">{set_opts}</select>
     </form>
     <div class="lab-output" data-builder-out>

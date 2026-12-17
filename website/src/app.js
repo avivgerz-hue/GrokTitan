@@ -458,20 +458,33 @@
   /* ---------- install command builder */
   var builder = $("[data-builder]");
   if (builder) {
-    var quote = function (p) { return /^[~A-Za-z0-9_./-]+$/.test(p) ? p : "'" + p.replace(/'/g, "'\\''") + "'"; };
-    var renderB = function () {
-      var scope = $("#b-scope").value, proj = $("#b-project").value.trim() || "~/my-project", set = $("#b-set").value;
-      var where = "--scope " + scope + (/-project$/.test(scope) ? " --project " + quote(proj) : "");
-      var lines = {
-        plan: "python3 tools/install.py plan " + where + (set ? " " + set : ""),
-        install: "python3 tools/install.py install " + where + (set ? " " + set : "") + " --apply",
-        doctor: "python3 tools/doctor.py check " + where,
-        uninstall: "python3 tools/install.py uninstall " + where
-      };
-      Object.keys(lines).forEach(function (k) { $('[data-b="' + k + '"] code', builder).textContent = lines[k]; });
-      $("#b-project").disabled = !/-project$/.test(scope);
+    var quote = function (p, win) {
+      if (win) { return /^[A-Za-z0-9_.:\\\/-]+$/.test(p) ? p : '"' + p.replace(/"/g, "") + '"'; }
+      return /^[~A-Za-z0-9_./-]+$/.test(p) ? p : "'" + p.replace(/'/g, "'\\''") + "'";
     };
-    ["b-scope", "b-project", "b-set"].forEach(function (i) { doc.getElementById(i).addEventListener("input", renderB); doc.getElementById(i).addEventListener("change", renderB); });
+    var DEFAULT_PROJ = { unix: "~/my-project", win: "$HOME\\my-project" };
+    var lastOs = "unix";
+    var renderB = function () {
+      var os = $("#b-os").value, win = os === "win", py = win ? "python" : "python3", input = $("#b-project");
+      if (os !== lastOs && input.value.trim() === DEFAULT_PROJ[lastOs]) { input.value = DEFAULT_PROJ[os]; }
+      lastOs = os;
+      var scope = $("#b-scope").value, proj = input.value.trim() || DEFAULT_PROJ[os], set = $("#b-set").value;
+      var projArg = win && proj.indexOf("$HOME") === 0 ? '"' + proj + '"' : quote(proj, win);
+      var where = "--scope " + scope + (/-project$/.test(scope) ? " --project " + projArg : "");
+      var lines = {
+        plan: py + " tools/install.py plan " + where + (set ? " " + set : ""),
+        install: py + " tools/install.py install " + where + (set ? " " + set : "") + " --apply",
+        doctor: py + " tools/doctor.py check " + where,
+        uninstall: py + " tools/install.py uninstall " + where
+      };
+      Object.keys(lines).forEach(function (k) {
+        var box = $('[data-b="' + k + '"]', builder);
+        $("code", box).textContent = lines[k];
+        $(".cmd-lang", box).textContent = win ? "powershell" : "bash";
+      });
+      input.disabled = !/-project$/.test(scope);
+    };
+    ["b-os", "b-scope", "b-project", "b-set"].forEach(function (i) { doc.getElementById(i).addEventListener("input", renderB); doc.getElementById(i).addEventListener("change", renderB); });
     renderB();
   }
 
