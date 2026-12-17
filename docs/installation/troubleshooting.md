@@ -16,3 +16,10 @@ Start with `python3 tools/doctor.py check --scope <scope> [--project DIR]`. It n
 | `python3` not found | Not on PATH | Helpers are optional; skills still load |
 
 Destinations `/` and your home folder are refused. The installer never edits shell startup files, PATH, config files or plugin settings.
+
+## M11 messages
+
+- *another GrokTitan operation may be running*: a `.groktitan-lock` file exists in the skills folder. If no install is running (for example after a crash) delete that file and re-run. Nothing was changed.
+- *changed since the plan was made*: you or another program edited a managed file between the preview and `--apply`. Re-run `plan`, review, then apply. Your edit was not overwritten.
+- *manifest ... has fields of the wrong type*: the manifest was edited by hand or corrupted. Fix or delete `.groktitan-manifest.json`; existing files are then treated as conflicts and none is overwritten without `--on-conflict overwrite` (which keeps a `.groktitan-bak` copy).
+- *uninstall stopped at ...*: a removal failed (often permissions). The manifest lists what remains; fix the cause and re-run `uninstall --apply`.

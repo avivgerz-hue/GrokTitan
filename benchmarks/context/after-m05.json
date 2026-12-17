@@ -1648,7 +1648,7 @@
       {
         "file": "titan-design/references/critique.md",
         "reason": "titan-design mode new-surface: deep",
-        "est_tokens": 1249
+        "est_tokens": 1300
       },
       {
         "file": "titan-design/references/accessibility.md",
@@ -1740,10 +1740,10 @@
         "est_tokens": 17758
       },
       "expanded": {
-        "chars": 143237,
-        "bytes": 143438,
-        "words": 22334,
-        "est_tokens": 35811
+        "chars": 143442,
+        "bytes": 143643,
+        "words": 22368,
+        "est_tokens": 35862
       },
       "unique_files_initial": 14,
       "unique_files_expanded": 32
@@ -1809,10 +1809,10 @@
       },
       "deferred": {
         "unique_files": 18,
-        "chars": 72208,
-        "bytes": 72251,
-        "words": 11276,
-        "est_tokens": 18053,
+        "chars": 72413,
+        "bytes": 72456,
+        "words": 11310,
+        "est_tokens": 18104,
         "by_capability": {
           "core": {
             "files": 7,
@@ -1823,10 +1823,10 @@
           },
           "design": {
             "files": 4,
-            "est_tokens": 3784,
-            "words": 2349,
-            "chars": 15138,
-            "bytes": 15145
+            "est_tokens": 3835,
+            "words": 2383,
+            "chars": 15343,
+            "bytes": 15350
           },
           "engineering": {
             "files": 3,
@@ -1854,7 +1854,7 @@
           },
           {
             "file": "titan-design/references/critique.md",
-            "est_tokens": 1249
+            "est_tokens": 1300
           }
         ]
       },
@@ -1882,7 +1882,7 @@
               "titan-design/references/systems.md"
             ],
             "required_est_tokens": 6575,
-            "conditional_est_tokens": 3784,
+            "conditional_est_tokens": 3835,
             "cumulative_required_est_tokens": 11511
           },
           {
@@ -2071,7 +2071,7 @@
       {
         "file": "titan-design/references/critique.md",
         "reason": "titan-design mode new-surface: deep",
-        "est_tokens": 1249
+        "est_tokens": 1300
       },
       {
         "file": "titan-design/references/accessibility.md",
@@ -2168,10 +2168,10 @@
         "est_tokens": 18710
       },
       "expanded": {
-        "chars": 149756,
-        "bytes": 149975,
-        "words": 23382,
-        "est_tokens": 37441
+        "chars": 149961,
+        "bytes": 150180,
+        "words": 23416,
+        "est_tokens": 37492
       },
       "unique_files_initial": 15,
       "unique_files_expanded": 34
@@ -2237,10 +2237,10 @@
       },
       "deferred": {
         "unique_files": 19,
-        "chars": 74920,
-        "bytes": 74963,
-        "words": 11745,
-        "est_tokens": 18731,
+        "chars": 75125,
+        "bytes": 75168,
+        "words": 11779,
+        "est_tokens": 18782,
         "by_capability": {
           "core": {
             "files": 7,
@@ -2251,10 +2251,10 @@
           },
           "design": {
             "files": 4,
-            "est_tokens": 3784,
-            "words": 2349,
-            "chars": 15138,
-            "bytes": 15145
+            "est_tokens": 3835,
+            "words": 2383,
+            "chars": 15343,
+            "bytes": 15350
           },
           "engineering": {
             "files": 4,
@@ -2282,7 +2282,7 @@
           },
           {
             "file": "titan-design/references/critique.md",
-            "est_tokens": 1249
+            "est_tokens": 1300
           }
         ]
       },
@@ -2310,7 +2310,7 @@
               "titan-design/references/systems.md"
             ],
             "required_est_tokens": 6575,
-            "conditional_est_tokens": 3784,
+            "conditional_est_tokens": 3835,
             "cumulative_required_est_tokens": 11511
           },
           {

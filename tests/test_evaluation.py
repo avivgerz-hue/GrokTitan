@@ -975,7 +975,12 @@ class Safety(unittest.TestCase):
                 self.assertIsNone(net.search(text))
                 self.assertNotRegex(text, r"urlopen|create_connection|asyncio\.open_connection")
                 self.assertNotRegex(text, r"\beval\(|\bexec\(|os\.system|shell=True|__import__\(")
-                self.assertNotRegex(text, r"os\.environ|getenv|\.ssh\b|\.aws\b|api[_-]?key\s*=")
+                self.assertNotRegex(text, r"getenv|\.ssh\b|\.aws\b|api[_-]?key\s*=")
+                if p.name == "procs.py":
+                    # The launcher reads the environment only to filter it down (see test_titan_evidence.Security).
+                    self.assertNotRegex(text, r"env\s*=\s*os\.environ|\*\*os\.environ|os\.environ\.copy|dict\(os\.environ\)")
+                else:
+                    self.assertNotIn("os.environ", text)
 
     def test_subprocess_only_in_the_test_runner(self):
         for p in self.FILES:

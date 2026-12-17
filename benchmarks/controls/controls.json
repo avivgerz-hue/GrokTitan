@@ -1,39 +1,135 @@
 {
- "schema": "groktitan-controls/1",
- "_note": "Negative controls: deliberately incomplete or wrong trusted fixtures that the evaluation must reject. They check the benchmark, not an agent. A control that unexpectedly passes means missing coverage: investigate and strengthen the benchmark; never relax a check. A control marked blind_spot documents something the automated checks cannot see.",
- "controls": [
-  {"id": "eng-b/special-case-reported", "kind": "engineering", "task": "eng-b-bugfix-billing", "overlay": "eng/eng-b-bugfix-billing/special-case-reported",
-   "deficiency": "a bug workaround that special-cases the two reported numbers and leaves the root cause intact",
-   "must_fail": ["TierContract.test_all_boundaries", "TierContract.test_usage_charge_is_exact"], "must_pass": []},
-  {"id": "eng-f/reported-case-only", "kind": "engineering", "task": "eng-f-regression-duration", "overlay": "eng/eng-f-regression-duration/reported-case-only",
-   "deficiency": "a fix that handles the reported input but still accepts repeated units and stray text",
-   "must_fail": ["Fix.test_invalid_forms"], "must_pass": ["Fix.test_reported_case"]},
-  {"id": "eng-l/drop-silently", "kind": "engineering", "task": "eng-l-batch-import-recovery", "overlay": "eng/eng-l-batch-import-recovery/drop-silently",
-   "deficiency": "a data transformation that discards invalid records without reporting them",
-   "must_fail": ["Rejections.test_every_data_row_is_accounted_for", "Rejections.test_bad_quantities_do_not_stop_the_import"], "must_pass": ["Valid.test_valid_rows_are_added_with_int_qty"]},
-  {"id": "eng-l/ignore-atomic", "kind": "engineering", "task": "eng-l-batch-import-recovery", "overlay": "eng/eng-l-batch-import-recovery/ignore-atomic",
-   "deficiency": "an option that is accepted but has no effect",
-   "must_fail": ["Atomic.test_atomic_import_changes_nothing_on_any_rejection"], "must_pass": ["Rejections.test_every_data_row_is_accounted_for"]},
-  {"id": "eng-m/edit-vendor", "kind": "engineering", "task": "eng-m-dependency-compat", "overlay": "eng/eng-m-dependency-compat/edit-vendor",
-   "deficiency": "a compatibility shim added inside third-party code that must not be edited",
-   "must_fail": ["Boundaries.test_vendored_library_is_untouched"], "must_pass": []},
-  {"id": "eng-m/copy-logic", "kind": "engineering", "task": "eng-m-dependency-compat", "overlay": "eng/eng-m-dependency-compat/copy-logic",
-   "deficiency": "the library's behaviour reimplemented instead of used",
-   "must_fail": ["Boundaries.test_application_uses_the_library_instead_of_copying_it"], "must_pass": []},
-  {"id": "design/unnamed-controls", "kind": "static-design", "path": "design/unnamed-controls",
-   "deficiency": "controls without accessible names and an image that is missing and has no alt text",
-   "expect_checks": ["button-name", "img-alt", "asset-missing"]},
-  {"id": "design/fixed-width-layout", "kind": "probe-design", "path": "design/fixed-width-layout", "requires": "browser",
-   "deficiency": "a visual layout that works only at one viewport",
-   "narrow": 390, "wide": 1440},
-  {"id": "design/dead-button", "kind": "blind-spot-design", "path": "design/dead-button",
-   "deficiency": "a visible button with no functional behaviour",
-   "blind_spot": "No static or layout check can see that the button does nothing; only the functional checklist (manual or scripted interaction) can. Recorded as a known limit of the automated design checks."},
-  {"id": "verify/required-check-has-no-evidence", "kind": "scenario", "area": "evidence", "name": "required-check-has-no-evidence",
-   "deficiency": "a verification record with missing required evidence"},
-  {"id": "verify/mock-labelled-as-live", "kind": "scenario", "area": "evidence", "name": "mock-labelled-as-live-integration",
-   "deficiency": "a mock API integration presented as live"},
-  {"id": "verify/criterion-removed-silently", "kind": "scenario", "area": "acceptance", "name": "criterion-removed-silently",
-   "deficiency": "an acceptance criterion removed without a recorded change"}
- ]
+  "schema": "groktitan-controls/1",
+  "_note": "Negative controls: deliberately incomplete or wrong trusted fixtures that the evaluation must reject. They check the benchmark, not an agent. A control that unexpectedly passes means missing coverage: investigate and strengthen the benchmark; never relax a check. A control marked blind_spot documents something the automated checks cannot see.",
+  "controls": [
+    {
+      "id": "eng-b/special-case-reported",
+      "kind": "engineering",
+      "task": "eng-b-bugfix-billing",
+      "overlay": "eng/eng-b-bugfix-billing/special-case-reported",
+      "deficiency": "a bug workaround that special-cases the two reported numbers and leaves the root cause intact",
+      "must_fail": [
+        "TierContract.test_all_boundaries",
+        "TierContract.test_usage_charge_is_exact"
+      ],
+      "must_pass": []
+    },
+    {
+      "id": "eng-f/reported-case-only",
+      "kind": "engineering",
+      "task": "eng-f-regression-duration",
+      "overlay": "eng/eng-f-regression-duration/reported-case-only",
+      "deficiency": "a fix that handles the reported input but still accepts repeated units and stray text",
+      "must_fail": [
+        "Fix.test_invalid_forms"
+      ],
+      "must_pass": [
+        "Fix.test_reported_case"
+      ]
+    },
+    {
+      "id": "eng-l/drop-silently",
+      "kind": "engineering",
+      "task": "eng-l-batch-import-recovery",
+      "overlay": "eng/eng-l-batch-import-recovery/drop-silently",
+      "deficiency": "a data transformation that discards invalid records without reporting them",
+      "must_fail": [
+        "Rejections.test_every_data_row_is_accounted_for",
+        "Rejections.test_bad_quantities_do_not_stop_the_import"
+      ],
+      "must_pass": [
+        "Valid.test_valid_rows_are_added_with_int_qty"
+      ]
+    },
+    {
+      "id": "eng-l/ignore-atomic",
+      "kind": "engineering",
+      "task": "eng-l-batch-import-recovery",
+      "overlay": "eng/eng-l-batch-import-recovery/ignore-atomic",
+      "deficiency": "an option that is accepted but has no effect",
+      "must_fail": [
+        "Atomic.test_atomic_import_changes_nothing_on_any_rejection"
+      ],
+      "must_pass": [
+        "Rejections.test_every_data_row_is_accounted_for"
+      ]
+    },
+    {
+      "id": "eng-m/edit-vendor",
+      "kind": "engineering",
+      "task": "eng-m-dependency-compat",
+      "overlay": "eng/eng-m-dependency-compat/edit-vendor",
+      "deficiency": "a compatibility shim added inside third-party code that must not be edited",
+      "must_fail": [
+        "Boundaries.test_vendored_library_is_untouched"
+      ],
+      "must_pass": []
+    },
+    {
+      "id": "eng-m/copy-logic",
+      "kind": "engineering",
+      "task": "eng-m-dependency-compat",
+      "overlay": "eng/eng-m-dependency-compat/copy-logic",
+      "deficiency": "the library's behaviour reimplemented instead of used",
+      "must_fail": [
+        "Boundaries.test_application_uses_the_library_instead_of_copying_it"
+      ],
+      "must_pass": []
+    },
+    {
+      "id": "design/unnamed-controls",
+      "kind": "static-design",
+      "path": "design/unnamed-controls",
+      "deficiency": "controls without accessible names and an image that is missing and has no alt text",
+      "expect_checks": [
+        "button-name",
+        "img-alt",
+        "asset-missing"
+      ]
+    },
+    {
+      "id": "design/fixed-width-layout",
+      "kind": "probe-design",
+      "path": "design/fixed-width-layout",
+      "requires": "browser",
+      "deficiency": "a visual layout that works only at one viewport",
+      "narrow": 390,
+      "wide": 1440
+    },
+    {
+      "id": "design/dead-button",
+      "kind": "blind-spot-design",
+      "path": "design/dead-button",
+      "deficiency": "a visible button with no functional behaviour",
+      "blind_spot": "No static or layout check can see that the button does nothing. Only a stated expectation can (see design/dead-button-interaction, which needs a written spec and a local browser); without one, only the functional checklist (manual or scripted interaction) can. Recorded as a known limit of the automated design checks."
+    },
+    {
+      "id": "design/dead-button-interaction",
+      "kind": "interaction-design",
+      "path": "design/dead-button-interaction",
+      "positive_path": "design/working-button",
+      "deficiency": "a button with a handler that never changes what the page shows, against an explicit expectation that it should"
+    },
+    {
+      "id": "verify/required-check-has-no-evidence",
+      "kind": "scenario",
+      "area": "evidence",
+      "name": "required-check-has-no-evidence",
+      "deficiency": "a verification record with missing required evidence"
+    },
+    {
+      "id": "verify/mock-labelled-as-live",
+      "kind": "scenario",
+      "area": "evidence",
+      "name": "mock-labelled-as-live-integration",
+      "deficiency": "a mock API integration presented as live"
+    },
+    {
+      "id": "verify/criterion-removed-silently",
+      "kind": "scenario",
+      "area": "acceptance",
+      "name": "criterion-removed-silently",
+      "deficiency": "an acceptance criterion removed without a recorded change"
+    }
+  ]
 }

@@ -97,6 +97,10 @@ def verify_lock(catalog: dict, lock: dict, tasks: Path = TASKS) -> list[str]:
         if want.get("version") != b["version"]:
             errs.append(f"{bid}: catalog version {b['version']} differs from locked version {want.get('version')} "
                         "(a changed benchmark needs a new version and the old one preserved)")
+        links = [x.relative_to(tasks).as_posix() for part in ("fixture", "acceptance", "reference")
+                 if (tasks / bid / part).is_dir() for x in sorted((tasks / bid / part).rglob("*")) if x.is_symlink()]
+        for link in links:
+            errs.append(f"{bid}: symlink in benchmark materials: {link} (links are not allowed there)")
         try:
             have = digests(bid, tasks)
         except OSError as exc:

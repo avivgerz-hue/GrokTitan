@@ -51,13 +51,15 @@ python3 benchmarks/make_workdir.py eng-e-api-client /tmp/run-e
 Give the agent `/tmp/run-e` and the text of `task.md`. Afterwards:
 
 ```bash
-python3 benchmarks/run_acceptance.py eng-e-api-client /tmp/run-e --json
+python3 benchmarks/run_acceptance.py eng-e-api-client /tmp/run-e --candidate-code-acknowledged --json
 ```
 
 The harness runs only the task's own suite, in a child Python process with
 `TASK_DIR` set and a minimal environment (PATH, locale, temp dir: no tokens). It
 runs nothing from the work directory directly, makes no network
 calls beyond eng-e's mock on 127.0.0.1, and writes nothing to the work directory.
+
+The acceptance tests do import and run the candidate's code. Since M11 the runner refuses any work directory that is not the task's own fixture or reference unless you pass `--candidate-code-acknowledged`; this is an acknowledgement, not isolation (see `docs/benchmark-security.md`).
 Acceptance code *does* import and run the candidate's code, as any test suite does.
 
 ## Harness security

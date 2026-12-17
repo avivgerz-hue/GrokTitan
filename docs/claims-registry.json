@@ -676,6 +676,144 @@
       "limitations": [
         "No live comparative run exists. Local results are class A and B only and are never evidence for this claim."
       ]
+    },
+    {
+      "id": "installer-preview-writes-nothing",
+      "claim": "Installer plan and preview modes write nothing; without --apply no file is created, changed or removed.",
+      "evidence_category": [
+        "B"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "tools/install.py",
+        "tests/test_titan_connect.py"
+      ],
+      "version": "0.11.0-draft",
+      "limitations": [
+        "Verified on Linux with synthetic folders; no host discovery or behaviour is implied."
+      ],
+      "measurement_method": "python3 -m unittest tests.test_titan_connect"
+    },
+    {
+      "id": "installer-ownership-by-manifest",
+      "claim": "The installer replaces or removes only files its manifest lists with a matching checksum, re-checked immediately before the change; unrelated files and links in the folder were preserved in tests.",
+      "evidence_category": [
+        "B"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "tools/install.py",
+        "tests/test_titan_shield.py"
+      ],
+      "version": "0.11.0-draft",
+      "limitations": [
+        "A change made between the final check and the write is not prevented.",
+        "Linux only.",
+        "Not a filesystem transaction."
+      ],
+      "measurement_method": "python3 -m unittest tests.test_titan_shield"
+    },
+    {
+      "id": "installer-rejects-unsafe-paths",
+      "claim": "Manifest and package paths containing traversal, absolute roots, drive prefixes or backslashes are rejected, and writes never follow a link below the destination.",
+      "evidence_category": [
+        "B"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "tools/connect_lib.py",
+        "tools/install.py"
+      ],
+      "version": "0.11.0-draft",
+      "limitations": [
+        "Static checks; does not defend against concurrent filesystem changes.",
+        "The destination folder itself may be a link chosen by the user."
+      ],
+      "measurement_method": "python3 -m unittest tests.test_titan_shield tests.test_titan_connect"
+    },
+    {
+      "id": "imported-records-never-executed",
+      "claim": "No evaluation tool executes a command, script or code found in an imported record or artifact; imported results are labelled contributor-reported and reach at most the artifact-supported tier automatically.",
+      "evidence_category": [
+        "A",
+        "B"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "benchmarks/harness/importer.py",
+        "benchmarks/harness/procs.py"
+      ],
+      "version": "0.11.0-draft",
+      "limitations": [
+        "Says nothing about the contents being true.",
+        "The secret scan is a heuristic and not complete."
+      ],
+      "measurement_method": "python3 -m unittest tests.test_titan_shield tests.test_titan_evidence"
+    },
+    {
+      "id": "candidate-code-refused-by-default",
+      "claim": "The acceptance runner refuses to execute a work directory that is not the task's own fixture or reference unless the user acknowledges running unverified code, and labels such results isolation-unverified.",
+      "evidence_category": [
+        "B"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "benchmarks/run_acceptance.py"
+      ],
+      "version": "0.11.0-draft",
+      "limitations": [
+        "GrokTitan provides no sandbox: an acknowledged run executes with the user's permissions.",
+        "The acknowledgement is not proof of isolation."
+      ],
+      "measurement_method": "python3 -m unittest tests.test_titan_shield"
+    },
+    {
+      "id": "fresh-clone-reproduction-tool",
+      "claim": "tools/clean_clone.py reproduces the CI commands from a fresh local clone of committed source; at the M11 commit the full test suite passed in such a clone on Python 3.11, 3.12 and 3.13.",
+      "evidence_category": [
+        "B"
+      ],
+      "status": "SUPPORTED",
+      "artifacts": [
+        "tools/clean_clone.py",
+        "docs/security-audit.md"
+      ],
+      "version": "0.11.0-draft",
+      "limitations": [
+        "Local reproduction, not a remote CI run: the GitHub Actions workflow has produced no result.",
+        "Linux only."
+      ],
+      "measurement_method": "python3 tools/clean_clone.py --steps integrity,skills,registry,comprehensive,tests"
+    },
+    {
+      "id": "gha-ci-verified",
+      "claim": "The GitHub Actions workflow passes on GitHub.",
+      "evidence_category": [
+        "E"
+      ],
+      "status": "UNVERIFIED",
+      "artifacts": [
+        "docs/security-audit.md"
+      ],
+      "version": "0.11.0-draft",
+      "limitations": [
+        "No run has produced a result; recorded jobs did not start."
+      ]
+    },
+    {
+      "id": "sandbox-isolation",
+      "claim": "GrokTitan isolates untrusted candidate code or untrusted packages.",
+      "evidence_category": [
+        "A"
+      ],
+      "status": "REJECTED",
+      "artifacts": [
+        "docs/security-audit.md"
+      ],
+      "version": "0.11.0-draft",
+      "limitations": [
+        "It does not: the runner refuses candidate code by default and labels results isolation-unverified (docs/security-audit.md AL-01). This claim is recorded as rejected so it is never made."
+      ]
     }
   ]
 }

@@ -7,6 +7,7 @@ that a record is truthful (docs/evaluation-framework.md#what-validation-cannot-s
 from __future__ import annotations
 
 import hashlib
+import os
 import re
 from pathlib import Path
 
@@ -50,13 +51,19 @@ def sha256_file(path: Path) -> str:
 def sha256_tree(root: Path) -> str:
     """Deterministic digest of a directory: sorted relative paths and contents.
 
-    Symlinks and __pycache__ are skipped; the digest does not depend on mtimes or modes.
+    __pycache__ is skipped and symlinks are recorded by target (never followed); the digest does not depend on mtimes or modes.
     """
     h = hashlib.sha256()
     root = Path(root)
     for p in sorted(root.rglob("*")):
         rel = p.relative_to(root)
-        if "__pycache__" in rel.parts or p.is_symlink() or not p.is_file():
+        if "__pycache__" in rel.parts:
+            continue
+        if p.is_symlink():
+            # A link is part of the tree: adding one changes the digest (trees without links hash as before).
+            h.update(rel.as_posix().encode() + b"\0symlink:" + str(os.readlink(p)).encode() + b"\n")
+            continue
+        if not p.is_file():
             continue
         h.update(rel.as_posix().encode() + b"\0" + sha256_bytes(p.read_bytes()).encode() + b"\n")
     return h.hexdigest()

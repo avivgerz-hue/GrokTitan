@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Control: Subscribe does nothing</title></head>
+<body><main><h1>Newsletter</h1>
+<label for="e">Email</label> <input id="e" type="email">
+<button id="go" type="button">Subscribe</button>
+<p id="status" role="status"></p></main>
+<script>/* A handler exists, which a source-level check would accept, but it never changes the page. */
+document.getElementById("go").addEventListener("click", function () { var unused = document.getElementById("e").value; });</script>
+</body></html>

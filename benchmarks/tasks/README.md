@@ -51,7 +51,7 @@ hints. Tools:
 
 ```bash
 python3 benchmarks/make_workdir.py eng-b-bugfix-billing /tmp/run-b       # fresh fixture copy
-python3 benchmarks/run_acceptance.py eng-b-bugfix-billing /tmp/run-b     # frozen suite
+python3 benchmarks/run_acceptance.py eng-b-bugfix-billing /tmp/run-b --candidate-code-acknowledged   # frozen suite; agent output is candidate code, run it only in a disposable isolated place
 ```
 
 `run_acceptance.py` refuses to run when an acceptance file differs from

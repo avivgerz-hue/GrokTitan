@@ -165,13 +165,14 @@ def timing(runs: int = 5, root: Path = ROOT) -> dict:
     import platform
     out = {}
     for name, argv in TIMED.items():
-        times = []
+        times, failed = [], 0
         for _ in range(runs):
             t0 = time.perf_counter()
-            procs.timed_tool(argv, root)
+            o = procs.timed_tool(argv, root)
             times.append(round(time.perf_counter() - t0, 3))
+            failed += 0 if o.ok else 1
         warm = times[1:]
-        out[name] = {"runs": runs, "cold_first_s": times[0], "warm_median_s": round(statistics.median(warm), 3) if warm else None,
+        out[name] = {"runs": runs, "runs_not_ok": failed, "cold_first_s": times[0], "warm_median_s": round(statistics.median(warm), 3) if warm else None,
                      "min_s": min(times), "max_s": max(times)}
     return {"schema": "groktitan-tool-timing/1", "unit": "seconds, wall clock including interpreter start-up",
             "environment": {"python": platform.python_version(), "system": platform.system(), "machine": platform.machine()},

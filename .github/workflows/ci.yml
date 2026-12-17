@@ -1,6 +1,8 @@
 # Offline checks only: unit tests and validators on three Python versions.
 # No secrets, no model or API calls, no publishing, no deployment, no changes to user installations.
-# This file was added in Milestone 07 and has NOT been executed on GitHub as of that milestone.
+# This file was added in Milestone 07 and has NOT been executed on GitHub as of that milestone: no remote run
+# has produced evidence. `python3 tools/clean_clone.py` reproduces these commands locally from a fresh clone
+# (a local reproduction, not a CI result). Actions are referenced by tag, not by commit digest (see docs/security-audit.md).
 name: ci
 
 on:
@@ -37,3 +39,19 @@ jobs:
           python tools/titan_eval.py scenarios
           python tools/titan_eval.py claims
           python tools/titan_eval.py register
+      - name: Required benchmark files are not ignored
+        run: |
+          # A tracked-or-required file excluded by .gitignore passes locally and fails here (Milestone 10, IR-21).
+          missing=$(git ls-files --cached --ignored --exclude-standard)
+          if [ -n "$missing" ]; then echo "tracked files match an ignore rule:"; echo "$missing"; exit 1; fi
+          for d in benchmarks/tasks/*/; do
+            if [ -n "$(git ls-files --others --ignored --exclude-standard "$d" | grep -v __pycache__)" ]; then echo "ignored files in $d"; exit 1; fi
+          done
+      - name: Benchmark fixtures, controls and the comprehensive local suite
+        run: |
+          python tools/titan_eval.py integrity --selfcheck
+          python tools/titan_eval.py suite comprehensive
+      - name: Packages build, validate and reproduce from committed source
+        run: |
+          python tools/package.py list
+          python tools/titan_eval.py suite integration

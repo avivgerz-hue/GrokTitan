@@ -49,9 +49,9 @@
  "claims": {
   "by_status": {
    "DOCUMENTED": 2,
-   "REJECTED": 1,
-   "SUPPORTED": 25,
-   "UNVERIFIED": 11
+   "REJECTED": 2,
+   "SUPPORTED": 31,
+   "UNVERIFIED": 12
   },
   "items": [
    {
@@ -513,9 +513,104 @@
      "No live comparative run exists. Local results are class A and B only and are never evidence for this claim."
     ],
     "status": "UNVERIFIED"
+   },
+   {
+    "claim": "Installer plan and preview modes write nothing; without --apply no file is created, changed or removed.",
+    "evidence_category": [
+     "B"
+    ],
+    "id": "installer-preview-writes-nothing",
+    "limitations": [
+     "Verified on Linux with synthetic folders; no host discovery or behaviour is implied."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "The installer replaces or removes only files its manifest lists with a matching checksum, re-checked immediately before the change; unrelated files and links in the folder were preserved in tests.",
+    "evidence_category": [
+     "B"
+    ],
+    "id": "installer-ownership-by-manifest",
+    "limitations": [
+     "A change made between the final check and the write is not prevented.",
+     "Linux only.",
+     "Not a filesystem transaction."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "Manifest and package paths containing traversal, absolute roots, drive prefixes or backslashes are rejected, and writes never follow a link below the destination.",
+    "evidence_category": [
+     "B"
+    ],
+    "id": "installer-rejects-unsafe-paths",
+    "limitations": [
+     "Static checks; does not defend against concurrent filesystem changes.",
+     "The destination folder itself may be a link chosen by the user."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "No evaluation tool executes a command, script or code found in an imported record or artifact; imported results are labelled contributor-reported and reach at most the artifact-supported tier automatically.",
+    "evidence_category": [
+     "A",
+     "B"
+    ],
+    "id": "imported-records-never-executed",
+    "limitations": [
+     "Says nothing about the contents being true.",
+     "The secret scan is a heuristic and not complete."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "The acceptance runner refuses to execute a work directory that is not the task's own fixture or reference unless the user acknowledges running unverified code, and labels such results isolation-unverified.",
+    "evidence_category": [
+     "B"
+    ],
+    "id": "candidate-code-refused-by-default",
+    "limitations": [
+     "GrokTitan provides no sandbox: an acknowledged run executes with the user's permissions.",
+     "The acknowledgement is not proof of isolation."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "tools/clean_clone.py reproduces the CI commands from a fresh local clone of committed source; at the M11 commit the full test suite passed in such a clone on Python 3.11, 3.12 and 3.13.",
+    "evidence_category": [
+     "B"
+    ],
+    "id": "fresh-clone-reproduction-tool",
+    "limitations": [
+     "Local reproduction, not a remote CI run: the GitHub Actions workflow has produced no result.",
+     "Linux only."
+    ],
+    "status": "SUPPORTED"
+   },
+   {
+    "claim": "The GitHub Actions workflow passes on GitHub.",
+    "evidence_category": [
+     "E"
+    ],
+    "id": "gha-ci-verified",
+    "limitations": [
+     "No run has produced a result; recorded jobs did not start."
+    ],
+    "status": "UNVERIFIED"
+   },
+   {
+    "claim": "GrokTitan isolates untrusted candidate code or untrusted packages.",
+    "evidence_category": [
+     "A"
+    ],
+    "id": "sandbox-isolation",
+    "limitations": [
+     "It does not: the runner refuses candidate code by default and labels results isolation-unverified (docs/security-audit.md AL-01). This claim is recorded as rejected so it is never made."
+    ],
+    "status": "REJECTED"
    }
   ],
-  "total": 39
+  "total": 47
  },
  "compatibility": {
   "cell_status_counts": {
@@ -531,11 +626,11 @@
  "context_routes": {
   "routes": {
    "apex-complete-app": {
-    "expanded": 37441,
+    "expanded": 37492,
     "initial": 18710
    },
    "apex-premium-website": {
-    "expanded": 35811,
+    "expanded": 35862,
     "initial": 17758
    },
    "balanced-bugfix": {

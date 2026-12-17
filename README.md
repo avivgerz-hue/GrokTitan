@@ -135,7 +135,7 @@ python3 skills/titan-verify/scripts/artifacts.py evidence record.json
 ```
 
 ```bash
-python3 benchmarks/run_acceptance.py eng-b-bugfix-billing /path/to/workdir
+python3 benchmarks/run_acceptance.py eng-b-bugfix-billing /path/to/workdir --candidate-code-acknowledged   # candidate code: only in an environment you isolate (no sandbox is provided)
 ```
 
 ```bash
@@ -175,6 +175,7 @@ Python standard library only, with no third-party dependencies. The tests pass o
   [Flux](docs/titan-flux.md) · [Memory](docs/titan-memory.md) · [Workflow](docs/titan-workflow.md) ·
   [coordination](docs/capability-coordination.md) · [evidence contract](docs/verification-evidence.md)
 - Unification (M09): [report](docs/unification-report.md) · [context benchmarking](docs/context-benchmarking.md)
+- Shield (M11): [security audit](docs/security-audit.md)
 - Evidence (M10): [comprehensive evaluation](docs/comprehensive-evaluation.md) · [community evaluation](docs/community-evaluation.md)
 - Advanced capabilities (M08): [overview](docs/advanced-intelligence.md)
 - Evaluation (M07): [framework](docs/evaluation-framework.md) · [protocol](docs/benchmark-protocol.md) · [local report](docs/local-evaluation-report.md) · [claims policy](docs/claims-policy.md) · [improvement register](docs/improvement-register.md) · [resource measurement](docs/resource-measurement.md) · [context benchmarking](docs/context-benchmarking.md) · [benchmark security](docs/benchmark-security.md) · [manual import](docs/manual-result-import.md) · [design evaluation](docs/design-evaluation.md)

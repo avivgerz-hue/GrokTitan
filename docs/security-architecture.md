@@ -77,3 +77,11 @@ The core skill states this hierarchy in its first section ("Boundaries").
   it can't classify in full.
 - The benchmark harness is not a sandbox; see
   [engineering-benchmarks.md](engineering-benchmarks.md#harness-security).
+
+
+## M11 additions (see docs/security-audit.md)
+
+- **Evaluation modes.** Trusted fixture mode runs the task's own fixture or reference. Untrusted artifact mode validates imported records and artifacts without executing anything. Isolated candidate mode is *not provided*: candidate code is refused unless the user acknowledges running it, and the result says isolation is unverified. A flag or environment variable is never treated as proof of isolation.
+- **Process launcher.** `benchmarks/harness/procs.py` is the single place that starts processes for evaluation; it takes fixed argument vectors, no shell, a reduced environment, a timeout with process-group kill (POSIX), tail-bounded output and explicit outcomes. `tools/clean_clone.py` is the one maintainer tool that starts processes (git and Python, fixed steps).
+- **Installer.** Ownership comes from the manifest and a matching checksum, never a file name. Writes use exclusive temporaries, a checksum is re-verified before replace or remove, a failed uninstall leaves a truthful manifest, and a lock file stops concurrent runs. This is not a filesystem transaction.
+- **Importer.** Records and artifacts are data: identifiers are pattern-checked, benchmark digests compared with the lock, artifacts scanned (and reported when unscannable). Imports are never promoted automatically beyond self-reported or artifact-supported.

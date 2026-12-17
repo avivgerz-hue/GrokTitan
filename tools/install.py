@@ -130,11 +130,17 @@ def load_manifest(dest: Path) -> dict | None:
     if (not isinstance(doc, dict) or doc.get("schema") != MANIFEST_SCHEMA or not isinstance(files, dict)
             or not all(cl.is_safe_relpath(k) and isinstance(v, str) for k, v in files.items())):
         raise cl.ConnectError(f"manifest {cl.MANIFEST_NAME} is invalid or unsafe; fix or remove it by hand")
+    skills = doc.get("skills", [])
+    if (not isinstance(doc.get("version", "0"), str) or not isinstance(skills, list)
+            or not all(isinstance(x, str) for x in skills)):
+        raise cl.ConnectError(f"manifest {cl.MANIFEST_NAME} has fields of the wrong type; fix or remove it by hand")
     return doc
 
 
 def load_journal(dest: Path) -> dict | None:
     p = dest / cl.JOURNAL_NAME
+    if p.is_symlink():
+        raise cl.ConnectError("journal is a symlink; refusing to read it")
     if not p.exists():
         return None
     try:
@@ -146,10 +152,38 @@ def load_journal(dest: Path) -> dict | None:
         raise cl.ConnectError(f"journal {cl.JOURNAL_NAME} is unreadable ({exc}); remove it by hand and re-run") from exc
 
 
+LOCK_NAME = ".groktitan-lock"
+
+
+class _Lock:
+    """A lightweight guard against two GrokTitan operations on one folder. Not a distributed lock: it only notices
+    another GrokTitan run that created the file first, and a crash can leave a stale file (the message says how to clear it)."""
+
+    def __init__(self, dest: Path) -> None:
+        self.path = dest / LOCK_NAME
+
+    def __enter__(self) -> "_Lock":
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            with open(self.path, "x", encoding="utf-8") as fh:
+                fh.write(f"pid {os.getpid()}\n")
+        except FileExistsError as exc:
+            raise cl.ConnectError(f"{LOCK_NAME} exists in {self.path.parent.name}: another GrokTitan operation may be running here. "
+                                  "If none is (for example after a crash), delete that file and re-run; nothing was changed") from exc
+        return self
+
+    def __exit__(self, *exc) -> None:
+        self.path.unlink(missing_ok=True)
+
+
 def atomic_write(path: Path, data: bytes) -> None:
+    """Write via a temporary sibling that is created exclusively, so a pre-placed link is never followed."""
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + ".groktitan-tmp")
-    tmp.write_bytes(data)
+    if tmp.is_symlink() or tmp.is_file():
+        tmp.unlink()                      # a stale temporary of ours (or a planted link): remove the link, never follow it
+    with open(tmp, "xb") as fh:
+        fh.write(data)
     os.replace(tmp, path)
 
 
@@ -325,6 +359,8 @@ def apply_install(plan: Plan, source: dict[str, bytes], manifest: dict | None, o
                 atomic_write(target, source[i.rel])
             elif i.op == "replace" or (i.op == "conflict" and on_conflict == "overwrite" and target.is_file()):
                 old = target.read_bytes()
+                if i.op == "replace" and cl.sha256_bytes(old) != (manifest or {}).get("files", {}).get(i.rel):
+                    raise cl.ConnectError(f"{i.rel} changed since the plan was made; nothing further was replaced")
                 if i.op == "conflict":
                     bak = target.with_name(target.name + cl.BACKUP_SUFFIX)
                     if bak.exists():
@@ -337,6 +373,8 @@ def apply_install(plan: Plan, source: dict[str, bytes], manifest: dict | None, o
                 raise cl.ConnectError(f"cannot replace {i.rel}: not a regular file")
             elif i.op == "remove":
                 old = target.read_bytes()
+                if cl.sha256_bytes(old) != (manifest or {}).get("files", {}).get(i.rel):
+                    raise cl.ConnectError(f"{i.rel} changed since the plan was made; nothing further was removed")
                 undo.steps.append(("write", target, old))
                 target.unlink()
                 _prune_empty(dest, target.parent)
@@ -362,10 +400,21 @@ def apply_uninstall(plan: Plan, manifest: dict) -> list[str]:
     for i in plan.items:
         check_no_symlinks(dest, i.rel)
     left: dict[str, str] = {}
-    for i in plan.items:
+    for n, i in enumerate(plan.items):
         target = dest / i.rel
         if i.op == "remove":
-            target.unlink()
+            try:
+                if not plan_force_ok(i, target, manifest):
+                    left[i.rel] = manifest["files"][i.rel]       # changed since the plan: keep it, report it
+                    continue
+                target.unlink()
+            except OSError as exc:
+                # Interrupted: keep every file not yet removed in the manifest so the state stays truthful and re-runnable.
+                for j in plan.items[n:]:
+                    if j.op in ("remove", "keep"):
+                        left[j.rel] = manifest["files"][j.rel]
+                atomic_write(dest / cl.MANIFEST_NAME, _json(dict(manifest, files=dict(sorted(left.items())))))
+                raise cl.ConnectError(f"uninstall stopped at {i.rel}: {exc}; the manifest lists what remains, re-run to continue") from exc
             _prune_empty(dest, target.parent)
         elif i.op == "keep":
             left[i.rel] = manifest["files"][i.rel]
@@ -376,6 +425,13 @@ def apply_uninstall(plan: Plan, manifest: dict) -> list[str]:
         (dest / cl.MANIFEST_NAME).unlink(missing_ok=True)
         (dest / cl.JOURNAL_NAME).unlink(missing_ok=True)
     return sorted(left)
+
+
+def plan_force_ok(item: Item, target: Path, manifest: dict) -> bool:
+    """At apply time a file is removed only if it still matches the manifest, or its removal was explicitly approved."""
+    if "--remove-modified" in item.detail:
+        return True
+    return target.is_file() and not target.is_symlink() and cl.sha256_file(target) == manifest["files"][item.rel]
 
 
 def _prune_empty(dest: Path, d: Path) -> None:
@@ -459,7 +515,8 @@ def main(argv: list[str] | None = None) -> int:
             plan = plan_uninstall(dest, manifest, a.remove_modified if hasattr(a, "remove_modified") else False, scope)
             print(render_plan(plan, apply, a.on_conflict))
             if apply:
-                left = apply_uninstall(plan, manifest)
+                with _Lock(dest):
+                    left = apply_uninstall(plan, manifest)
                 print("Remaining files: " + (", ".join(left) if left else "none"))
             return 0
         wanted = [s for s in (a.skills or "").split(",") if s] or None
@@ -477,7 +534,8 @@ def main(argv: list[str] | None = None) -> int:
             print("error: unresolved conflicts; nothing was changed", file=sys.stderr)
             return 3
         if apply:
-            apply_install(plan, source, manifest, a.on_conflict)
+            with _Lock(dest):
+                apply_install(plan, source, manifest, a.on_conflict)
         return 0
     except cl.ConnectError as exc:
         print(f"error: {exc}", file=sys.stderr)

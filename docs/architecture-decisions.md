@@ -406,3 +406,33 @@ B1, …) refer to [`research/evidence-and-methodology.md`](research/evidence-and
 - **Decision:** An import can reach `self-reported` or `artifact-supported` only. Higher tiers need maintainer or independent review. All imports are marked contributor-reported.
 - **Why:** The importer cannot verify that a run happened, so it must not imply it.
 - **Status:** Accepted (M10).
+
+## ADR-042: Evaluation modes by content, never by assertion
+
+- **Decision:** The acceptance runner treats a work directory as trusted only if it equals the task's own fixture or reference tree; everything else is candidate code and is refused unless the user acknowledges running it, and the result is labelled `isolation: unverified`. No flag, variable or boolean is accepted as proof of isolation.
+- **Why:** GrokTitan cannot verify isolation and must not imply it. Content equality is checkable; a promise is not.
+- **Status:** Accepted (M11).
+
+## ADR-043: One launcher with explicit outcomes and a reduced environment
+
+- **Decision:** `procs.py` returns an `Outcome` (`ok`, `nonzero`, `timeout`, `missing`, `error`) with the exit status, passes only a small environment, bounds output to the tail and kills the process group on timeout (POSIX). `tools/clean_clone.py` is the only other process-starting tool, with fixed steps.
+- **Why:** A timeout or missing program must never read as success, and children should not inherit tokens.
+- **Status:** Accepted (M11).
+
+## ADR-044: Installer re-verifies before it changes a file
+
+- **Decision:** Replace, remove and uninstall re-hash the file immediately before acting, write temporaries exclusively, keep the manifest truthful after a failed uninstall and use an exclusive lock file. It remains a per-file atomic writer, not a transaction.
+- **Why:** The window between preview and apply is where user edits are lost; a stricter transaction layer would be disproportionate.
+- **Status:** Accepted (M11).
+
+## ADR-045: Explicit-expectation interaction probe
+
+- **Decision:** Functional controls are checked by a probe that runs written expectations (fill, click, expect) on local pages. No inference from handlers or source.
+- **Why:** Handlers can exist without behaviour, and flagging every control would be wrong; a stated expectation is deterministic.
+- **Status:** Accepted (M11); the generic blind spot remains documented.
+
+## ADR-046: Silence is not a clean scan
+
+- **Decision:** The importer scans every artifact within the size limit and reports anything it could not read as `NOT SCANNED`; matched values are never echoed.
+- **Why:** An unscanned file reported as clean is a false assurance.
+- **Status:** Accepted (M11).

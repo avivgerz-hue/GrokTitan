@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import procs  # noqa: E402
 sys.path.insert(0, str(ROOT / "skills" / "titan-design" / "scripts"))
 
-KINDS = ("engineering", "static-design", "probe-design", "blind-spot-design", "scenario")
+KINDS = ("engineering", "static-design", "probe-design", "interaction-design", "blind-spot-design", "scenario")
 DETECTED = "detected"            # the evaluation rejected the control, as it should
 UNEXPECTED_PASS = "UNEXPECTED_PASS"   # coverage gap: investigate
 BLIND_SPOT = "blind_spot_confirmed"   # documented limit of the automated checks
@@ -51,9 +51,13 @@ def definition_errors(doc: dict | None = None) -> list[str]:
                 errs.append(f"{cid}: must_fail is required")
             if not (BENCH / "tasks" / c.get("task", "-") / "acceptance").is_dir():
                 errs.append(f"{cid}: unknown task")
-        elif c.get("kind") in ("static-design", "probe-design", "blind-spot-design"):
+        elif c.get("kind") in ("static-design", "probe-design", "blind-spot-design", "interaction-design"):
             if not (CONTROLS / c.get("path", "-")).exists():
                 errs.append(f"{cid}: path missing")
+        if c.get("kind") == "interaction-design":
+            for d in (c.get("path", "-"), c.get("positive_path", "-")):
+                if not ((CONTROLS / d / "spec.json").is_file() and (CONTROLS / d / "index.html").is_file()):
+                    errs.append(f"{cid}: {d} needs index.html and spec.json")
         if c.get("kind") == "blind-spot-design" and not c.get("blind_spot"):
             errs.append(f"{cid}: blind_spot explanation is required")
     return errs
@@ -123,7 +127,23 @@ def _scenario(c: dict) -> dict:
     return {"outcome": UNEXPECTED_PASS, "detail": "scenario not found"}
 
 
-RUNNERS = {"engineering": _engineering, "static-design": _static, "probe-design": _probe,
+def _interaction(c: dict) -> dict:
+    """The probe must fail the page that does nothing AND pass the page that works, or it proves nothing."""
+    results = {}
+    for label, d in (("faulty", c["path"]), ("working", c["positive_path"])):
+        got = procs.node_interaction(CONTROLS / d / "index.html", CONTROLS / d / "spec.json")
+        if got is None or got[0] == 3:
+            return {"outcome": UNAVAILABLE, "detail": "node or Playwright/Chromium is not available; the interaction probe was not run"}
+        if got[0] not in (0, 1):
+            return {"outcome": UNAVAILABLE, "detail": f"the probe did not complete (exit {got[0]}); not treated as a result"}
+        results[label] = got[0]
+    ok = results["faulty"] == 1 and results["working"] == 0
+    return {"outcome": DETECTED if ok else UNEXPECTED_PASS, "exit_codes": results,
+            "detail": "the stated expectation failed on the faulty page and held on the working page" if ok
+            else f"unexpected probe results {results}: a probe that cannot tell the two apart proves nothing"}
+
+
+RUNNERS = {"engineering": _engineering, "static-design": _static, "probe-design": _probe, "interaction-design": _interaction,
            "blind-spot-design": _blind, "scenario": _scenario}
 
 

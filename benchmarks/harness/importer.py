@@ -28,28 +28,69 @@ LABEL = "imported: supplied by the evaluator, not independently observed by Grok
 TIERS = ("self-reported", "artifact-supported", "deterministically-rechecked", "independently-reproduced", "live-comparative")
 TEXT_SUFFIXES = {".txt", ".md", ".json", ".html", ".css", ".js", ".mjs", ".py", ".log", ".csv", ".yml", ".yaml", ".toml", ".svg"}
 SECRET_PATTERNS = (  # heuristic, incomplete by nature: a clean scan does not prove an artifact is safe to share
-    ("API key", re.compile(r"\bsk-[A-Za-z0-9_-]{20,}")), ("AWS access key id", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
+    ("API key", re.compile(r"\b(?:sk|xai|pk|rk)-[A-Za-z0-9_-]{20,}")), ("AWS access key id", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
     ("GitHub token", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{30,}")), ("Slack token", re.compile(r"\bxox[abprs]-[A-Za-z0-9-]{10,}")),
     ("private key block", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
     ("bearer token", re.compile(r"\bBearer\s+[A-Za-z0-9._~+/=-]{20,}")),
-    ("password assignment", re.compile(r"(?i)\b(password|passwd|secret|api[_-]?key|token)\b\s*[:=]\s*['\"]?[^\s'\"]{8,}")))
+    ("JSON web token", re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}")),
+    ("authorization header", re.compile(r"(?i)\bauthorization\s*:\s*(?:basic|bearer|token)\s+[^\s]{8,}")),
+    ("session cookie", re.compile(r"(?i)\b(?:set-)?cookie\s*:\s*[^\s=;]+=[^\s;]{12,}")),
+    ("credentials in a URL", re.compile(r"\b[a-z][a-z0-9+.-]*://[^/\s:@]+:[^/\s@]{4,}@")),
+    ("secret on a command line", re.compile(r"(?i)--(?:password|passwd|token|api-key|secret)(?:=|\s+)[^\s-][^\s]{5,}")),
+    ("secret assignment", re.compile(
+        r"(?i)(?<![A-Za-z0-9_.-])[A-Za-z0-9_.-]{0,40}?(?:password|passwd|secret|api[_-]?key|access[_-]?key|token|credential)"
+        r"[A-Za-z0-9_.-]{0,40}[\"']?[ \t]{0,4}[:=][ \t]{0,4}['\"]?([^\s'\",;]{8,})")))
 PERSONAL_PATTERNS = (("email address", re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")),
                      ("home directory path", re.compile(r"(?:/home/[A-Za-z0-9._-]+|/Users/[A-Za-z0-9._-]+|[A-Za-z]:\\Users\\[A-Za-z0-9._-]+)")))
 TRANSCRIPT_NAME = re.compile(r"(?i)(transcript|conversation|chat[-_ ]?log|session[-_ ]?log)")
-MAX_SCAN = 1024 * 1024
+MAX_SCAN = MAX_ARTIFACT      # every artifact that may be imported is also scanned
+
+
+def _is_secret_like(kind: str, m: "re.Match") -> bool:
+    if kind != "secret assignment":
+        return True
+    value = m.group(1)
+    return any(c.isalpha() for c in value) and value.lower() not in ("null", "none", "true", "false", "redacted", "undefined")
 
 
 def scan_text(name: str, text: str) -> tuple[list[str], list[str]]:
     """(errors, warnings) for one file's text. Never echoes the matched value, only its kind and line."""
     errs, warns = [], []
     for n, line in enumerate(text.splitlines(), start=1):
-        for kind, rx in SECRET_PATTERNS:
-            if rx.search(line):
-                errs.append(f"{name}:{n}: looks like a {kind}; remove or redact it before importing")
-        for kind, rx in PERSONAL_PATTERNS:
-            if rx.search(line):
-                warns.append(f"{name}:{n}: contains an {kind}; redact it unless it is needed")
+        for chunk in _windows(line):
+            for kind, rx in SECRET_PATTERNS:
+                m = rx.search(chunk)
+                if m and _is_secret_like(kind, m):
+                    msg = f"{name}:{n}: looks like a {kind}; remove or redact it before importing"
+                    if msg not in errs:
+                        errs.append(msg)
+            for kind, rx in PERSONAL_PATTERNS:
+                if rx.search(chunk):
+                    msg = f"{name}:{n}: contains an {kind}; redact it unless it is needed"
+                    if msg not in warns:
+                        warns.append(msg)
     return errs, warns
+
+
+WINDOW, OVERLAP = 2048, 256
+
+
+def _windows(line: str):
+    """Scan very long lines (minified JSON, logs) in overlapping windows so no pattern can be forced into long backtracking."""
+    if len(line) <= WINDOW:
+        yield line
+        return
+    for i in range(0, len(line), WINDOW - OVERLAP):
+        yield line[i:i + WINDOW]
+
+
+def _decode(data: bytes) -> tuple[str | None, str]:
+    """Text for scanning, or (None, reason) when the content cannot be read as text."""
+    if data.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return data.decode("utf-16", errors="replace"), ""
+    if b"\x00" in data[:8192]:
+        return None, "binary content"
+    return data.decode("utf-8", errors="replace"), ""
 
 
 def scan_import(import_dir: Path, files: list[str]) -> tuple[list[str], list[str]]:
@@ -58,10 +99,18 @@ def scan_import(import_dir: Path, files: list[str]) -> tuple[list[str], list[str
         p = import_dir / rel
         if TRANSCRIPT_NAME.search(Path(rel).name):
             warns.append(f"{rel}: the name suggests a conversation transcript; complete private transcripts must not be imported")
-        if p.suffix.lower() in TEXT_SUFFIXES and p.is_file() and p.stat().st_size <= MAX_SCAN:
-            e, w = scan_text(rel, p.read_text(encoding="utf-8", errors="replace"))
-            errs += e
-            warns += w
+        if not p.is_file() or p.is_symlink():
+            continue
+        if p.stat().st_size > MAX_SCAN:
+            warns.append(f"{rel}: NOT SCANNED (larger than {MAX_SCAN} bytes); review it yourself")
+            continue
+        text, why = _decode(p.read_bytes())
+        if text is None:
+            warns.append(f"{rel}: NOT SCANNED ({why}); review it yourself")
+            continue
+        e, w = scan_text(rel, text)
+        errs += e
+        warns += w
     return errs, warns
 
 

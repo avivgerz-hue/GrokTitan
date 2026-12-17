@@ -585,7 +585,12 @@ class Security(unittest.TestCase):
         for p in self.FILES:
             text = p.read_text(encoding="utf-8")
             self.assertNotRegex(text, r"^\s*(import|from)\s+(socket|urllib|http|requests|ftplib|smtplib|ssl|asyncio)\b", p.name)
-            self.assertNotRegex(text, r"\beval\(|\bexec\(|os\.system|shell=True|__import__\(|os\.environ|getenv", p.name)
+            self.assertNotRegex(text, r"\beval\(|\bexec\(|os\.system|shell=True|__import__\(|getenv", p.name)
+            if p.name == "procs.py":
+                # procs.py may read the environment only to filter it down; it must never pass it on whole.
+                self.assertNotRegex(text, r"env\s*=\s*os\.environ|\*\*os\.environ|os\.environ\.copy|dict\(os\.environ\)", p.name)
+            else:
+                self.assertNotIn("os.environ", text, p.name)
 
     def test_only_procs_starts_processes_and_only_fixed_programs(self):
         for p in self.FILES:

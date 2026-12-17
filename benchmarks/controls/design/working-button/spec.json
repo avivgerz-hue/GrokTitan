@@ -1,0 +1,5 @@
+{"steps": [
+  {"action": "fill", "selector": "#e", "value": "reader@example.test"},
+  {"action": "click", "selector": "#go"},
+  {"action": "expect", "selector": "#status", "textContains": "Subscribed"}
+]}

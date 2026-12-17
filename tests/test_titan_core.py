@@ -674,9 +674,17 @@ TOOLS = sorted((ROOT / "tools").glob("*.py"))
 class SecurityTests(unittest.TestCase):
     def test_tools_import_no_network_or_process_modules(self):
         banned = re.compile(r"^\s*(import|from)\s+(socket|subprocess|urllib|http|requests|ftplib|smtplib|asyncio)\b", re.M)
+        no_network = re.compile(r"^\s*(import|from)\s+(socket|urllib|http|requests|ftplib|smtplib|asyncio)\b", re.M)
         for p in TOOLS:
             with self.subTest(tool=p.name):
-                self.assertIsNone(banned.search(p.read_text(encoding="utf-8")))
+                text = p.read_text(encoding="utf-8")
+                if p.name == "clean_clone.py":
+                    # The one maintainer tool allowed to start processes: it must clone a repository and run its checks
+                    # (git and python only, fixed commands, no network). Documented in docs/security-audit.md.
+                    self.assertIsNone(no_network.search(text))
+                    self.assertNotRegex(text, r"shell\s*=\s*True")
+                else:
+                    self.assertIsNone(banned.search(text))
 
     def test_tools_have_no_dynamic_execution(self):
         banned = re.compile(r"\b(eval|exec|os\.system|os\.popen|__import__\(\s*['\"]os)\s*\(")

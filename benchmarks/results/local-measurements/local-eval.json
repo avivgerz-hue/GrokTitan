@@ -642,8 +642,8 @@
     "titan-verify/references/traceability.md"
    ],
    "duplicates_removed": 0,
-   "expanded_est_tokens": 35811,
-   "expanded_est_tokens_now": 35811,
+   "expanded_est_tokens": 35862,
+   "expanded_est_tokens_now": 35862,
    "file_est_tokens": {
     "groktitan/SKILL.md": 2000,
     "groktitan/references/completion-report.md": 790,
@@ -659,7 +659,7 @@
     "titan-design/references/art-direction.md": 1090,
     "titan-design/references/color.md": 881,
     "titan-design/references/composition.md": 1072,
-    "titan-design/references/critique.md": 1249,
+    "titan-design/references/critique.md": 1300,
     "titan-design/references/responsive.md": 691,
     "titan-design/references/systems.md": 942,
     "titan-design/references/typography.md": 742,
@@ -680,7 +680,7 @@
    },
    "first_phase": "discovery",
    "first_phase_est_tokens": 6042,
-   "hypothetical_eager_est_tokens": 43322,
+   "hypothetical_eager_est_tokens": 43373,
    "initial_chars": 71029,
    "initial_est_tokens": 17758,
    "initial_words": 11058,
@@ -717,7 +717,7 @@
     "titan-design/references/art-direction.md": 1090,
     "titan-design/references/color.md": 881,
     "titan-design/references/composition.md": 1072,
-    "titan-design/references/critique.md": 1249,
+    "titan-design/references/critique.md": 1300,
     "titan-design/references/responsive.md": 691,
     "titan-design/references/systems.md": 942,
     "titan-design/references/typography.md": 742,
@@ -788,8 +788,8 @@
     "titan-verify/references/traceability.md"
    ],
    "duplicates_removed": 0,
-   "expanded_est_tokens": 37441,
-   "expanded_est_tokens_now": 37441,
+   "expanded_est_tokens": 37492,
+   "expanded_est_tokens_now": 37492,
    "file_est_tokens": {
     "groktitan/SKILL.md": 2000,
     "groktitan/references/completion-report.md": 790,
@@ -805,7 +805,7 @@
     "titan-design/references/art-direction.md": 1090,
     "titan-design/references/color.md": 881,
     "titan-design/references/composition.md": 1072,
-    "titan-design/references/critique.md": 1249,
+    "titan-design/references/critique.md": 1300,
     "titan-design/references/responsive.md": 691,
     "titan-design/references/systems.md": 942,
     "titan-design/references/typography.md": 742,
@@ -828,7 +828,7 @@
    },
    "first_phase": "discovery",
    "first_phase_est_tokens": 6042,
-   "hypothetical_eager_est_tokens": 43322,
+   "hypothetical_eager_est_tokens": 43373,
    "initial_chars": 74836,
    "initial_est_tokens": 18710,
    "initial_words": 11637,
@@ -865,7 +865,7 @@
     "titan-design/references/art-direction.md": 1090,
     "titan-design/references/color.md": 881,
     "titan-design/references/composition.md": 1072,
-    "titan-design/references/critique.md": 1249,
+    "titan-design/references/critique.md": 1300,
     "titan-design/references/responsive.md": 691,
     "titan-design/references/systems.md": 942,
     "titan-design/references/typography.md": 742,
@@ -1101,9 +1101,9 @@
     "skill_md_words": 1324
    },
    {
-    "reference_chars": 41792,
+    "reference_chars": 41997,
     "references": 12,
-    "scripts": 4,
+    "scripts": 5,
     "skill": "titan-design",
     "skill_md_bytes": 8174,
     "skill_md_chars": 8174,
@@ -1181,7 +1181,7 @@
     "skill_md_words": 743
    }
   ],
-  "test_modules": 15
+  "test_modules": 16
  },
  "live_model_requests": 0,
  "monetary_cost_usd": 0,
@@ -1190,8 +1190,8 @@
   "agent-plugin": {
    "build1_exit": 0,
    "build2_exit": 0,
-   "bytes": 601869,
-   "files": 94,
+   "bytes": 610313,
+   "files": 95,
    "reproducible": true,
    "validate1_exit": 0,
    "validate2_exit": 0
@@ -1208,8 +1208,8 @@
   "marketplace": {
    "build1_exit": 0,
    "build2_exit": 0,
-   "bytes": 607719,
-   "files": 100,
+   "bytes": 616173,
+   "files": 101,
    "reproducible": true,
    "validate1_exit": 0,
    "validate2_exit": 0
@@ -1217,8 +1217,8 @@
   "native-plugin": {
    "build1_exit": 0,
    "build2_exit": 0,
-   "bytes": 604440,
-   "files": 98,
+   "bytes": 612884,
+   "files": 99,
    "reproducible": true,
    "validate1_exit": 0,
    "validate2_exit": 0
@@ -1226,8 +1226,8 @@
   "skills": {
    "build1_exit": 0,
    "build2_exit": 0,
-   "bytes": 600119,
-   "files": 92,
+   "bytes": 608563,
+   "files": 93,
    "reproducible": true,
    "validate1_exit": 0,
    "validate2_exit": 0

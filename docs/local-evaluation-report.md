@@ -15,14 +15,14 @@ Size units: characters, bytes, words, and `est_tokens` = characters / 4. est_tok
 | `context_audit.py` | exit 0; RESULT: OK (0 errors, 0 warnings) |
 | `compat_matrix.py --check` | exit 0 |
 
-Inventory: 9 skills; registry 9 capabilities {'implemented': 9}; 38 routing fixture cases; 15 test modules; benchmark tasks: 10 design, 13 engineering.
+Inventory: 9 skills; registry 9 capabilities {'implemented': 9}; 38 routing fixture cases; 16 test modules; benchmark tasks: 10 design, 13 engineering.
 
 ## B. Skill structure and size
 
 | Skill | SKILL.md chars | words | est_tokens | references | reference chars | scripts |
 |---|---|---|---|---|---|---|
 | groktitan | 8822 | 1324 | 2206 | 7 | 30717 | 0 |
-| titan-design | 8174 | 1205 | 2044 | 12 | 41792 | 4 |
+| titan-design | 8174 | 1205 | 2044 | 12 | 41997 | 5 |
 | titan-engineering | 7842 | 1205 | 1960 | 11 | 37457 | 3 |
 | titan-flux | 4660 | 779 | 1165 | 3 | 9391 | 1 |
 | titan-memory | 5054 | 800 | 1264 | 2 | 6482 | 1 |
@@ -37,10 +37,10 @@ Each distribution was built twice into temporary directories, validated, and com
 
 | Distribution | Files | Bytes | Validates | Reproducible |
 |---|---|---|---|---|
-| agent-plugin | 94 | 601869 | yes | yes |
-| native-plugin | 98 | 604440 | yes | yes |
-| marketplace | 100 | 607719 | yes | yes |
-| skills | 92 | 600119 | yes | yes |
+| agent-plugin | 95 | 610313 | yes | yes |
+| native-plugin | 99 | 612884 | yes | yes |
+| marketplace | 101 | 616173 | yes | yes |
+| skills | 93 | 608563 | yes | yes |
 | bot-kit | 11 | 18977 | yes | yes |
 
 ## D. Installer fixture
@@ -59,8 +59,8 @@ Planned context per representative route (`tools/context_plan.py`). `hypothetica
 | balanced-bugfix | balanced | 3 | 23958 | 3649 | 5990 | 17277 | 28091 | 8355 | 5990 | 5500 | 0 |
 | balanced-research | balanced | 5 | 26777 | 4211 | 6694 | 17291 | 23312 | 7267 | 6694 | none | 0 |
 | balanced-document | balanced | 3 | 19029 | 2969 | 4757 | 14073 | 19964 | 5330 | 4757 | none | 0 |
-| apex-premium-website | apex | 14 | 71029 | 11058 | 17758 | 35811 | 43322 | 27496 | 17758 | 14000 | 0 |
-| apex-complete-app | apex | 15 | 74836 | 11637 | 18710 | 37441 | 43322 | 29126 | 18710 | 14000 | 0 |
+| apex-premium-website | apex | 14 | 71029 | 11058 | 17758 | 35862 | 43373 | 27496 | 17758 | 14000 | 0 |
+| apex-complete-app | apex | 15 | 74836 | 11637 | 18710 | 37492 | 43373 | 29126 | 18710 | 14000 | 0 |
 
 Routes above their advisory (unenforced) target: balanced-bugfix, apex-premium-website, apex-complete-app. Routes beyond the regression tolerance versus the recorded measurement: none.
 

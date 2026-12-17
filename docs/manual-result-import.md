@@ -23,3 +23,7 @@ Record unknowns as null (for example `model: null` with a limitation saying the 
 ## M10 hardening
 
 Import now verifies the benchmark id, version and digests against the lock, refuses secret-like content, warns on emails, home paths and transcript-like file names, and rejects measurement values that contradict declared availability. Results are stamped contributor-reported with an evidence tier (`docs/community-evaluation.md`).
+
+## Secret and privacy scan (M11)
+
+Every artifact up to 5 MiB is scanned, whatever its suffix; UTF-16 text is decoded. Categories reported as errors: API-key-shaped strings (`sk-`, `xai-`, `pk-`, `rk-`), cloud and Git host tokens, JSON web tokens, private key blocks, bearer and authorization headers, session cookies, credentials in URLs, secrets on command lines, and assignments to names containing password, secret, token, API key or credential (numeric values such as token counts are ignored). Emails and home-directory paths are warnings. Binary or oversized content is reported as `NOT SCANNED` so a clean result never hides an unscanned file. Matched values are never printed. This is a heuristic: encoded or split secrets pass, so review artifacts yourself before sharing.

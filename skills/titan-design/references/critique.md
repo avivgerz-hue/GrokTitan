@@ -16,7 +16,9 @@ If you can't render, say so at the top of the critique: "Visual evaluation
 limited to source-level analysis; no screenshots were taken." Never describe
 how something looks if you haven't seen it rendered or been shown it.
 `layout_probe.mjs` loads only local files and localhost pages. Don't point it at
-remote or private sites.
+remote or private sites. A control that exists and has a handler can still do nothing: to check one,
+write the expected result in a spec and run `scripts/interaction_probe.mjs PAGE SPEC.json`; it checks only what
+the spec states.
 
 ## 2. Inspect in this order
 

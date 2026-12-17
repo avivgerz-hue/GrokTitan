@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Control: Subscribe works</title></head>
+<body><main><h1>Newsletter</h1>
+<label for="e">Email</label> <input id="e" type="email">
+<button id="go" type="button">Subscribe</button>
+<p id="status" role="status"></p></main>
+<script>/* The same button, with the behaviour the spec expects. */
+document.getElementById("go").addEventListener("click", function () { document.getElementById("status").textContent = "Subscribed " + document.getElementById("e").value; });</script>
+</body></html>

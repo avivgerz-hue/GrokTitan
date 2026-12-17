@@ -60,6 +60,16 @@ Details: [docs/security-architecture.md](docs/security-architecture.md).
 - `freshness.py` hashes files inside a project root you name (no symlinks, nothing outside the root, 2 MiB cap) and never runs them; `consistency.py` and `ref_graph.py` only read JSON and Markdown. None makes network calls or reads credentials.
 - A fingerprint match is not proof a result still holds, and agreeing records are not proof the work is correct.
 
+## Security audit (M11)
+
+An internal review (not an independent audit) is in [docs/security-audit.md](docs/security-audit.md). Highlights:
+
+- The acceptance runner now runs only the task's own fixture or reference by default. Any other work directory is candidate code of unknown origin and is refused unless you pass `--candidate-code-acknowledged`; the result is labelled `isolation: unverified`. **GrokTitan provides no sandbox**: run candidates only in an environment you isolate yourself.
+- The installer re-checks a file's checksum immediately before replacing or removing it, never follows a link when writing its temporary files, validates manifest field types, and refuses a second concurrent operation (`.groktitan-lock`).
+- The result importer scans every artifact for secret-like text (more categories than before), reports content it could not scan, and never prints a matched value. The scan is a heuristic, not data-loss prevention.
+- Package checksums and the benchmark lock detect edits. Neither authenticates a publisher or resists someone who can edit both. There is no signing.
+- `python3 tools/clean_clone.py` verifies committed source in a fresh local clone. Remote CI has not produced a result for this repository (see the audit).
+
 ## Supported versions
 
 Pre-alpha: only the latest commit on the default branch is supported.
@@ -72,7 +82,14 @@ vulnerability" under the repository's Security tab). If it is not enabled yet, o
 minimal public issue asking the maintainers for a private contact, without any details.
 
 Include the affected file, the agent and surface (for example Grok Build TUI), steps to
-reproduce, and the impact. We aim to acknowledge reports within 7 days.
+reproduce, and the impact. Use synthetic values: never include real credentials, private
+repositories, transcripts or personal data in a report. Maintainers have not committed to a
+response time. There is no security team, bounty or support address beyond the channels above.
+
+What counts as a security concern here: a way for GrokTitan content or tools to write outside
+their documented scope, execute content they should only read, expose secrets, mislead about
+verification, or weaken a host's permissions. What does not: the documented limitations (no
+sandbox, heuristic secret scan, checksums without signatures, unverified live behaviour).
 
 > Maintainer note: private vulnerability reporting must be enabled in the repository
 > settings. This milestone did not change any remote settings.

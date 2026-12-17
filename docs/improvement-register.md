@@ -2,7 +2,7 @@
 
 Improvement register for Milestone 08 planning. Types are kept apart on purpose: a local-defect has evidence from a local test or measurement; an architecture-opportunity is a limit or idea with no observed live weakness; a hypothesis-needs-live-validation cannot be settled without authorised live runs. Edit this JSON, then run `python3 tools/titan_eval.py register --write`.
 
-## Local defect (6)
+## Local defect (9)
 
 ### IR-01 Mutation tests assert only that some error occurred (P1, partly-fixed)
 
@@ -59,6 +59,48 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 - **Verification:** python3 tools/titan_eval.py suite comprehensive
 - **Dependencies:** none
 - **Remaining uncertainty:** Found by a clean-checkout comparison; other ignored paths were not exhaustively reviewed.
+
+### IR-25 Installer wrote through a planted temporary link, followed stale plans and left inconsistent state after a failed uninstall (P1, fixed)
+
+- **Problem or need:** Three installer defects (temporary-file link following, replace/remove after the file changed, manifest not truthful after an interrupted uninstall) plus untyped manifest fields and no concurrency guard.
+- **Evidence:** Reproduced with synthetic fixtures (SA-01 to SA-05). (`docs/security-audit.md`)
+- **Capability:** Titan Connect installer
+- **Proposal:** Exclusive temporaries, re-hash before change, truthful manifest on failure, typed fields, lock file.
+- **Expected benefit:** User files are better protected within the documented limits.
+- **Complexity:** low
+- **Context overhead:** none
+- **Security:** none
+- **Verification:** python3 -m unittest tests.test_titan_shield
+- **Dependencies:** none
+- **Remaining uncertainty:** Race windows remain (AL-02); only Linux exercised.
+
+### IR-26 Secret scan missed common categories and skipped files silently (P1, partly-fixed)
+
+- **Problem or need:** Environment-style key names, JWTs, authorization headers, cookies, URL credentials and command-line flags were not detected; large, binary, UTF-16 and unknown-suffix artifacts were skipped without notice.
+- **Evidence:** Reproduced with synthetic values (SA-07). (`docs/security-audit.md`)
+- **Capability:** Result importer
+- **Proposal:** More categories, every artifact scanned, NOT SCANNED warnings, bounded windows.
+- **Expected benefit:** A clean scan means less than before only where stated.
+- **Complexity:** low
+- **Context overhead:** none
+- **Security:** none
+- **Verification:** python3 -m unittest tests.test_titan_shield
+- **Dependencies:** none
+- **Remaining uncertainty:** Heuristic; encoded or split secrets still pass (AL-04).
+
+### IR-27 Acceptance runner and process launcher had no trusted/candidate distinction, unbounded output and incomplete timeout cleanup (P1, partly-fixed)
+
+- **Problem or need:** Any directory ran as candidate code; output unbounded; descendants survived a timeout; launcher ran with the full environment and hid failures as None.
+- **Evidence:** Reproduced (SA-08, SA-09). (`docs/security-audit.md`)
+- **Capability:** Benchmark harness
+- **Proposal:** Content-based modes, acknowledgement flag, tail-bounded output, process-group kill, explicit outcomes, reduced environment.
+- **Expected benefit:** Candidate execution is no longer the default path.
+- **Complexity:** low
+- **Context overhead:** none
+- **Security:** none
+- **Verification:** python3 -m unittest tests.test_titan_shield
+- **Dependencies:** none
+- **Remaining uncertainty:** No isolation is provided (AL-01); POSIX only for descendant cleanup.
 
 ### IR-02 Tautological assertion in the engineering harness test (P2, fixed)
 
@@ -216,7 +258,7 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 - **Dependencies:** none
 - **Remaining uncertainty:** May be unnecessary for strong hosts.
 
-## Hypothesis needs live validation (9)
+## Hypothesis needs live validation (11)
 
 ### IR-10 Live behaviour of selective loading is unobserved (P0, open)
 
@@ -301,6 +343,34 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 - **Verification:** Requires authorised live runs.
 - **Dependencies:** none
 - **Remaining uncertainty:** Depends on authorised usage.
+
+### IR-28 Remote CI has never produced a result (P1, open)
+
+- **Problem or need:** All GitHub Actions runs show jobs that did not start (account billing or spending-limit condition reported by GitHub). The workflow is untested remotely and uses tag-pinned actions.
+- **Evidence:** gh api actions runs and job annotation, 2026-12-17. (`docs/security-audit.md`)
+- **Capability:** CI
+- **Proposal:** When remote CI can run: pin actions by digest and record one passing run.
+- **Expected benefit:** Remote evidence for local claims.
+- **Complexity:** low
+- **Context overhead:** none
+- **Security:** none
+- **Verification:** A completed remote run.
+- **Dependencies:** none
+- **Remaining uncertainty:** Depends on an account setting outside the repository.
+
+### IR-29 Isolated candidate execution is not provided (P1, open)
+
+- **Problem or need:** Candidate code runs as the current user; the runner can only refuse and label.
+- **Evidence:** docs/security-audit.md AL-01. (`docs/security-audit.md`)
+- **Capability:** Benchmark harness
+- **Proposal:** Document and, if wanted, ship a container recipe the user builds themselves; do not claim isolation.
+- **Expected benefit:** Safer live evaluation.
+- **Complexity:** low
+- **Context overhead:** none
+- **Security:** none
+- **Verification:** Review plus a run inside the user's own isolated environment.
+- **Dependencies:** none
+- **Remaining uncertainty:** A recipe is only useful if someone isolates correctly.
 
 ### IR-16 Deterministic strategy suggestion may or may not match what hosts do (P2, open)
 

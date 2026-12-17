@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import io
 import json
+import re
 import sys
 import zipfile
 from pathlib import Path
@@ -305,16 +306,24 @@ def validate_package(root: Path) -> tuple[list[str], list[str]]:
         inv = json.loads(inv_path.read_text(encoding="utf-8"))
     except ValueError as exc:
         return [f"inventory is not valid JSON: {exc}"], warns
-    if inv.get("schema") != "groktitan-package/1" or not isinstance(inv.get("files"), list):
+    if not isinstance(inv, dict) or inv.get("schema") != "groktitan-package/1" or not isinstance(inv.get("files"), list):
         return ["inventory has an unknown schema"], warns
     dist = inv.get("distribution")
+    if not isinstance(dist, str) or not isinstance(inv.get("version"), str):
+        return ["inventory distribution and version must be strings"], warns
     listed: dict[str, str] = {}
     for f in inv["files"]:
         p = f.get("path") if isinstance(f, dict) else None
         if not isinstance(p, str) or not cl.is_safe_relpath(p):
             errs.append(f"unsafe or malformed inventory path: {p!r}")
             continue
-        listed[p] = f.get("sha256", "")
+        if p in listed:
+            errs.append(f"duplicate inventory entry: {p}")
+        sha = f.get("sha256")
+        if not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{64}", sha):
+            errs.append(f"malformed checksum for {p}")
+            sha = ""
+        listed[p] = sha
     total = 0
     on_disk: set[str] = set()
     for path in sorted(root.rglob("*")):

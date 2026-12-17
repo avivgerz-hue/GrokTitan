@@ -124,9 +124,13 @@ an offline observatory report, ablation footprints A to H, hardened manual impor
 (`docs/comprehensive-evaluation.md`, `docs/community-evaluation.md`). Found and fixed two reproducibility defects
 (IR-21, IR-22). Zero spend, zero live requests. No model-performance claim is made (IR-24, IR-03 stay open).
 
-## M11: Security audit (next)
+## M11: Titan Shield (done, internal review)
 
-Audit the trust boundaries listed in `docs/comprehensive-evaluation.md` section 11.
+Security and reliability audit with fixes (`docs/security-audit.md`): installer re-verification, exclusive temporaries and lock file, truthful state after a failed uninstall; trusted/candidate modes for the acceptance runner; one explicit-outcome process launcher; broader and honest secret scan; lock covers symlinks; explicit-expectation interaction probe; `tools/clean_clone.py`; extended CI workflow (**never run remotely**). No sandbox, no signing, no live evidence. Zero spend, zero live requests.
+
+## M12: Release preparation (next)
+
+Pin CI actions by digest and obtain a real remote run; decide signing and provenance; Windows and macOS checks; private vulnerability reporting; optional container recipe for isolated candidate runs.
 
 ## P1 (after the release)
 
