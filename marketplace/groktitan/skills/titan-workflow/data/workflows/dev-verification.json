@@ -1,0 +1,67 @@
+{
+  "schema": "groktitan-workflow/1",
+  "name": "Repeatable development verification",
+  "purpose": "Run the project's agreed checks before reporting completion and report real results.",
+  "inputs": [
+    {
+      "name": "checks",
+      "type": "text",
+      "required": true,
+      "description": "The project's test, build and lint commands, as documented by the project"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "verification_report",
+      "type": "markdown",
+      "description": "Each check with its actual result and the commit it ran against"
+    }
+  ],
+  "preconditions": [
+    "The commands come from the project's own documentation or CI configuration"
+  ],
+  "allowed_operations": [
+    "inspect",
+    "validate",
+    "report",
+    "ask_user"
+  ],
+  "permissions": [
+    "read_files",
+    "user_approval"
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "do": "Read the check commands from the project's docs or CI config and confirm them with the user if unclear",
+      "operation": "inspect"
+    },
+    {
+      "id": "S2",
+      "do": "Propose each command to the host, which applies its own permission rules, and record the real output",
+      "operation": "validate"
+    },
+    {
+      "id": "S3",
+      "do": "Report each result, compacting long logs without dropping failures or warnings",
+      "operation": "report"
+    }
+  ],
+  "validation": [
+    "targeted_tests",
+    "regression_tests",
+    "acceptance_review"
+  ],
+  "failure_handling": "A failing check is reported as failed with its first error; it is never retried unchanged or hidden.",
+  "stop_conditions": [
+    "Every check has a real result",
+    "A check needs a permission the host denies: report it as not run"
+  ],
+  "limitations": [
+    "The contract never runs commands itself; the host does, under its own permissions"
+  ],
+  "platforms": {
+    "grok-build": "unverified",
+    "grok-bot": "unverified"
+  }
+}

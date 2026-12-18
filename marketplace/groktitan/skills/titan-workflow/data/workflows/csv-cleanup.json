@@ -1,0 +1,91 @@
+{
+  "schema": "groktitan-workflow/1",
+  "name": "CSV cleanup and validation",
+  "purpose": "Produce a cleaned copy of a CSV with every change explained and totals reconciled.",
+  "inputs": [
+    {
+      "name": "source_csv",
+      "type": "file",
+      "required": true,
+      "description": "Input CSV; never modified"
+    },
+    {
+      "name": "key_column",
+      "type": "text",
+      "required": false,
+      "description": "Identifier column for duplicate checks"
+    },
+    {
+      "name": "rules",
+      "type": "text",
+      "required": true,
+      "description": "Cleanup rules the user approved"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "clean_csv",
+      "type": "file",
+      "description": "New cleaned CSV"
+    },
+    {
+      "name": "summary",
+      "type": "markdown",
+      "description": "Rows in/out, dropped rows with reasons, totals before and after"
+    }
+  ],
+  "preconditions": [
+    "The rules say how missing values and duplicates are treated"
+  ],
+  "allowed_operations": [
+    "read_input",
+    "inspect",
+    "transform",
+    "compute",
+    "write_new_file",
+    "validate",
+    "report"
+  ],
+  "permissions": [
+    "read_files",
+    "write_new_files"
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "do": "Profile the input: columns, types, missing values, duplicates, formula-like cells",
+      "operation": "inspect"
+    },
+    {
+      "id": "S2",
+      "do": "Apply the approved rules with a script and write a new file",
+      "operation": "transform"
+    },
+    {
+      "id": "S3",
+      "do": "Reconcile row counts, keys and numeric totals between input and output",
+      "operation": "compute"
+    },
+    {
+      "id": "S4",
+      "do": "Report changes, reconciliation numbers and anything that needed judgment",
+      "operation": "report"
+    }
+  ],
+  "validation": [
+    "data_reconciliation",
+    "acceptance_review"
+  ],
+  "failure_handling": "If totals do not reconcile, stop and report the difference with the affected rows; do not adjust numbers to match.",
+  "stop_conditions": [
+    "Reconciliation passes and the summary is written",
+    "A rule is ambiguous: ask the user"
+  ],
+  "limitations": [
+    "Formula-like cells are reported as text, never evaluated"
+  ],
+  "platforms": {
+    "grok-build": "unverified",
+    "grok-bot": "unverified"
+  }
+}

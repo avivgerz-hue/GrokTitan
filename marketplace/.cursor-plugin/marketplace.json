@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "description": "Independent community enhancement skills for Grok Build and Grok Bot: adaptive task routing, design, engineering, verification, research, product, context efficiency, memory and workflows.",
+    "version": "0.6.0-draft"
+  },
+  "name": "groktitan-community",
+  "owner": {
+    "name": "GrokTitan contributors"
+  },
+  "plugins": [
+    {
+      "description": "Independent community enhancement skills for Grok Build and Grok Bot: adaptive task routing, design, engineering, verification, research, product, context efficiency, memory and workflows.",
+      "keywords": [
+        "skills",
+        "agent-skills",
+        "verification",
+        "design",
+        "engineering",
+        "context"
+      ],
+      "license": "MIT",
+      "name": "groktitan",
+      "repository": "https://github.com/avivgerz-hue/GrokTitan",
+      "source": "groktitan",
+      "version": "0.6.0-draft"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "distribution": "skills",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "83922c0f24631c6baeeaee8ddb9e8f4685719245752615933b92c0b9b39e5536",
+      "size": 1079
+    },
+    {
+      "path": "skills/titan-engineering/SKILL.md",
+      "sha256": "a9b3a825ddd9bae8a11ca7e71af34d3ecb39909d09f176da140eb0dcf2955b4b",
+      "size": 7625
+    },
+    {
+      "path": "skills/titan-engineering/data/reference-index.json",
+      "sha256": "47ff493168e8052bb41a143db6b7a039179fabda25f8ef63c90977505d149d44",
+      "size": 3126
+    },
+    {
+      "path": "skills/titan-engineering/references/applications.md",
+      "sha256": "c44c058cd9b56f09c7d94cc6d25682d05a31f093fe922ebaeccfb58783d26792",
+      "size": 3505
+    },
+    {
+      "path": "skills/titan-engineering/references/architecture.md",
+      "sha256": "66f0df5dba5e176ed405a2519e2d78e184fcc0c14011089f3385ab6d293d63c2",
+      "size": 3519
+    },
+    {
+      "path": "skills/titan-engineering/references/debugging.md",
+      "sha256": "e5a275b0b097fa7b1863e9f2b543999129c99a2c80dba06fd0777355d54b539b",
+      "size": 4476
+    },
+    {
+      "path": "skills/titan-engineering/references/implementation.md",
+      "sha256": "41ae96451f0cdec51d208d79fef9a26b7840f41bd4f6014c8996990926097492",
+      "size": 3199
+    },
+    {
+      "path": "skills/titan-engineering/references/integration.md",
+      "sha256": "a058b5d6f4c9ee2736ada7c194b35176789665e9b627b4af92e6c40ca8ea1948",
+      "size": 3401
+    },
+    {
+      "path": "skills/titan-engineering/references/performance.md",
+      "sha256": "13528ce43c14b5efe87ebae3921718607dd1d0b0d40f5070d39e97061598cd97",
+      "size": 2532
+    },
+    {
+      "path": "skills/titan-engineering/references/production.md",
+      "sha256": "4c2c53f96968aa429f616d4a17c11803c0d0b2fd8796b4552b9a5ce26508c899",
+      "size": 3032
+    },
+    {
+      "path": "skills/titan-engineering/references/refactoring.md",
+      "sha256": "9e96cc50b51ed32cc360da4aa14c0dda4ecbaad58be7a9bdc9dcc5d2ea27a37e",
+      "size": 2485
+    },
+    {
+      "path": "skills/titan-engineering/references/repository.md",
+      "sha256": "90dd5a9e6527ff22d648fda9c787e1615e7b87cd7b549a2397b22e0245540e20",
+      "size": 2888
+    },
+    {
+      "path": "skills/titan-engineering/references/workflows.md",
+      "sha256": "f278cfaabb67e1e8743ae5b76d3b6d6f21bb790f020bfd00cf6417d38f084284",
+      "size": 3776
+    },
+    {
+      "path": "skills/titan-engineering/scripts/repo_inventory.py",
+      "sha256": "4d756c18e6bc42eb90b7cb4de3f2bf82bda7ffcdb45a0d33464d9513604e7004",
+      "size": 13009
+    }
+  ],
+  "name": "groktitan",
+  "schema": "groktitan-package/1",
+  "skills": [
+    "titan-engineering"
+  ],
+  "version": "0.6.0-draft"
+}

@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.1",
+  "note": "Selective loading for Titan Engineering. Pick one mode, add facets that apply. ECO loads only the mode's core files; BALANCED and APEX add facet files. A mode's deep files are on demand at every profile: read one when the decision it covers comes up.",
+  "modes": {
+    "small-fix": {
+      "when": "Small, clear, local change.",
+      "core": [],
+      "deep": [
+        "references/implementation.md"
+      ]
+    },
+    "feature": {
+      "when": "New behaviour in an existing application.",
+      "core": [
+        "references/implementation.md"
+      ],
+      "deep": [
+        "references/workflows.md",
+        "references/architecture.md"
+      ]
+    },
+    "bugfix": {
+      "when": "Something fails or behaves wrongly.",
+      "core": [
+        "references/debugging.md"
+      ],
+      "deep": [
+        "references/implementation.md"
+      ]
+    },
+    "refactor": {
+      "when": "Structure changes while behaviour must not.",
+      "core": [
+        "references/refactoring.md"
+      ],
+      "deep": [
+        "references/architecture.md"
+      ]
+    },
+    "new-app": {
+      "when": "A new application or major subsystem.",
+      "core": [
+        "references/applications.md",
+        "references/architecture.md"
+      ],
+      "deep": [
+        "references/workflows.md",
+        "references/implementation.md",
+        "references/production.md"
+      ]
+    },
+    "app-redesign": {
+      "when": "An existing application is reworked while keeping its function.",
+      "core": [
+        "references/workflows.md",
+        "references/refactoring.md"
+      ],
+      "deep": [
+        "references/applications.md"
+      ]
+    },
+    "integration": {
+      "when": "External API, database, queue or file format.",
+      "core": [
+        "references/integration.md"
+      ],
+      "deep": [
+        "references/production.md"
+      ]
+    },
+    "performance": {
+      "when": "Speed, memory, size or load.",
+      "core": [
+        "references/performance.md"
+      ],
+      "deep": [
+        "references/workflows.md"
+      ]
+    },
+    "architecture": {
+      "when": "A structural decision is needed.",
+      "core": [
+        "references/architecture.md"
+      ],
+      "deep": [
+        "references/production.md"
+      ]
+    },
+    "production": {
+      "when": "Hardening for real users or deployment.",
+      "core": [
+        "references/production.md"
+      ],
+      "deep": [
+        "references/integration.md"
+      ]
+    }
+  },
+  "facets": {
+    "unfamiliar-repo": {
+      "when": "The codebase is new to the agent.",
+      "add": [
+        "references/repository.md"
+      ]
+    },
+    "data": {
+      "when": "Persistence, schemas, migrations or external data.",
+      "add": [
+        "references/integration.md"
+      ]
+    },
+    "decision": {
+      "when": "The task forces a non-trivial technical choice.",
+      "add": [
+        "references/architecture.md"
+      ]
+    },
+    "security": {
+      "when": "Authentication, secrets, untrusted input, payments or personal data.",
+      "add": [
+        "references/production.md"
+      ]
+    }
+  }
+}

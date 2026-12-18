@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.1",
+  "note": "Selective loading for Titan Verify. Pick one mode, add facets that apply. ECO loads only the mode's core files; BALANCED and APEX add facet files. A mode's deep files are on demand at every profile: read one when the decision it covers comes up.",
+  "modes": {
+    "quick": {
+      "when": "Small, low-risk change.",
+      "core": [],
+      "deep": [
+        "references/tests.md"
+      ]
+    },
+    "feature": {
+      "when": "New or changed behaviour.",
+      "core": [
+        "references/acceptance.md",
+        "references/tests.md"
+      ],
+      "deep": [
+        "references/evidence.md"
+      ]
+    },
+    "bugfix": {
+      "when": "A reported failure is being fixed.",
+      "core": [
+        "references/tests.md"
+      ],
+      "deep": [
+        "references/false-completion.md"
+      ]
+    },
+    "application": {
+      "when": "New application or multi-journey work.",
+      "core": [
+        "references/acceptance.md"
+      ],
+      "deep": [
+        "references/tests.md",
+        "references/evidence.md",
+        "references/false-completion.md"
+      ]
+    },
+    "integration": {
+      "when": "External API, service or data source.",
+      "core": [
+        "references/tests.md",
+        "references/evidence.md"
+      ],
+      "deep": [
+        "references/acceptance.md"
+      ]
+    },
+    "completion-audit": {
+      "when": "Reviewing a completion claim.",
+      "core": [
+        "references/false-completion.md",
+        "references/evidence.md"
+      ],
+      "deep": []
+    }
+  },
+  "facets": {
+    "record": {
+      "when": "A written evidence file is wanted or the work is APEX.",
+      "add": [
+        "references/evidence.md"
+      ]
+    },
+    "live": {
+      "when": "A criterion needs a real service, not a mock.",
+      "add": [
+        "references/evidence.md"
+      ]
+    },
+    "claims": {
+      "when": "The report makes readiness, performance or accessibility claims.",
+      "add": [
+        "references/false-completion.md"
+      ]
+    }
+  }
+}

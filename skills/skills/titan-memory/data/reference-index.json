@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.1",
+  "note": "Selective loading for Titan Memory. Pick one mode, add facets that apply. ECO loads only the mode's core files; BALANCED and APEX add facet files. A mode's deep files are on demand at every profile: read one when the decision it covers comes up.",
+  "modes": {
+    "resume": {"when": "Starting a session on a project that has memory.", "core": ["references/records.md"], "deep": ["references/handoff.md"]},
+    "record": {"when": "Saving decisions, progress or verification the user wants kept.", "core": ["references/records.md"], "deep": []},
+    "handoff": {"when": "Another session, agent or person will continue the work.", "core": ["references/handoff.md"], "deep": ["references/records.md"]},
+    "review": {"when": "The user wants to view, correct, prune or export memory.", "core": ["references/records.md"], "deep": ["references/handoff.md"]}
+  },
+  "facets": {
+    "continuity": {"when": "The handoff also needs memory entries updated.", "add": ["references/records.md"]}
+  }
+}

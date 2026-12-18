@@ -1,0 +1,77 @@
+{
+  "schema": "groktitan-workflow/1",
+  "name": "Professional document creation",
+  "purpose": "Write a document for a named reader and decision, and verify the produced file.",
+  "inputs": [
+    {
+      "name": "brief",
+      "type": "text",
+      "required": true,
+      "description": "Reader, purpose, format, length and tone"
+    },
+    {
+      "name": "material",
+      "type": "file",
+      "required": false,
+      "description": "Notes, data or sources to use"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "document",
+      "type": "file",
+      "description": "The document in the requested format"
+    }
+  ],
+  "preconditions": [
+    "The format can be produced by a tool the host provides, or the content is delivered in the reply"
+  ],
+  "allowed_operations": [
+    "read_input",
+    "draft",
+    "write_new_file",
+    "validate",
+    "report"
+  ],
+  "permissions": [
+    "read_files",
+    "write_new_files"
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "do": "Outline with conclusion-first headings and get agreement if the document is long",
+      "operation": "draft"
+    },
+    {
+      "id": "S2",
+      "do": "Write the content; compute any figures with a tool",
+      "operation": "draft"
+    },
+    {
+      "id": "S3",
+      "do": "Produce the file in the requested format",
+      "operation": "write_new_file"
+    },
+    {
+      "id": "S4",
+      "do": "Open or render the produced file and check sections, tables, links and placeholders",
+      "operation": "validate"
+    }
+  ],
+  "validation": [
+    "document_structure",
+    "acceptance_review"
+  ],
+  "failure_handling": "If the file cannot be opened on this host, deliver it and say its layout was not checked.",
+  "stop_conditions": [
+    "Every requested section is present and the artifact was checked or its check reported as not run"
+  ],
+  "limitations": [
+    "Layout checks depend on the host being able to open or render the format"
+  ],
+  "platforms": {
+    "grok-bot": "unverified",
+    "grok-build": "unverified"
+  }
+}
