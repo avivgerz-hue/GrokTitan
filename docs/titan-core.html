@@ -6,12 +6,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <meta name="referrer" content="no-referrer">
 <title>Titan Core · GrokTitan</title>
-<meta name="description" content="Status: implemented (Milestone 02), unbenchmarked. Titan Core is the always-on part of GrokTitan: it classifies a task, picks the minimum sufficient…">
+<meta name="description" content="Status: implemented (Milestone 02). Titan Core is the always-on part of GrokTitan: it classifies a task, picks the minimum sufficient capability set…">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0E0F0C">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Titan Core · GrokTitan">
-<meta property="og:description" content="Status: implemented (Milestone 02), unbenchmarked. Titan Core is the always-on part of GrokTitan: it classifies a task, picks the minimum sufficient…">
+<meta property="og:description" content="Status: implemented (Milestone 02). Titan Core is the always-on part of GrokTitan: it classifies a task, picks the minimum sufficient capability set…">
 <meta property="og:image" content="../assets/brand/social-preview.png">
 <meta property="og:image:alt" content="GrokTitan: Same model. Greater power. An independent open-source skill framework, technical preview.">
 <meta name="twitter:card" content="summary_large_image">
@@ -39,7 +39,7 @@
     <h1>Titan Core</h1>
     <p class="doc-source">Source: <a href="https://github.com/avivgerz-hue/GrokTitan/blob/main/docs/titan-core.md" rel="noopener">docs/titan-core.md</a></p>
     <details class="doc-toc" open><summary>On this page</summary><ol><li class="toc-h2"><a href="#execution-loop">Execution loop</a></li><li class="toc-h2"><a href="#components">Components</a></li><li class="toc-h2"><a href="#why-semantic-judgment-plus-a-deterministic-router">Why semantic judgment plus a deterministic router</a></li><li class="toc-h2"><a href="#failure-recovery-and-uncertainty-summary">Failure recovery and uncertainty (summary)</a></li><li class="toc-h2"><a href="#resource-aware-execution">Resource-aware execution</a></li><li class="toc-h2"><a href="#execution-records">Execution records</a></li></ol></details>
-    <div class="prose"><p>Status: <strong>implemented (Milestone 02), unbenchmarked.</strong> Titan Core is the always-on part of GrokTitan: it classifies a task, picks the minimum sufficient capability set and a workflow profile, defines checks and completion, and stops.</p>
+    <div class="prose"><p>Status: <strong>implemented (Milestone 02).</strong> Titan Core is the always-on part of GrokTitan: it classifies a task, picks the minimum sufficient capability set and a workflow profile, defines checks and completion, and stops.</p>
 <p>It has two halves. Keep them apart when you read claims about it:</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Half</th><th scope="col">What it is</th><th scope="col">Where</th><th scope="col">How it is verified</th></tr></thead><tbody><tr><td><strong>Behavioural instructions</strong></td><td>Text the host agent reads and follows</td><td><code>skills/groktitan/SKILL.md</code>, <code>references/*.md</code></td><td>Consistency tests against the registry (deterministic). Whether an agent <em>follows</em> them is <strong>not yet verified</strong> (live evals pending, see <code>benchmark-methodology.md</code>)</td></tr><tr><td><strong>Deterministic software</strong></td><td>Standard-library Python tools</td><td><code>tools/*.py</code></td><td>Unit tests (<code>tests/</code>), including 38 simulated routing fixtures</td></tr></tbody></table></div>
 <h2 id="execution-loop"><a class="anchor" href="#execution-loop" aria-hidden="true" tabindex="-1">§</a>Execution loop</h2>
@@ -81,7 +81,7 @@
       <li><a href="../docs/changelog.html">Changelog</a></li></ul></nav>
   </div>
   <div class="wrap colophon-meta">
-    <p>MIT licence. Built by <code>tools/titan_site.py</code> from <code>4453c3320dca</code> (clean source). No analytics, cookies or third-party requests.</p>
+    <p>MIT licence. Built by <code>tools/titan_site.py</code> from <code>6347ffca5a22</code> (clean source). No analytics, cookies or third-party requests.</p>
   </div>
 </footer>
 

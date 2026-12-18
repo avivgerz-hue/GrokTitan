@@ -40,7 +40,7 @@
     <p class="doc-source">Source: <a href="https://github.com/avivgerz-hue/GrokTitan/blob/main/docs/titan-memory.md" rel="noopener">docs/titan-memory.md</a></p>
     <details class="doc-toc" open><summary>On this page</summary><ol><li class="toc-h2"><a href="#modes">Modes</a></li><li class="toc-h2"><a href="#rules">Rules</a></li><li class="toc-h2"><a href="#format">Format</a></li><li class="toc-h2"><a href="#helper">Helper</a></li><li class="toc-h2"><a href="#grok-bot">Grok Bot</a></li></ol></details>
     <div class="prose"><p><code>skills/titan-memory/</code> keeps a small, local, user-reviewable record of what a project has learned: facts, decisions, constraints, progress, open issues, verification and the next action, each with its source, date and freshness.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Part</th><th scope="col">Kind</th><th scope="col">Status</th></tr></thead><tbody><tr><td><code>SKILL.md</code> (≈690 words): opt-in, what is worth keeping, freshness, writing entries, handoff</td><td>Behavioural instruction</td><td>Implemented (M05), unbenchmarked on Grok</td></tr><tr><td><code>references/records.md</code>, <code>handoff.md</code></td><td>Reference knowledge</td><td>Implemented</td></tr><tr><td><code>scripts/memory.py</code></td><td>Deterministic, read-only helper</td><td>Implemented, tested (F5)</td></tr><tr><td>Automatic capture, hooks, background services, databases, embeddings, sync</td><td>—</td><td>Not implemented, by design (ADR-022)</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Part</th><th scope="col">Kind</th><th scope="col">Status</th></tr></thead><tbody><tr><td><code>SKILL.md</code> (≈690 words): opt-in, what is worth keeping, freshness, writing entries, handoff</td><td>Behavioural instruction</td><td>Implemented (M05)</td></tr><tr><td><code>references/records.md</code>, <code>handoff.md</code></td><td>Reference knowledge</td><td>Implemented</td></tr><tr><td><code>scripts/memory.py</code></td><td>Deterministic, read-only helper</td><td>Implemented, tested (F5)</td></tr><tr><td>Automatic capture, hooks, background services, databases, embeddings, sync</td><td>—</td><td>Not implemented, by design (ADR-022)</td></tr></tbody></table></div>
 <h2 id="modes"><a class="anchor" href="#modes" aria-hidden="true" tabindex="-1">§</a>Modes</h2>
 <p><code>resume</code>, <code>record</code>, <code>review</code> (records); <code>handoff</code> (handoff). Facet: <code>continuity</code> adds records.</p>
 <h2 id="rules"><a class="anchor" href="#rules" aria-hidden="true" tabindex="-1">§</a>Rules</h2>
@@ -76,7 +76,7 @@
       <li><a href="../docs/changelog.html">Changelog</a></li></ul></nav>
   </div>
   <div class="wrap colophon-meta">
-    <p>MIT licence. Built by <code>tools/titan_site.py</code> from <code>4453c3320dca</code> (clean source). No analytics, cookies or third-party requests.</p>
+    <p>MIT licence. Built by <code>tools/titan_site.py</code> from <code>6347ffca5a22</code> (clean source). No analytics, cookies or third-party requests.</p>
   </div>
 </footer>
 

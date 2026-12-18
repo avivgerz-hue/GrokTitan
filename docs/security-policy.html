@@ -60,7 +60,7 @@
 <p>Technical preview: only the latest commit on the default branch is supported.</p>
 <h2 id="reporting-a-vulnerability"><a class="anchor" href="#reporting-a-vulnerability" aria-hidden="true" tabindex="-1">§</a>Reporting a vulnerability</h2>
 <p>Please <strong>do not</strong> open a public issue for vulnerabilities, including prompt-injection weaknesses in skill text.</p>
-<p><strong>Current state (honest):</strong> GitHub's private vulnerability reporting ("Report a vulnerability" under the repository's Security tab) is the intended channel, but it is a repository setting that this project has <strong>not verified is enabled</strong>. Check the Security tab: if the button is there, use it. If it is not, open a minimal public issue that says only "I have a security report; please enable a private channel", with no details, and wait for the maintainers. There is no security email address, security team or response-time commitment.</p>
+<p><strong>Current state (honest):</strong> GitHub's private vulnerability reporting ("Report a vulnerability" under the repository's Security tab) is the intended channel, but it is a repository setting that this project may have enabled. Check the Security tab: if the button is there, use it. If it is not, open a minimal public issue that says only "I have a security report; please enable a private channel", with no details, and wait for the maintainers. There is no security email address, security team or response-time commitment.</p>
 <p>Include the affected file, the agent and surface (for example Grok Build TUI), steps to reproduce, and the impact. Use synthetic values: never include real credentials, private repositories, transcripts or personal data in a report. Maintainers have not committed to a response time. There is no security team, bounty or support address beyond the channels above.</p>
 <p>What counts as a security concern here: a way for GrokTitan content or tools to write outside their documented scope, execute content they should only read, expose secrets, mislead about verification, or weaken a host's permissions. What does not: the documented limitations (no sandbox, heuristic secret scan, checksums without signatures).</p>
 <blockquote><p>Maintainer note: private vulnerability reporting is a remote repository setting. No code or tool in this project changes remote settings, so it is pending the repository owner. To enable it, use the repository's Settings, "Code security" area and follow GitHub's current documentation for private vulnerability reporting (the exact menu wording changes; check it rather than trusting this note). Until it is enabled, this file is accurate only as written above.</p></blockquote></div>
@@ -87,7 +87,7 @@
       <li><a href="../docs/changelog.html">Changelog</a></li></ul></nav>
   </div>
   <div class="wrap colophon-meta">
-    <p>MIT licence. Built by <code>tools/titan_site.py</code> from <code>4453c3320dca</code> (clean source). No analytics, cookies or third-party requests.</p>
+    <p>MIT licence. Built by <code>tools/titan_site.py</code> from <code>6347ffca5a22</code> (clean source). No analytics, cookies or third-party requests.</p>
   </div>
 </footer>
 
