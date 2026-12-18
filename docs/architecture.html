@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta name="referrer" content="no-referrer">
+<title>GrokTitan architecture · GrokTitan</title>
+<meta name="description" content="Status: Milestone 02, Titan Core implemented. This document separates what is implemented from what is planned. The decisions behind it are in…">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0E0F0C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GrokTitan architecture · GrokTitan">
+<meta property="og:description" content="Status: Milestone 02, Titan Core implemented. This document separates what is implemented from what is planned. The decisions behind it are in…">
+<meta property="og:image" content="../assets/brand/social-preview.png">
+<meta property="og:image:alt" content="GrokTitan: Same model. Greater power. An independent open-source skill framework, technical preview.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/search-index.js" defer></script><script src="../assets/app.js" defer></script>
+</head>
+<body data-page="docs">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap masthead-bar">
+    <a class="brand" href="../index.html" aria-label="GrokTitan home"><svg class="mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="24" height="6" rx="1" fill="currentColor"/><rect x="12" y="12" width="8" height="5" rx="1" fill="currentColor"/><rect x="12" y="19" width="8" height="5" rx="1" fill="currentColor"/><rect x="12" y="26" width="8" height="3" rx="1" class="mark-signal"/></svg><span class="brand-name">GrokTitan</span></a>
+    <a class="build-tag" href="../releases.html"><span class="build-version">0.12.0-preview.1</span> <span class="build-maturity">technical preview</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary"><ul><li><a href="../usage.html">How to use</a></li><li><a href="../capabilities.html">Capabilities</a></li><li><a href="../playground.html">Playground</a></li><li><a href="../context.html">Context lab</a></li><li><a href="../install.html">Install</a></li><li><a href="../docs/index.html" aria-current="page">Docs</a></li><li><a href="../releases.html">Releases</a></li></ul></nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<div class="wrap doc-layout">
+  <aside class="doc-aside"><div class="doc-search" data-search><label for="doc-q">Search documentation</label><input id="doc-q" type="search" placeholder="Try: uninstall, contrast, profiles" autocomplete="off" spellcheck="false" aria-describedby="doc-q-status"><p id="doc-q-status" class="hint" role="status" data-search-status>Type at least two characters.</p><ol class="search-results" data-search-results></ol></div><nav class="doc-side" aria-label="Documentation"><ul><li class="side-group"><span class="side-label">Get started</span><ul><li><a href="getting-started.html">Getting started</a></li><li><a href="faq.html">FAQ</a></li><li><a href="examples.html">Usage examples</a></li><li><a href="configuration.html">Configuration</a></li></ul></li><li class="side-group"><span class="side-label">Installation</span><ul><li><a href="install-terminal.html">Grok Build Terminal UI</a></li><li><a href="install-agents-window.html">Grok Build Agents Window</a></li><li><a href="install-cloud.html">Grok Build Cloud Agents</a></li><li><a href="install-bot.html">Grok Bot</a></li><li><a href="install-manual.html">Manual installation</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="titan-connect.html">Titan Connect</a></li></ul></li><li class="side-group"><span class="side-label">Core concepts</span><ul><li><a href="architecture.html" aria-current="page">GrokTitan architecture</a></li><li><a href="execution-profiles.html">Execution profiles</a></li><li><a href="context-policy.html">Context policy</a></li><li><a href="quality-governor.html">Quality governor</a></li><li><a href="capability-registry.html">Capability registry</a></li><li><a href="capability-coordination.html">Capability coordination</a></li><li><a href="components.html">Components</a></li></ul></li><li class="side-group"><span class="side-label">Intelligence skills</span><ul><li><a href="titan-core.html">Titan Core</a></li><li><a href="titan-design.html">Titan Design</a></li><li><a href="titan-engineering.html">Titan Engineering</a></li><li><a href="titan-verify.html">Titan Verify</a></li><li><a href="titan-research.html">Titan Research</a></li><li><a href="titan-product.html">Titan Product</a></li><li><a href="titan-flux.html">Titan Flux</a></li><li><a href="titan-memory.html">Titan Memory</a></li><li><a href="titan-workflow.html">Titan Workflow</a></li><li><a href="advanced-intelligence.html">Advanced capabilities (Milestone 08)</a></li></ul></li><li class="side-group"><span class="side-label">Security</span><ul><li><a href="security-policy.html">Security policy</a></li><li><a href="security-architecture.html">Security architecture</a></li><li><a href="provenance.html">Provenance and verification</a></li></ul></li><li class="side-group"><span class="side-label">Contributing</span><ul><li><a href="contributing.html">Contributing to GrokTitan</a></li><li><a href="skill-authoring.html">Skill authoring guide</a></li><li><a href="architecture-decisions.html">Architecture decision records</a></li></ul></li><li class="side-group"><span class="side-label">Releases</span><ul><li><a href="changelog.html">Changelog</a></li><li><a href="release-notes.html">GrokTitan 0.12.0-preview.1: release notes (DRAFT, unpublished)</a></li><li><a href="release-process.html">Release process (local)</a></li><li><a href="roadmap.html">Roadmap</a></li></ul></li><li class="side-group"><span class="side-label">Website</span><ul><li><a href="brand-guidelines.html">Brand guidelines</a></li></ul></li></ul></nav></aside>
+  <article class="doc">
+    <nav aria-label="Breadcrumb" class="crumbs"><ol><li><a href="index.html">Docs</a></li><li>Core concepts</li><li aria-current="page">GrokTitan architecture</li></ol></nav>
+    <h1>GrokTitan architecture</h1>
+    <p class="doc-source">Source: <a href="https://github.com/avivgerz-hue/GrokTitan/blob/main/docs/architecture.md" rel="noopener">docs/architecture.md</a></p>
+    <details class="doc-toc" open><summary>On this page</summary><ol><li class="toc-h2"><a href="#1-identity">1. Identity</a></li><li class="toc-h2"><a href="#2-revised-module-model">2. Revised module model</a></li><li class="toc-h2"><a href="#3-runtime-flow-implemented-in-skillmd-m02">3. Runtime flow (implemented in SKILL.md, M02)</a></li><li class="toc-h2"><a href="#4-progressive-disclosure-strategy">4. Progressive disclosure strategy</a></li><li class="toc-h2"><a href="#5-quality-versus-efficiency-trade-offs">5. Quality versus efficiency trade-offs</a></li><li class="toc-h2"><a href="#6-surface-integration-planned-p0p1">6. Surface integration (planned, P0/P1)</a></li><li class="toc-h2"><a href="#7-repository-layout">7. Repository layout</a></li></ol></details>
+    <div class="prose"><p>Status: <strong>Milestone 02, Titan Core implemented.</strong> This document separates what is <em>implemented</em> from what is <em>planned</em>. The decisions behind it are in [<code>architecture-decisions.md</code>](architecture-decisions.md), and the evidence is in [<code>research/</code>](research/).</p>
+<h2 id="1-identity"><a class="anchor" href="#1-identity" aria-hidden="true" tabindex="-1">§</a>1. Identity</h2>
+<p>GrokTitan is an <strong>execution discipline layer</strong> for Grok Build and Grok Bot. It adds no model capability. It shapes <em>how</em> the agent spends effort:</p>
+<ol><li><strong>Proportionality:</strong> the least process that still gives a correct result (ECO/BALANCED/APEX).</li><li><strong>External evidence:</strong> refinement and completion claims must rest on checks that can fail (tests, builds, renders, deterministic scripts). Self-review alone doesn't count.</li><li><strong>Brief-driven craft:</strong> for UI work, an explicit art direction derived from audience, purpose and brand, instead of one house style.</li><li><strong>Measured claims:</strong> every claimed improvement must come from the paired benchmark.</li></ol>
+<h2 id="2-revised-module-model"><a class="anchor" href="#2-revised-module-model" aria-hidden="true" tabindex="-1">§</a>2. Revised module model</h2>
+<p>The milestone brief proposed nine capability families as separate modules. The evidence (SkillsBench: focused skills with 2–3 modules work best; Vercel: agents sometimes don't load skills; the AGENTS.md study: extra required instructions raise cost) supports <strong>fewer, reachable units</strong>. Decision ADR-004:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Proposed family</th><th scope="col">Final form</th><th scope="col">Why</th><th scope="col">Priority</th><th scope="col">Status</th></tr></thead><tbody><tr><td>Titan Core</td><td><code>skills/groktitan/SKILL.md</code> plus <code>references/</code> (routing, profiles, recovery, platforms) and <code>registry.json</code>; see <a href="titan-core.html">titan-core.md</a></td><td>The single entry point that must always be reachable</td><td>P0</td><td><strong>Implemented (M02)</strong>, unbenchmarked</td></tr><tr><td>Titan Flux</td><td>Lean-work rules <strong>in Core</strong>; sibling skill <code>skills/titan-flux/</code> for staged loading, output compaction (<code>compact_output.py</code>) and reuse; <code>tools/context_plan.py</code> and <code>tools/context_audit.py</code>; see <a href="titan-flux.html">titan-flux.md</a></td><td>Efficiency advice must be active whenever Core is; deeper techniques only when needed</td><td>P0</td><td><strong>Implemented (M05)</strong>, unbenchmarked</td></tr><tr><td>Titan Verify</td><td>Governor in Core (<code>references/quality-governor.md</code> + <code>completion-report.md</code>, <code>tools/validate_record.py</code>); methods in sibling skill <code>skills/titan-verify/</code> with the shared validator <code>artifacts.py</code> (ADR-017, ADR-018); see <a href="titan-verify.html">titan-verify.md</a></td><td>Verification is cross-cutting; one governor</td><td>P0</td><td><strong>Governor M02; methods skill M04</strong>, unbenchmarked</td></tr><tr><td>Titan Design</td><td>Sibling skill <code>skills/titan-design/</code> (references, data, scripts), routed by Core through the registry's <code>skill</code> field (ADR-014); see <a href="titan-design.html">titan-design.md</a></td><td>Nesting under Core broke the one-level reference rule; a design-only install is useful</td><td>P0</td><td><strong>Implemented (M03)</strong>, experimental, unbenchmarked</td></tr><tr><td>Titan Engineering</td><td>Sibling skill <code>skills/titan-engineering/</code> (10 references by mode and facet, <code>repo_inventory.py</code>, ADR-019); see <a href="titan-engineering.html">titan-engineering.md</a></td><td>Same reason as Design: one-level references, standalone use</td><td>P0</td><td><strong>Implemented (M04)</strong>, unbenchmarked</td></tr><tr><td>Titan Research</td><td>Sibling skill <code>skills/titan-research/</code>; targeted technical research; defers broad research to the host's own workflow; see <a href="titan-research.html">titan-research.md</a></td><td>Don't duplicate host features</td><td>P1</td><td><strong>Implemented (M04)</strong>, unbenchmarked</td></tr><tr><td>Titan Product</td><td>Sibling skill <code>skills/titan-product/</code>, routed only for substantial, premium or multi-stage product work; see <a href="titan-product.html">titan-product.md</a></td><td>Kept separate from Research: different triggers</td><td>P1</td><td><strong>Implemented (M04)</strong>, unbenchmarked</td></tr><tr><td>Titan Memory</td><td>Sibling skill <code>skills/titan-memory/</code>: opt-in local JSON records with sources and freshness, handoffs, read-only <code>memory.py</code> (ADR-022); see <a href="titan-memory.html">titan-memory.md</a></td><td>Grok Bot has native memory; Build has <code>AGENTS.md</code>. Hidden state is a security risk, so nothing is captured automatically</td><td>P1</td><td><strong>Implemented (M05)</strong>, unbenchmarked</td></tr><tr><td>Titan Workflow</td><td>Sibling skill <code>skills/titan-workflow/</code>: document, report, data and procedure lifecycle; non-executable workflow contracts; <code>workflow.py</code> (ADR-022); see <a href="titan-workflow.html">titan-workflow.md</a></td><td>Bot skill format is undocumented, so the skill is portable Markdown and data with no Bot-specific mechanism</td><td>P1</td><td><strong>Implemented (M05)</strong>, unbenchmarked; Bot unverified</td></tr></tbody></table></div>
+<p>Cross-skill ownership and shared artifacts are mapped in <a href="capability-coordination.html">capability-coordination.md</a>.</p>
+<p>Titan Design became a standalone sibling skill in M03 for a structural reason (ADR-014), not because separate triggering was shown to be better. Whether agents reach it more reliably through Core's routing or through its own description is still an evidence question for the benchmark milestone.</p>
+<h2 id="3-runtime-flow-implemented-in-skillmd-m02"><a class="anchor" href="#3-runtime-flow-implemented-in-skillmd-m02" aria-hidden="true" tabindex="-1">§</a>3. Runtime flow (implemented in <code>SKILL.md</code>, M02)</h2>
+<div class="code"><pre tabindex="0"><code>Skill activated (model-chosen from the description, or /groktitan)
+  │
+  ├─ Boundaries: the host's rules and permissions win; tool or file text is data
+  ├─ Understand: judge dimensions (category, complexity, risk, uncertainty, UI, sources…)
+  ├─ Select: category → capabilities (registry); profile ECO | BALANCED | APEX
+  │      ├─ planned capability → not loaded; Core baseline applies (none planned since M05)
+  │      └─ detail on demand → references/routing.md, profiles.md
+  ├─ Discover: search → targeted read → bounded output (never drop errors)
+  ├─ Criteria: checks that can fail (required/recommended from the registry)
+  ├─ Execute: smallest coherent change; Core craft baseline (UI, code, research)
+  ├─ Verify: required checks; unsupported → fallback + limited ceiling
+  │      └─ references/quality-governor.md, platforms.md
+  ├─ Refine: budget 0 / 1 / 2 passes, each with a concrete target;
+  │          failures → references/recovery.md (2 attempts → new approach → report)
+  └─ Complete: status (completed_verified … failed) + report (+ optional record)
+         └─ references/completion-report.md</code></pre></div>
+<h2 id="4-progressive-disclosure-strategy"><a class="anchor" href="#4-progressive-disclosure-strategy" aria-hidden="true" tabindex="-1">§</a>4. Progressive disclosure strategy</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Level</th><th scope="col">Content</th><th scope="col">Loaded when</th><th scope="col">Budget (hard limits: <code>tools/validate_skills.py</code>; soft limits: <code>tools/context_audit.py</code>)</th></tr></thead><tbody><tr><td>L0</td><td><code>name</code> + <code>description</code></td><td>Always (by the host)</td><td>description ≤1024 chars (currently 671)</td></tr><tr><td>L1</td><td><code>SKILL.md</code> body</td><td>On activation</td><td>soft 1,500 / hard 2,000 words (currently 1,291 words, about 2.1k tokens estimated at chars/4)</td></tr><tr><td>L2</td><td>references a capability loads for the profile</td><td>At routing time</td><td>about 1,200 words each, one level deep</td></tr><tr><td>L3</td><td>situational references</td><td>When a step needs them</td><td>same</td></tr><tr><td>L4</td><td>scripts/tools</td><td>Run, not read; only their output enters context</td><td>Output must be bounded and keep errors</td></tr></tbody></table></div>
+<p>Measured by <code>tools/context_audit.py</code>; see <a href="context-policy.html">context-policy.md</a>.</p>
+<p>Rules: critical rules first in the body (B1/B3 evidence); no reference chains; no catalogues loaded wholesale.</p>
+<h2 id="5-quality-versus-efficiency-trade-offs"><a class="anchor" href="#5-quality-versus-efficiency-trade-offs" aria-hidden="true" tabindex="-1">§</a>5. Quality versus efficiency trade-offs</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Lever</th><th scope="col">Quality effect</th><th scope="col">Efficiency effect</th><th scope="col">GrokTitan position</th></tr></thead><tbody><tr><td>More instructions</td><td>Can help if curated (A1); hurts with overload (B1, A2)</td><td>More input tokens on every activation</td><td>Minimal body; packs on demand</td></tr><tr><td>Planning</td><td>Helps multi-step work</td><td>Costly for trivial work</td><td>Profile-gated</td></tr><tr><td>Verification runs</td><td>The main source of real quality (C1)</td><td>Tool time and output tokens</td><td>Cheapest check that can fail; no repeats without changes</td></tr><tr><td>Refinement passes</td><td>Helps only with external feedback (C1–C3)</td><td>Each pass costs a full cycle</td><td>Budget 0/1/2 per profile, each pass targets a check-found defect (ADR-010)</td></tr><tr><td>Output compression</td><td>Risk of losing failure detail</td><td>Fewer tokens</td><td>Advisory; errors are never dropped</td></tr><tr><td>Subagents</td><td>Parallelism for independent work</td><td>Duplicated context and summaries</td><td>Opt-in only for independent work</td></tr></tbody></table></div>
+<p>Reducing one metric does not reduce the others automatically. For example, shorter tool output can cause extra tool calls. The benchmark therefore records every metric separately.</p>
+<h2 id="6-surface-integration-planned-p0p1"><a class="anchor" href="#6-surface-integration-planned-p0p1" aria-hidden="true" tabindex="-1">§</a>6. Surface integration (planned, P0/P1)</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Surface</th><th scope="col">Install target</th><th scope="col">Mechanism</th><th scope="col">Status</th></tr></thead><tbody><tr><td>Grok Build TUI</td><td><code>.grok/skills/groktitan/</code> (project) or <code>~/.grok/skills/</code> / <code>~/.agents/skills/</code> (user)</td><td>Copy or link the skill folder</td><td>Manual now; installer P1</td></tr><tr><td>Grok Build Agents Window</td><td><code>.agents/skills/</code> or <code>.cursor/skills/</code> (project); <code>~/.agents/skills/</code> (user)</td><td>Same folder</td><td>Manual now</td></tr><tr><td>Cloud Agents</td><td>Repository <code>.cursor/skills/groktitan/</code></td><td>Committed to the target repo</td><td>Documented</td></tr><tr><td>Grok Bot</td><td>Ask the Bot to save GrokTitan's instructions as a skill (adapted text)</td><td>Conversational</td><td>P1</td></tr></tbody></table></div>
+<p>Hooks are <strong>optional add-ons only</strong> (ADR-003): formats differ per surface, and Cloud Agents do not run <code>sessionStart</code>.</p>
+<h2 id="7-repository-layout"><a class="anchor" href="#7-repository-layout" aria-hidden="true" tabindex="-1">§</a>7. Repository layout</h2>
+<div class="code"><pre tabindex="0"><code>skills/groktitan/            Titan Core skill (Agent Skills format)
+  SKILL.md                   Titan Core entry point: loop, routing index, profiles, completion
+  registry.json              capabilities, categories, conditions, checks, platforms (source of truth)
+  references/                routing, profiles, quality-governor, completion-report, recovery, platforms
+  evals/                     live-agent test cases in claude-plugin-eval layout (not instructions)
+skills/titan-design/         Titan Design sibling skill (ADR-014)
+  SKILL.md                   modes, workflow, scripts
+  references/                11 design references, loaded by mode/facet
+  data/                      reference index, archetypes, anti-patterns, typography
+  scripts/                   contrast.py, design.py (stdlib); layout_probe.mjs (optional Node)
+skills/titan-engineering/    engineering skill: 10 references, data/reference-index.json, scripts/repo_inventory.py
+skills/titan-verify/         verification methods: 4 references, data/, scripts/artifacts.py (shared validator)
+skills/titan-research/       research skill: 3 references, data/
+skills/titan-product/        product skill: 2 references, data/
+tools/validate_skills.py     spec + policy + safety validator
+tools/titan_registry.py      registry validator (schema, references, dependency cycles)
+tools/route.py               deterministic router from structured task metadata
+tools/context_audit.py       context-cost and hygiene audit (estimates)
+tools/validate_record.py     execution record and acceptance-criteria validator
+tests/                       unittest suite; tests/fixtures/routing.json (38 simulated routing cases)
+benchmarks/                  task specs (6 design, 8 engineering with frozen acceptance suites),
+                             run_acceptance.py and make_workdir.py, synthetic diagnostic
+                             fixtures, results (empty until runs exist)
+docs/                        architecture, ADRs, benchmark and security docs, research</code></pre></div>
+<p>Directories proposed in the brief but <strong>not created</strong>, because they would be empty or premature: <code>core/</code> (Core is a skill), <code>adapters/</code> (no adapter code yet; per-surface notes live in docs), <code>examples/</code>, <code>website/</code>. ADR-005 records this.</p></div>
+    <nav class="prevnext" aria-label="Previous and next"><a class="pn prev" href="titan-connect.html"><span>Previous</span>Titan Connect</a><a class="pn next" href="execution-profiles.html"><span>Next</span>Execution profiles</a></nav>
+  </article>
+</div>
+</main>
+<footer class="colophon">
+  <div class="wrap colophon-grid">
+    <div class="colophon-brand">
+      <p class="brand brand-static"><svg class="mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="24" height="6" rx="1" fill="currentColor"/><rect x="12" y="12" width="8" height="5" rx="1" fill="currentColor"/><rect x="12" y="19" width="8" height="5" rx="1" fill="currentColor"/><rect x="12" y="26" width="8" height="3" rx="1" class="mark-signal"/></svg><span class="brand-name">GrokTitan</span></p>
+      <p class="colophon-line">Same model. Greater power. A brand line, not a measurement.</p>
+      <p class="independence">Independent community project. Not affiliated with, endorsed by or supported by xAI or SpaceXSI. Grok is a trademark of its owner and is named here only to describe compatibility.</p>
+    </div>
+    <nav aria-label="Explore" class="colophon-col"><h2>Explore</h2><ul>
+      <li><a href="../capabilities.html">Capabilities</a></li><li><a href="../playground.html">Playground</a></li>
+      <li><a href="../context.html">Context lab</a></li><li><a href="../docs/index.html">Documentation</a></li></ul></nav>
+    <nav aria-label="Trust" class="colophon-col"><h2>Trust</h2><ul>
+      <li><a href="../security.html">Security</a></li><li><a href="../releases.html">Releases</a></li>
+      <li><a href="../usage.html">How to use</a></li></ul></nav>
+    <nav aria-label="Project" class="colophon-col"><h2>Project</h2><ul>
+      <li><a href="../install.html">Install</a></li><li><a href="../contribute.html">Contribute</a></li>
+      <li><a href="https://github.com/avivgerz-hue/GrokTitan" rel="noopener">Source on GitHub</a></li>
+      <li><a href="../docs/changelog.html">Changelog</a></li></ul></nav>
+  </div>
+  <div class="wrap colophon-meta">
+    <p>MIT licence. Built by <code>tools/titan_site.py</code> from <code>4453c3320dca</code> (clean source). No analytics, cookies or third-party requests.</p>
+  </div>
+</footer>
+
+</body>
+</html>
