@@ -616,7 +616,7 @@
     ],
     "id": "release-builds-reproducible",
     "limitations": [
-     "Same source and tooling on Linux, Python 3.11 to 3.13. Shows the files match that source, not who built them. Other operating systems untested."
+     "Same source and tooling on Linux, Python 3.11 to 3.13. Shows the files match that source, not who built them."
     ],
     "status": "SUPPORTED"
    },
@@ -780,7 +780,6 @@
  "generated_from": "repository files only; regenerate with `python3 tools/titan_eval.py public-evidence --write`",
  "limitations": [
   "Local checks show the software works as designed, not that a model performs better.",
-  "Every live runtime and live comparative claim is unverified until authorised evidence is imported.",
   "Context figures are estimates of instruction size, not tokens billed by any provider."
  ],
  "local_evaluation": {

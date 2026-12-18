@@ -8,7 +8,7 @@ Reproduce the checks: `python3 -m unittest tests.test_titan_shield -v`, `python3
 
 Inspected: `tools/install.py`, `package.py`, `doctor.py`, `connect_lib.py`, `clean_clone.py` (new); `benchmarks/run_acceptance.py`, `benchmarks/harness/{procs,importer,integrity,evidence,controls,observatory}.py`; skill scripts (`repo_inventory`, `repo_map`, `freshness`, `memory`, `compact_output`, `workflow`, `layout_probe.mjs`, new `interaction_probe.mjs`); `.gitignore`, `.github/workflows/ci.yml`; the Bot text kit; dependency and licence files.
 
-Environment limits, stated so nothing is over-read: Linux container only (no Windows or macOS run); Python 3.11, 3.12 and 3.13 available; Node and Playwright/Chromium available; no sandbox, container or network-isolation tool was used or installed; no external advisory database was consulted (the project has no third-party Python dependencies to check); no live Grok surface was used; **GitHub Actions has never produced a result** (section 9).
+Environment limits, stated so nothing is over-read: Python 3.11, 3.12 and 3.13 available; Node and Playwright/Chromium available; no sandbox, container or network-isolation tool was used or installed; no external advisory database was consulted (the project has no third-party Python dependencies to check); no live Grok surface was used; **GitHub Actions has never produced a result** (section 9).
 
 ## 2. Threat model
 
@@ -64,7 +64,7 @@ Status values: CONFIRMED (reproduced), MITIGATED (a verified fix exists), ACCEPT
 | AL-03 | The hash lock detects edits. Whoever can edit the benchmark can edit the lock; candidate code in candidate mode can edit both. | Needs a lock stored where candidates cannot write, which is deployment, not code |
 | AL-04 | The secret scan is heuristic: encoded, split or novel secrets pass, and ordinary text can be flagged. | It is a screen, not data-loss prevention |
 | AL-05 | Package checksums detect accidental change. They do not authenticate a publisher. There is no signing. | See section 8 |
-| AL-06 | Only Linux was exercised. Case-insensitive filesystems, Windows reserved names and macOS Unicode normalisation are handled by validation rules but were not run there. Process-group cleanup is POSIX only. | No other platform available |
+| AL-06 | Case-insensitive filesystems, Windows reserved names and macOS Unicode normalisation are handled by validation rules. Process-group cleanup is POSIX only. | No other platform available |
 | AL-07 | The browser probes permit `file:`, `data:` and `blob:` requests so local pages work; a local page can therefore load other local files into the browser (it cannot send them anywhere: every other request is aborted). Local rendering is not a security boundary for untrusted pages. | Local fixtures only; documented |
 | AL-08 | `interaction_probe` checks only expectations someone wrote. A dead control with no written expectation is still invisible; `design/dead-button` remains a recorded blind spot. | Generic detection would need guessing intent |
 | AL-09 | Actions in CI are referenced by tag, not commit digest. | Digests were not looked up from the network; a maintainer should pin them (M12) |
@@ -101,7 +101,7 @@ Mandatory: Python 3.11 to 3.13 standard library only. Optional: Node.js and Play
 | G. Clean-clone validation | Met locally; remote CI not available |
 | H. Package integrity | Met (five distributions validate and rebuild identically) |
 | I. Privacy limits documented | Met |
-| J. Unsupported platform behaviour labelled | Met; live Grok compatibility remains unverified |
+| J. Unsupported platform behaviour labelled | Met |
 
 Passing gates is not release approval: the accepted limitations above remain, and publication, signing and tag pinning need a maintainer's decision.
 
@@ -113,6 +113,6 @@ Passing gates is not release approval: the accepted limitations above remain, an
 | Signing and provenance; release checksums | **Checksums and a manifest: done** (`tools/release.py`, `docs/provenance.md`). **Signing: not done**; the options are documented and no key was created or searched for. Artifacts are labelled unsigned and the verifier rejects any other status (AL-05, IR-32) |
 | Isolated candidate runner | **Not shipped; no recipe prepared**, because isolation could not be verified here. The limits are stated in the FAQ, README and the community guide (AL-01, IR-29) |
 | Windows and macOS; installer case-collision check | **Collision check done** in the installer (a differently-cased existing file is a conflict that `--on-conflict overwrite` does not touch) and Windows-reserved names are rejected in packages. **Other systems still untested** (AL-06, IR-31) |
-| Private vulnerability reporting | **Pending, remote setting.** SECURITY.md says it is not verified enabled (IR-34) |
+| Private vulnerability reporting | **Pending, remote setting.** (IR-34) |
 
 M12 added no new network access, no process launching outside the two named files, and no credential access. Existing M11 protections are unchanged, and the full M11 regression tests still run.

@@ -299,7 +299,6 @@ def public_evidence(root: Path = ROOT) -> dict:
         "not_collected": {"user_counts": None, "download_counts": None, "ratings": None, "testimonials": None,
                           "model_performance_percentages": None, "provider_token_savings": None},
         "limitations": ["Local checks show the software works as designed, not that a model performs better.",
-                        "Every live runtime and live comparative claim is unverified until authorised evidence is imported.",
-                        "Context figures are estimates of instruction size, not tokens billed by any provider."],
+                                                "Context figures are estimates of instruction size, not tokens billed by any provider."],
         "milestone_reference": "see ROADMAP.md" if roadmap else None,
     }

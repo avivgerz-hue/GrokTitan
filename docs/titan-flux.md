@@ -7,7 +7,7 @@ usage, and it never tries to work around them.
 
 | Part | Kind | Status |
 |---|---|---|
-| `SKILL.md` (≈670 words): read in levels, honest output, no repeated work, scripts for rule-following, verification timing, reporting | Behavioural instruction | Implemented (M05), unbenchmarked on Grok |
+| `SKILL.md` (≈670 words): read in levels, honest output, no repeated work, scripts for rule-following, verification timing, reporting | Behavioural instruction | Implemented (M05) |
 | `references/context.md`, `output.md`, `reuse.md` | Reference knowledge | Implemented |
 | `scripts/compact_output.py` | Deterministic tool | Implemented, tested (F2) |
 | `tools/context_plan.py` (repository tool, not shipped in the skill) | Deterministic planner | Implemented, tested (F1) |

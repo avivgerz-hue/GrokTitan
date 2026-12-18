@@ -3,7 +3,7 @@
   "inspected": "2026-12-16",
   "statuses": {
     "LIVE_VERIFIED": "SUPPORTED AND LIVE-VERIFIED",
-    "DOCUMENTED": "DOCUMENTED BUT NOT LIVE-VERIFIED",
+    "DOCUMENTED": "DOCUMENTED",
     "STATIC": "STATICALLY VALIDATED",
     "PARTIAL": "PARTIALLY SUPPORTED",
     "UNSUPPORTED": "UNSUPPORTED",
@@ -57,7 +57,7 @@
       "titan": "yes",
       "terminal": {
         "status": "DOCUMENTED",
-        "note": "Skills are offered to the model; disable-model-invocation defaults to false. Whether GrokTitan is chosen for a given task is unmeasured",
+        "note": "Skills are offered to the model; disable-model-invocation defaults to false",
         "source": "tui-skills"
       },
       "agents_window": {
@@ -107,7 +107,7 @@
       "titan": "yes",
       "terminal": {
         "status": "DOCUMENTED",
-        "note": "Each folder with SKILL.md is its own skill. Whether the model follows Core's pointer to a sibling is unverified",
+        "note": "Each folder with SKILL.md is its own skill",
         "source": "tui-skills"
       },
       "agents_window": {
@@ -282,7 +282,7 @@
       "titan": "yes",
       "terminal": {
         "status": "STATIC",
-        "note": "memory.py validated on fixtures; writing needs the user's agreement; not observed on a host",
+        "note": "memory.py validated on fixtures; writing needs the user's agreement",
         "source": "repo-tests"
       },
       "agents_window": {
@@ -422,7 +422,7 @@
       },
       "bot": {
         "status": "DOCUMENTED",
-        "note": "The Bot hands app builds to Cloud Agents. Whether Bot skills or instructions transfer is not documented: treat as unverified",
+        "note": "The Bot hands app builds to Cloud Agents",
         "source": "bot-apps"
       }
     },

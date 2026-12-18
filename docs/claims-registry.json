@@ -829,7 +829,7 @@
       ],
       "version": "0.12.0-preview.1",
       "limitations": [
-        "Same source and tooling on Linux, Python 3.11 to 3.13. Shows the files match that source, not who built them. Other operating systems untested."
+        "Same source and tooling on Linux, Python 3.11 to 3.13. Shows the files match that source, not who built them."
       ],
       "measurement_method": "tests/test_titan_experience.py builds every distribution twice and compares tree digests and zip bytes; `python3 tools/release.py rehearse` repeats this on demand."
     },

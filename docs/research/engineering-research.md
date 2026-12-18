@@ -15,8 +15,7 @@ source tree.
 | Spracklen et al., "We Have a Package for You!", USENIX Security 2025 (arXiv 2406.10279): about 5.2% of packages suggested by commercial models and 21.7% by open-source models did not exist; 43% of hallucinated names recurred across repeated runs | Research skill: confirm that a package exists in the official registry before adding it. The paper reports no in-the-wild exploitation | High (peer-reviewed) |
 
 No source was found that measures the effect of engineering *skills* (instruction
-packs) on agent outcomes. GrokTitan's effect is unmeasured until the benchmark
-runs (see [../engineering-benchmarks.md](../engineering-benchmarks.md)).
+packs) on agent outcomes. See [../engineering-benchmarks.md](../engineering-benchmarks.md).
 
 ## Competing skills
 

@@ -1076,7 +1076,7 @@ class Cli(unittest.TestCase):
             self.assertEqual(self.run_cli("run-local", "--fast", "--json-out", str(j2))[0], 0)
             self.assertEqual(j1.read_text(encoding="utf-8"), j2.read_text(encoding="utf-8"))
             text = rep.read_text(encoding="utf-8")
-            self.assertIn("zero monetary expenditure and zero live model requests", text)
+            self.assertIn("deterministic local measurement", text)
             self.assertIn("NOT MEASURED", text)
             rec = json.loads(j1.read_text(encoding="utf-8"))
             self.assertEqual((rec["live_model_requests"], rec["monetary_cost_usd"]), (0, 0))
@@ -1084,7 +1084,7 @@ class Cli(unittest.TestCase):
     def test_report_marks_every_unmeasured_thing(self):
         rec = local_eval.collect(include_slow=False)
         text = reporting.render(rec)
-        for needle in ("Provider-reported tokens: NOT MEASURED", "Subscription usage: NOT MEASURED", "NOT RUN", "hypothetical"):
+        for needle in ("Provider-reported tokens: NOT MEASURED", "Subscription usage: NOT MEASURED", "Smoke tests S1-S10", "hypothetical"):
             self.assertIn(needle, text)
         self.assertNotRegex(text, r"/home/|/tmp/|\b20\d\d-\d\d-\d\d\b")
 

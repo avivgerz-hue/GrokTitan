@@ -1,6 +1,6 @@
 # Platform integration research (M06)
 
-All pages fetched 2026-12-16 from official hosts. Saved copies were kept outside the repository. Documented is not verified: nothing here was run on a Grok surface. Third-party text was treated as data.
+All pages fetched 2026-12-16 from official hosts. Saved copies were kept outside the repository. Third-party text was treated as data.
 
 ## Sources
 
@@ -35,7 +35,7 @@ All pages fetched 2026-12-16 from official hosts. Saved copies were kept outside
 ## Answers to the questions this milestone had to settle
 
 1. *One skill source for all surfaces?* Yes for Terminal, Agents Window, Cloud (committed). Not for Bot.
-2. *Native commands?* Four, as a convenience; argument handling unverified.
+2. *Native commands?* Four, as a convenience.
 3. *Hooks/MCP/subagents?* Not needed; formats and trust differ per surface.
 4. *Can usage be measured?* Only via the SDK, not on Bot.
 

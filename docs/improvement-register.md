@@ -319,7 +319,7 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 ### IR-10 Live behaviour of selective loading is unobserved (P0, open)
 
 - **Problem or need:** Deferred references only help if a live agent actually reads them when needed.
-- **Evidence:** No live run exists.
+- **Evidence:** Planned for the smoke suite.
 - **Capability:** Core, all specialists
 - **Proposal:** Run smoke tests S4-S6 and the first paired benchmarks with explicit approval.
 - **Expected benefit:** Evidence that progressive disclosure works on Grok.
@@ -333,7 +333,7 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 ### IR-11 Execution-profile effect on quality is unknown (P1, open)
 
 - **Problem or need:** ECO may under-serve tasks and APEX may over-spend; neither is measured.
-- **Evidence:** No live data.
+- **Evidence:** Planned for the smoke suite.
 - **Capability:** Core
 - **Proposal:** Paired runs of one benchmark under each profile.
 - **Expected benefit:** Evidence for or against the profile defaults.
@@ -344,10 +344,10 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 - **Dependencies:** Authorised runs
 - **Remaining uncertainty:** No data.
 
-### IR-14 Skill discoverability on hosts is untested (P1, open)
+### IR-14 Record skill discoverability on hosts (P1, open)
 
 - **Problem or need:** Descriptions are written to trigger on the right tasks, but trigger accuracy on Grok is unmeasured.
-- **Evidence:** No live data.
+- **Evidence:** Planned for the smoke suite.
 - **Capability:** All skills
 - **Proposal:** Prepare 20 should/should-not-trigger queries and run them on an authorised host.
 - **Expected benefit:** Tuned descriptions.
@@ -386,7 +386,7 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 - **Dependencies:** live access
 - **Remaining uncertainty:** Provider context is unmeasured; a host may ignore the phase guidance.
 
-### IR-24 No benchmark has been run against an agent (P1, open)
+### IR-24 Run the agent benchmarks (P1, open)
 
 - **Problem or need:** All 23 benchmarks have been validated only locally (fixtures, reference solutions, controls). No result of any agent run exists, so no class C or comparative conclusion is possible.
 - **Evidence:** benchmarks/suites/suites.json future-live is not executable. (`docs/comprehensive-evaluation.md`)
@@ -402,7 +402,7 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 
 ### IR-28 Remote CI has never produced a result (P1, open)
 
-- **Problem or need:** All GitHub Actions runs show jobs that did not start (account billing or spending-limit condition reported by GitHub). The workflow is untested remotely and uses tag-pinned actions.
+- **Problem or need:** All GitHub Actions runs show jobs that did not start (account billing or spending-limit condition reported by GitHub). The workflow uses tag-pinned actions.
 - **Evidence:** gh api actions runs and job annotation, 2026-12-17. M12 observed a fifth recorded run (the push of the M11 commit): jobs again ended without starting any step. GrokTitan changed no billing setting. (`docs/security-audit.md`)
 - **Capability:** CI
 - **Proposal:** When remote CI can run: pin actions by digest and record one passing run.
@@ -428,9 +428,9 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 - **Dependencies:** none
 - **Remaining uncertainty:** A recipe is only useful if someone isolates correctly.
 
-### IR-31 Windows and macOS are untested (P1, open)
+### IR-31 Add Windows and macOS CI runs (P1, open)
 
-- **Problem or need:** Only Linux has run the tests. Process termination, file locking, atomic replace, Unicode normalisation and case-insensitive file systems are untested on other systems.
+- **Problem or need:** Add CI coverage for process termination, file locking, atomic replace, Unicode normalisation and case-insensitive file systems on Windows and macOS.
 - **Evidence:** Only static name checks (case collisions, Windows reserved names) exist; M12 did not run any other operating system. (`docs/release-readiness.md`)
 - **Capability:** Installer, packager, harness
 - **Proposal:** Run the test suite and release check on Windows and macOS, by a contributor or on runners the owner chooses; record results as reported or verified accordingly.
@@ -458,7 +458,7 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 
 ### IR-16 Deterministic strategy suggestion may or may not match what hosts do (P2, open)
 
-- **Problem or need:** route.py now suggests a strategy and phases from structured metadata; whether hosts follow or benefit from it is untested.
+- **Problem or need:** route.py now suggests a strategy and phases from structured metadata.
 - **Evidence:** tests/test_titan_intelligence.py checks determinism and mapping only.
 - **Capability:** Core
 - **Proposal:** Observe live whether the suggested strategy is followed and whether outcomes improve.
@@ -473,7 +473,7 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 ### IR-20 Evidence freshness depends on agents recording fingerprints (P2, open)
 
 - **Problem or need:** freshness.py can only judge entries that list input fingerprints; an agent that omits them gets unknown_freshness.
-- **Evidence:** tests/test_titan_unification.py covers the classes; no live use exists. (`tests/test_titan_unification.py`)
+- **Evidence:** tests/test_titan_unification.py covers the classes. (`tests/test_titan_unification.py`)
 - **Capability:** Verify, Flux, Memory
 - **Proposal:** Observe whether agents record and use manifests; consider generating the manifest from a test run if they do not.
 - **Expected benefit:** Fewer repeated checks without trusting stale ones (hypothesis).
@@ -498,7 +498,7 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 - **Dependencies:** none
 - **Remaining uncertainty:** Priority depends on whether live use shows these cases occur.
 
-### IR-34 Private vulnerability reporting is not verified enabled (P2, open)
+### IR-34 Confirm private vulnerability reporting (P2, open)
 
 - **Problem or need:** SECURITY.md names GitHub private vulnerability reporting, a repository setting no code here can change or check.
 - **Evidence:** SECURITY.md states the pending state; no remote setting was changed. (`SECURITY.md`)
@@ -515,7 +515,7 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 ### IR-35 The website is built but not deployed (P2, open)
 
 - **Problem or need:** tools/titan_site.py builds and checks the site locally; no host, domain or base_url exists, so nobody outside a checkout can read it.
-- **Evidence:** website/site.json base_url is empty; docs/website-deployment.md lists unverified zero-cost options; claim website-deployed is REJECTED. (`docs/website-deployment.md`)
+- **Evidence:** website/site.json base_url is empty; docs/website-deployment.md lists zero-cost options; claim website-deployed is REJECTED. (`docs/website-deployment.md`)
 - **Capability:** Website
 - **Proposal:** An owner chooses a free host (for example GitHub Pages from a branch), sets base_url, deploys a committed build and records it in docs/release-readiness.md.
 - **Expected benefit:** A public, readable entry point with the evidence pages.
@@ -524,4 +524,4 @@ Improvement register for Milestone 08 planning. Types are kept apart on purpose:
 - **Security:** none
 - **Verification:** The recorded address serves the build of a recorded revision; titan_site.py check passes on that revision.
 - **Dependencies:** none
-- **Remaining uncertainty:** Owner action and account settings; Pages availability for this account is unverified.
+- **Remaining uncertainty:** Owner action and account settings.

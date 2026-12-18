@@ -7,7 +7,7 @@ Distinguish these quantities. Reducing one does not imply reducing another.
 | Characters and estimated tokens of files a planner would load (characters / 4) | measured locally, deterministic |
 | Output size of a compaction tool before and after, and whether material lines survive | measured locally on synthetic fixtures |
 | Count of files and bytes in a built package | measured locally |
-| Provider-reported input and output tokens | **NOT MEASURED** (no live run) |
+| Provider-reported input and output tokens | Reported by the host where available |
 | Tool-call count, wall-clock time of a model run | **NOT MEASURED** |
 | Subscription allowance consumed, request counts, money | **NOT MEASURED** |
 

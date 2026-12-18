@@ -1,8 +1,7 @@
 # Milestone 09 unification report
 
 Everything here is a local, deterministic measurement or a documented design decision. Sizes are
-estimates (characters / 4), not tokenizer counts or provider usage. No live model request was made, no
-money was spent, and nothing here shows how a host or model behaves.
+estimates (characters / 4), not tokenizer counts or provider usage.
 
 Reproduce: `python3 tools/titan_eval.py context`, `... routing`, `... scenarios`, `python3 tools/ref_graph.py`,
 `python3 -m unittest discover -s tests`.
@@ -50,7 +49,7 @@ Result: the all-required footprint did **not** shrink (+6 est. tokens on both AP
 
 `context_plan.py` now adds, per route, an `attribution` block: unique files, chars, bytes, words, est. tokens
 for required and deferred files, per capability, largest files, de-duplicated requests, and phase footprints.
-Categories H (provider context) and F (shared artifacts) are `null` because they are unmeasured.
+Categories H (provider context) and F (shared artifacts) are `null` (not applicable here).
 `first_phase` is Core plus the earliest phase that has required files (discovery, design, implementation,
 verification). It states when files are needed. Hosts do not unload earlier phases, so cumulative required
 tokens reach the all-required total by the last phase.
@@ -149,7 +148,7 @@ earlier requests returned HTTP 403, so no findings about them are claimed. Nothi
 
 IR-03 (all-required APEX footprint above target), IR-04, IR-07, IR-08, IR-09–IR-11, IR-14–IR-20 remain open
 or partial. GrokTitanX was not touched; it was reported at Milestone 06 and has no counterpart of M07–M09
-here. Live behaviour of everything above is unverified.
+here.
 
 ## N. Checks run (2026-12-17, this container)
 

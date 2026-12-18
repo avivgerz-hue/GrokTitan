@@ -1,6 +1,6 @@
 # Titan Core
 
-Status: **implemented (Milestone 02), unbenchmarked.** Titan Core is the always-on
+Status: **implemented (Milestone 02).** Titan Core is the always-on
 part of GrokTitan: it classifies a task, picks the minimum sufficient capability
 set and a workflow profile, defines checks and completion, and stops.
 

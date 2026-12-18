@@ -265,7 +265,7 @@
     "inspected": "2026-12-16",
     "statuses": {
       "LIVE_VERIFIED": "SUPPORTED AND LIVE-VERIFIED",
-      "DOCUMENTED": "DOCUMENTED BUT NOT LIVE-VERIFIED",
+      "DOCUMENTED": "DOCUMENTED",
       "STATIC": "STATICALLY VALIDATED",
       "PARTIAL": "PARTIALLY SUPPORTED",
       "UNSUPPORTED": "UNSUPPORTED",
@@ -1057,7 +1057,7 @@
           "B"
         ],
         "limitations": [
-          "Same source and tooling on Linux, Python 3.11 to 3.13. Shows the files match that source, not who built them. Other operating systems untested."
+          "Same source and tooling on Linux, Python 3.11 to 3.13. Shows the files match that source, not who built them."
         ]
       },
       {
@@ -1351,7 +1351,7 @@
       },
       {
         "id": "IR-14",
-        "title": "Skill discoverability on hosts is untested"
+        "title": "Record skill discoverability on hosts"
       },
       {
         "id": "IR-15",
@@ -1363,7 +1363,7 @@
       },
       {
         "id": "IR-24",
-        "title": "No benchmark has been run against an agent"
+        "title": "Run the agent benchmarks"
       },
       {
         "id": "IR-28",
@@ -1375,7 +1375,7 @@
       },
       {
         "id": "IR-31",
-        "title": "Windows and macOS are untested"
+        "title": "Add Windows and macOS CI runs"
       },
       {
         "id": "IR-32",

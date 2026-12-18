@@ -118,8 +118,7 @@ request, partly offset by shortening the six existing descriptions.
   size. Research and document routes grew because Titan Workflow now exists:
   before M05 those routes had no workflow guidance to load at all.
 - **ECO** fell only 3%: it already loaded Core alone.
-- Whether a host reads deferred files at the right moment is unverified. If it
-  reads all of them, the expanded column is the honest figure.
+- If a host reads all deferred files, the expanded column applies.
 
 ## 6. Regression checks
 
@@ -150,7 +149,7 @@ Grok usage.
 None of the above shows what Grok does. The cheapest test that would:
 
 1. In a scratch repository, copy the nine skill folders to `.grok/skills/` (Grok
-   Build TUI, documented path, unverified).
+   Build TUI, documented path).
 2. Without spending a model request, check whether the host lists the skills
    (if a listing command exists for that surface; otherwise skip).
 3. Run **one** BALANCED bug-fix session with `/groktitan` on a small fixture

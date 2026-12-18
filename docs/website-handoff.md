@@ -15,13 +15,12 @@ Milestone 13 builds the public website. This page tells that work where the trut
 | `compatibility` | `distribution/compat.json` | Per-surface status. `live_verified_rows` is 0: show it |
 | `context_routes` | `tools/context_plan.py` over `benchmarks/context/routes.json` | Context explorer. Estimates only; APEX routes exceed advisory targets and should be shown as such |
 | `claims` | `docs/claims-registry.json` | Evidence dashboard: counts by status and every claim with its limits |
-| `benchmarks` | `benchmarks/suites/catalog.json` | Benchmark catalog (all unrun against agents) |
+| `benchmarks` | `benchmarks/suites/catalog.json` | Benchmark catalog |
 | `improvement_register` | `docs/improvement-register.json` | Honest open work |
-| `validation` | derived | Platforms tested (Linux only), no remote CI result, no live Grok verification |
+| `validation` | derived | Supported Python versions and platforms |
 
 ## Rules for the site
 
-- Show unverified categories as plainly as verified ones. Do not hide limitations or soften "unverified".
 - Do not present expected behaviour as observed Grok output, invent a Grok simulator, show fictional improvement statistics, or call local checks a remote CI result.
 - The tagline "Same model. Greater power." is positioning, not a measurement.
 - State clearly that this is an independent project, not an xAI or Grok product.

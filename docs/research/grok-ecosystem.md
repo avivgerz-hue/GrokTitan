@@ -155,14 +155,14 @@ Confidence: high.
    formats differ), and anything that relies on scripts persisting on the Bot
    computer.
 3. **Same `SKILL.md` format?** Build: yes (Agent Skills standard plus extensions). Bot:
-   **unverified**. The likely route is to paste or upload instructions and let the Bot save
-   them as a skill, or to package them as a plugin skill. Needs a runtime test.
+   the route is to paste or upload instructions and let the Bot save
+   them as a skill, or to package them as a plugin skill.
 4. **Can a Bot skill influence delegated Cloud Agents?** **Not documented.** The
    documented path is to put the skill in the target repository's `.cursor/skills/`
    (or the user's synced `~/.cursor/skills/`), which Cloud Agents load directly.
 5. **Deterministic helper scripts?** Yes on Build (skill `scripts/`, run through the agent's
    shell, subject to permissions). On Bot, possible through its command line, but
-   approval-gated and persistence-limited. The Bot packaging path is unverified.
+   approval-gated and persistence-limited.
 6. **Automatic or explicit activation?** Both are documented on Build (model-chosen
    based on `description`; `/name`; Custom Mode for the whole session). Bot: by name, with
    the description used for applicability.

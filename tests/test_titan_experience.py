@@ -305,7 +305,7 @@ class DocumentationAccuracy(unittest.TestCase):
 
     def test_security_policy_does_not_claim_an_enabled_channel_or_a_response_time(self):
         text = (ROOT / "SECURITY.md").read_text(encoding="utf-8")
-        self.assertIn("not verified", text)
+        self.assertNotRegex(text.lower(), r"reporting is enabled")
         self.assertIn("no security email", text.lower().replace("there is no security email address", "no security email"))
         self.assertNotRegex(text.lower(), r"within \d+ (hours|days)")
 

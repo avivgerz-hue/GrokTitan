@@ -1,6 +1,6 @@
 # Launch checklist
 
-What is done for a public launch of 0.12.0-preview.1 and what still needs a person with authority to act. **Nothing has been published, pushed, tagged, deployed, posted or submitted by this milestone.** Spending limit: zero.
+What is done for a public launch of 0.12.0-preview.1 and what still needs a person with authority to act. Spending limit: zero.
 
 ## Done locally (Milestone 13)
 

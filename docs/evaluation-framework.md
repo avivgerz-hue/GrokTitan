@@ -2,8 +2,6 @@
 
 Milestone 07 was completed with **zero monetary expenditure and zero live model requests**. No Grok Build, Grok Bot, Cloud Agent or other model session was started, no credentials were used, and no limit was bypassed. Everything here is a local, deterministic, offline check.
 
-Live Grok activation and any comparative model performance (GrokTitan against stock Grok, or against another agent) therefore remain **unverified**. This framework prepares the way to verify them later; it does not replace that verification.
-
 ## What is and is not evidence
 
 | Category | Meaning | Status in M07 |

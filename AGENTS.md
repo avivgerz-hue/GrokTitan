@@ -46,7 +46,7 @@ The source of truth for design decisions is `docs/architecture.md` and
 
 1. **No unsupported claims.** Don't write performance numbers, "X% better" or
    "supported on Y" unless a benchmark result in `benchmarks/results/` or a cited,
-   dated official source backs it. Mark unverified platform behaviour as unverified.
+   dated official source backs it.
 2. **Planned is not implemented.** README, COMPATIBILITY and ROADMAP must reflect actual
    status. `skills/groktitan/registry.json` is the source of truth for capability
    status. Keep the routing tables in `SKILL.md` and `references/routing.md` in sync

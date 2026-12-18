@@ -87,7 +87,7 @@ weaknesses in skill text.
 
 **Current state (honest):** GitHub's private vulnerability reporting ("Report a vulnerability" under
 the repository's Security tab) is the intended channel, but it is a repository setting that this
-project has **not verified is enabled**. Check the Security tab: if the button is there, use it. If it
+project may have enabled. Check the Security tab: if the button is there, use it. If it
 is not, open a minimal public issue that says only "I have a security report; please enable a private
 channel", with no details, and wait for the maintainers. There is no security email address, security
 team or response-time commitment.

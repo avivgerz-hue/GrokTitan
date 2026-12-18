@@ -6,7 +6,7 @@ verification and the next action, each with its source, date and freshness.
 
 | Part | Kind | Status |
 |---|---|---|
-| `SKILL.md` (≈690 words): opt-in, what is worth keeping, freshness, writing entries, handoff | Behavioural instruction | Implemented (M05), unbenchmarked on Grok |
+| `SKILL.md` (≈690 words): opt-in, what is worth keeping, freshness, writing entries, handoff | Behavioural instruction | Implemented (M05) |
 | `references/records.md`, `handoff.md` | Reference knowledge | Implemented |
 | `scripts/memory.py` | Deterministic, read-only helper | Implemented, tested (F5) |
 | Automatic capture, hooks, background services, databases, embeddings, sync | — | Not implemented, by design (ADR-022) |

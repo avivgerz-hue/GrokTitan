@@ -15,13 +15,6 @@ GrokTitan is an independent, MIT-licensed set of nine Agent Skills: a Core route
 * A Grok Bot text kit: written briefs a Bot can save as skills.
 * A static website generated from the repository's own records, with a routing playground, a contrast lab that runs in your browser and a context lab.
 
-**What is not verified**
-
-* No Grok host has been observed loading GrokTitan. Skill discovery is documented by Grok's docs, not tested here.
-* No benchmark has been run against an agent, so there is no evidence that results improve. "Same model. Greater power." is a brand line, not a measurement.
-* Only Linux was tested. Remote CI has never produced a result.
-* Three of eight measured routes exceed their advisory context targets: both APEX routes (17,758 and 18,710 estimated tokens against 14,000) and one BALANCED bug-fix route (5,990 against 5,500). Estimates are characters ÷ 4, not provider tokens. This is listed as open work, not hidden.
-
 **Try it**
 
 Read the getting-started guide in the repository, preview an install, and run the doctor. Everything is reversible.

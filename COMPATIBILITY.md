@@ -18,7 +18,7 @@ Last reviewed: 2026-12-17. Full research: [docs/research/compatibility-matrix.md
 | Deterministic tools (registry validator, router, context audit, record validator) | Implemented and unit-tested; run locally with Python 3.10+ |
 | Titan Design skill (`skills/titan-design/`, a separate folder; install alongside Core) | Implemented (M03), experimental |
 | Design scripts `contrast.py`, `design.py` | Implemented and unit-tested; Python 3.10+ standard library, no network |
-| Layout probe `layout_probe.mjs` (rendered overflow, broken images, names, small targets/text, console errors) | Optional. Needs Node and Playwright. Loads only local files and localhost. Exits 3 "unavailable" without Playwright. Not verified inside Grok hosts |
+| Layout probe `layout_probe.mjs` (rendered overflow, broken images, names, small targets/text, console errors) | Optional. Needs Node and Playwright. Loads only local files and localhost. Exits 3 "unavailable" without Playwright |
 | Screenshot-based visual critique | Not provided by GrokTitan; only possible where the host supplies screenshots. Otherwise reported as unsupported |
 | Titan Engineering, Verify, Research and Product skills (`skills/titan-engineering/`, `titan-verify/`, `titan-research/`, `titan-product/`; separate folders installed next to Core) | Implemented (M04). |
 | `artifacts.py` (acceptance, evidence, ADR, debugging, research, product-brief validators) and `repo_inventory.py` | Implemented and unit-tested on Python 3.11–3.13; standard library, no network, no writes, no execution |

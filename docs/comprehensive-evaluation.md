@@ -135,6 +135,6 @@ Direct repository inspection of the listed projects is outside this session's re
 
 No competitor is marked as lacking any feature, and no superiority is claimed. A feature matrix is not published because direct evidence was not gathered; entries would all be UNKNOWN or NOT EVALUATED.
 
-## 13. Not done, by design
+## 13. Further reading
 
-No live run of any kind, no browser download, no competitor or Grok Bot session, no money spent (\$0), zero additional live model requests, GrokTitanX untouched. The Grok Bot readiness tasks and the competitive methodology are in `docs/benchmark-protocol.md`.
+The Grok Bot readiness tasks and the competitive methodology are in `docs/benchmark-protocol.md`.

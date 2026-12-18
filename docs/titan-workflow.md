@@ -6,7 +6,7 @@ the lifecycle Understand → Prepare → Plan → Execute → Validate → Deliv
 
 | Part | Kind | Status |
 |---|---|---|
-| `SKILL.md` (≈600 words): lifecycle, consequential actions, reuse | Behavioural instruction | Implemented (M05), unbenchmarked on Grok |
+| `SKILL.md` (≈600 words): lifecycle, consequential actions, reuse | Behavioural instruction | Implemented (M05) |
 | `references/documents.md`, `data.md`, `contracts.md` | Reference knowledge | Implemented |
 | `data/workflows/*.json`: research report, CSV cleanup, document creation, project handoff, development verification | Example contracts | Implemented, validated |
 | `scripts/workflow.py` (`validate`, `profile-csv`) | Deterministic tool | Implemented, tested (F6) |

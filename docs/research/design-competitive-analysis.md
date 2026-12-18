@@ -115,9 +115,9 @@ Each difference is a design choice. None is a measured advantage.
 
 ## Open questions for the benchmark milestone
 
-- Does contextual anti-pattern data reduce generic output compared with prohibitions? This is unmeasured.
-- Does evidence typing reduce false "verified" claims in live runs? This is unmeasured.
-- What is the cost of the mode/facet step on small tasks? It is unmeasured; the
+- Does contextual anti-pattern data reduce generic output compared with prohibitions?
+- Does evidence typing reduce false "verified" claims in live runs?
+- What is the cost of the mode/facet step on small tasks? The
   estimated ECO upfront load is in `docs/design-reference-index.md`.
 
 ## Originality check (2026-12-16)

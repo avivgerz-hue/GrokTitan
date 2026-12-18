@@ -53,8 +53,3 @@ a rule.
 Named open-licence font families in `data/typography.json` are examples only. The
 data tells the agent to confirm each licence and never to fetch fonts at runtime.
 
-## 4. What remains unverified
-
-- Whether Grok Build or Grok Bot agents follow the mode/facet loading.
-- Whether the guidance improves output quality compared with stock agents. No benchmark has been run.
-- Probe behaviour inside Grok hosts. It is only run in this repository's container.

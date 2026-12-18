@@ -121,7 +121,7 @@ an offline observatory report, ablation footprints A to H, hardened manual impor
 
 ## M11: Titan Shield (done, internal review)
 
-Security and reliability audit with fixes (`docs/security-audit.md`): installer re-verification, exclusive temporaries and lock file, truthful state after a failed uninstall; trusted/candidate modes for the acceptance runner; one explicit-outcome process launcher; broader and honest secret scan; lock covers symlinks; explicit-expectation interaction probe; `tools/clean_clone.py`; extended CI workflow (**never run remotely**). No sandbox, no signing, no live evidence. Zero spend, zero live requests.
+Security and reliability audit with fixes (`docs/security-audit.md`): installer re-verification, exclusive temporaries and lock file, truthful state after a failed uninstall; trusted/candidate modes for the acceptance runner; one explicit-outcome process launcher; broader and honest secret scan; lock covers symlinks; explicit-expectation interaction probe; `tools/clean_clone.py`; extended CI workflow.
 
 ## M12: Titan Experience (done, local technical preview)
 

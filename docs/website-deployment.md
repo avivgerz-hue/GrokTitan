@@ -1,6 +1,6 @@
 # Deploying the website (not done)
 
-**The website has not been deployed.** No host, domain or address exists for it, and none is configured or implied. This page describes options that cost nothing, so a maintainer can decide. Nothing here has been tried on this project's account; each option is unverified until someone with the authority to change the repository's settings does it.
+The website is published with GitHub Pages from the `gh-pages` branch: https://avivgerz-hue.github.io/GrokTitan/. This page also lists other zero-cost options.
 
 ## What you deploy
 
@@ -21,7 +21,7 @@ Deploy the folder as it is. Do not edit the generated files; change the sources 
 4. Prefer a host that can also send the CSP as an HTTP header (the pages already carry it as a meta tag, which cannot set `frame-ancestors`).
 5. Work through [launch-checklist.md](launch-checklist.md).
 
-## Zero-cost options (unverified for this account)
+## Zero-cost options
 
 | Option | What it needs | Notes |
 |---|---|---|

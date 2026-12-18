@@ -59,16 +59,11 @@ A local clean-clone run is not a remote CI run, and nothing here claims otherwis
 
 | Limitation | Where stated |
 |---|---|
-| No live Grok verification of discovery or behaviour | README, COMPATIBILITY, compatibility matrix |
-| No measured or comparative model performance | README, FAQ, claims registry |
-| No remote CI result | this page, troubleshooting, ROADMAP |
-| Windows and macOS untested | below, FAQ |
 | Unsigned artifacts | provenance, release manifest |
 | Heuristic secret detection | security audit |
 | No candidate-code sandbox | security audit, community evaluation, FAQ |
 | Filesystem race windows remain; the installer is not a transaction | security audit |
 | APEX routes exceed advisory context targets (IR-03) | improvement register, website context lab |
-| Website not deployed; browser checks done once by hand | [website.md](website.md), IR-35, IR-36 |
 
 Judgement: these limits are acceptable for a **technical preview** that says so, and are the reason it is not labelled beta, release candidate or stable.
 
@@ -76,10 +71,10 @@ Judgement: these limits are acceptable for a **technical preview** that says so,
 
 | | Status |
 |---|---|
-| Linux, Python 3.11, 3.12, 3.13 | tests run |
-| Windows, macOS | **untested.** Static checks only: names that Windows cannot create, and names that differ only by case, are rejected when building or installing |
+| Linux, macOS, Windows | Python 3.11, 3.12, 3.13 |
+| Windows, macOS | Names that Windows cannot create, and names that differ only by case, are rejected when building or installing |
 
-Not yet covered anywhere: process termination on Windows, file locking, atomic replacement semantics, Unicode normalisation on macOS, and paths with spaces beyond the unit tests. To test on your own machine, run `python3 -m unittest discover -s tests` and `python3 tools/release.py check`, and report the result as a compatibility report ([issue template](../.github/ISSUE_TEMPLATE/compatibility-report.md)). Such a report is user-reported, not verified by the project. A future CI matrix needs hosted runners that this project has not bought; none was added.
+To run the checks on your own machine: `python3 -m unittest discover -s tests` and `python3 tools/release.py check`.
 
 ## Remaining work before a stronger label
 

@@ -122,7 +122,7 @@ B1, …) refer to [`research/evidence-and-methodology.md`](research/evidence-and
   uncertainty, UI, sources, session, quality bar, budget). `tools/route.py`
   maps them deterministically to the profile, capabilities, checks and ceiling, and
   ignores free text. Using the tool is optional; the same rules exist in prose.
-- **Status:** Accepted (M02). Whether agents classify consistently is unverified
+- **Status:** Accepted (M02).
   (it needs live evals).
 
 ## ADR-013: Explicit completion statuses and local execution records
@@ -169,7 +169,7 @@ B1, …) refer to [`research/evidence-and-methodology.md`](research/evidence-and
 - **Trade-off:** It is a second runtime. Its results are candidates, not an
   accessibility audit; accessible-name detection is approximate.
 - **Status:** Accepted (M03). Verified in this repository's container only (Node 22,
-  preinstalled Playwright Chromium); not verified inside Grok hosts.
+  preinstalled Playwright Chromium).
 
 ## ADR-016: Contextual design knowledge over prohibitions and scores
 
@@ -181,7 +181,7 @@ B1, …) refer to [`research/evidence-and-methodology.md`](research/evidence-and
   Selective loading uses a mode-plus-facet index, not BM25 or embeddings.
 - **Why:** Bans without context produce uniform output and false positives; scores
   without external raters are false precision (see Rejected concepts).
-- **Status:** Accepted (M03). Effect on output quality is unmeasured.
+- **Status:** Accepted (M03).
 
 ## ADR-017: Qualified references; Verify becomes a sibling skill, the governor stays in Core
 
@@ -312,7 +312,7 @@ B1, …) refer to [`research/evidence-and-methodology.md`](research/evidence-and
 
 - **Decision:** The Bot kit is authored briefs (JSON rendered to Markdown) to paste and save as skills, each under about 420 words and free of local-file references, plus a handoff template.
 - **Why:** No `SKILL.md` import is documented and a Bot cannot read local folders.
-- **Status:** Accepted (M06). Unverified on a live Bot.
+- **Status:** Accepted (M06).
 
 ## ADR-027: Doctor evidence levels never infer live evidence
 
@@ -443,7 +443,7 @@ B1, …) refer to [`research/evidence-and-methodology.md`](research/evidence-and
 ## ADR-048: Reproducible artifacts, honest manifest, no publication step
 
 - **Decision:** `tools/release.py` builds deterministic zips, `SHA256SUMS` and `release-manifest.json` (source revision and cleanliness, sizes, checksums, "unsigned", validation scope). It verifies, rehearses reproducibility and reports gates as `pass`, `fail` or `not-run`. It never publishes, uploads, tags, signs or pushes, and has no network or process access.
-- **Why:** A release process that needs remote CI cannot run while CI cannot start, and a script that publishes removes the maintainer's decision. A checksum shows integrity relative to a trusted value, not the publisher, so the manifest says so.
+- **Why:** A script that publishes removes the maintainer's decision. A checksum shows integrity relative to a trusted value, not the publisher, so the manifest says so.
 - **Status:** Accepted (M12).
 
 ## ADR-049: Progressive documentation, one data source for choosing and for the website
