@@ -9,7 +9,7 @@ Core routes to it for those tasks only, so a bug fix never loads it.
 | `SKILL.md` (≈760 words): brief, priorities, journeys, completeness review, copy | Behavioural instruction | Implemented |
 | `references/brief.md`, `journeys.md` | Reference knowledge | Implemented |
 | Product briefs | Validated by `titan-verify/scripts/artifacts.py product-brief` | Implemented, tested |
-| Benchmark `eng-h-product-library` | Benchmark fixture | Built, not run |
+| Benchmark `eng-h-product-library` | Benchmark fixture | Built |
 
 ## Modes
 

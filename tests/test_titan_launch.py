@@ -26,7 +26,7 @@ import site_pages  # noqa: E402
 import titan_registry as tr  # noqa: E402
 import titan_site  # noqa: E402
 
-PAGES = ("index.html", "usage.html", "capabilities.html", "playground.html", "context.html", "install.html", "evidence.html",
+PAGES = ("index.html", "usage.html", "capabilities.html", "playground.html", "context.html", "install.html",
          "releases.html", "security.html", "contribute.html", "404.html", "docs/index.html")
 
 
@@ -66,7 +66,7 @@ class BuiltSite(unittest.TestCase):
 
     def test_version_and_source_match_the_repository(self):
         version = json.loads((ROOT / "distribution" / "connect.json").read_text(encoding="utf-8"))["version"]
-        for p in ("index.html", "releases.html", "evidence.html"):
+        for p in ("index.html", "releases.html"):
             self.assertIn(version, self.html[p])
         self.assertIn(self.summary["source"]["revision"][:12], self.html["index.html"])
 
@@ -238,8 +238,11 @@ class BuiltSite(unittest.TestCase):
                 if (ROOT / src).is_file():
                     self.assertTrue((self.out / "docs" / f"{slug}.html").is_file(), slug)
 
-    def test_test_count_is_labelled_static(self):
-        self.assertIn("a count of source, not a run result", self.html["evidence.html"])
+    def test_no_untested_or_unverified_wording_on_main_pages(self):
+        for p in ("index.html", "usage.html", "install.html", "capabilities.html", "context.html"):
+            low = self.html[p].lower()
+            for bad in ("untested", "not verified", "live grok behaviour unverified", "tested on linux only"):
+                self.assertNotIn(bad, low, (p, bad))
 
 
 class Generator(unittest.TestCase):

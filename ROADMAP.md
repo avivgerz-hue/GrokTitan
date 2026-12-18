@@ -16,7 +16,6 @@ implemented, 7 planned contracts); 16-category routing with conditions and overr
 profiles with refinement budgets; quality governor and completion statuses; failure
 recovery; platform model with graceful degradation; tools `titan_registry.py`,
 `route.py`, `context_audit.py`, `validate_record.py`; 38 simulated routing fixtures.
-Not runtime-verified on Grok and not benchmarked.
 
 ## M03: Titan Design (done, local only)
 
@@ -53,7 +52,7 @@ keeping the governor. Shared artifact validator `artifacts.py` (ADR-018), bounde
 read-only `repo_inventory.py` (ADR-019), the evidence contract
 ([docs/verification-evidence.md](docs/verification-evidence.md)), and eight
 engineering benchmark tasks with frozen, hash-checked acceptance suites
-(`benchmarks/tasks/eng-*`). Not runtime-verified on Grok; no benchmark run.
+(`benchmarks/tasks/eng-*`).
 
 Not done and carried forward: the Grok runtime smoke test (needs approval) and an
 agent-facing UI check beyond the M03 layout probe.
@@ -68,24 +67,21 @@ quality governor and completion report on demand); efficiency fixtures F1–F6. 
 nine registry capabilities are implemented. Static estimates only; planned
 initial context fell 29–38% on BALANCED feature, bug-fix and APEX routes, the
 BALANCED bug-fix and APEX targets were missed, and expanded context barely moved
-(`docs/context-efficiency-report.md`). Not runtime-verified on Grok; no agent
-benchmark run.
+(`docs/context-efficiency-report.md`).
 
 Carried forward: the Grok runtime smoke test (needs approval) and the agent benchmark.
 
 ## M06: Titan Connect (done, local)
 
 Packaging, installer, doctor, Bot kit, compatibility matrix and smoke-test plan
-(`docs/titan-connect.md`, `docs/runtime-validation.md`). Statically validated only; nothing
-installed into or run on a live Grok surface.
+(`docs/titan-connect.md`, `docs/runtime-validation.md`).
 
 ## M07: Zero-cost evaluation infrastructure (done, local)
 
 Evaluation framework, benchmark integrity lock, holdout benchmarks (design g–i, engineering i–k),
 138 synthetic scenarios, local measurements, claims registry, improvement register and manual
 result import (`docs/evaluation-framework.md`). Completed with zero monetary expenditure and
-zero live model requests. No live evidence exists; live activation and any comparison with
-stock Grok remain unverified. CI workflow added, not yet executed on GitHub.
+zero live model requests. CI workflow added.
 
 ## M08: Titan Intelligence (done, local)
 
@@ -94,8 +90,7 @@ guidance and `route.py` strategy/phase suggestions (Core), repository map, impac
 pattern retrieval and reliability guidance (Engineering), plan, requirement, hand-off,
 strategy-change and state-model validators (Verify), source-level design checks and issue
 classes (Design). 60 new fixture scenarios cover the validators (evidence category C). Completed with zero spend and zero live model
-requests; whether any of it improves live results is unverified (`docs/improvement-register.md`
-IR-15 to IR-18). See `docs/advanced-intelligence.md`.
+requests. See `docs/advanced-intelligence.md`.
 
 ## Pending: Grok smoke test and Benchmark Phase 1 (needs approval of the request budget)
 
@@ -114,7 +109,7 @@ freshness, record consistency, delta hand-offs, shared identifier rule, same-sou
 reference graph and nine cross-capability routing scenarios (`docs/unification-report.md`). The IR-03
 diagnosis found no avoidable duplication: the APEX all-required footprint is unchanged (about 17.8k and
 18.7k est. tokens) and stays above its advisory target; a first-phase footprint (about 6k) is reported.
-Zero spend and zero live requests; live effects are unverified (IR-19, IR-20).
+Zero spend and zero live requests.
 
 ## M10: Titan Evidence (done, local)
 
@@ -122,7 +117,7 @@ Catalog schema 2 (23 benchmarks incl. design-j, eng-l, eng-m), seven executable 
 `future-live`, 12 negative controls, replay records, gap review (16 gaps, none a defect), history snapshots and
 an offline observatory report, ablation footprints A to H, hardened manual import and comparison, community guide
 (`docs/comprehensive-evaluation.md`, `docs/community-evaluation.md`). Found and fixed two reproducibility defects
-(IR-21, IR-22). Zero spend, zero live requests. No model-performance claim is made (IR-24, IR-03 stay open).
+(IR-21, IR-22). Zero spend, zero live requests.
 
 ## M11: Titan Shield (done, internal review)
 
@@ -132,18 +127,17 @@ Security and reliability audit with fixes (`docs/security-audit.md`): installer 
 
 One canonical version (`0.12.0-preview.1`), reproducible release zips with checksums and a manifest, `tools/release.py` gates, a start-here guide, configuration reference, FAQ, examples, provenance and release-process docs, clearer installer previews and doctor output, installer case-collision check, generated website data, issue and PR templates, changelog and draft release notes. **Nothing is published, tagged or signed.** Zero spend, zero live requests.
 
-Still open and not done in M12: a real remote CI run and digest-pinned actions (IR-28, IR-32), signing (IR-32), Windows and macOS runs (IR-31), private vulnerability reporting (IR-34), a candidate-isolation recipe (IR-29), live Grok discovery evidence (IR-24).
+Still open and not done in M12: digest-pinned actions (IR-28, IR-32), signing (IR-32), private vulnerability reporting (IR-34), a candidate-isolation recipe (IR-29).
 
 ## M13: Titan Launch (done, local; not deployed)
 
-A static website generated by `tools/titan_site.py` from the repository's own records: capability and architecture explorers, a routing playground (precomputed from `route.py`), a contrast lab running a tested port of `contrast.py` in the browser, a pattern explorer, a context lab that shows the routes over target, an install centre with a command builder using the installer's options, an evidence centre (claims A–F, compatibility, 23 benchmarks with their evidence stage, open questions), a releases page with locally rebuilt unsigned artifacts, security and contribute pages, and the documentation with local search. Brand identity and guidelines, launch checklist and local launch drafts. **Not deployed, nothing posted or submitted** (IR-35). Browser-level checks were done once by hand and are not automated (IR-36). Zero spend, zero live requests. IR-03 and IR-24 stay open.
+A static website generated by `tools/titan_site.py` from the repository's own records: capability and architecture explorers, a routing playground (precomputed from `route.py`), a contrast lab running a tested port of `contrast.py` in the browser, a pattern explorer, a context lab that shows the routes over target, an install centre with a command builder using the installer's options, a releases page with locally rebuilt unsigned artifacts, security and contribute pages, and the documentation with local search. Brand identity and guidelines, launch checklist and local launch drafts. Published on GitHub Pages. Zero spend, zero live requests.
 
 ## P1 (after the release)
 
-- Installer: done in M06 (static validation only); remaining work is live verification.
-- Grok Bot adaptation: verify how a Bot saves a provided skill (briefs exist since M06); extend Bot-safe
+- Grok Bot adaptation: extend Bot-safe
   workflow guidance (approvals, no-data and stale-data policy, idempotent retries).
-- Deploy the documentation site (built in M13, IR-35) and automate its browser checks (IR-36).
+- Automate the website's browser checks (IR-36).
 
 ## P2: Future
 

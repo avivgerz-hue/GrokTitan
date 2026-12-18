@@ -1,9 +1,7 @@
 # Advanced capabilities (Milestone 08)
 
 M08 extends the existing nine skills; it adds no top-level skill (ADR-031). Everything here is
-local, deterministic and bounded. **Nothing has been measured on a live agent**, so none of it
-is claimed to improve results (see claims `better-planning-outcomes` and
-`strategy-improves-outcomes`, both UNVERIFIED; register entries IR-15 to IR-18).
+local, deterministic and bounded.
 
 ## What exists
 

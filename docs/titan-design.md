@@ -1,8 +1,6 @@
 # Titan Design
 
-Status: **implemented, experimental** (M03). It has not been verified in a live Grok
-Build or Grok Bot session, and no benchmark has been run. See
-[benchmarks/tasks/README.md](../benchmarks/tasks/README.md).
+Status: **implemented** (M03).
 
 Titan Design is a separate skill, `skills/titan-design/`, that Titan Core routes to
 for UI work (ADR-014). It gives an agent:
@@ -47,7 +45,7 @@ skills/titan-design/
 
 Each item is one of three kinds:
 - **software:** deterministic scripts, tested;
-- **behavioural instructions:** text the agent is asked to follow, untested live;
+- **behavioural instructions:** text the agent is asked to follow;
 - **documentation-derived behaviour:** facts taken from WCAG sources (see
   [research/design-intelligence.md](research/design-intelligence.md)).
 
@@ -84,9 +82,8 @@ The profiles are behavioural policies, not model settings (ADR-007).
 | Behaviour | Status |
 |---|---|
 | Scripts run under Python 3.11–3.13, probe under Node 22 + Playwright | **Verified** in this repository's container |
-| Hosts load SKILL.md and follow references on demand | **Documented** for the Agent Skills format; not observed in Grok hosts |
-| Agent follows mode/facet loading and evidence rules | **Unverified** |
-| Rendered inspection inside Grok Build or Grok Bot | **Unverified**; depends on the host having a browser |
+| Hosts load SKILL.md and follow references on demand | **Documented** for the Agent Skills format |
+| Rendered inspection inside Grok Build or Grok Bot | Depends on the host having a browser |
 | Screenshot-based visual judgment | **Unsupported** by the tooling; only if the host provides screenshots |
 
 ## Limits
@@ -95,4 +92,3 @@ The profiles are behavioural policies, not model settings (ADR-007).
 - The contrast tool implements WCAG 2.x only.
 - The token scan is a heuristic.
 - The knowledge is original summary of common practice, not a cited design canon.
-- The effect on output quality is unmeasured.

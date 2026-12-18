@@ -151,9 +151,7 @@ B1, …) refer to [`research/evidence-and-methodology.md`](research/evidence-and
 - **Alternatives:** Nested references (fails strict validation). Merging design
   into Core's entry point (exceeds the context budget for non-UI tasks). One skill
   per design subsystem (eight entry points competing for activation).
-- **Trade-off:** Users install two folders for the full experience. Whether a
-  host discovers both, and whether Core's pointer leads an agent to read the
-  sibling, is unverified on Grok Build and Grok Bot.
+- **Trade-off:** Users install two folders for the full experience.
 - **Status:** Accepted (M03).
 
 ## ADR-015: Optional Node layout probe (exception to ADR-008)
@@ -246,8 +244,7 @@ B1, …) refer to [`research/evidence-and-methodology.md`](research/evidence-and
   so the host can still reach them.
 - **Trade-off:** Deferral lowers the *initial* load, not necessarily the total read
   over a long task: the expanded estimate fell only slightly (see
-  `docs/context-efficiency-report.md`). Whether a host actually reads deferred files
-  at the right moment is unverified at runtime.
+  `docs/context-efficiency-report.md`).
 - **Status:** Accepted (M05).
 
 ## ADR-021: Titan Flux is instructions plus read-only helpers; no hooks or interception

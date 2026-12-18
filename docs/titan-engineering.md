@@ -10,13 +10,12 @@ production readiness precisely.
 
 | Part | Kind | Status |
 |---|---|---|
-| `SKILL.md` (≈1,060 words): modes, facets, process sizes, implementation labels, debugging loop summary | Behavioural instruction | Implemented; effect on outcomes unmeasured |
+| `SKILL.md` (≈1,060 words): modes, facets, process sizes, implementation labels, debugging loop summary | Behavioural instruction | Implemented |
 | `references/` (10 files, 390–670 words each) | Reference knowledge, loaded per mode | Implemented |
 | `data/reference-index.json` | Loading map (mode → files, facet → files) | Implemented; tests keep it in sync with `SKILL.md` |
 | `scripts/repo_inventory.py` | Deterministic software (standard library) | Implemented, tested |
 | ADR and debugging records | Validated by `titan-verify/scripts/artifacts.py` | Implemented, tested |
-| Benchmarks `eng-a` … `eng-h` | Benchmark fixtures | Built and self-checked; **not run against any agent** |
-| Grok discovering and following the sibling skill | Unverified runtime assumption | Not verified on Grok |
+| Benchmarks `eng-a` … `eng-h` | Benchmark fixtures | Built and self-checked |
 
 ## Modes and loading
 

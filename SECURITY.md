@@ -100,7 +100,7 @@ response time. There is no security team, bounty or support address beyond the c
 What counts as a security concern here: a way for GrokTitan content or tools to write outside
 their documented scope, execute content they should only read, expose secrets, mislead about
 verification, or weaken a host's permissions. What does not: the documented limitations (no
-sandbox, heuristic secret scan, checksums without signatures, unverified live behaviour).
+sandbox, heuristic secret scan, checksums without signatures).
 
 > Maintainer note: private vulnerability reporting is a remote repository setting. No code or tool in
 > this project changes remote settings, so it is pending the repository owner. To enable it, use the

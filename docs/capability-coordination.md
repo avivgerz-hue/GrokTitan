@@ -67,8 +67,6 @@ appears in two skills (frontmatter and the shared loading sentence excepted).
 Skills refer to each other by name, for example "see Titan Verify's testing
 guidance", rather than copying text.
 
-## What is not verified
+## Working alone
 
-Whether Grok Build or Grok Bot discovers sibling skills and follows Core's pointer
-to them is an **unverified runtime assumption** (see COMPATIBILITY.md). Each skill
-also states how to behave when it is used alone.
+Each skill states how to behave when it is used alone.

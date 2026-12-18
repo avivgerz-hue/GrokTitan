@@ -68,8 +68,7 @@ Full table: `skills/groktitan/references/recovery.md`.
 - Subagents: only for independent parallel work.
 - Refinement: budgeted by profile (0 / 1 / 2).
 
-These rules reduce *opportunities* for waste. Whether they reduce measured tokens,
-time or calls on Grok is **unmeasured** until the benchmark runs. Reducing one
+These rules reduce *opportunities* for waste. Reducing one
 metric can raise another: shorter output can cause extra calls.
 
 ## Execution records

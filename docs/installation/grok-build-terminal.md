@@ -7,7 +7,6 @@
 | **Prerequisites** | The GrokTitan source on disk; Python 3.11+ for the installer and helpers |
 | **Documented** | `/build/features/skills-plugins-marketplaces`, inspected 2026-12-16: skills load from `./.grok/skills/` (walking up to the repo root), `~/.grok/skills/`, enabled plugins' `skills/`, `[skills] paths` in `~/.grok/config.toml`, and `~/.agents/skills/` |
 | **Locally validated** | The installer on synthetic folders (Linux) |
-| **Live-tested** | No |
 
 ## Install
 
@@ -32,7 +31,7 @@ That checks files only. To see whether the host discovered the skills, ask it to
 
 ## Limits
 
-Discovery and activation are unverified. Project hooks need `/hooks-trust` per the docs; GrokTitan ships no hooks.
+Project hooks need `/hooks-trust` per the docs; GrokTitan ships no hooks.
 
 ## Remove
 

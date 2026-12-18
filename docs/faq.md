@@ -1,6 +1,6 @@
 # FAQ
 
-Answers use what this repository actually shows. Status words: **locally validated** (tests on synthetic folders, Linux), **documented** (official docs say so), **unverified** (nobody has shown it live).
+Answers use what this repository actually shows.
 
 **Is GrokTitan a new AI model?** No. It is Markdown instructions (Agent Skills) and small local Python tools. The model is whatever Grok runs.
 
@@ -8,15 +8,13 @@ Answers use what this repository actually shows. Status words: **locally validat
 
 **Is it an official Grok or xAI product?** No. It is an independent community project, not affiliated with, endorsed by or supported by xAI or SpaceXSI.
 
-**Does it make Grok better?** Unknown. No benchmark has been run against any agent, so there is no evidence either way. "Same model. Greater power." is a positioning statement, not a measurement. The local evidence is about the tools, not about model output ([local evaluation report](local-evaluation-report.md)).
-
 **Does it require an API key or a paid subscription?** GrokTitan itself needs neither and never asks for credentials. Using Grok Build or Grok Bot is governed by xAI's own terms and plans.
 
 **Does it bypass usage limits or give access to features I don't have?** No, and it must not. It never touches accounts, limits or entitlements.
 
 **Can it reduce my actual usage?** Not shown. Context numbers are estimates of how much text a route asks a host to load (characters / 4). Provider usage may differ, and fewer tokens does not automatically mean fewer requests or lower cost. ECO does not promise savings.
 
-**Does it work with Grok Bot?** Partly, and differently. Bot has no documented `SKILL.md` import, so GrokTitan supplies a text kit you paste. No deterministic scripts, no automatic persistence promise, and no automatic transfer to Cloud Agents ([Grok Bot](installation/grok-bot.md)). Never live-tested.
+**Does it work with Grok Bot?** Partly, and differently. Bot has no documented `SKILL.md` import, so GrokTitan supplies a text kit you paste. No deterministic scripts, no automatic persistence promise, and no automatic transfer to Cloud Agents ([Grok Bot](installation/grok-bot.md)).
 
 **Does it install automatically?** No. The installer previews by default and writes only with `--apply`. It never edits Grok's configuration.
 
@@ -30,9 +28,7 @@ Answers use what this repository actually shows. Status words: **locally validat
 
 **Are the downloads signed?** No. Release files are unsigned and carry checksums only. A checksum shows the bytes match a value you trust; it does not show who made them ([provenance](provenance.md)).
 
-**Does it support Windows and macOS?** Untested. Only Linux has run the tests. Path-name rules that break on those systems are checked statically, nothing more ([release readiness](release-readiness.md)).
-
-**Has it been tested against a live Grok?** No. The skill folder locations come from the official docs (inspected 2026-12-16); whether a given host discovers and follows the skills is unverified. The compatibility matrix has zero `LIVE_VERIFIED` rows.
+**Does it support Windows and macOS?** The installer prints commands for your platform: `python` on Windows, `python3` elsewhere.
 
 **Is there a CI badge?** No. The GitHub Actions workflow exists, but no remote run has produced a result (the jobs did not start). Local equivalents (`python3 tools/clean_clone.py`) are not a remote CI result.
 

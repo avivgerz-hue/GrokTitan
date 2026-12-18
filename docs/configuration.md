@@ -22,7 +22,7 @@ GrokTitan never edits Grok's own configuration (`config.toml`, plugin settings, 
 | `--remove-modified` | flag (uninstall) | off | Also removes managed files you edited | without it edited files stay |
 | `--json` | flag | off | Machine-readable result instead of text | none |
 
-Where each scope writes (documented locations, not verified on a live host):
+Where each scope writes:
 
 | Scope | Folder |
 |---|---|

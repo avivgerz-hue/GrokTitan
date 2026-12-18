@@ -3,9 +3,8 @@
 Use this when you do not want the installer. Status words used on every installation page:
 
 - **Documented**: an official page describes the path (cited, inspected 2026-12-16).
-- **Locally validated**: this repository's tests ran it on synthetic folders (Linux only).
-- **Live-tested**: run on a real Grok surface. **None yet.**
-- **Experimental**: anything not in the first three.
+- **Locally validated**: this repository's tests ran it on synthetic folders.
+- **Experimental**: anything not in the first two.
 
 Which distribution? See [getting started](../getting-started.md#1-pick-what-you-need). Surface-specific pages: [Terminal UI](grok-build-terminal.md), [Agents Window](grok-build-agents-window.md), [Cloud Agents](grok-build-cloud.md), [Grok Bot](grok-bot.md).
 

@@ -1,6 +1,6 @@
 # Getting started
 
-GrokTitan is a set of nine Agent Skills (Markdown plus small Python helpers) for Grok Build, and a text kit for Grok Bot. It does not change Grok's model and needs no API key. This page is the shortest safe path from "what is this" to "installed and checked". Everything here is **locally validated on Linux only; no live Grok host has been tested** ([release readiness](release-readiness.md)).
+GrokTitan is a set of nine Agent Skills (Markdown plus small Python helpers) for Grok Build, and a text kit for Grok Bot. It does not change Grok's model and needs no API key. This page is the shortest safe path from "what is this" to "installed and checked".
 
 Version of this checkout: see `distribution/connect.json` (a **technical preview**, not a stable release).
 
@@ -58,7 +58,7 @@ An existing file of yours is never overwritten silently. Conflicts stop the run;
 python3 tools/doctor.py check --scope agents-project --project ~/my-project
 ```
 
-Doctor is read-only. It reports each problem with its impact and the next step. It also keeps four evidence levels apart: `STATICALLY_VALID` (checked here), `DOCUMENTATION_SUPPORTED` (the layout matches the official docs), and `HOST_DISCOVERED` and `LIVE_VERIFIED`, which stay "not established" unless you supply evidence. A clean doctor run does **not** mean Grok lists the skills.
+Doctor is read-only. It reports each problem with its impact and the next step.
 
 ## 5. Activate and look
 

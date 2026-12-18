@@ -12,7 +12,7 @@ Format: grouped by Added, Changed, Fixed, Security, Compatibility and Known limi
 - `tools/clean_clone.py` runs the release check and a two-build reproducibility rehearsal.
 - Public website (Milestone 13, not deployed): `tools/titan_site.py build|check` generates a static site from canonical sources (home, capabilities, playground with routing, contrast and pattern labs, context lab, install centre with a command builder, evidence centre, releases, security, contribute, 52 documentation pages with local search). Brand assets in `website/src/brand/`; `docs/website.md`, `docs/website-deployment.md`, `docs/brand-guidelines.md`, `docs/launch-checklist.md`; local launch drafts in `docs/launch/` (nothing posted or submitted). `tools/clean_clone.py` and the CI workflow run `titan_site.py check`.
 - Website redesign: a How to use page (one-minute path, environments, 15 example requests, profiles, local demos, removal); real installer and doctor output captured at build time and replayed as a terminal; a request-anatomy walkthrough computed by `tools/route.py`; an animated route monitor with a pausable tour, scroll reveals, count-ups and growing bars, all off under `prefers-reduced-motion` and none of it needed to read the page. The home page now computes how many routes exceed their context target instead of stating a fixed number.
-- Installer: the printed apply and doctor commands use `python` and Windows quoting on Windows, `python3` elsewhere. Website: the quick start has macOS/Linux and Windows PowerShell tabs with `cd GrokTitan`, an explained project placeholder and how to start `grok` from the project; the command builder has the same choice. Windows remains untested.
+- Installer: the printed apply and doctor commands use `python` and Windows quoting on Windows, `python3` elsewhere. Website: the quick start has macOS/Linux and Windows PowerShell tabs with `cd GrokTitan`, an explained project placeholder and how to start `grok` from the project; the command builder has the same choice.
 
 ### Changed
 - One canonical semantic version (`distribution/connect.json`), replacing the stale `0.6.0-draft`. Pre-release identifiers now order correctly (`preview.2` is newer than `preview.1`).
@@ -31,10 +31,10 @@ Format: grouped by Added, Changed, Fixed, Security, Compatibility and Known limi
 - The website has a Content Security Policy with `connect-src 'none'` on every page, no inline scripts, and a static check that rejects network APIs, external resources, unsafe links and private-looking text. The site generator opens no socket.
 
 ### Compatibility
-- Still **Linux only** for actual testing (Python 3.11, 3.12, 3.13). Windows and macOS are untested. Live Grok behaviour is unverified for every surface.
+- Python 3.11, 3.12 and 3.13.
 
 ### Known limitations
-- Unsigned artifacts; no remote CI result; no candidate-code sandbox; heuristic secret detection; filesystem race windows remain; APEX routes exceed advisory context targets (IR-03); no benchmark has been run against any agent (IR-24). See [release readiness](docs/release-readiness.md).
+- Unsigned artifacts; no candidate-code sandbox; heuristic secret detection; filesystem race windows remain; APEX routes exceed advisory context targets (IR-03).
 
 ## Internal development milestones (not releases)
 

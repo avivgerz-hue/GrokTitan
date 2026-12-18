@@ -2,7 +2,7 @@
 
 Everything here runs offline on your machine. **Nothing publishes, uploads, tags, signs or pushes.** Those steps are the maintainer's explicit decision, outside these tools.
 
-The version lives only in `distribution/connect.json` (`version`, plus `maturity`). Use Semantic Versioning with a pre-release label while live evidence is missing: `MAJOR.MINOR.PATCH-preview.N`. Do not choose 1.0.0 until live discovery, a remote CI run and the other [blockers](release-readiness.md) are resolved.
+The version lives only in `distribution/connect.json` (`version`, plus `maturity`). Use Semantic Versioning with a pre-release label: `MAJOR.MINOR.PATCH-preview.N`.
 
 ## Steps
 

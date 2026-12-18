@@ -6,7 +6,6 @@
 | **Distribution** | **Bot kit**: text you paste. It is not an installation and not a native `SKILL.md` plugin |
 | **Prerequisites** | Python 3.11+ to build the kit (or read the briefs from `adapters/grok-bot/modules/`) |
 | **Documented** | `/grok-bot/skills-routines-and-automations`, `/bots`, `/how-grok-bot-works`, inspected 2026-12-16: a Bot saves skills from written instructions or a completed task; private skills form one library shared across your Bots and can be published to a team. **No `SKILL.md` import is documented** |
-| **Live-tested** | No. Never pasted into a live Bot by this project |
 
 ## What the kit contains
 

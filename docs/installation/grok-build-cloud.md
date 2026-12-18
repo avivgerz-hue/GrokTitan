@@ -7,7 +7,6 @@
 | **Prerequisites** | A git repository you control; the GrokTitan source; Python 3.11+ for the installer |
 | **Documented** | `/build/agents-window/skills`, `/help/ai-features/cloud-agents`, inspected 2026-12-16: project skills committed to the repository are always available to Cloud Agents. `~/.agents/skills` and unsynced local skills are **not** copied. "Sync Skills for Cloud Agents" syncs only `~/.cursor/skills` |
 | **Locally validated** | The install layout |
-| **Live-tested** | No |
 
 ## Install
 
@@ -20,7 +19,7 @@ Review the files, then commit and push yourself: `git add .cursor/skills`. GrokT
 
 ## Activate and verify
 
-Start a Cloud Agent on that repository and ask it to list its skills. Whether it does is unverified. `doctor.py check --scope cursor-project --project ~/my-project` checks the files only.
+Start a Cloud Agent on that repository and ask it to list its skills. `doctor.py check --scope cursor-project --project ~/my-project` checks the files only.
 
 ## Limits
 

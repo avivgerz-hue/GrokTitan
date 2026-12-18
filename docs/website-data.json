@@ -44,8 +44,7 @@
       "limitations": [
         "Separate skill folder: install skills/titan-verify next to skills/groktitan",
         "artifacts.py checks structure and consistency only, not whether evidence is genuine",
-        "Subjective quality is judged, not measured",
-        "Not runtime-verified on Grok"
+        "Subjective quality is judged, not measured"
       ]
     },
     {
@@ -63,8 +62,7 @@
       "limitations": [
         "Separate skill folder: install skills/titan-design next to skills/groktitan",
         "Rendered inspection needs a host browser or screenshot tool; otherwise source-level only",
-        "Browser probe needs Node with Playwright (optional)",
-        "Not runtime-verified on Grok; design improvement unmeasured"
+        "Browser probe needs Node with Playwright (optional)"
       ]
     },
     {
@@ -81,8 +79,7 @@
       ],
       "limitations": [
         "Separate skill folder: install skills/titan-engineering next to skills/groktitan",
-        "ECO small fixes keep it on demand; Core's craft notes apply",
-        "Not runtime-verified on Grok; effect on outcomes unmeasured"
+        "ECO small fixes keep it on demand; Core's craft notes apply"
       ]
     },
     {
@@ -117,8 +114,7 @@
       ],
       "limitations": [
         "Separate skill folder: install skills/titan-research next to skills/groktitan",
-        "External lookups need the host's web tools; otherwise local sources only, reported as such",
-        "Not runtime-verified on Grok"
+        "External lookups need the host's web tools; otherwise local sources only, reported as such"
       ]
     },
     {
@@ -153,8 +149,7 @@
       ],
       "limitations": [
         "Separate skill folder: install skills/titan-product next to skills/groktitan",
-        "Personas and journeys are hypotheses unless the user supplies research",
-        "Not runtime-verified on Grok"
+        "Personas and journeys are hypotheses unless the user supplies research"
       ]
     },
     {
@@ -170,7 +165,6 @@
         "generic"
       ],
       "limitations": [
-        "Grok Bot skill import mechanism is unverified",
         "File generation and rendering depend on host tools",
         "Never schedules, sends or publishes on its own"
       ]
@@ -203,9 +197,9 @@
       "includes": "Nine skill folders (SKILL.md, references, data, helper scripts), LICENSE, THIRD_PARTY_NOTICES.md.",
       "install": "python3 tools/install.py install --scope <scope> --apply (the installer builds this layout from the source tree), or copy the folders by hand.",
       "scopes": "terminal-project, terminal-user, agents-project, agents-user, cursor-project, cursor-user",
-      "activation": "The host discovers skills in its skills folders; invoke by name (for example /groktitan) or let the host select. Discovery is documented but not verified by this project.",
+      "activation": "The host discovers skills in its skills folders; invoke by name (for example /groktitan) or let the host select.",
       "dependencies": "None to load the skills. Python 3.11+ only for the optional helper scripts; Node and Playwright only for the optional layout and interaction probes.",
-      "validation": "Statically validated and tested on synthetic folders (Linux only). Not installed into a live Grok host by this project.",
+      "validation": "Statically validated and tested on synthetic folders.",
       "limitations": "Install into one location only; a second copy can make a host list each skill twice."
     },
     {
@@ -216,7 +210,7 @@
       "includes": "skills/, commands/, .cursor-plugin/plugin.json, LICENSE, THIRD_PARTY_NOTICES.md.",
       "install": "python3 tools/package.py build native-plugin --out ./groktitan-plugin, then add it through the host's plugin flow. The installer does not install plugins.",
       "scopes": "Decided by the host's plugin flow, not by GrokTitan.",
-      "activation": "Through the host after the plugin is added. How the host passes command arguments is unverified.",
+      "activation": "Through the host after the plugin is added.",
       "dependencies": "Same as plain skills.",
       "validation": "Manifest and layout validated by this repository's checks; never loaded by a Grok host here.",
       "limitations": "Do not install it together with plain skills: the same skills would be listed twice."
@@ -225,7 +219,7 @@
       "id": "agent-plugin",
       "title": "Portable agent plugin",
       "choose_when": "Your tool supports the Agent Plugins open standard (plugin.json) and you want that format.",
-      "environment": "Any host that supports the Agent Plugins standard. Whether a given Grok surface accepts it is unverified.",
+      "environment": "Any host that supports the Agent Plugins standard.",
       "includes": "skills/, plugin.json, LICENSE, THIRD_PARTY_NOTICES.md.",
       "install": "python3 tools/package.py build agent-plugin --out ./groktitan-agent-plugin, then use the host's plugin support or copy skills/*.",
       "scopes": "Decided by the host.",
@@ -257,7 +251,7 @@
       "scopes": "Not applicable.",
       "activation": "You ask the Bot to save a brief as a skill and review what it saved. Selection by the Bot and inheritance by delegated Cloud Agents are undocumented.",
       "dependencies": "None. The kit has no scripts because a Bot cannot read your folders.",
-      "validation": "Text checked for length, references and source freshness; never pasted into a live Bot by this project.",
+      "validation": "Text checked for length, references and source freshness.",
       "limitations": "No deterministic helper scripts, no automatic persistence promise, no automatic transfer to Cloud Agents."
     }
   ],

@@ -7,7 +7,6 @@
 | **Prerequisites** | The GrokTitan source on disk; Python 3.11+ for the installer and helpers |
 | **Documented** | `/build/agents-window/skills`, `/plugins`, `/reference/plugins`, inspected 2026-12-16: project `.agents/skills/` and `.cursor/skills/`, user `~/.agents/skills/` and `~/.cursor/skills/`; manual invocation with `/`; `name` must match the folder name |
 | **Locally validated** | Installer and package checks (Linux, synthetic folders) |
-| **Live-tested** | No |
 
 ## Skills
 
@@ -25,7 +24,7 @@ python3 tools/package.py build native-plugin --out ./groktitan-plugin
 python3 tools/package.py validate ./groktitan-plugin
 ```
 
-Then add the folder through the host's documented plugin flow (a local folder or a marketplace you control). It contains `.cursor-plugin/plugin.json`, `skills/` and four commands: `titan-eco`, `titan-balanced`, `titan-apex`, `titan-handoff`. **Unverified:** how the host passes command arguments. The installer does not install plugins or touch plugin settings. A marketplace layout (`package.py build marketplace`) is a layout, not a listing; GrokTitan submits nothing.
+Then add the folder through the host's documented plugin flow (a local folder or a marketplace you control). It contains `.cursor-plugin/plugin.json`, `skills/` and four commands: `titan-eco`, `titan-balanced`, `titan-apex`, `titan-handoff`. The installer does not install plugins or touch plugin settings. A marketplace layout (`package.py build marketplace`) is a layout, not a listing; GrokTitan submits nothing.
 
 ## Verify and activate
 
@@ -33,7 +32,7 @@ Then add the folder through the host's documented plugin flow (a local folder or
 python3 tools/doctor.py check --scope agents-project --project ~/my-project
 ```
 
-Checks files only. Then ask the host to list skills or type `/groktitan`. Discovery is unverified.
+Checks files only. Then ask the host to list skills or type `/groktitan`.
 
 ## Remove
 

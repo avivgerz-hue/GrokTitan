@@ -25,7 +25,7 @@ Code changes (tools and scripts) need unit tests and use only the Python standar
 - [ ] `python3 -m unittest discover -s tests` passes
 - [ ] `python3 tools/release.py check` shows no `fail` (documented commands and links are valid)
 - [ ] After editing any `SKILL.md`, reference or index: context records regenerated (see `AGENTS.md`), and you said why if context grew
-- [ ] No unverified performance or compatibility claims (see `AGENTS.md` and [docs/claims-policy.md](docs/claims-policy.md))
+- [ ] No unsupported performance or compatibility claims (see `AGENTS.md` and [docs/claims-policy.md](docs/claims-policy.md))
 - [ ] No copied third-party text or code, or it is recorded in `THIRD_PARTY_NOTICES.md` with an approved license
 - [ ] No network calls, telemetry, credential handling or auto-executed scripts added
 - [ ] Docs updated; planned work is not described as implemented

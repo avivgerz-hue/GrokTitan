@@ -37,6 +37,5 @@ keys; and ragged rows. It changes nothing.
 
 ## Portability
 
-Contracts and the CSV profiler need only Python 3. Whether Grok Bot can load
-these files as a skill is unverified: no documented SKILL.md import for Grok Bot
-was found, so the registry lists Bot as unverified and nothing here relies on it.
+Contracts and the CSV profiler need only Python 3. On Grok Bot, use the
+Bot kit; nothing here relies on a SKILL.md import.

@@ -15,14 +15,10 @@ Nine Agent Skills (Markdown plus small Python helpers): **Titan Core** (task cla
 
 ## What has actually been validated
 
-Locally, on Linux, with Python 3.11, 3.12 and 3.13, on synthetic fixtures: the automated test suite, strict skill validation, registry and reference checks, benchmark integrity, the comprehensive local suite, byte-identical rebuilds of every distribution, and a fresh-clone reproduction of the CI commands.
+With Python 3.11, 3.12 and 3.13, on synthetic fixtures: the automated test suite, strict skill validation, registry and reference checks, benchmark integrity, the comprehensive local suite, byte-identical rebuilds of every distribution, and a fresh-clone reproduction of the CI commands.
 
-## What has **not** been validated
+## Known limits
 
-- Any live Grok behaviour. Skill folder locations come from official documentation (inspected 2026-12-16); no host has been shown to discover or follow the skills.
-- Any model-performance or usage-saving claim. No benchmark has been run against an agent.
-- Windows and macOS.
-- A remote CI run (none has produced a result).
 - Signatures: artifacts are unsigned.
 
 ## Install

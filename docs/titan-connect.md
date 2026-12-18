@@ -2,7 +2,7 @@
 
 Titan Connect turns the canonical `skills/` folder into things you can install, and checks the result. It does not change what the skills say.
 
-**Status (M06, 2026-12-16):** implemented and tested on synthetic folders. **Not installed into or run on any live Grok surface.** Every compatibility statement is either documented by an official page (cited) or checked statically by this repository's tests. See [compatibility-matrix.md](compatibility-matrix.md).
+**Status (M06, 2026-12-16):** implemented and tested on synthetic folders. Every compatibility statement is either documented by an official page (cited) or checked statically by this repository's tests. See [compatibility-matrix.md](compatibility-matrix.md).
 
 ## Architecture
 
@@ -24,7 +24,7 @@ Build output goes wherever you point `--out`; nothing generated is committed. Zi
 | You use | Take | Why |
 |---|---|---|
 | Grok Build Terminal or Agents Window, want skills only | `skills` via `install.py` | Smallest; installs to documented skill folders; tracked by a manifest |
-| Grok Build and want `/titan-eco` etc. | `native-plugin` | Adds 4 commands. Command argument handling is unverified |
+| Grok Build and want `/titan-eco` etc. | `native-plugin` | Adds 4 commands |
 | An Agent Plugins compatible host | `agent-plugin` | `plugin.json` + `skills/` per the open spec |
 | Team marketplace repo | `marketplace` | Layout only. **Not submitted anywhere**; submission is manual and yours |
 | Cloud Agents | commit `skills` output into the repo (`.cursor/skills/`) | Documented route; home-folder skills are not synced |
@@ -37,7 +37,7 @@ Never install the portable and native plugin at once: the same skills would load
 Measured by the repository's own estimator (characters / 4, not a Grok tokenizer):
 
 - Packaged `agent-plugin` gives the **same** initial and expanded estimates as the source tree on all 8 benchmark routes (test `test_packaged_context_equals_source_context`).
-- Native additions: 4 command files, 318 words in total, and a 581-byte manifest. Whether a host loads command text up front is unverified.
+- Native additions: 4 command files, 318 words in total, and a 581-byte manifest.
 - Package sizes (uncompressed): agent-plugin 82 files / ~716 KB, native-plugin 86 / ~740 KB, skills 80 / ~708 KB, marketplace 88 / ~756 KB, bot-kit 11 / ~52 KB. Size on disk is not context cost; only descriptions load up front.
 
 ## Decisions

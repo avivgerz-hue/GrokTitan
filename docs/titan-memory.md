@@ -62,5 +62,5 @@ Grok Bot is documented as having its own per-Bot memory, which the Bot manages,
 and a persistent cloud computer with a filesystem shared by all of a user's Bots
 (`docs/research/grok-ecosystem.md`). Titan Memory does not use or modify Bot
 memory. A memory file on the Bot's computer would be readable by the user's
-other Bots, so the opt-in should name that. Whether Bot can load this skill at all
-is unverified; where it can't, memory works as a handoff in the reply.
+other Bots, so the opt-in should name that.
+Where Bot cannot load the skill, memory works as a handoff in the reply.

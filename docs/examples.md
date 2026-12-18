@@ -1,6 +1,6 @@
 # Usage examples
 
-Original examples of what to ask and what GrokTitan's guidance asks the agent to do. **They describe intended workflow, not observed Grok output**: no live Grok run exists, and none of these shows a result. Each lists the check that would tell you whether it worked. Suggested profile is advice, not a setting.
+Original examples of what to ask and what GrokTitan's guidance asks the agent to do. Each lists the check that would tell you whether it worked. Suggested profile is advice, not a setting.
 
 Every example assumes the skills are installed ([getting started](getting-started.md)). Say the prompt in your Grok Build session.
 
@@ -72,4 +72,4 @@ Validates the design data and index.
 python3 tools/titan_eval.py list
 ```
 
-Lists the 23 benchmark tasks (none has been run against an agent).
+Lists the 23 benchmark tasks.

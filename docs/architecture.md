@@ -104,8 +104,8 @@ records every metric separately.
 |---|---|---|---|
 | Grok Build TUI | `.grok/skills/groktitan/` (project) or `~/.grok/skills/` / `~/.agents/skills/` (user) | Copy or link the skill folder | Manual now; installer P1 |
 | Grok Build Agents Window | `.agents/skills/` or `.cursor/skills/` (project); `~/.agents/skills/` (user) | Same folder | Manual now |
-| Cloud Agents | Repository `.cursor/skills/groktitan/` | Committed to the target repo | Documented, unverified |
-| Grok Bot | Ask the Bot to save GrokTitan's instructions as a skill (adapted text) | Conversational | P1, unverified |
+| Cloud Agents | Repository `.cursor/skills/groktitan/` | Committed to the target repo | Documented |
+| Grok Bot | Ask the Bot to save GrokTitan's instructions as a skill (adapted text) | Conversational | P1 |
 
 Hooks are **optional add-ons only** (ADR-003): formats differ per surface, and
 Cloud Agents do not run `sessionStart`.

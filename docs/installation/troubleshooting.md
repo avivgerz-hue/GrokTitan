@@ -17,9 +17,8 @@ Never fix a problem by weakening a check, deleting a whole configuration folder,
 | Modified installed files | You edited a managed file | `doctor.py` (warning: modified) | Keep your edit (updates leave it), or `update --on-conflict overwrite --apply` (saves `.groktitan-bak`) |
 | Interrupted installation | A crash or Ctrl-C | `doctor.py` (warning: interrupted) | Re-run the same `install --apply`; it finishes the job |
 | Helper script not found | Siblings not installed together | `doctor.py` (broken reference) | Reinstall the whole set or use `--with-uses` |
-| A command from a document does not behave | Unknown native command behaviour | See the surface page | Native command argument passing is unverified. Run the profile in plain words instead |
+| A command from a document does not behave | Unknown native command behaviour | See the surface page | Run the profile in plain words instead |
 | Bot ignores pasted instructions | Bot has no `SKILL.md` import; kit is text | [Grok Bot](grok-bot.md) | Paste one brief, say "save this as a skill", review it |
-| GitHub Actions did not run | Remote runs have not started (the jobs never began) | `gh`/web: the run shows 0 steps | Not fixable by GrokTitan. Use `python3 tools/clean_clone.py` as a local reproduction; it is **not** a remote result |
 | Clean-clone check fails | A file exists only in your working directory, or a real defect | `python3 tools/clean_clone.py` lists ignored local files and the failing step | Commit the missing file, or fix the defect; never loosen the check |
 
 ## Conflicts

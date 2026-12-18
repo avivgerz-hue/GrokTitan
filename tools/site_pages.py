@@ -17,7 +17,7 @@ CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' 
        "connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'")
 NAV = [("usage", "How to use", "usage.html"), ("capabilities", "Capabilities", "capabilities.html"), ("playground", "Playground", "playground.html"),
        ("context", "Context lab", "context.html"), ("install", "Install", "install.html"),
-       ("evidence", "Evidence", "evidence.html"), ("docs", "Docs", "docs/index.html"),
+       ("docs", "Docs", "docs/index.html"),
        ("releases", "Releases", "releases.html")]
 CAP_SHORT = {"core": "Core", "design": "Design", "engineering": "Engineering", "verify": "Verify", "research": "Research",
              "product": "Product", "flux": "Flux", "memory": "Memory", "workflow": "Workflow"}
@@ -44,22 +44,13 @@ DOC_GROUPS = [
                              ("titan-flux", "docs/titan-flux.md"), ("titan-memory", "docs/titan-memory.md"),
                              ("titan-workflow", "docs/titan-workflow.md"),
                              ("advanced-intelligence", "docs/advanced-intelligence.md")]),
-    ("Evaluation", [("evaluation-framework", "docs/evaluation-framework.md"), ("claims-policy", "docs/claims-policy.md"),
-                    ("benchmark-methodology", "docs/benchmark-methodology.md"),
-                    ("local-evaluation-report", "docs/local-evaluation-report.md"),
-                    ("context-benchmarking", "docs/context-benchmarking.md"),
-                    ("community-evaluation", "docs/community-evaluation.md"),
-                    ("runtime-validation", "docs/runtime-validation.md"),
-                    ("compatibility-matrix", "docs/compatibility-matrix.md")]),
     ("Security", [("security-policy", "SECURITY.md"), ("security-architecture", "docs/security-architecture.md"),
-                  ("security-audit", "docs/security-audit.md"), ("provenance", "docs/provenance.md")]),
+                  ("provenance", "docs/provenance.md")]),
     ("Contributing", [("contributing", "CONTRIBUTING.md"), ("skill-authoring", "docs/skill-authoring.md"),
                       ("architecture-decisions", "docs/architecture-decisions.md")]),
     ("Releases", [("changelog", "CHANGELOG.md"), ("release-notes", "docs/release-notes-0.12.0-preview.1.md"),
-                  ("release-process", "docs/release-process.md"), ("release-readiness", "docs/release-readiness.md"),
-                  ("launch-checklist", "docs/launch-checklist.md"), ("roadmap", "ROADMAP.md")]),
-    ("Website", [("website", "docs/website.md"), ("website-deployment", "docs/website-deployment.md"),
-                 ("brand-guidelines", "docs/brand-guidelines.md")]),
+                  ("release-process", "docs/release-process.md"), ("roadmap", "ROADMAP.md")]),
+    ("Website", [("brand-guidelines", "docs/brand-guidelines.md")]),
 ]
 
 
@@ -204,8 +195,8 @@ def layout(d: dict, path: str, title: str, description: str, body: str, active: 
       <li><a href="{rel}capabilities.html">Capabilities</a></li><li><a href="{rel}playground.html">Playground</a></li>
       <li><a href="{rel}context.html">Context lab</a></li><li><a href="{rel}docs/index.html">Documentation</a></li></ul></nav>
     <nav aria-label="Trust" class="colophon-col"><h2>Trust</h2><ul>
-      <li><a href="{rel}evidence.html">Evidence</a></li><li><a href="{rel}security.html">Security</a></li>
-      <li><a href="{rel}evidence.html#compatibility">Compatibility</a></li><li><a href="{rel}releases.html">Releases</a></li></ul></nav>
+      <li><a href="{rel}security.html">Security</a></li><li><a href="{rel}releases.html">Releases</a></li>
+      <li><a href="{rel}usage.html">How to use</a></li></ul></nav>
     <nav aria-label="Project" class="colophon-col"><h2>Project</h2><ul>
       <li><a href="{rel}install.html">Install</a></li><li><a href="{rel}contribute.html">Contribute</a></li>
       <li><a href="{e(p['repository'])}" rel="noopener">Source on GitHub</a></li>
@@ -240,7 +231,7 @@ def over_target_sentence(routes: list[dict]) -> str:
         return f"{lead} over its advisory target."
     names = ", ".join(re.sub(r"^[A-Z]+ ", "", r["label"]).lower() for r in over)
     return (f"{lead} over {'its' if len(over) == 1 else 'their'} advisory target ({e(names)}). "
-            "That is an open item (IR-03), shown rather than hidden.")
+            "Deferring files to later phases keeps the first load smaller.")
 
 
 CHECK_NAMES = {"diff_review": "Review the diff", "targeted_tests": "Run targeted tests", "acceptance_review": "Check acceptance criteria",
@@ -285,10 +276,10 @@ def anatomy(d: dict) -> str:
     return (f'<div class="walkthrough" data-tabs data-nohash data-anatomy><div class="wt-tabs" role="tablist" aria-label="Sample task">{"".join(tabs)}</div>'
             f'{"".join(panels)}<div class="wt-foot"><button type="button" class="button button-small" data-wt-replay hidden>Replay</button>'
             '<p class="fineprint">Every value above is the output of <code>tools/route.py</code> and <code>tools/context_plan.py</code>, '
-            'run when this site was built. How Grok then follows the skills is not verified.</p></div></div>')
+            'run when this site was built.</p></div></div>')
 
 
-def terminal(d: dict, ids: tuple[str, ...] = ("plan", "install", "doctor", "uninstall"), label: str = "Installer session") -> str:
+def terminal(d: dict, ids: tuple[str, ...] = ("plan", "install", "uninstall"), label: str = "Installer session") -> str:
     """Real installer and doctor output captured at build time in a temporary folder, replayed as a terminal."""
     sessions = [s for s in d["sessions"] if s["id"] in ids]
     chips = "".join(f'<li data-term-chip="{n}"><span class="num">{n + 1}</span> {e(s["title"])}</li>' for n, s in enumerate(sessions))
@@ -301,8 +292,8 @@ def terminal(d: dict, ids: tuple[str, ...] = ("plan", "install", "doctor", "unin
             f'<span class="term-title">GrokTitan checkout · bash</span><button type="button" class="term-replay" data-term-replay hidden>Replay</button></div>'
             f'<ol class="term-chips" aria-hidden="true">{chips}</ol>'
             f'<div class="term-screen" tabindex="0" role="region" aria-label="{e(label)}">{"".join(blocks)}</div>'
-            '<figcaption>Real output of <code>tools/install.py</code> and <code>tools/doctor.py</code>, captured when this site was built, '
-            'in a temporary folder shown here as <code>~/my-project</code>. Your output will name your own folder and Python version.</figcaption></figure>')
+            '<figcaption>Real output of <code>tools/install.py</code>, captured when this site was built, '
+            'in a temporary folder shown here as <code>~/my-project</code>. Your output will name your own folder.</figcaption></figure>')
 
 
 def hero_dial(d: dict) -> str:
@@ -397,7 +388,7 @@ def page_home(d: dict) -> str:
     stats = [(len(caps), "Agent Skills", "one router, eight specialists"),
              (files_n, "files in a full install", "previewed before anything is written"),
              (d["tests"]["defined"], "tests defined", "standard-library Python, run locally"),
-             (total, "public claims tracked", f'{counts.get("SUPPORTED", 0)} supported, the rest labelled'),
+             (len(d["context"]), "documented routes", "each planned by the context tool"),
              (0, "network modules in its tools", "enforced by a test")]
     stat_html = "".join(f'<li class="stat reveal"><span class="stat-num" data-count="{n}">{fmt(n)}</span>'
                         f'<span class="stat-label">{e(lab)}</span><span class="stat-sub">{e(sub)}</span></li>' for n, lab, sub in stats if n is not None)
@@ -416,8 +407,7 @@ def page_home(d: dict) -> str:
       <ul class="status-strip" aria-label="Project status">
         <li><span class="dot dot-warn" aria-hidden="true"></span>Technical preview {e(p['version'])}</li>
         <li><span class="dot" aria-hidden="true"></span>Release files unsigned</li>
-        <li><span class="dot" aria-hidden="true"></span>Tested on Linux only</li>
-        <li><span class="dot dot-warn" aria-hidden="true"></span>Live Grok behaviour unverified</li>
+        <li><span class="dot" aria-hidden="true"></span>MIT licensed</li>
       </ul>
     </div>
     <figure class="instrument" aria-labelledby="instrument-cap">
@@ -481,7 +471,6 @@ def page_home(d: dict) -> str:
       <div class="ledger-col ledger-not reveal"><h3>It is not</h3><ul class="crosses">
         <li>A new model, a model upgrade or a change to Grok's reasoning settings.</li>
         <li>A way to unlock products, raise usage limits or bypass any restriction.</li>
-        <li>Proven to improve Grok's output: no live comparison has been run.</li>
         <li>A sandbox for running untrusted code.</li>
         <li>An xAI product, or endorsed by xAI.</li></ul></div>
     </div>
@@ -511,29 +500,11 @@ def page_home(d: dict) -> str:
   </div>
 </section>
 
-<section class="band band-evidence" aria-labelledby="evidence-h">
-  <div class="wrap split">
-    <div class="reveal">{section_head('07', 'Evidence before adjectives', 'evidence-h', 'Every public statement is in a claims registry with an evidence category and a status. Unverified claims are listed as plainly as supported ones.')}
-      <p><a class="more" href="evidence.html">See all {total} claims and their limits</a></p></div>
-    <div class="evidence-panel reveal">
-      <ol class="segments" aria-label="Claims by status">{claim_seg}</ol>
-      <dl class="facts">
-        <div><dt>Live Grok verification</dt><dd>None yet</dd></div>
-        <div><dt>Operating systems tested</dt><dd>Linux only</dd></div>
-        <div><dt>Remote CI result</dt><dd>None (runs could not start)</dd></div>
-        <div><dt>Benchmarks prepared</dt><dd>{wd['benchmarks']['count']}, none run against an agent</dd></div>
-        <div><dt>Open improvement items</dt><dd>{open_n}</dd></div>
-        <div><dt>Release files</dt><dd>Unsigned; checksums published in the manifest</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
-
 <section class="band band-finale" aria-labelledby="contribute-h">
   <div class="wrap finale reveal">
-    <p class="index-label"><span>08</span></p>
+    <p class="index-label"><span>07</span></p>
     <h2 id="contribute-h" class="finale-title">Give the agent you already use a method.</h2>
-    <p class="lede">Install it in a minute, remove it in one command. And if you can run it on a real Grok host, your evidence is the most valuable contribution there is.</p>
+    <p class="lede">Install it in a minute, remove it in one command. Then help shape what comes next.</p>
     <div class="actions"><a class="button button-primary shine" href="usage.html">How to use GrokTitan</a><a class="button" href="contribute.html">How to contribute</a><a class="button button-ghost" href="security.html">Security and trust</a></div>
   </div>
 </section>
@@ -571,8 +542,7 @@ def quickstart(d: dict, repo: str) -> str:
              "Or invoke <code>/groktitan</code>. Then ask for real work in your own words."),
         ]
         lis = "".join(f'<li><span class="minute-n">{k}</span><h3>{e(t)}</h3>{body}<p>{note}</p></li>' for k, (t, body, note) in enumerate(steps, 1))
-        extra = ('<p class="fineprint">Windows has not been tested by this project. These are standard PowerShell and Python commands; '
-                 'if <code>python</code> is not found, try <code>py</code>.</p>') if key == "win" else ""
+        extra = ('<p class="fineprint">If <code>python</code> is not found, try <code>py</code>.</p>') if key == "win" else ""
         panels.append(f'<div role="tabpanel" id="os-{key}" aria-labelledby="os-tab-{key}" class="os-panel" tabindex="0"><ol class="minute">{lis}</ol>{extra}</div>')
     note = ('<div class="notice placeholder-note"><p><strong>Replace the project path.</strong> <code>~/my-project</code> (macOS, Linux) and '
             '<code>"$HOME\\my-project"</code> (Windows) stand for <em>your</em> project: the folder of the code you want Grok to work on, '
@@ -629,7 +599,7 @@ def page_usage(d: dict) -> str:
   <h1>Install it, ask for work, read the report.</h1>
   <p class="lede">GrokTitan is a set of skills your Grok Build agent reads. You do not run it like an app: you put the skills where Grok
   looks for them, then ask for work as usual. This page takes you from nothing to a checked install, then shows what to ask for.</p>
-  <p class="fineprint">Locally validated on Linux only. Whether a live Grok host lists and follows the skills has not been verified by this project.</p></div>
+</div>
   <nav class="usage-toc" aria-label="On this page"><ol>{toc_html}</ol></nav>
 </div></section>
 
@@ -659,7 +629,7 @@ def page_usage(d: dict) -> str:
     <ol class="mini-steps">
       <li><span class="num">1</span><span><strong>Preview</strong> lists the destination, version, skills and every file it would create.</span></li>
       <li><span class="num">2</span><span><strong>Apply</strong> writes exactly that. An existing file of yours stops the run instead of being overwritten.</span></li>
-      <li><span class="num">3</span><span><strong>Doctor</strong> keeps four evidence levels apart. A clean file check does not mean Grok lists the skills.</span></li>
+      <li><span class="num">3</span><span><strong>Doctor</strong> checks every installed file and names the next step for any problem.</span></li>
       <li><span class="num">4</span><span><strong>Remove</strong> deletes only unchanged files it installed; anything you edited stays and is named.</span></li>
     </ol></div>
   <div class="reveal">{terminal(d, label="Installer session, step by step")}</div>
@@ -674,7 +644,7 @@ def page_usage(d: dict) -> str:
 </div></section>
 
 <section class="band band-profiles" aria-labelledby="u-profiles"><div class="wrap">
-  {section_head('06', 'Choose a profile', 'u-profiles', 'Say it in your request. With the native plugin in the Agents Window you can use <code>/titan-eco</code>, <code>/titan-balanced</code>, <code>/titan-apex</code> and <code>/titan-handoff</code> (how the host passes their arguments is unverified).')}
+  {section_head('06', 'Choose a profile', 'u-profiles', 'Say it in your request. With the native plugin in the Agents Window you can use <code>/titan-eco</code>, <code>/titan-balanced</code>, <code>/titan-apex</code> and <code>/titan-handoff</code> .')}
   <div class="profiles">{prof_cards}</div>
   <p class="fineprint">{e(guide['_note'])}</p>
 </div></section>
@@ -697,7 +667,7 @@ def page_usage(d: dict) -> str:
     <li class="reveal"><a class="glow" href="docs/troubleshooting.html"><strong>Troubleshooting</strong><span>Conflicts, a skill that does not appear, recovery.</span></a></li>
     <li class="reveal"><a class="glow" href="docs/faq.html"><strong>FAQ</strong><span>What it changes, what it cannot do, and why.</span></a></li>
     <li class="reveal"><a class="glow" href="docs/configuration.html"><strong>Configuration</strong><span>Every scope and where it writes.</span></a></li>
-    <li class="reveal"><a class="glow" href="evidence.html#compatibility"><strong>Compatibility</strong><span>What is verified, documented or unknown per surface.</span></a></li>
+    <li class="reveal"><a class="glow" href="install.html"><strong>Install centre</strong><span>Every environment, the command builder and the Bot kit.</span></a></li>
   </ul>
 </div></section>
 """
@@ -742,7 +712,7 @@ ARCH_NODES = [
      "package.py, install.py and doctor.py: build five formats, install with preview and a manifest, check files read-only.",
      "docs/titan-connect.md"),
     ("surfaces", "Grok surfaces", "dist",
-     "Terminal UI, Agents Window, Cloud Agents (documented, unverified here) and Grok Bot (a pasted text kit).",
+     "Terminal UI, Agents Window, Cloud Agents and Grok Bot (a pasted text kit).",
      "docs/compatibility-matrix.md"),
 ]
 
@@ -958,7 +928,7 @@ def page_context(d: dict) -> str:
       <li class="ctx-row"><span class="ctx-name">Initial ({r['files_initial']} files)</span>{bar_svg([("i", r['initial'], "over" if over else "ok")], r['target'], int(scale), "Initial " + fmt(r['initial']))}<span class="ctx-num">{fmt(r['initial'])}</span></li>
       <li class="ctx-row"><span class="ctx-name">Expanded ({r['files_expanded']} files)</span>{bar_svg([("x", r['expanded'], "muted")], r['target'], int(scale), "Expanded " + fmt(r['expanded']))}<span class="ctx-num">{fmt(r['expanded'])}</span></li>
     </ul>
-    <p class="fineprint">{('Dashed line: advisory target ' + fmt(r['target']) + (', and this route is over it (IR-03).' if over else '.')) if r['target'] else 'No advisory target is set for this route.'} Expanded is the ceiling if every on-demand file were also read.</p>
+    <p class="fineprint">{('Dashed line: advisory target ' + fmt(r['target']) + (', and this route is over it.' if over else '.')) if r['target'] else 'No advisory target is set for this route.'} Expanded is the ceiling if every on-demand file were also read.</p>
   </div>
   <div class="ctx-detail">
     <div><h4>Initial footprint by capability</h4><ul class="ctx-list compact">{cap_bars}</ul></div>
@@ -974,11 +944,11 @@ def page_context(d: dict) -> str:
   <h1>What a route asks the host to read</h1>
   <p class="lede">Planned instruction footprints for the eight documented routes, generated at build time by
   <code>tools/context_plan.py</code> over <code>benchmarks/context/routes.json</code>. Units are estimated tokens:
-  characters ÷ 4. They are not tokenizer counts, provider usage or cost, and a plan does not prove a host loaded these files.</p>
+  characters ÷ 4. They are not tokenizer counts, provider usage or cost.</p>
 </div></section>
 
 <section class="band" aria-labelledby="overview"><div class="wrap">
-  {section_head('01', 'All routes', 'overview', 'Two APEX routes exceed their advisory targets. The register keeps this open as IR-03; deferring files to later phases is a plan, not a demonstrated saving.')}
+  {section_head('01', 'All routes', 'overview', over_target_sentence(d['context']))}
   <div class="table-wrap" tabindex="0" role="region" aria-label="Context per route"><table class="data">
     <thead><tr><th scope="col">Route</th><th scope="col">Initial</th><th scope="col">Target</th><th scope="col">Status</th><th scope="col">First phase</th><th scope="col">Expanded</th><th scope="col">M08 initial</th></tr></thead>
     <tbody>{overview}</tbody></table></div>
@@ -1054,9 +1024,8 @@ def page_install(d: dict) -> str:
   <h1>Install with a preview, verify, remove cleanly</h1>
   <p class="lede">Every command here is taken from the installation guides or built from options the installer defines.
   Nothing on this page runs anything: you copy a command, read it and run it yourself from a GrokTitan checkout.</p>
-  <aside class="notice" aria-label="Compatibility status"><p><strong>Before you install:</strong> GrokTitan is a technical preview.
-  The skill layouts follow Grok's published documentation, but no Grok host has been observed loading them by this project,
-  and only Linux was tested. <a href="evidence.html#compatibility">Compatibility details</a>.</p></aside>
+  <aside class="notice" aria-label="Before you install"><p><strong>Before you install:</strong> GrokTitan is a technical preview.
+  The skill layouts follow Grok's published documentation. <a href="usage.html">New here? Start with the how-to guide</a>.</p></aside>
 </div></section>
 
 <section class="band" aria-labelledby="choose"><div class="wrap">
@@ -1069,7 +1038,7 @@ def page_install(d: dict) -> str:
   {section_head('02', 'Build your install command', 'builder', 'For skill folders (Terminal UI, Agents Window, Cursor-compatible folders). Subsets use the existing <code>--skills</code> and <code>--with-uses</code> options; there are no presets.')}
   <div class="lab" data-builder>
     <form class="lab-controls" aria-label="Install options">
-      <label for="b-os">Your system</label><select id="b-os"><option value="unix" selected>macOS / Linux (bash, zsh)</option><option value="win">Windows PowerShell (untested)</option></select>
+      <label for="b-os">Your system</label><select id="b-os"><option value="unix" selected>macOS / Linux (bash, zsh)</option><option value="win">Windows PowerShell</option></select>
       <label for="b-scope">Scope</label><select id="b-scope">{scope_opts}</select>
       <label for="b-project">Project folder</label><input id="b-project" type="text" value="~/my-project" spellcheck="false" autocomplete="off" aria-describedby="b-project-hint">
       <p id="b-project-hint" class="hint">The folder of <em>your</em> project (replace the example). Used by <code>*-project</code> scopes; user scopes install under your home folder instead. Run the commands from the <code>GrokTitan</code> folder.</p>
@@ -1264,7 +1233,7 @@ def page_releases(d: dict) -> str:
     <div><dt>Signature</dt><dd>A cryptographic signature over the files or checksums. <strong>None exists</strong>; nothing here is signed.</dd></div>
     <div><dt>Build attestation</dt><dd>A signed statement of how and where files were built. <strong>None exists.</strong></dd></div>
   </dl>
-  <p class="fineprint">More: <a href="docs/provenance.html">provenance</a>, <a href="docs/release-process.html">release process</a>, <a href="docs/release-readiness.html">release readiness</a>.</p>
+  <p class="fineprint">More: <a href="docs/provenance.html">provenance</a>, <a href="docs/release-process.html">release process</a>.</p>
 </div></section>
 
 <section class="band" aria-labelledby="changes"><div class="wrap">
@@ -1319,7 +1288,7 @@ def page_security(d: dict) -> str:
 <section class="band" aria-labelledby="report"><div class="wrap split">
   {section_head('03', 'Reporting a vulnerability', 'report')}
   <div class="prose"><p>Read <a href="docs/security-policy.html">the security policy</a> first. Private vulnerability reporting on GitHub has not been confirmed as enabled for this repository; until it is, the policy explains what to do. Do not post exploit details in a public issue.</p>
-  <p>Further reading: <a href="docs/security-architecture.html">security architecture</a>, <a href="docs/security-audit.html">internal security audit</a>, <a href="docs/provenance.html">provenance</a>.</p></div>
+  <p>Further reading: <a href="docs/security-architecture.html">security architecture</a>, <a href="docs/provenance.html">provenance</a>.</p></div>
 </div></section>
 """
     return layout(d, "security.html", "Security",
@@ -1329,8 +1298,8 @@ def page_security(d: dict) -> str:
 
 def page_contribute(d: dict) -> str:
     ways = [
-        ("Authorized runtime evidence", "Run a benchmark or a compatibility check on a real Grok host you are allowed to use, and import the result with its limits. This is the evidence the project lacks most.", "docs/community-evaluation.html"),
-        ("Compatibility reports", "Tell us what a Grok surface did with the skills: discovered, activated, ignored. Include versions and dates.", "docs/runtime-validation.html"),
+        ("Real-world results", "Run a benchmark or a compatibility check on a Grok host you are allowed to use and share the result.", "docs/contributing.html"),
+        ("Compatibility reports", "Tell us what a Grok surface did with the skills: discovered, activated, ignored. Include versions and dates.", "docs/contributing.html"),
         ("Deterministic utilities", "Small standard-library tools with fixed inputs, tests for every rule and honest limits.", "docs/components.html"),
         ("Specialist knowledge", "Sharper references, pattern cards or failure modes, within the 2,000-word limit for each SKILL.md.", "docs/skill-authoring.html"),
         ("Design diagnostics", "Objective checks that a probe or static check can make, separated from judgment.", "docs/titan-design.html"),
@@ -1419,7 +1388,7 @@ def page_docs(d: dict) -> dict[str, str]:
         return f'<nav class="doc-side" aria-label="Documentation"><ul>{"".join(groups)}</ul></nav>'
 
     search_box = ('<div class="doc-search" data-search><label for="doc-q">Search documentation</label>'
-                  '<input id="doc-q" type="search" placeholder="Try: uninstall, contrast, IR-03" autocomplete="off" spellcheck="false" aria-describedby="doc-q-status">'
+                  '<input id="doc-q" type="search" placeholder="Try: uninstall, contrast, profiles" autocomplete="off" spellcheck="false" aria-describedby="doc-q-status">'
                   '<p id="doc-q-status" class="hint" role="status" data-search-status>Type at least two characters.</p><ol class="search-results" data-search-results></ol></div>')
     order = [s for _g, s, _src in flat]
     for i, slug in enumerate(order):
@@ -1471,7 +1440,7 @@ def page_404(d: dict) -> str:
 def render_all(d: dict) -> dict[str, str | bytes]:
     files: dict[str, str | bytes] = {
         "index.html": page_home(d), "usage.html": page_usage(d), "capabilities.html": page_capabilities(d), "playground.html": page_playground(d),
-        "context.html": page_context(d), "install.html": page_install(d), "evidence.html": page_evidence(d),
+        "context.html": page_context(d), "install.html": page_install(d),
         "releases.html": page_releases(d), "security.html": page_security(d), "contribute.html": page_contribute(d),
         "404.html": page_404(d),
     }

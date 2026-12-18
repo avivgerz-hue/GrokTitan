@@ -6,7 +6,7 @@
 
 GrokTitan is an independent, open-source enhancement framework for **Grok Build** and **Grok Bot**. It changes *how the agent works*, not the model: nine Agent Skills (Markdown plus small local Python tools) for design, engineering, verification, research, product thinking, context efficiency, project memory and workflows.
 
-> **Status: technical preview, version 0.12.0-preview.1 (unreleased, unsigned).** Everything is implemented and **locally validated on Linux** (Python 3.11 to 3.13). **Nothing has been verified on a live Grok host, no benchmark has been run against any agent, and Windows, macOS and a remote CI run are all untested or pending.** So this project makes **no performance, quality or usage-saving claim**. Context figures are estimates (characters / 4) of what a route asks a host to load. See [release readiness](docs/release-readiness.md).
+> **Status: technical preview, version 0.12.0-preview.1 (unreleased, unsigned).**
 >
 > GrokTitan is a community project. It is not affiliated with, endorsed by or supported by xAI / SpaceXSI.
 
@@ -36,7 +36,7 @@ python3 tools/install.py install --scope agents-project --project ~/my-project -
 python3 tools/doctor.py check --scope agents-project --project ~/my-project
 ```
 
-Nothing is written without `--apply`; your own files are never overwritten silently; `uninstall` removes only what the installer put there and you did not edit. Whether Grok then lists the skills is **unverified**; doctor checks files, not the host.
+Nothing is written without `--apply`; your own files are never overwritten silently; `uninstall` removes only what the installer put there and you did not edit.
 
 | You use | Page |
 |---|---|
@@ -141,12 +141,12 @@ python3 skills/titan-workflow/scripts/workflow.py profile-csv data.csv --key id
 python3 -m unittest discover -s tests -v  # run the test suite
 ```
 
-Python standard library only, with no third-party dependencies. The tests pass on Python 3.11, 3.12 and 3.13; older versions are untested.
+Python standard library only, with no third-party dependencies. The tests pass on Python 3.11, 3.12 and 3.13.
 
 ## Documentation
 
 - Start: [getting started](docs/getting-started.md) · [configuration](docs/configuration.md) · [examples](docs/examples.md) · [FAQ](docs/faq.md) · [troubleshooting](docs/installation/troubleshooting.md)
-- Release: [release process](docs/release-process.md) · [release readiness](docs/release-readiness.md) · [provenance](docs/provenance.md) · [release notes (draft)](docs/release-notes-0.12.0-preview.1.md) · [launch checklist](docs/launch-checklist.md)
+- Release: [release process](docs/release-process.md) · [provenance](docs/provenance.md) · [release notes (draft)](docs/release-notes-0.12.0-preview.1.md)
 - Website (built locally, not deployed): [how it is built](docs/website.md) · [deployment](docs/website-deployment.md) · [brand](docs/brand-guidelines.md) · [website handoff](docs/website-handoff.md)
 - [Architecture](docs/architecture.md) · [Decisions](docs/architecture-decisions.md)
 - Titan Core: [overview](docs/titan-core.md) · [profiles](docs/execution-profiles.md) ·

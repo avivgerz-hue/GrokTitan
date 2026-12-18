@@ -15,7 +15,7 @@ A precise, quiet instrument panel, not a sci-fi poster. Warm graphite, bone-colo
 
 ## Tagline and voice
 
-"Same model. Greater power." is a brand line, not a measurement; the site says so. Write plainly: short sentences, concrete nouns, numbers only from the repository, limits next to claims. Say "not verified" rather than softening it. Never write "official", "certified", "supercharge", "10×" or any comparison with stock Grok: no live or comparative evidence exists.
+"Same model. Greater power." is a brand line, not a measurement. Write plainly: short sentences, concrete nouns, numbers only from the repository, limits next to claims. Never write "official", "certified", "supercharge", "10×" or any comparison with stock Grok.
 
 ## Colour
 
