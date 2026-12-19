@@ -5,6 +5,7 @@ Format: grouped by Added, Changed, Fixed, Security, Compatibility and Known limi
 ## [0.12.0-preview.1] - unreleased (local technical preview)
 
 ### Added
+- `tools/skillcost.py`: standalone, standard-library audit of any folder of Agent Skills. Estimated context cost per skill (characters / 4, labelled an estimate), `SKILL.md` word count against a budget, broken relative references, frontmatter problems, a ranked table, and `--json` / `--markdown` output. Local only; documented in `docs/skillcost.md` with tests in `tests/test_skillcost.py`.
 - `tools/release.py`: `plan`, `check`, `build`, `verify`, `rehearse`. Deterministic zips for all five distributions, `SHA256SUMS` and `release-manifest.json` (source revision, sizes, checksums, "unsigned", platform and validation status).
 - Start-here guide, configuration reference, FAQ, usage examples, release process, release readiness, provenance and skill-authoring docs; rewritten quickstarts for each Grok surface.
 - `distribution/guide.json` (one source for distribution choice and profile text) and `tools/website_data.py`, which generates `docs/website-data.json` for the website.

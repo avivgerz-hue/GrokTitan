@@ -75,6 +75,16 @@ No telemetry, no network calls from the tools, no credential access; the install
 
 No paid tools or model access are needed. [CONTRIBUTING.md](CONTRIBUTING.md), [skill authoring](docs/skill-authoring.md), [release process](docs/release-process.md), [changelog](CHANGELOG.md), [roadmap](ROADMAP.md).
 
+## Audit any skills repo
+
+`tools/skillcost.py` is a standalone, standard-library Python 3.11+ file that works on any folder of Agent Skills, not only this project's. It estimates the context cost of each skill (characters / 4, an estimate and not a tokenizer count), compares each `SKILL.md` with a word budget, and lists broken relative references and frontmatter problems. It runs locally and makes no network calls.
+
+```bash
+python3 tools/skillcost.py skills
+```
+
+Add `--markdown` or `--json` for shareable output. Details and limits: [skillcost](docs/skillcost.md).
+
 ## Develop (command reference)
 
 ```bash
@@ -145,7 +155,7 @@ Python standard library only, with no third-party dependencies. The tests pass o
 
 ## Documentation
 
-- Start: [getting started](docs/getting-started.md) · [configuration](docs/configuration.md) · [examples](docs/examples.md) · [FAQ](docs/faq.md) · [troubleshooting](docs/installation/troubleshooting.md)
+- Start: [getting started](docs/getting-started.md) · [skillcost](docs/skillcost.md) · [configuration](docs/configuration.md) · [examples](docs/examples.md) · [FAQ](docs/faq.md) · [troubleshooting](docs/installation/troubleshooting.md)
 - Release: [release process](docs/release-process.md) · [provenance](docs/provenance.md) · [release notes (draft)](docs/release-notes-0.12.0-preview.1.md)
 - Website (built locally, not deployed): [how it is built](docs/website.md) · [deployment](docs/website-deployment.md) · [brand](docs/brand-guidelines.md) · [website handoff](docs/website-handoff.md)
 - [Architecture](docs/architecture.md) · [Decisions](docs/architecture-decisions.md)
