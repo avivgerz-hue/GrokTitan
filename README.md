@@ -2,6 +2,8 @@
 
 # GrokTitan
 
+[![ci](https://github.com/avivgerz-hue/GrokTitan/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/avivgerz-hue/GrokTitan/actions/workflows/ci.yml) Linux CI: unit tests and validators. Windows test status: [release readiness](docs/release-readiness.md).
+
 **Same model. Greater power.**
 
 GrokTitan is an independent, open-source enhancement framework for **Grok Build** and **Grok Bot**. It changes *how the agent works*, not the model: nine Agent Skills (Markdown plus small local Python tools) for design, engineering, verification, research, product thinking, context efficiency, project memory and workflows.
