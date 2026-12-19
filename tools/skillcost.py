@@ -154,7 +154,9 @@ def find_refs(body: str) -> list[str]:
     refs: list[str] = []
     for m in LINK_RE.finditer(prose):
         target = m.group(1).split("#", 1)[0].split("?", 1)[0]
-        if target and not SCHEME_RE.match(target) and not target.startswith(("/", "~", "$", "{")):
+        looks_like_path = "/" in target or "." in target  # bare words such as (url) are placeholders
+        if (target and looks_like_path and not SCHEME_RE.match(target)
+                and not target.startswith(("/", "~", "$", "{")) and not re.search(r"[<>{}*]", target)):
             refs.append(target)
     refs += [m.group(1).rstrip(".") for m in PATH_RE.finditer(prose)]
     seen: set[str] = set()
@@ -165,7 +167,7 @@ def discover(root: Path) -> list[Path]:
     """Folders under root that contain a SKILL.md (symlinked folders are not followed)."""
     found: list[Path] = []
     for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
-        dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS and not d.startswith(".git"))
+        dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
         if "SKILL.md" in filenames:
             found.append(Path(dirpath))
             if len(found) >= MAX_SKILLS:

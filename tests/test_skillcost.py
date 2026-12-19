@@ -88,7 +88,7 @@ class Audit(unittest.TestCase):
 
     def test_urls_anchors_images_and_code_fences_are_not_references(self):
         body = ("---\nname: a\ndescription: d\n---\n[web](https://x.test/a.md) [top](#top) ![img](missing.png)\n"
-                "```\n[fenced](nope.md)\n```\n[mail](mailto:a@b.test)\n")
+                "```\n[fenced](nope.md)\n```\n[mail](mailto:a@b.test) [ph](url) [ph2](<name>.md) [glob](refs/*.md)\n")
         with tempfile.TemporaryDirectory() as tmp:
             make_skill(Path(tmp), "a", body)
             (cost,) = sc.audit_roots([Path(tmp)], 2000)
@@ -153,8 +153,9 @@ class Audit(unittest.TestCase):
             make_skill(root / "node_modules" / "x", "skip")
             make_skill(root / ".git" / "x", "skip2")
             make_skill(root / "nested" / "deep", "keep")
-            found = [p.name for p in sc.discover(root)]
-        self.assertEqual(found, ["keep"])
+            make_skill(root / ".github" / "skills", "github-folder")  # a common location: not skipped
+            found = sorted(p.name for p in sc.discover(root))
+        self.assertEqual(found, ["github-folder", "keep"])
 
     def test_symlinked_reference_is_not_read(self):
         with tempfile.TemporaryDirectory() as tmp:
