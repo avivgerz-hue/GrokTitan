@@ -1,13 +1,11 @@
-# DRAFT: repository description and topics (not applied)
+# Repository description and topics
 
-Changing these is a repository setting; it has not been done.
+Set these in the repository's **About** panel (gear icon on the repo home page). They drive GitHub search and topic pages, which are the biggest free source of discovery.
 
-**Description (under 350 characters):**
+**Website:** `https://avivgerz-hue.github.io/GrokTitan/`
 
-> Nine open-source Agent Skills for Grok Build and Grok Bot: routing, design, engineering, verification and context tools with local deterministic checks. Independent technical preview, unsigned, not affiliated with xAI.
+**Topics** (add all): `agent-skills`, `ai-agents`, `grok`, `grok-build`, `grok-bot`, `xai`, `developer-tools`, `prompt-engineering`, `context-engineering`, `agentic-coding`, `ui-design`, `accessibility`, `python`, `open-source`
 
-**Website field:** leave empty until a deployment exists.
+**Social preview image:** Settings, General, Social preview. Upload `website/src/brand/social-preview.png`, or the README banner `website/src/brand/readme-banner.png`.
 
-**Topics:** `agent-skills`, `grok`, `grok-build`, `ai-agents`, `developer-tools`, `prompt-engineering`, `wcag`, `static-site`, `python`, `open-source`
-
-Check each topic against GitHub's topic rules (lowercase, hyphens, at most 50 characters) when applying.
+**Also turn on:** Discussions (Settings, General, Features) so visitors have somewhere to ask questions, and pin a "Show your setup" discussion.
